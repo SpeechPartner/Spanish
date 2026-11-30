@@ -30,14 +30,21 @@ function run() {
           check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': Nederlandse vertaling in vier talen", LANGEN.every((l) => x.gl && x.gl[l]));
           if (x.k === "fout") return;
           const eind = x.k === "goed" && bi === beurten.length - 1;
-          const r = O.reactie(sc, v, bi, x);
+          // matig: het 2e korte antwoord rondt af (het 1e geeft een herstelvraag, zie hieronder)
+          const r = O.reactie(sc, v, bi, x, 0, x.k === "matig" ? 2 : 0);
           check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': reactie heeft tekst", r.lijnen.length >= 1 && r.lijnen.every((z) => z.length > 3));
           if (eind || x.k === "matig") {
             const laatste = r.lijnen[r.lijnen.length - 1] || "";
             check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': sluit respectvol af", SLUIT.test(laatste), laatste);
           }
           if (x.k === "goed" && bi < beurten.length - 1) check(sc.id + " v" + v + " beurt " + (bi + 1) + ": goed gaat door", r.verder === true);
-          if (x.k === "matig") check(sc.id + " v" + v + " beurt " + (bi + 1) + ": matig eindigt het gesprek", r.verder === false);
+          if (x.k === "matig") {
+            const em = sc.u ? O.EMOTIE_U : O.EMOTIE;
+            check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 2e kort antwoord: emotie en dan afronden", r.verder === false && r.opnieuw === false && em.includes(r.lijnen[0]) && r.lijnen.length >= 2);
+            const h = O.reactie(sc, v, bi, x, 0, 1);
+            check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 1e kort antwoord: passende herstelvraag en nieuwe kans", h.opnieuw === true && h.verder === false && h.lijnen.length === 1 && h.lijnen[0] === b.h && /\?/.test(b.h), String(b.h));
+            if (sc.u) check(sc.id + " v" + v + " beurt " + (bi + 1) + ": herstelvraag in de beleefdheidsvorm", !/\b(tú|te vaya|que tengas|cuídate|quieres|puedes|tienes|te|tu)\b/i.test(b.h), b.h);
+          }
         });
         const fout = b.opts.find((x) => x.k === "fout");
         const r1 = O.reactie(sc, v, bi, fout, 1), r2 = O.reactie(sc, v, bi, fout, 2), r3 = O.reactie(sc, v, bi, fout, 3);
@@ -56,7 +63,7 @@ function run() {
   check("partners zijn zowel man als vrouw", O.SCENES.some((x) => x.partner.geslacht === "m") && O.SCENES.some((x) => x.partner.geslacht === "v"));
   // Formele gesprekken: de partner zegt nergens tú-vormen
   O.SCENES.filter((x) => x.u).forEach((x) => {
-    const zinnen = Object.keys(x.versies).flatMap((v) => x.versies[v].flatMap((b) => [b.p].concat(b.opts.flatMap((op) => op.r || []))));
+    const zinnen = Object.keys(x.versies).flatMap((v) => x.versies[v].flatMap((b) => [b.p, b.h || ""].concat(b.opts.flatMap((op) => op.r || []))));
     const tu = zinnen.filter((z) => /\b(tú|te vaya|que tengas|cuídate|quieres|puedes|tienes)\b/i.test(z));
     check(x.id + ": formeel gesprek gebruikt usted", tu.length === 0, tu.join(" | "));
   });
@@ -118,7 +125,8 @@ function run() {
 
   // Elke zin van de partner heeft een vertaling in vier talen (ook de afsluitingen)
   const partnerZinnen = new Set(O.SLUIT_FOUT.concat(O.SLUIT_FOUT_U));
-  O.SCENES.forEach((x) => Object.keys(x.versies).forEach((v) => x.versies[v].forEach((b) => { partnerZinnen.add(b.p); b.opts.forEach((op2) => (op2.r || []).forEach((z) => partnerZinnen.add(z))); })));
+  O.EMOTIE.concat(O.EMOTIE_U).forEach((z) => partnerZinnen.add(z));
+  O.SCENES.forEach((x) => Object.keys(x.versies).forEach((v) => x.versies[v].forEach((b) => { partnerZinnen.add(b.p); if (b.h) partnerZinnen.add(b.h); b.opts.forEach((op2) => (op2.r || []).forEach((z) => partnerZinnen.add(z))); })));
   const zonder = [...partnerZinnen].filter((z) => { const v = O.vertaling(z); return !v || !LANGEN.every((l) => v[l] && v[l].length > 1); });
   check("elke partnerzin heeft een vertaling in vier talen", zonder.length === 0, zonder.slice(0, 5).join(" | "));
   const overbodig = Object.keys(O.VERTALING).filter((z) => !partnerZinnen.has(z));

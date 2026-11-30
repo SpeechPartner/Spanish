@@ -3,6 +3,22 @@
 function m(nl, en, de, fr) { return { nl: nl, en: en, de: de, fr: fr }; }
 
 var UI = {
+  "notitie": m("notitie", "note", "Notiz", "note"),
+  "Notities": m("Notities", "Notes", "Notizen", "Notes"),
+  "notities": m("notities", "notes", "Notizen", "notes"),
+  "Schrijf woorden en zinnen op zoals jij ze wilt onthouden, met je eigen vertaling. Je notities blijven alleen op dit toestel.": m("Schrijf woorden en zinnen op zoals jij ze wilt onthouden, met je eigen vertaling. Je notities blijven alleen op dit toestel.", "Write down words and sentences the way you want to remember them, with your own translation. Your notes stay on this device only.", "Schreib Wörter und Sätze so auf, wie du sie dir merken willst, mit deiner eigenen Übersetzung. Deine Notizen bleiben nur auf diesem Gerät.", "Note des mots et des phrases comme tu veux t'en souvenir, avec ta propre traduction. Tes notes restent uniquement sur cet appareil."),
+  "Notitie bewerken": m("Notitie bewerken", "Edit note", "Notiz bearbeiten", "Modifier la note"),
+  "Nieuwe notitie": m("Nieuwe notitie", "New note", "Neue Notiz", "Nouvelle note"),
+  "Woord of zin": m("Woord of zin", "Word or sentence", "Wort oder Satz", "Mot ou phrase"),
+  "Notitie (mag leeg blijven)": m("Notitie (mag leeg blijven)", "Note (optional)", "Notiz (optional)", "Note (facultatif)"),
+  "Vul een woord of zin in.": m("Vul een woord of zin in.", "Fill in a word or sentence.", "Gib ein Wort oder einen Satz ein.", "Écris un mot ou une phrase."),
+  "Nog geen notities. Je eerste notitie verschijnt hier.": m("Nog geen notities. Je eerste notitie verschijnt hier.", "No notes yet. Your first note will appear here.", "Noch keine Notizen. Deine erste Notiz erscheint hier.", "Pas encore de notes. Ta première note apparaîtra ici."),
+  "Zoek in je notities": m("Zoek in je notities", "Search your notes", "In deinen Notizen suchen", "Chercher dans tes notes"),
+  "Geen notities gevonden.": m("Geen notities gevonden.", "No notes found.", "Keine Notizen gefunden.", "Aucune note trouvée."),
+  "Bewerk": m("Bewerk", "Edit", "Bearbeiten", "Modifier"),
+  "Verwijder": m("Verwijder", "Delete", "Löschen", "Supprimer"),
+  "Zeker? Tik om te verwijderen": m("Zeker? Tik om te verwijderen", "Sure? Tap to delete", "Sicher? Tippe zum Löschen", "Sûr ? Touche pour supprimer"),
+  "Kies je antwoord": m("Kies je antwoord", "Choose your answer", "Wähle deine Antwort", "Choisis ta réponse"),
   "Gehaald! De volgende keer oefen je op": m("Gehaald! De volgende keer oefen je op", "Passed! Next time you practise at", "Geschafft! Beim nächsten Mal übst du auf", "Réussi ! La prochaine fois, tu t'entraînes au"),
   "Gesprek voltooid! Je hebt het hoogste niveau gehaald.": m("Gesprek voltooid! Je hebt het hoogste niveau gehaald.", "Conversation completed! You passed the highest level.", "Gespräch abgeschlossen! Du hast die höchste Stufe geschafft.", "Conversation terminée ! Tu as réussi le niveau le plus élevé."),
   "Niet gehaald. De volgende keer oefen je op": m("Niet gehaald. De volgende keer oefen je op", "Not passed. Next time you practise at", "Nicht geschafft. Beim nächsten Mal übst du auf", "Pas réussi. La prochaine fois, tu t'entraînes au"),

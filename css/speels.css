@@ -588,3 +588,18 @@ body.nood-modus .nood-uit { display: block; width: 100%; margin: 0 0 12px; font-
 .oef-reset { flex: none; white-space: nowrap; }
 .oef-reset.zeker { background: #b33; color: #fff; }
 .oef-vg-rij .oef-reset { margin-top: 6px; }
+
+/* Oefenen: het keuzevak moet er anders uitzien dan de chatberichten */
+.oef-keuzes { margin: 14px 0 10px; padding: 10px; border: 2px dashed #b33; border-radius: 16px; background: #fdecec; }
+.oef-keuzes-kop { font-weight: 700; color: #8a1f1f; margin: 0 2px 8px; font-size: .95em; }
+.oef-keuze { position: relative; padding: 10px 12px 10px 50px; border: 2px solid #b33; border-radius: 26px; background: #fff; box-shadow: 0 2px 0 #b33; }
+.oef-keuze:active { transform: translateY(2px); box-shadow: none; }
+.oef-letter { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: #b33; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* Leren > Notities */
+.notities .not-veld { display: block; width: 100%; box-sizing: border-box; margin: 6px 0; padding: 10px 12px; font: inherit; border: 2px solid #222; border-radius: 12px; }
+.notities textarea.not-veld { min-height: 64px; resize: vertical; }
+.notities .not-zoek { margin: 10px 0 6px; }
+.notities .not-n { margin-top: 6px; font-style: italic; opacity: .85; white-space: pre-wrap; }
+.notities .not-zeker { background: #b33; color: #fff; }
+.notities .not-item .chips { margin-top: 6px; }
