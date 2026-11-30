@@ -173,7 +173,8 @@ var NL_ES = (function () {
   var ESTAR_ADJ = { moe: 1, ziek: 1, blij: 1, boos: 1, verdrietig: 1, bezig: 1, klaar: 1, nerveus: 1, gestrest: 1,
     rustig: 1, verliefd: 1, verkouden: 1, bang: 1, druk: 1, ongerust: 1, open: 1, gesloten: 1, dicht: 1, vol: 1, leeg: 1, kapot: 1 };
   var ESTAR_ES = { cansado: 1, enfermo: 1, contento: 1, enojado: 1, enfadado: 1, triste: 1, ocupado: 1, listo: 1,
-    nervioso: 1, estresado: 1, tranquilo: 1, enamorado: 1, resfriado: 1, asustado: 1, preocupado: 1, lleno: 1, abierto: 1, cerrado: 1, vacío: 1, roto: 1 };
+    nervioso: 1, estresado: 1, tranquilo: 1, enamorado: 1, resfriado: 1, asustado: 1, preocupado: 1, lleno: 1, abierto: 1, cerrado: 1, vacío: 1, roto: 1,
+    bronceado: 1, pálido: 1, mojado: 1, embarazada: 1, divorciado: 1, prometido: 1, relajado: 1, agotado: 1, mareado: 1, despierto: 1, borracho: 1, herido: 1, sorprendido: 1, decepcionado: 1, seguro: 1 };
   var LOCATION_NL = { thuis: 1, hier: 1, daar: 1, buiten: 1, binnen: 1, in: 1, op: 1, bij: 1, aan: 1, naar: 1, uit: 1, achter: 1, naast: 1 };
   var NOT_NOUN = { ik: 1, je: 1, jij: 1, u: 1, hij: 1, zij: 1, ze: 1, wij: 1, we: 1, jullie: 1, het: 1, de: 1, een: 1, geen: 1,
     niet: 1, en: 1, of: 1, maar: 1, dat: 1, dit: 1, die: 1, mijn: 1, je_: 1 };
@@ -254,6 +255,21 @@ var NL_ES = (function () {
     gelukkig: "feliz", rustig: "tranquilo", druk: "ocupado", belangrijk: "importante", aardig: "simpático",
     vriendelijk: "amable", rijk: "rico", arm: "pobre", lang: "largo", hoog: "alto", blij: "contento", ziek: "enfermo",
     moe: "cansado", boos: "enfadado", bang: "asustado", verdrietig: "triste", vrolijk: "alegre", zwak: "débil"
+,
+    // Uiterlijk, karakter en gevoel (aanvulling 30-11-2026)
+    kaal: "calvo", dik: "gordo", mager: "flaco", slank: "esbelto", blond: "rubio", gebruind: "bronceado",
+    bleek: "pálido", aantrekkelijk: "atractivo", schattig: "adorable", sexy: "sexy", gezond: "sano", slim: "inteligente",
+    dom: "tonto", gemeen: "cruel", grappig: "gracioso", arm: "pobre", lief: "cariñoso", eerlijk: "honesto",
+    beleefd: "educado", onbeleefd: "maleducado", stil: "callado", nat: "mojado", droog: "seco", zwanger: "embarazada",
+    gescheiden: "divorciado", verloofd: "prometido", vrijgezel: "soltero", blind: "ciego", doof: "sordo", gestrest: "estresado",
+    ontspannen: "relajado", uitgeput: "agotado", duizelig: "mareado", geduldig: "paciente", ongeduldig: "impaciente", beroemd: "famoso",
+    populair: "popular", vreemd: "extraño", raar: "raro", gek: "loco", normaal: "normal", wakker: "despierto",
+    dronken: "borracho", gewond: "herido", ongelukkig: "infeliz", eenzaam: "solitario", serieus: "serio", verbaasd: "sorprendido",
+    teleurgesteld: "decepcionado", zeker: "seguro", onzeker: "inseguro", gierig: "tacaño", gul: "generoso", eigenwijs: "testarudo",
+    nieuwsgierig: "curioso", behulpzaam: "servicial", sportief: "deportista", creatief: "creativo", handig: "hábil", onhandig: "torpe",
+    kalm: "tranquilo", ijdel: "vanidoso", bescheiden: "modesto", brutaal: "descarado", charmant: "encantador", dapper: "valiente",
+    laf: "cobarde", sympathiek: "simpático", onaardig: "antipático", verwend: "mimado", zelfstandig: "independiente", punctueel: "puntual",
+    vergeetachtig: "olvidadizo", slordig: "desordenado", sloom: "lento"
   };
   // Bijvoeglijk naamwoord uit de vaste lijst of het woordenboek; Nederlandse verbuiging wordt ook herkend
   function adjOf(nl, dict) {
@@ -1550,9 +1566,18 @@ var smk = /^\s*(.+?) smaakt (?:(vandaag|elke dag|morgen|nu) )?(lekker|goed|zout|
       if (apBang) return prefix + ["tengo", "tienes", "tiene", "tenemos", "tienen", "tienen"][p] + " " + (apInt ? "mucho " : "") + "miedo " + apNp + ".";
       return prefix + ESTAR_FORM[p] + " " + apInt + adjFor(apA[0], fF, plural) + " " + apNp + ".";
     }
+    // Gaat het over een persoon? (ik, jij, hij, wij, ... en geen ding als onderwerp)
+    var persOnd = p === 0 || p === 1 || p === 3 || p === 4 || !subjEs || /^(él|ella|ellos|ellas|usted|ustedes)$/i.test(String(subjEs));
+    // "bang", "hongerig", "dorstig", en "warm" bij een persoon: in het Spaans met tener (tienes miedo, tienes hambre)
+    var tnInt = (words[0] === "heel" || words[0] === "erg") && words.length === 2, tnW = tnInt ? words[1] : (words.length === 1 ? first : null);
+    var TENER_NL = { bang: ["miedo", "mucho"], hongerig: ["hambre", "mucha"], dorstig: ["sed", "mucha"], warm: ["calor", "mucho"] };
+    if (tnW && TENER_NL[tnW] && (tnW !== "warm" || persOnd))
+      return prefix + ["tengo", "tienes", "tiene", "tenemos", "tienen", "tienen"][p] + " " + (tnInt ? TENER_NL[tnW][1] + " " : "") + TENER_NL[tnW][0] + ".";
+    // "lang" bij een persoon is "alto" (groot van gestalte), bij een ding "largo"
+    if (words.length === 1 && (first === "lang" || first === "lange") && persOnd) return prefix + conj + " " + adjFor("alto", fF, plural) + ".";
     // eerst het woord zelf
     if (words.length === 1 && ESTAR_ADJ[first]) {
-      var esAdj = dict[first];
+      var esAdj = ADJ[first] !== undefined ? ADJ[first] : dict[first];
       if (esAdj === undefined) return null;
       var ad = adjFor(esAdj, fF, plural);
       return prefix + ESTAR_FORM[p] + " " + ad + ".";
@@ -1561,7 +1586,8 @@ var smk = /^\s*(.+?) smaakt (?:(vandaag|elke dag|morgen|nu) )?(lekker|goed|zout|
     if (words.length === 1 && (ADJ[first] !== undefined || dict[first] !== undefined)) {
       var w0 = adjOf(first, dict) || dict[first];
       if (ESTAR_ES[w0]) return prefix + ESTAR_FORM[p] + " " + adjFor(w0, fF, plural) + ".";
-      if (/o$|a$|e$|ísimo$|al$|ble$|il$|ar$/.test(w0) && !/a$/.test(w0.replace(/a$/, "")) && !isNounLike(w0)) {
+      // Woorden uit de vaste lijst met bijvoeglijke naamwoorden zijn altijd bijvoeglijk (cruel, infeliz, sexy, deportista)
+      if (ADJ[first] !== undefined || /o$|a$|e$|ísimo$|al$|ble$|il$|ar$/.test(w0) && !/a$/.test(w0.replace(/a$/, "")) && !isNounLike(w0)) {
         return prefix + conj + " " + adjFor(w0, fF, plural) + ".";
       }
       var nounE = dict[first];

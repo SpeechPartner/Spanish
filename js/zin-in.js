@@ -1344,7 +1344,9 @@ var ZINI = (function () {
       if (T[i] === "nicht") { c.neg = true; continue; }
       if (T[i] === "auch") { c.advs.push("también"); continue; }
       var adv = deAdvAt(T, i);
-      if (adv && C.ADV[adv.k].k !== "p" && !(T[i] === "hier" || T[i] === "dort")) { c.advs.push(adv.k); i = adv.end - 1; continue; }
+      // "Du bist schnell": een woord dat ook een bijvoeglijk naamwoord is en als laatste staat, is hier het gezegde
+      var alsBijv = adv && i === T.length - 1 && deAdj(T[i]);
+      if (adv && !alsBijv && C.ADV[adv.k].k !== "p" && !(T[i] === "hier" || T[i] === "dort")) { c.advs.push(adv.k); i = adv.end - 1; continue; }
       core.push(i);
     }
     var CT = core.map(function (k) { return T[k]; }), CO = core.map(function (k) { return O[k]; });
