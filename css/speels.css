@@ -567,3 +567,24 @@ body.nood-modus .nood-uit { display: block; width: 100%; margin: 0 0 12px; font-
 .oef-es { font-weight: 700; }
 .oef-gl { font-size: 13px; opacity: .75; margin-top: 2px; }
 .oef-klaar { margin: 10px 0; }
+
+/* Oefenen: niveau en voortgang */
+.oef-voortgang { margin-bottom: 10px; }
+.oef-vg-kop { font-weight: 700; margin-bottom: 6px; }
+.oef-balk { height: 10px; border-radius: 6px; background: rgba(0,0,0,.1); overflow: hidden; margin-bottom: 8px; }
+.oef-balk-vul { height: 100%; background: #2e7d32; border-radius: 6px; }
+.oef-niv { font-size: .9em; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.oef-stip-rij { display: inline-flex; gap: 4px; }
+.oef-stip { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #b33; background: transparent; display: inline-block; }
+.oef-stip.nu { background: rgba(187,51,51,.35); }
+.oef-stip.gehaald { background: #2e7d32; border-color: #2e7d32; }
+.oef-rij.voltooid .oef-av { background: #2e7d32; }
+.oef-chat .oef-niv { margin: 0 0 6px; opacity: .85; }
+.oef-vt { margin-top: 4px; }
+
+/* Oefenen: rij met openknop en resetknop */
+.oef-rij { display: flex; align-items: center; gap: 8px; }
+.oef-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.oef-reset { flex: none; white-space: nowrap; }
+.oef-reset.zeker { background: #b33; color: #fff; }
+.oef-vg-rij .oef-reset { margin-top: 6px; }

@@ -66,10 +66,49 @@ function run() {
   const gehaald = O.bijwerken(leeg, "kennismaken", O.resultaat(3, 3, true), 1);
   check("gehaald: diep", O.versie(gehaald, "kennismaken") === 2);
   const niet = O.bijwerken(gehaald, "kennismaken", O.resultaat(1, 3, false), 2);
-  check("niet gehaald na diep: weer oppervlakkig", O.versie(niet, "kennismaken") === 1);
+  check("niet gehaald op Verdieping: terug naar Basis", O.versie(niet, "kennismaken") === 1);
   check("ander gesprek blijft onaangeraakt", O.versie(gehaald, "cafe") === 1);
   check("bijwerken verandert het oude opslagobject niet", leeg.kennismaken === undefined);
   check("niet gehaald: teller telt mee", niet.kennismaken.keer === 2 && niet.kennismaken.behaald === false);
+
+  // Niveaus en voortgang
+  check("twee niveaus: Basis en Verdieping, in vier talen", O.NIVEAUS.length === 2 && O.NIVEAUS.every((n) => LANGEN.every((l) => n.naam[l])));
+  const s0 = O.stand({}, "kennismaken");
+  check("nieuw gesprek: niveau 1, niet voltooid, nog niet geoefend", s0.niveau === 1 && !s0.voltooid && s0.keer === 0);
+  let op = {};
+  op = O.bijwerken(op, "cafe", O.resultaat(1, 3, false), 1);
+  op = O.bijwerken(op, "cafe", O.resultaat(2, 3, true), 1);
+  let sc1 = O.stand(op, "cafe");
+  check("beste score per niveau wordt bewaard", sc1.n1.beste === 67 && sc1.n1.keer === 2 && !sc1.n1.gehaald && sc1.niveau === 1, JSON.stringify(sc1));
+  op = O.bijwerken(op, "cafe", O.resultaat(3, 3, true), 1);
+  op = O.bijwerken(op, "cafe", O.resultaat(0, 1, false), 2);
+  sc1 = O.stand(op, "cafe");
+  check("Verdieping mislukt: terug naar Basis, maar Basis blijft als gehaald geteld", sc1.niveau === 1 && sc1.n1.gehaald && sc1.n2.keer === 1 && !sc1.voltooid, JSON.stringify(sc1));
+  op = O.bijwerken(op, "cafe", O.resultaat(4, 4, true), 2);
+  sc1 = O.stand(op, "cafe");
+  check("Verdieping gehaald: gesprek voltooid", sc1.voltooid && sc1.niveau === 2 && sc1.keer === 5);
+  const vg = O.voortgang(op);
+  check("voortgang telt stappen en voltooide gesprekken", vg.stappen === 2 && vg.voltooid === 1 && vg.gestart === 1 && vg.verdieping === 1 && vg.totaal === O.SCENES.length * 2, JSON.stringify(vg));
+  check("oude opslag (vóór de niveaus): gehaald op Basis = nu niveau 2", O.stand({ kennismaken: { versie: 1, behaald: true, score: 100, keer: 1 } }, "kennismaken").niveau === 2);
+  check("oude opslag: niet gehaald op Verdieping = terug naar niveau 1", O.stand({ kennismaken: { versie: 2, behaald: false, score: 50, keer: 3 } }, "kennismaken").niveau === 1);
+  // Resetten van één gesprek
+  const na = O.reset(op, "cafe");
+  check("reset wist alleen dat gesprek", !na.cafe && O.stand(na, "cafe").niveau === 1 && O.stand(na, "cafe").keer === 0 && op.cafe);
+  const meer = O.bijwerken(op, "taxi", O.resultaat(3, 3, true), 1);
+  check("reset laat andere gesprekken staan", O.reset(meer, "cafe").taxi && O.stand(O.reset(meer, "cafe"), "taxi").niveau === 2);
+
+  // Elke zin van de partner heeft een vertaling in vier talen (ook de afsluitingen)
+  const partnerZinnen = new Set(O.SLUIT_FOUT.concat(O.SLUIT_FOUT_U));
+  O.SCENES.forEach((x) => [1, 2].forEach((v) => x.versies[v].forEach((b) => { partnerZinnen.add(b.p); b.opts.forEach((op2) => (op2.r || []).forEach((z) => partnerZinnen.add(z))); })));
+  const zonder = [...partnerZinnen].filter((z) => { const v = O.vertaling(z); return !v || !LANGEN.every((l) => v[l] && v[l].length > 1); });
+  check("elke partnerzin heeft een vertaling in vier talen", zonder.length === 0, zonder.slice(0, 5).join(" | "));
+  const overbodig = Object.keys(O.VERTALING).filter((z) => !partnerZinnen.has(z));
+  check("geen vertalingen van zinnen die niet meer bestaan", overbodig.length === 0, overbodig.slice(0, 5).join(" | "));
+  // Basisniveau is voor beginners: de vraag van de partner is kort (hoogstens tien woorden)
+  O.SCENES.forEach((x) => x.versies[1].forEach((b, bi) => {
+    const n = b.p.split(/\s+/).length;
+    check(x.id + " basis beurt " + (bi + 1) + ": korte partnerzin (" + n + " woorden)", n <= 10, b.p);
+  }));
 
   // Resultaat: gehaald vanaf 75% goed, en alleen als je tot het eind bent gekomen
   check("drie van de vier goed en tot het eind: gehaald", O.resultaat(3, 4, true).behaald === true);
