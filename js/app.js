@@ -2498,7 +2498,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "3.15";
+  var APP_VERSION = "3.16";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -2974,7 +2974,7 @@
           m("Tik op een bericht voor de uitleg per woord, andere manieren om het te zeggen, Verbeter vertaling en Eigen antwoord toevoegen.", "Tap a message for the word-by-word explanation, other ways to say it, Improve translation and Add your own answer.", "Tippe auf eine Nachricht für die Erklärung Wort für Wort, andere Möglichkeiten, es zu sagen, Übersetzung verbessern und Eigene Antwort hinzufügen.", "Touche un message pour l'explication mot à mot, d'autres façons de le dire, Améliorer la traduction et Ajouter ta propre réponse."),
           m("Tolkmodus: jij en je gesprekspartner hebben elk een eigen microfoonknop. Ieder spreekt in de eigen taal; de app vertaalt en leest de vertaling voor.", "Interpreter mode: you and your partner each have your own microphone button. Each speaks in their own language; the app translates and reads the translation aloud.", "Dolmetschmodus: Du und dein Gesprächspartner habt jeweils einen eigenen Mikrofonknopf. Jeder spricht in seiner eigenen Sprache; die App übersetzt und liest die Übersetzung vor.", "Mode interprète : toi et ton interlocuteur avez chacun votre bouton micro. Chacun parle dans sa langue ; l'application traduit et lit la traduction."),
           m("Ligt de telefoon tussen jullie in? Draai in de tolkmodus de bovenkant om, dan kan je gesprekspartner zijn deel van de andere kant lezen. De tolkmodus vind je alleen op de pagina Gesprek.", "Is the phone lying between you? In interpreter mode, turn the top upside down so your partner can read their part from the other side. Interpreter mode is only on the Conversation page.", "Liegt das Telefon zwischen euch? Dreh im Dolmetschmodus den oberen Teil um, dann kann dein Gesprächspartner seinen Teil von der anderen Seite lesen. Den Dolmetschmodus gibt es nur auf der Seite Gespräch.", "Le téléphone est posé entre vous ? En mode interprète, retourne le haut pour que ton interlocuteur lise sa partie de l'autre côté. Le mode interprète se trouve uniquement sur la page Conversation."),
-          m("Oefenen: kies een gesprek uit de lijst en antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft twee niveaus: Basis (met vertaling) en Verdieping (persoonlijker). In de lijst zie je je niveau en kun je een gesprek resetten; je voortgang staat bij Leren > Voortgang.", "Practise: choose a conversation from the list and answer each time with one of three Spanish sentences. Each conversation has two levels: Basic (with translation) and Deeper (more personal). The list shows your level and lets you reset a conversation; your progress is under Learn > Progress.", "Üben: Wähle ein Gespräch aus der Liste und antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat zwei Stufen: Grundstufe (mit Übersetzung) und Vertiefung (persönlicher). In der Liste siehst du deine Stufe und kannst ein Gespräch zurücksetzen; deinen Fortschritt findest du unter Lernen > Fortschritt.", "S'entraîner : choisis une conversation dans la liste et réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a deux niveaux : Base (avec traduction) et Approfondissement (plus personnel). La liste montre ton niveau et permet de réinitialiser une conversation ; ta progression est dans Apprendre > Progression."),
+          m("Oefenen: kies een gesprek uit de lijst en antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vloeiend. In de lijst zie je je niveau en kun je een gesprek resetten; je voortgang staat bij Leren > Voortgang.", "Practise: choose a conversation from the list and answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Fluent. The list shows your level and lets you reset a conversation; your progress is under Learn > Progress.", "Üben: Wähle ein Gespräch aus der Liste und antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Fließend. In der Liste siehst du deine Stufe und kannst ein Gespräch zurücksetzen; deinen Fortschritt findest du unter Lernen > Fortschritt.", "S'entraîner : choisis une conversation dans la liste et réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à Courant. La liste montre ton niveau et permet de réinitialiser une conversation ; ta progression est dans Apprendre > Progression."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
       w: m("Oefen je uitspraak met opnemen en vergelijken, met minimale paren en shadowing.", "Practise your pronunciation by recording and comparing, with minimal pairs and shadowing.", "Übe deine Aussprache mit Aufnehmen und Vergleichen, mit Minimalpaaren und Shadowing.", "Entraîne ta prononciation en enregistrant et en comparant, avec paires minimales et shadowing."),
@@ -3296,7 +3296,7 @@
   function oefStart(id) {
     var tok = oefTok() + 1;
     var vers = OEFEN.versie(oefStore(), id);
-    S.oefen = { scene: id, versie: vers, beurt: 0, shown: [], typing: false, opts: null, goed: 0, totaal: 0, klaar: false, afgerond: false, res: null, tok: tok };
+    S.oefen = { scene: id, versie: vers, beurt: 0, shown: [], typing: false, opts: null, goed: 0, totaal: 0, fouten: 0, klaar: false, afgerond: false, res: null, tok: tok };
     oefPartner(OEFEN.scene(id).versies[vers][0].p, "p", oefOpties);
   }
   // Partner "is aan het typen…", daarna verschijnt de tekst. Verlopen timers na een nieuwe start doen niets.
@@ -3322,10 +3322,12 @@
     var st = S.oefen, sc = OEFEN.scene(st.scene);
     st.opts = null; st.totaal++; if (opt.k === "goed") st.goed++;
     st.shown.push({ me: true, es: opt.es, gl: opt.gl });
-    var r = OEFEN.reactie(sc, st.versie, st.beurt, opt);
+    if (opt.k === "fout") st.fouten = (st.fouten || 0) + 1;
+    var r = OEFEN.reactie(sc, st.versie, st.beurt, opt, st.fouten);
     render(); oefScroll();
     oefLijnen(r.lijnen, 0, opt.k, function () {
       if (r.verder) { st.beurt++; oefPartner(sc.versies[st.versie][st.beurt].p, "p", oefOpties); }
+      else if (r.opnieuw) oefOpties();   // fout: nieuwe kans in dezelfde beurt
       else oefEindig(opt.k === "goed");
     });
   }
@@ -3352,8 +3354,9 @@
     var st = S.oefen, card = el("div", "card oef-klaar");
     card.appendChild(el("h2", "", st.afgerond ? T("Gesprek afgerond") : T("Gesprek afgesloten")));
     card.appendChild(el("div", "", st.goed + " " + T("van") + " " + st.totaal + " " + T("reacties goed.")));
-    if (st.afgerond && st.res && st.res.behaald) card.appendChild(el("div", "gsp-uitleg", st.versie === 1 ? T("Gehaald! Volgende keer krijg je de Verdieping: persoonlijker, en de vertaling zie je pas als je erop tikt.") : T("Gesprek voltooid! Je hebt ook de Verdieping gehaald.")));
-    else if (st.versie === 2) card.appendChild(el("div", "gsp-uitleg", T("Niet gehaald. De volgende keer oefen je dit gesprek weer op Basis.")));
+    var maxN = OEFEN.aantal(st.scene);
+    if (st.afgerond && st.res && st.res.behaald) card.appendChild(el("div", "gsp-uitleg", st.versie < maxN ? T("Gehaald! De volgende keer oefen je op") + " " + oefNivTekst(st.versie + 1, maxN) + "." : T("Gesprek voltooid! Je hebt het hoogste niveau gehaald.")));
+    else if (st.versie > 1) card.appendChild(el("div", "gsp-uitleg", T("Niet gehaald. De volgende keer oefen je op") + " " + oefNivTekst(st.versie - 1, maxN) + "."));
     else if (st.afgerond) card.appendChild(el("div", "gsp-uitleg", T("Bijna! Haal je 75% goed, dan krijg je de volgende keer Verdieping.")));
     if (!st.afgerond) card.appendChild(el("div", "gsp-uitleg", T("Je gesprekspartner heeft het gesprek respectvol afgesloten. Probeer het nog eens en kies een andere reactie.")));
     var row = el("div", "chips");
@@ -3370,7 +3373,7 @@
     top.appendChild(btn(T("Terug naar de lijst"), "small", function () { S.oefen = null; render(); }));
     w.appendChild(top);
     w.appendChild(el("div", "oef-kop", sc.partner.naam + " · " + L(sc.naam)));
-    w.appendChild(el("div", "oef-niv", oefNivTekst(st.versie)));
+    w.appendChild(el("div", "oef-niv", oefNivTekst(st.versie, OEFEN.aantal(st.scene))));
     var list = el("div", "chat-list");
     st.shown.forEach(function (x) {
       var b = el("div", "chat-b " + (x.me ? "me" : "partner"));
@@ -3392,9 +3395,9 @@
     return w;
   }
   // "Niveau 1 van 2 · Basis"
-  function oefNivTekst(n) {
+  function oefNivTekst(n, max) {
     var nv = OEFEN.NIVEAUS[n - 1];
-    return T("Niveau") + " " + n + " " + T("van") + " " + OEFEN.NIVEAUS.length + " · " + L(nv.naam);
+    return T("Niveau") + " " + n + " " + T("van") + " " + max + " · " + L(nv.naam);
   }
   // Eén gesprek resetten, met een tweede tik ter bevestiging
   function oefResetKnop(id) {
@@ -3422,7 +3425,7 @@
       open.appendChild(el("div", "oef-av", sc.partner.naam.charAt(0)));
       var tx = el("div", "oef-tekst");
       tx.appendChild(el("div", "oef-naam", sc.partner.naam + " · " + L(sc.naam)));
-      tx.appendChild(el("div", "oef-niv", oefNivTekst(st.niveau) + (st.voltooid ? " · " + T("Voltooid") + " ✓" : "")));
+      tx.appendChild(el("div", "oef-niv", oefNivTekst(st.niveau, st.max) + (st.voltooid ? " · " + T("Voltooid") + " ✓" : "")));
       if (!st.keer) tx.appendChild(el("div", "oef-stat", T("Nieuw")));
       open.appendChild(tx);
       open.addEventListener("click", function () { S.oefReset = null; oefStart(sc.id); });
@@ -3443,16 +3446,16 @@
     var balk = el("div", "oef-balk"), vul = el("div", "oef-balk-vul");
     vul.style.width = Math.round(vg.stappen / vg.totaal * 100) + "%";
     balk.appendChild(vul); kaart.appendChild(balk);
-    kaart.appendChild(el("div", "gsp-uitleg", T("Elk gesprek heeft twee niveaus. Basis: korte zinnen, met de vertaling eronder. Verdieping: persoonlijker, de vertaling zie je als je erop tikt. Haal je Basis (75% goed en tot het eind), dan krijg je Verdieping. Lukt Verdieping niet, dan ga je terug naar Basis.")));
+    kaart.appendChild(el("div", "gsp-uitleg", T("Elk gesprek heeft 3 of 4 niveaus: Basis (korte zinnen, met de vertaling eronder), Verdieping (persoonlijker), Gevorderd (langer, met een kleine complicatie) en Vloeiend (diep en persoonlijk). Vanaf Verdieping zie je de vertaling als je erop tikt. Gehaald (75% goed en tot het eind): de volgende keer een niveau hoger. Niet gehaald: een niveau terug.")));
     w.appendChild(kaart);
     OEFEN.SCENES.forEach(function (sc) {
       var st = OEFEN.stand(opsl, sc.id);
       var c = el("div", "card oef-vg-rij");
       c.appendChild(el("div", "oef-naam", sc.partner.naam + " · " + L(sc.naam)));
-      c.appendChild(el("div", "oef-niv", T("Nu") + ": " + oefNivTekst(st.niveau) + (st.voltooid ? " · " + T("Voltooid") + " ✓" : "")));
+      c.appendChild(el("div", "oef-niv", T("Nu") + ": " + oefNivTekst(st.niveau, st.max) + (st.voltooid ? " · " + T("Voltooid") + " ✓" : "")));
       if (!st.keer) c.appendChild(el("div", "oef-stat", T("Nog niet geoefend")));
       else {
-        OEFEN.NIVEAUS.forEach(function (nv) {
+        OEFEN.NIVEAUS.slice(0, st.max).forEach(function (nv) {
           var n = st["n" + nv.n];
           var tekst = L(nv.naam) + ": " + (n.keer ? (n.gehaald ? T("gehaald") + " ✓" : T("nog niet gehaald")) + " · " + T("Beste score") + " " + n.beste + "% · " + n.keer + "× " + T("geoefend") : T("nog niet geoefend"));
           c.appendChild(el("div", "oef-stat", tekst));

@@ -8,15 +8,18 @@ function run() {
   const O = require(path.join(ROOT, "js", "oefenen.js"));
   let fail = 0;
   const check = (naam, ok, info) => { console.log((ok ? "ok   " : "FOUT ") + "oefenen: " + naam + (ok || !info ? "" : "  (" + info + ")")); if (!ok) fail++; };
-  const SLUIT = /(cuídate|cuídese|hasta|que tengas?|que disfrut|buen provecho|que te vaya|nos vemos|que se mejore|chao|adiós)/i;
+  const SLUIT = /(cuídate|cuídese|cuídense|hasta|que tengas?|que disfrut|buen provecho|que te vaya|nos vemos|que se mejore|chao|adiós|que lo pases bien|que descanses|que aproveche)/i;
   const LANGEN = ["nl", "en", "de", "fr"];
 
   check("er zijn gesprekken", O.SCENES.length >= 2, String(O.SCENES.length));
   O.SCENES.forEach((sc) => {
     check(sc.id + ": naam in vier talen", LANGEN.every((l) => sc.naam[l]));
     check(sc.id + ": partner heeft naam en geslacht", !!sc.partner.naam && (sc.partner.geslacht === "v" || sc.partner.geslacht === "m"));
-    check(sc.id + ": oppervlakkige en diepe versie", !!sc.versies[1] && !!sc.versies[2]);
-    [1, 2].forEach((v) => {
+    // 3 niveaus voor korte gesprekken bij een loket of in een winkel, 4 voor gesprekken over jezelf
+    const KORT = ["station", "weg", "betalen", "hotel", "openingstijden", "afspraak"];
+    const nv = Object.keys(sc.versies).map(Number).sort();
+    check(sc.id + ": " + (KORT.includes(sc.id) ? 3 : 4) + " niveaus, doorlopend genummerd", nv.join() === (KORT.includes(sc.id) ? "1,2,3" : "1,2,3,4") && O.aantal(sc.id) === nv.length, nv.join());
+    nv.forEach((v) => {
       const beurten = sc.versies[v] || [];
       check(sc.id + " v" + v + ": minstens drie beurten", beurten.length >= 3, String(beurten.length));
       beurten.forEach((b, bi) => {
@@ -37,8 +40,10 @@ function run() {
           if (x.k === "matig") check(sc.id + " v" + v + " beurt " + (bi + 1) + ": matig eindigt het gesprek", r.verder === false);
         });
         const fout = b.opts.find((x) => x.k === "fout");
-        const rf = O.reactie(sc, v, bi, fout);
-        check(sc.id + " v" + v + " beurt " + (bi + 1) + ": fout vraagt wat je bedoelt, of het goed gaat, en sluit af", rf.lijnen.length === 3 && (sc.u ? /qué quiere decir/i : /qué quieres decir/i).test(rf.lijnen[0]) && (sc.u ? /se encuentra bien/i : /estás bien/i).test(rf.lijnen[1]) && SLUIT.test(rf.lijnen[2]) && rf.verder === false);
+        const r1 = O.reactie(sc, v, bi, fout, 1), r2 = O.reactie(sc, v, bi, fout, 2), r3 = O.reactie(sc, v, bi, fout, 3);
+        check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 1e fout vraagt wat je bedoelt en geeft een nieuwe kans", r1.lijnen.length === 1 && (sc.u ? /qué quiere decir/i : /qué quieres decir/i).test(r1.lijnen[0]) && r1.opnieuw === true && r1.verder === false);
+        check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 2e fout vraagt of het goed gaat en geeft een nieuwe kans", r2.lijnen.length === 1 && (sc.u ? /se encuentra bien/i : /estás bien/i).test(r2.lijnen[0]) && r2.opnieuw === true);
+        check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 3e fout sluit respectvol af", r3.lijnen.length === 1 && SLUIT.test(r3.lijnen[0]) && r3.opnieuw === false && r3.verder === false);
       });
     });
   });
@@ -51,12 +56,12 @@ function run() {
   check("partners zijn zowel man als vrouw", O.SCENES.some((x) => x.partner.geslacht === "m") && O.SCENES.some((x) => x.partner.geslacht === "v"));
   // Formele gesprekken: de partner zegt nergens tú-vormen
   O.SCENES.filter((x) => x.u).forEach((x) => {
-    const zinnen = [1, 2].flatMap((v) => x.versies[v].flatMap((b) => [b.p].concat(b.opts.flatMap((op) => op.r || []))));
+    const zinnen = Object.keys(x.versies).flatMap((v) => x.versies[v].flatMap((b) => [b.p].concat(b.opts.flatMap((op) => op.r || []))));
     const tu = zinnen.filter((z) => /\b(tú|te vaya|que tengas|cuídate|quieres|puedes|tienes)\b/i.test(z));
     check(x.id + ": formeel gesprek gebruikt usted", tu.length === 0, tu.join(" | "));
   });
   // Elke reactie-optie is uniek binnen een beurt
-  O.SCENES.forEach((x) => [1, 2].forEach((v) => x.versies[v].forEach((b, bi) => {
+  O.SCENES.forEach((x) => Object.keys(x.versies).forEach((v) => x.versies[v].forEach((b, bi) => {
     check(x.id + " v" + v + " beurt " + (bi + 1) + ": drie verschillende reacties", new Set(b.opts.map((op) => op.es)).size === 3);
   })));
 
@@ -72,7 +77,7 @@ function run() {
   check("niet gehaald: teller telt mee", niet.kennismaken.keer === 2 && niet.kennismaken.behaald === false);
 
   // Niveaus en voortgang
-  check("twee niveaus: Basis en Verdieping, in vier talen", O.NIVEAUS.length === 2 && O.NIVEAUS.every((n) => LANGEN.every((l) => n.naam[l])));
+  check("vier niveaunamen (Basis, Verdieping, Gevorderd, Vloeiend), in vier talen", O.NIVEAUS.length === 4 && O.NIVEAUS.every((n) => LANGEN.every((l) => n.naam[l])));
   const s0 = O.stand({}, "kennismaken");
   check("nieuw gesprek: niveau 1, niet voltooid, nog niet geoefend", s0.niveau === 1 && !s0.voltooid && s0.keer === 0);
   let op = {};
@@ -80,15 +85,29 @@ function run() {
   op = O.bijwerken(op, "cafe", O.resultaat(2, 3, true), 1);
   let sc1 = O.stand(op, "cafe");
   check("beste score per niveau wordt bewaard", sc1.n1.beste === 67 && sc1.n1.keer === 2 && !sc1.n1.gehaald && sc1.niveau === 1, JSON.stringify(sc1));
+  // cafe heeft 4 niveaus: Basis gehaald -> 2; 2 gehaald -> 3; 3 niet gehaald -> terug naar 2; 3 en 4 gehaald -> voltooid
   op = O.bijwerken(op, "cafe", O.resultaat(3, 3, true), 1);
-  op = O.bijwerken(op, "cafe", O.resultaat(0, 1, false), 2);
-  sc1 = O.stand(op, "cafe");
-  check("Verdieping mislukt: terug naar Basis, maar Basis blijft als gehaald geteld", sc1.niveau === 1 && sc1.n1.gehaald && sc1.n2.keer === 1 && !sc1.voltooid, JSON.stringify(sc1));
+  check("Basis gehaald: volgende keer niveau 2", O.stand(op, "cafe").niveau === 2);
   op = O.bijwerken(op, "cafe", O.resultaat(4, 4, true), 2);
+  check("niveau 2 gehaald: volgende keer niveau 3", O.stand(op, "cafe").niveau === 3);
+  op = O.bijwerken(op, "cafe", O.resultaat(0, 1, false), 3);
   sc1 = O.stand(op, "cafe");
-  check("Verdieping gehaald: gesprek voltooid", sc1.voltooid && sc1.niveau === 2 && sc1.keer === 5);
+  check("niveau 3 niet gehaald: één niveau terug (2)", sc1.niveau === 2 && sc1.n3.keer === 1 && !sc1.voltooid, JSON.stringify(sc1));
+  op = O.bijwerken(op, "cafe", O.resultaat(4, 4, true), 2);
+  op = O.bijwerken(op, "cafe", O.resultaat(4, 4, true), 3);
+  check("niveau 3 gehaald: volgende keer 4", O.stand(op, "cafe").niveau === 4);
+  op = O.bijwerken(op, "cafe", O.resultaat(5, 5, true), 4);
+  sc1 = O.stand(op, "cafe");
+  check("hoogste niveau gehaald: gesprek voltooid en blijft op 4", sc1.voltooid && sc1.niveau === 4 && sc1.keer === 8, JSON.stringify(sc1));
+  op = O.bijwerken(op, "cafe", O.resultaat(1, 3, false), 4);
+  check("na voltooien niet gehaald op 4: terug naar 3, maar blijft voltooid", O.stand(op, "cafe").niveau === 3 && O.stand(op, "cafe").voltooid);
+  op = O.bijwerken(op, "station", O.resultaat(3, 3, true), 1);
+  op = O.bijwerken(op, "station", O.resultaat(3, 3, true), 2);
+  op = O.bijwerken(op, "station", O.resultaat(4, 4, true), 3);
+  check("gesprek met 3 niveaus: voltooid na niveau 3", O.stand(op, "station").voltooid && O.stand(op, "station").max === 3);
   const vg = O.voortgang(op);
-  check("voortgang telt stappen en voltooide gesprekken", vg.stappen === 2 && vg.voltooid === 1 && vg.gestart === 1 && vg.verdieping === 1 && vg.totaal === O.SCENES.length * 2, JSON.stringify(vg));
+  const totaal = O.SCENES.reduce((n, x) => n + Object.keys(x.versies).length, 0);
+  check("voortgang telt alle niveaus van alle gesprekken (" + totaal + ")", vg.totaal === totaal && vg.stappen === 7 && vg.voltooid === 2 && vg.gestart === 2, JSON.stringify(vg));
   check("oude opslag (vóór de niveaus): gehaald op Basis = nu niveau 2", O.stand({ kennismaken: { versie: 1, behaald: true, score: 100, keer: 1 } }, "kennismaken").niveau === 2);
   check("oude opslag: niet gehaald op Verdieping = terug naar niveau 1", O.stand({ kennismaken: { versie: 2, behaald: false, score: 50, keer: 3 } }, "kennismaken").niveau === 1);
   // Resetten van één gesprek
@@ -99,7 +118,7 @@ function run() {
 
   // Elke zin van de partner heeft een vertaling in vier talen (ook de afsluitingen)
   const partnerZinnen = new Set(O.SLUIT_FOUT.concat(O.SLUIT_FOUT_U));
-  O.SCENES.forEach((x) => [1, 2].forEach((v) => x.versies[v].forEach((b) => { partnerZinnen.add(b.p); b.opts.forEach((op2) => (op2.r || []).forEach((z) => partnerZinnen.add(z))); })));
+  O.SCENES.forEach((x) => Object.keys(x.versies).forEach((v) => x.versies[v].forEach((b) => { partnerZinnen.add(b.p); b.opts.forEach((op2) => (op2.r || []).forEach((z) => partnerZinnen.add(z))); })));
   const zonder = [...partnerZinnen].filter((z) => { const v = O.vertaling(z); return !v || !LANGEN.every((l) => v[l] && v[l].length > 1); });
   check("elke partnerzin heeft een vertaling in vier talen", zonder.length === 0, zonder.slice(0, 5).join(" | "));
   const overbodig = Object.keys(O.VERTALING).filter((z) => !partnerZinnen.has(z));
