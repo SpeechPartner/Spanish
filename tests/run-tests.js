@@ -191,5 +191,6 @@ check("woordherstel: de oude woordcorrectie staat uit in de Spaanse app (maakte 
   const E3 = ec.ES_NL.translate("Me pregunta algo.", ec.REVS.nl, () => null);
   check("es->nl: 'Me pregunta algo.' -> 'Hij vraagt me iets.'", E3 === "Hij vraagt me iets." || E3 === "Hij/zij vraagt me iets.", E3);
 }
+failures += require("./test-oefenen.js")();
 console.log(failures === 0 ? "\nAlles geslaagd." : `\n${failures} controle(s) mislukt.`);
 process.exit(failures === 0 ? 0 : 1);

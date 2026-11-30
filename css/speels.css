@@ -553,3 +553,17 @@ body.nood-modus *, body.nood-modus *::before, body.nood-modus *::after {
 body.nood-modus .card, body.nood-modus .btn { background-image: none !important; }
 body.nood-modus main { padding-top: calc(12px + env(safe-area-inset-top)); }
 body.nood-modus .nood-uit { display: block; width: 100%; margin: 0 0 12px; font-size: 16px; font-weight: 700; border: 2px solid #222222; background: #ffffff; color: #222222; border-radius: 12px; }
+
+/* ---------- Oefenen: chatgesprekken met een gesprekspartner ---------- */
+.oef-lijst .oef-rij { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 8px; padding: 10px 12px; text-align: left; border: 2px solid #222; border-radius: 14px; background: #fff; color: #222; font: inherit; }
+.oef-av { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; background: #c62828; color: #fff; }
+.oef-tekst { min-width: 0; }
+.oef-naam { font-weight: 700; }
+.oef-stat { font-size: 13px; opacity: .75; }
+.oef-kop { font-weight: 700; padding: 6px 4px; }
+.oef-typ { font-style: italic; opacity: .7; }
+.oef-keuzes { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.oef-keuze { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 2px solid #222; border-radius: 12px; background: #fff; color: #222; font: inherit; }
+.oef-es { font-weight: 700; }
+.oef-gl { font-size: 13px; opacity: .75; margin-top: 2px; }
+.oef-klaar { margin: 10px 0; }

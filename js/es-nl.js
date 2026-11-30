@@ -1175,21 +1175,35 @@ var ES_NL = (function () {
   // De tú-vorm van het verzoek is gelijk aan de hij/zij-vorm; we vertalen de zin met "ik" en laten "Ik" weg (spreek, kom terug, loop).
   function gebiedend(text, rev, gen) {
     var t = String(text || "").trim();
-    var uitroep = /^¡/.test(t) || /!\s*$/.test(t), pf = /,?\s*por favor\s*[.!]?\s*$/i.test(t);
+    var uitroep = /^¡/.test(t) || /!\s*$/.test(t), pf = /,?\s*por favor\s*[.!]?\s*$/i.test(t) || /^¡?\s*por favor,?\s/i.test(t);
     if (!uitroep && !pf) return null;
-    var kern = t.replace(/^¡\s*/, "").replace(/,?\s*por favor\s*[.!]?\s*$/i, "").replace(/\s*[.!]+\s*$/, "").trim();
+    var kern = t.replace(/^¡\s*/, "").replace(/^por favor,?\s*/i, "").replace(/,?\s*por favor\s*[.!]?\s*$/i, "").replace(/\s*[.!]+\s*$/, "").trim();
     var w = kern.split(/\s+/), v0 = (w[0] || "").toLowerCase(), hit = null;
     if (!kern || /[?¿]/.test(kern)) return null;
     // onregelmatige verzoekvormen: ven = kom, ve = ga, haz = doe, pon = zet, sal = ga naar buiten, di = zeg, ten = heb
     var IRR = { ven: "vengo", ve: "voy", haz: "hago", pon: "pongo", sal: "salgo", di: "digo", ten: "tengo" };
-    var ik1 = null;
-    if (IRR[v0]) ik1 = IRR[v0];
-    else { for (var k in VERBS) { var e = VERBS[k]; if (e.es && e.es[2] === v0 && !e.refl) { hit = e; break; } } if (hit) ik1 = hit.es[0]; }
+    var ik1 = null, obj = "";
+    // Voornaamwoord achter de gebiedende wijs: "ayúdame" (tú) en "ayúdeme" (u) = "help mij". Het werkwoord staat dan los.
+    var enc = /^(.+?)(me|te)$/.exec(v0);
+    if (enc && w.length === 1 && /^(ayud|di)/.test(enc[1].normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) {
+      var stam = enc[1].normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      var eIRR = IRR[stam] || null, eHit = null;
+      if (!eIRR) {
+        for (var kk in VERBS) { var ee = VERBS[kk]; if (ee.es && !ee.refl && ee.es[2] === stam) { eHit = ee; break; } }
+        // u-vorm (ayude, ayuda): de tú-vorm uit de werkwoordslijst is dan de stam met een a in plaats van een e
+        if (!eHit && /e$/.test(stam)) { var stA = stam.replace(/e$/, "a"); for (var k2 in VERBS) { var e2 = VERBS[k2]; if (e2.es && !e2.refl && e2.es[2] === stA) { eHit = e2; break; } } }
+      }
+      if (eIRR || eHit) { ik1 = eIRR || eHit.es[0]; obj = enc[2] === "me" ? " mij" : " jou"; }
+    }
+    if (!ik1) {
+      if (IRR[v0]) ik1 = IRR[v0];
+      else { for (var k in VERBS) { var e = VERBS[k]; if (e.es && e.es[2] === v0 && !e.refl) { hit = e; break; } } if (hit) ik1 = hit.es[0]; }
+    }
     if (!ik1) return null;
-    var ik = translateNL(cap1(ik1) + (w.length > 1 ? " " + w.slice(1).join(" ") : "") + ".", rev, gen);
+    var ik = translateNL(cap1(ik1) + (obj ? "" : (w.length > 1 ? " " + w.slice(1).join(" ") : "")) + ".", rev, gen);
     if (typeof ik !== "string" || !/^Ik /.test(ik)) return null;
     var imp = ik.replace(/^Ik /, "").replace(/\s*[.!?]+\s*$/, "");
-    imp = imp.charAt(0).toUpperCase() + imp.slice(1);
+    imp = imp.charAt(0).toUpperCase() + imp.slice(1) + obj;
     return pf ? imp + ", alsjeblieft" + (uitroep ? "!" : ".") : imp + "!";
   }
   // Terugval als de zin als geheel niet lukt. Elke stap maakt een eenvoudiger zin die wel lukt en zet het verschil er daarna weer in.
