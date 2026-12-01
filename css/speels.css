@@ -156,8 +156,12 @@ body.speels h1::before { content: none; }
 @keyframes owl-blink { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 /* Uil die vliegt of ergens anders op het scherm zit */
 #owl[data-los] { position: fixed; z-index: 9000; margin: 0; }
-#owl[data-vliegt] .wing-l { animation: owl-flap-l .18s ease-in-out infinite; }
-#owl[data-vliegt] .wing-r { animation: owl-flap-r .18s ease-in-out infinite; }
+#owl[data-los] .tak { display: none; }
+#owlThuis { flex-shrink: 0; display: grid; place-items: center; }
+#owlThuis svg { overflow: visible; }
+.pap-veer { position: fixed; z-index: 8999; pointer-events: none; margin: -12px 0 0 -6px; }
+#owl[data-vliegt] .wing-l { animation: owl-flap-l .16s ease-in-out infinite; }
+#owl[data-vliegt] .wing-r { animation: owl-flap-r .16s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { #owl svg, #owl .eye-blink, #owl .wing-l, #owl .wing-r { animation: none; } }
 
 /* ---------- Info-pagina: overzicht per tabblad ---------- */
