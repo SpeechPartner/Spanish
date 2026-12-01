@@ -12,6 +12,7 @@
   // Ara van opzij. De tak (class tak) blijft op de vaste plek als hij wegvliegt. Andere ontwerpen: project-doc mascotte-ontwerpen.
   owl.innerHTML =
     '<svg viewBox="0 0 64 64" width="52" height="52">' +
+    '<g class="vogel">' +
     '<path d="M24 44 L5 62 L11 63.5 L29 48 Z" fill="#1d6fd1" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M25 46 L11 61 L15 61.5 L28 49 Z" fill="#ffb703"/>' +
     '<path class="wing-r" d="M30 34 Q40 36 38 48 L33 46 Z" fill="#1d6fd1" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
@@ -34,9 +35,15 @@
     '</g>' +
     '<path d="M45 15 Q58 13 57 26 Q55.5 31 52 29 Q54 22.5 46.5 24.5 Z" fill="#f4ead5" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M46.5 24.5 Q52 25 50.5 30 Q47 30.5 45.5 27 Z" fill="#3a3a3a" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '</g>' +
     '<path class="tak" d="M6 55 Q30 51 60 54" fill="none" stroke="#7a4b2a" stroke-width="4" stroke-linecap="round"/>' +
+    '<g class="vogel">' +
     '<path d="M30 52 q-1 3 1 4 M34 52 q0 3 2 4" stroke="#5c6470" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '</g>' +
     '</svg>';
+  // Bij het openen eerst onzichtbaar (lege stok), tot het aanvliegen begint; zie aanvliegen() hieronder
+  owl.setAttribute("data-weg", "1");   // alleen de vogel verbergen; de lege stok is al te zien
+  setTimeout(function () { owl.removeAttribute("data-weg"); }, 8000);   // vangnet
   if (brand) brand.insertBefore(owl, brand.querySelector("h1"));
 
   // ---------- Installeren: alleen op de Info-pagina, en alleen met toestemming van de gebruiker ----------
@@ -249,6 +256,11 @@
       var op = -(r.top + H + uit);
       return { duur: 2400, p: [[0, 0, 0], [0.18, -16, op * 0.35], [0.42, 14, op, 1], [0.4201, -18, op], [0.75, 10, -36], [0.9, -4, -8], [1, 0, 0]] };
     }
+    if (soort === "aanvlieg") {
+      // Van boven het scherm naar de stok
+      var boven = -(r.top + H + 60);
+      return { duur: 2000, p: [[0, 18, boven], [0.45, -16, Math.round(boven * 0.35) - 20], [0.78, 10, -18], [1, 0, 0]] };
+    }
     if (soort === "rondje") {
       var R = Math.round(Math.max(80, Math.min(vw, vh) * 0.3)), cx = Math.round(vw / 2 - r.left - W / 2), pr = [[0, 0, 0]];
       for (var i = 0; i <= 12; i++) {
@@ -296,9 +308,9 @@
       if (t > 0.94) doelKijk = 1;
       kijk += (doelKijk - kijk) * 0.45;
       var sx = 1, sy = 1;
-      if (t < 0.07) { var a1 = Math.sin(Math.PI * t / 0.07); sy = 1 - 0.28 * a1; sx = 1 + 0.18 * a1; y += 4 * a1; }       // inkrimpen voor de sprong
+      if (t < 0.07 && soort !== "aanvlieg") { var a1 = Math.sin(Math.PI * t / 0.07); sy = 1 - 0.28 * a1; sx = 1 + 0.18 * a1; y += 4 * a1; }       // inkrimpen voor de sprong
       if (t > 0.92) { var a2 = Math.sin(Math.PI * (t - 0.92) / 0.08); sy = 1 - 0.22 * a2; sx = 1 + 0.15 * a2; y += 3 * a2; } // landen
-      if (t === 0 || t === 1) { x = 0; y = 0; rot = 0; sx = 1; sy = 1; kijk = 1; }
+      if ((t === 0 && soort !== "aanvlieg") || t === 1) { x = 0; y = 0; rot = 0; sx = 1; sy = 1; kijk = 1; }
       vorige = q[0];
       frames.push({ transform: "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg) scale(" + (sx * kijk).toFixed(3) + ", " + sy.toFixed(3) + ")", offset: t });
     });
@@ -429,6 +441,48 @@
     owl.style.top = Math.max(8, Math.min(window.innerHeight - r.height - 8, r.top)) + "px";
   });
 
+  // ---------- Aanvliegen bij het openen, en reageren op goede en foute antwoorden ----------
+  // Bij het openen van de app (niet bij terugkomen uit de achtergrond) is de stok eerst leeg; na 3 seconden vliegt
+  // de ara van boven aan en landt op zijn stok.
+  UIL.AANVLIEG = 3000;
+  function aanvliegen() {
+    if (!kan() || UIL.bezig || UIL.stand !== "thuis" || !owl.isConnected) { owl.removeAttribute("data-weg"); return; }
+    var r = losmaken(), plan = vluchtPlan("aanvlieg", r, window.innerWidth, window.innerHeight);
+    UIL.bezig = true; UIL.aanvlieg = "wacht";
+    var a = null;
+    try { a = owl.animate(plan.frames, { duration: plan.duur, delay: UIL.AANVLIEG, easing: "linear", fill: "backwards" }); } catch (e) {}
+    owl.removeAttribute("data-weg");   // staat nu boven het scherm; de tak blijft zichtbaar in de koptekst
+    setTimeout(function () { owl.setAttribute("data-vliegt", "1"); setMood("happy", 1800); UIL.aanvlieg = "vliegt"; }, UIL.AANVLIEG);
+    var einde = function () { owl.removeAttribute("data-vliegt"); UIL.bezig = false; UIL.aanvlieg = "klaar"; thuiskomen(); rustOpnieuw(); };
+    if (a && a.finished) a.finished.then(einde, einde); else setTimeout(einde, UIL.AANVLIEG + plan.duur);
+  }
+  UIL.aanvliegen = aanvliegen;
+  if (document.readyState === "complete") setTimeout(aanvliegen, 0);
+  else window.addEventListener("load", function () { setTimeout(aanvliegen, 0); });
+
+  // Goed antwoord (quiz, oefenen, uitspraak, kaarten ...): een sprongetje. Fout antwoord: ondersteboven aan de stok
+  // hangen en na 2,5 seconden terug. app.js roept window.SP_MASCOTTE.antwoord(true/false) aan.
+  var kopTot = 0;
+  function antwoord(goed) {
+    if (UIL.bezig || UIL.stand !== "thuis") return;
+    if (goed) { setMood("happy", 1500); return; }
+    kopTot = Date.now() + 2900;
+    setMood("oops", 2900);
+    if (!kan()) return;
+    owl.setAttribute("data-kop", "1");
+    var g = owl.querySelectorAll(".vogel"), klaar = 0;
+    var fr = [{ transform: "rotate(0deg)", offset: 0 }, { transform: "rotate(205deg)", offset: 0.1 }, { transform: "rotate(168deg)", offset: 0.2 },
+      { transform: "rotate(190deg)", offset: 0.31 }, { transform: "rotate(174deg)", offset: 0.43 }, { transform: "rotate(184deg)", offset: 0.56 },
+      { transform: "rotate(180deg)", offset: 0.7 }, { transform: "rotate(180deg)", offset: 0.86 }, { transform: "rotate(-14deg)", offset: 0.94 }, { transform: "rotate(0deg)", offset: 1 }];
+    Array.prototype.forEach.call(g, function (x) {
+      var a = null;
+      try { a = x.animate(fr, { duration: 2900, easing: "ease-in-out" }); } catch (e) {}
+      var af = function () { if (++klaar >= g.length) owl.removeAttribute("data-kop"); };
+      if (a && a.finished) a.finished.then(af, af); else setTimeout(af, 2900);
+    });
+  }
+  window.SP_MASCOTTE = { antwoord: antwoord };
+
   // Reageer op nieuwe beurten (blij), fouten (verward) en opnemen (oplettend)
   var lastTurns = document.querySelectorAll(".turn").length;
   var lastBad = "";
@@ -438,7 +492,7 @@
     lastTurns = turns;
     var bad = document.querySelector(".bad");
     var badTxt = bad ? bad.textContent : "";
-    if (badTxt && badTxt !== lastBad) setMood("oops", 2200);
+    if (badTxt && badTxt !== lastBad && Date.now() > kopTot) setMood("oops", 2200);
     lastBad = badTxt;
     fillInstall();
     if (document.querySelector(".btn.mic.rec, .btn.rec")) { if (owl.className !== "mood-think") setMood("think"); }

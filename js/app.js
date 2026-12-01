@@ -82,6 +82,8 @@
     b.onclick = fn;
     return b;
   }
+  // Ara in de koptekst: sprongetje bij een goed antwoord, ondersteboven hangen bij een fout antwoord (speels.js)
+  function mascotte(goed) { try { if (window.SP_MASCOTTE) window.SP_MASCOTTE.antwoord(!!goed); } catch (e) {} }
   function speakBtn(text) {
     var b = el("button", "speak", "🔊");
     b.type = "button";
@@ -638,7 +640,7 @@
       var cls = o.gekozen === null ? "" : (x.goed ? "primary" : (idx === o.gekozen ? "sit-fout" : ""));
       var b = btn(sitDoelTx(x.r), cls, function () {
         if (o.gekozen !== null) return;
-        o.gekozen = idx; speak(sitDoelTx(x.r)); render();
+        o.gekozen = idx; mascotte(!!o.opts[idx].goed); speak(sitDoelTx(x.r)); render();
       });
       b.disabled = o.gekozen !== null;
       list.appendChild(b);
@@ -1583,7 +1585,7 @@
       r.appendChild(speakBtn(item.es));
       r.appendChild(btn(T("Nog oefenen"), "", function () { S.lIdx++; S.lShow = false; render(); }));
       r.appendChild(btn(T("Gekend ✓"), "primary", function () {
-        store.set("gekend", known.concat([item.es])); S.lShow = false; render();
+        store.set("gekend", known.concat([item.es])); mascotte(true); S.lShow = false; render();
       }));
     }
     w.appendChild(r);
@@ -1624,6 +1626,7 @@
         if (S.quiz.answered !== null) return;
         S.quiz.answered = idx; S.score[1]++;
         if (o.role === "good") S.score[0]++;
+        mascotte(o.role === "good");
         render();
       });
       b.disabled = A !== null;
@@ -1797,6 +1800,7 @@
         var b = btn(L(o), answered && oi === r.test.juist ? "primary small" : "small", function () {
           if (S.rAns[i] !== undefined) return;
           S.rAns[i] = oi;
+          mascotte(oi === r.test.juist);
           render();
         });
         b.disabled = answered;
@@ -3108,7 +3112,7 @@
       { h: m("Handig om te weten", "Good to know", "Gut zu wissen", "Bon à savoir"),
         k: [m("De tabbladen staan altijd op dezelfde plek. Info opent met het ?-knopje in de banner.", "The tabs always stay in the same place. Info opens with the ? button in the banner.", "Die Reiter bleiben immer an derselben Stelle. Info öffnest du mit dem ?-Knopf im Banner.", "Les onglets restent toujours au même endroit. Info s'ouvre avec le bouton ? dans la bannière."),
             m("De onderste balk verdwijnt na een paar seconden. Tik op het belletje of scroll naar het einde van de pagina om hem terug te halen.", "The bottom bar disappears after a few seconds. Tap the bell or scroll to the end of the page to bring it back.", "Die untere Leiste verschwindet nach ein paar Sekunden. Tippe auf das Glöckchen oder scrolle bis zum Ende der Seite, um sie zurückzuholen.", "La barre du bas disparaît après quelques secondes. Touche la cloche ou fais défiler jusqu'à la fin de la page pour la faire revenir."),
-            m("De papegaai in de koptekst reageert op het gesprek. Tik erop: hij vliegt links, rechts of omhoog het scherm uit, maakt een rondje over het scherm, of gaat even ergens anders zitten. Daarna vliegt hij terug, soms een beetje klungelig, en soms verliest hij onderweg een veer.", "The parrot in the header reacts to the conversation. Tap it: it flies off the screen to the left, right or top, does a loop across the screen, or sits somewhere else for a while. Then it flies back, sometimes a bit clumsily, and sometimes it loses a feather on the way.", "Der Papagei im Kopfbereich reagiert auf das Gespräch. Tippe darauf: Er fliegt nach links, rechts oder oben aus dem Bildschirm, dreht eine Runde über den Bildschirm oder setzt sich kurz woanders hin. Danach fliegt er zurück, manchmal etwas tollpatschig, und manchmal verliert er unterwegs eine Feder.", "Le perroquet dans l'en-tête réagit à la conversation. Touche-le : il s'envole hors de l'écran par la gauche, la droite ou le haut, fait un tour de l'écran ou se pose un moment ailleurs. Puis il revient, parfois un peu maladroitement, et il perd parfois une plume en route.")] }
+            m("De papegaai in de koptekst reageert op het gesprek. Tik erop: hij vliegt links, rechts of omhoog het scherm uit, maakt een rondje over het scherm, of gaat even ergens anders zitten. Daarna vliegt hij terug, soms een beetje klungelig, en soms verliest hij onderweg een veer. Open je de app, dan vliegt hij na 3 seconden van boven naar zijn stok. Bij een goed antwoord maakt hij een sprongetje, bij een fout antwoord hangt hij even ondersteboven aan zijn stok.", "The parrot in the header reacts to the conversation. Tap it: it flies off the screen to the left, right or top, does a loop across the screen, or sits somewhere else for a while. Then it flies back, sometimes a bit clumsily, and sometimes it loses a feather on the way. When you open the app, it flies down to its perch after 3 seconds. With a correct answer it does a little hop; with a wrong answer it hangs upside down from its perch for a moment.", "Der Papagei im Kopfbereich reagiert auf das Gespräch. Tippe darauf: Er fliegt nach links, rechts oder oben aus dem Bildschirm, dreht eine Runde über den Bildschirm oder setzt sich kurz woanders hin. Danach fliegt er zurück, manchmal etwas tollpatschig, und manchmal verliert er unterwegs eine Feder. Öffnest du die App, fliegt er nach 3 Sekunden von oben auf seine Stange. Bei einer richtigen Antwort macht er einen Hüpfer, bei einer falschen hängt er kurz kopfüber an seiner Stange.", "Le perroquet dans l'en-tête réagit à la conversation. Touche-le : il s'envole hors de l'écran par la gauche, la droite ou le haut, fait un tour de l'écran ou se pose un moment ailleurs. Puis il revient, parfois un peu maladroitement, et il perd parfois une plume en route. Quand tu ouvres l'application, il arrive d'en haut sur son perchoir après 3 secondes. Pour une bonne réponse il fait un petit saut ; pour une mauvaise réponse il se suspend un instant la tête en bas à son perchoir.")] }
     ] };
   // Info als boekje: vaste bladgrootte, lange onderdelen verdeeld over meerdere bladen.
   // Over de maker, bronnen en licenties en de versie blijven onderaan als vaste kaarten staan.
@@ -3452,13 +3456,14 @@
   function oefKies(opt) {
     var st = S.oefen, sc = OEFEN.scene(st.scene);
     st.opts = null; st.totaal++; if (opt.k === "goed") st.goed++;
+    if (opt.k !== "matig") mascotte(opt.k === "goed");   // ara: sprongetje of ondersteboven
     st.shown.push({ me: true, es: opt.es, gl: opt.gl });
     if (opt.k === "fout") st.fouten = (st.fouten || 0) + 1;
     if (opt.k === "matig") st.matigen = (st.matigen || 0) + 1;
     var r = OEFEN.reactie(sc, st.versie, st.beurt, opt, st.fouten, st.matigen);
     render(); oefScroll();
     oefLijnen(r.lijnen, 0, opt.k, function () {
-      if (r.verder) { st.beurt++; oefPartner(sc.versies[st.versie][st.beurt].p, "p", oefOpties); }
+      if (r.verder) { st.beurt++; st.matigen = 0; oefPartner(sc.versies[st.versie][st.beurt].p, "p", oefOpties); }
       else if (r.opnieuw) oefOpties();   // fout of kort antwoord: nieuwe kans in dezelfde beurt
       else oefEindig(opt.k === "goed");
     });
@@ -4066,6 +4071,7 @@
     function showResult(text) {
       result.innerHTML = "";
       var k = KLANK.compare(target, text, lang);
+      mascotte(k.score >= 85);
       // Kleur per woord: woordvergelijking, aangevuld met de klankregels (een klankfout maakt een goed woord oranje)
       var wsE = WOORDSCORE.vergelijk(target, text, "es");
       if (wsE.woorden.length === k.words.length) wsE.woorden.forEach(function (x, i) { if (x.s === "goed" && !k.words[i].ok) x.s = "bijna"; });
@@ -4270,6 +4276,7 @@
           return;
         }
         var score = Math.max.apply(null, turn.ok.map(function (o) { return prSimilar(o, text); }));
+        mascotte(score >= 70);
         if (score >= 70) {
           fb.appendChild(el("div", "good", T("Goed gezegd ✓")));
           fb.appendChild(el("div", "heard", T("Herkend") + ": " + text));

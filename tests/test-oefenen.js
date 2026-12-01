@@ -30,8 +30,8 @@ function run() {
           check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': Nederlandse vertaling in vier talen", LANGEN.every((l) => x.gl && x.gl[l]));
           if (x.k === "fout") return;
           const eind = x.k === "goed" && bi === beurten.length - 1;
-          // matig: het 3e korte antwoord rondt af (het 1e geeft een herstelvraag, het 2e emotie en nog één kans)
-          const r = O.reactie(sc, v, bi, x, 0, x.k === "matig" ? 3 : 0);
+          // matig: het 2e korte antwoord in dezelfde beurt rondt af (het 1e geeft een herstelvraag)
+          const r = O.reactie(sc, v, bi, x, 0, x.k === "matig" ? 2 : 0);
           check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': reactie heeft tekst", r.lijnen.length >= 1 && r.lijnen.every((z) => z.length > 3));
           if (eind || x.k === "matig") {
             const laatste = r.lijnen[r.lijnen.length - 1] || "";
@@ -40,10 +40,7 @@ function run() {
           if (x.k === "goed" && bi < beurten.length - 1) check(sc.id + " v" + v + " beurt " + (bi + 1) + ": goed gaat door", r.verder === true);
           if (x.k === "matig") {
             const em = sc.u ? O.EMOTIE_U : O.EMOTIE;
-            check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 3e kort antwoord: emotie en dan afronden", r.verder === false && r.opnieuw === false && em.includes(r.lijnen[0]) && r.lijnen.length >= 2);
-            const k2 = O.reactie(sc, v, bi, x, 0, 2);
-            check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 2e kort antwoord: emotie, de vraag nog één keer en een laatste kans", k2.opnieuw === true && k2.verder === false && k2.lijnen.length === 2 && em.includes(k2.lijnen[0]) && k2.lijnen[1] === b.h);
-            check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 2e en 3e kort antwoord niet met dezelfde emotiezin", k2.lijnen[0] !== r.lijnen[0]);
+            check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 2e kort antwoord in dezelfde beurt: emotie en dan afronden", r.verder === false && r.opnieuw === false && em.includes(r.lijnen[0]) && r.lijnen.length >= 2);
             const h = O.reactie(sc, v, bi, x, 0, 1);
             check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 1e kort antwoord: passende herstelvraag en nieuwe kans", h.opnieuw === true && h.verder === false && h.lijnen.length === 1 && h.lijnen[0] === b.h && /\?/.test(b.h), String(b.h));
             if (sc.u) check(sc.id + " v" + v + " beurt " + (bi + 1) + ": herstelvraag in de beleefdheidsvorm", !/\b(tú|te vaya|que tengas|cuídate|quieres|puedes|tienes|te|tu)\b/i.test(b.h), b.h);

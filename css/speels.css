@@ -138,8 +138,9 @@ body.speels h1::before { content: none; }
 #owl.mood-idle .eyes-open, #owl.mood-think .eyes-open { display: inline; }
 #owl.mood-happy .eyes-happy { display: inline; }
 #owl.mood-oops .eyes-oops { display: inline; }
-#owl.mood-idle svg { animation: owl-breathe 3.6s ease-in-out infinite; }
-#owl.mood-happy svg { animation: owl-hop .5s ease-in-out 3; }
+#owl .vogel { transform-box: view-box; transform-origin: 32px 53px; }
+#owl.mood-idle .vogel { animation: owl-breathe 3.6s ease-in-out infinite; }
+#owl.mood-happy .vogel { animation: owl-hop .5s ease-in-out 3; }
 #owl .wing-l, #owl .wing-r { transform-box: fill-box; }
 #owl .wing-l { transform-origin: 80% 15%; }
 #owl .wing-r { transform-origin: 20% 15%; }
@@ -147,8 +148,8 @@ body.speels h1::before { content: none; }
 #owl.mood-happy .wing-r { animation: owl-flap-r .25s ease-in-out 6; }
 @keyframes owl-flap-l { 0%,100% { transform: rotate(0); } 50% { transform: rotate(28deg); } }
 @keyframes owl-flap-r { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
-#owl.mood-oops svg { animation: owl-shake .45s ease-in-out 2; }
-#owl.mood-think svg { animation: owl-breathe 1s ease-in-out infinite; }
+#owl.mood-oops .vogel { animation: owl-shake .45s ease-in-out 2; }
+#owl.mood-think .vogel { animation: owl-breathe 1s ease-in-out infinite; }
 #owl .eye-blink { transform-origin: center; animation: owl-blink 5s infinite; transform-box: fill-box; }
 @keyframes owl-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 @keyframes owl-hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-7px); } }
@@ -162,7 +163,9 @@ body.speels h1::before { content: none; }
 .pap-veer { position: fixed; z-index: 8999; pointer-events: none; margin: -12px 0 0 -6px; }
 #owl[data-vliegt] .wing-l { animation: owl-flap-l .16s ease-in-out infinite; }
 #owl[data-vliegt] .wing-r { animation: owl-flap-r .16s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { #owl svg, #owl .eye-blink, #owl .wing-l, #owl .wing-r { animation: none; } }
+#owl[data-kop] .vogel { animation: none; }
+#owl[data-weg] .vogel { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { #owl svg, #owl .vogel, #owl .eye-blink, #owl .wing-l, #owl .wing-r { animation: none; } }
 
 /* ---------- Info-pagina: overzicht per tabblad ---------- */
 body.speels .guide-list { margin: 8px 0 0; padding-left: 20px; }
