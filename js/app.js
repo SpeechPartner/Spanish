@@ -128,17 +128,25 @@
     if (window.PiperTTS && PiperTTS.speak(text, "es", rate, function () { speakBuiltIn(text); })) return;
     speakBuiltIn(text);
   }
+  // Ingebouwde stem. Op iOS valt een zin die direct na cancel() wordt gestart soms weg, en een stem die bleef hangen
+  // ("pauze") start niet vanzelf weer. Daarom: hervatten, en na cancel() even wachten als er nog iets sprak.
+  function sysSpreek(u, bezig) {
+    try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+    if (bezig) setTimeout(function () { try { speechSynthesis.speak(u); } catch (e) {} }, 80);
+    else speechSynthesis.speak(u);
+  }
   function speakBuiltIn(text) {
     if (!("speechSynthesis" in window)) return;
     if (window.PiperTTS) PiperTTS.stop();   // nooit twee stemmen tegelijk
     try {
+      var bezig = speechSynthesis.speaking || speechSynthesis.pending;
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "es-ES";
       u.rate = rate;
       var v = pickVoice();
       if (v) u.voice = v;
-      speechSynthesis.speak(u);
+      sysSpreek(u, bezig);
     } catch (e) {}
   }
 
@@ -3271,13 +3279,14 @@
     if (!text || !("speechSynthesis" in window)) return;
     if (window.PiperTTS) PiperTTS.stop();   // nooit twee stemmen tegelijk
     try {
+      var bezig = speechSynthesis.speaking || speechSynthesis.pending;
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = G_BCP[lang] || "nl-NL";
       u.rate = rate;
       var vs = speechSynthesis.getVoices().filter(function (v) { return new RegExp("^" + lang, "i").test(v.lang); });
       if (vs.length) u.voice = vs[0];
-      speechSynthesis.speak(u);
+      sysSpreek(u, bezig);
     } catch (e) {}
   }
   function speakEigenBtn(text) {

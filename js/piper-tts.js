@@ -54,9 +54,56 @@
   }
   function isReady(code) { return !!ready[VOICES[code]]; }
 
+  // ---------- Geluid vrijgeven (iPhone) ----------
+  // iOS speelt alleen geluid af als dat direct op een tik volgt. De natuurlijke stem rekent een zin eerst uit en speelt
+  // hem pas daarna af; dan ziet iOS het afspelen niet meer als gevolg van de tik en houdt het tegen. Daarom gebruikt de
+  // app één vaste speler die bij een tik (stil) wordt gestart: daarna mag die speler ook later afspelen. Om dezelfde
+  // reden wordt de ingebouwde stem bij de eerste tik met een stille zin vrijgegeven, zodat de reservestem ook werkt.
+  var STIL = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  var speler = null, vrij = false, sysVrij = false, wacht = null, url = null;
+  var WACHTTIJD = 2500;   // zo lang mag het duren voordat het afspelen echt begint; anders de ingebouwde stem
+  function maakSpeler() {
+    if (!speler && typeof Audio !== "undefined") {
+      speler = new Audio();
+      try { speler.setAttribute("playsinline", ""); speler.preload = "auto"; } catch (e) {}
+    }
+    return speler;
+  }
+  function ontgrendel() {
+    var sp = maakSpeler();
+    if (sp && !vrij && !cur) {
+      try {
+        sp.src = STIL; sp.volume = 0;
+        var pr = sp.play();
+        if (pr && pr.then) pr.then(function () { vrij = true; sp.volume = 1; }, function () { sp.volume = 1; });
+        else { vrij = true; sp.volume = 1; }
+      } catch (e) {}
+    }
+    if (!sysVrij && window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+      try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); sysVrij = true; } catch (e) {}
+    }
+  }
+  function opruimen() {
+    if (wacht) { clearTimeout(wacht); wacht = null; }
+    if (url) { try { URL.revokeObjectURL(url); } catch (e) {} url = null; }
+  }
+
   function stop() {
     gen++;
+    opruimen();
     if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
+  }
+
+  if (typeof document !== "undefined" && document.addEventListener) {
+    // De eerste tik ergens in de app geeft het geluid vrij
+    ["touchend", "click", "keydown"].forEach(function (t) { document.addEventListener(t, ontgrendel, true); });
+    // Naar de achtergrond: stoppen. Terug: de ingebouwde stem losmaken (die blijft op iOS soms hangen) en het geluid
+    // bij de volgende tik opnieuw vrijgeven.
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") stop();
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      vrij = false; sysVrij = false;
+    });
   }
 
   // Geeft true terug als Piper de zin afspeelt. Anders false: de aanroeper gebruikt dan de ingebouwde stem.
@@ -65,22 +112,34 @@
     var voice = VOICES[code];
     if (!allowed || !voice || !available(voice)) return false;
     if (!ready[voice]) { prepare(code); return false; }
+    ontgrendel();                      // nog binnen de tik: speler vrijgeven
     stop();
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
-    var mijn = gen;
+    var mijn = gen, klaar = false;
+    function reserve() {
+      if (klaar || mijn !== gen) return;
+      klaar = true; stop();
+      if (fallback) fallback();
+    }
     synth(text, voice).then(function (blob) {
       if (mijn !== gen) return;        // intussen is er een andere zin gevraagd
-      var url = URL.createObjectURL(blob);
-      var a = new Audio(url);
-      a.playbackRate = Math.min(1.5, Math.max(0.5, rate || 1));
-      cur = a;
-      a.onended = function () { URL.revokeObjectURL(url); if (cur === a) cur = null; };
-      return a.play();
-    }).catch(function () {
-      if (mijn === gen && fallback) fallback();
-    });
+      var sp = maakSpeler();
+      if (!sp) { reserve(); return; }
+      url = URL.createObjectURL(blob);
+      cur = sp;
+      sp.volume = 1;
+      sp.onplaying = function () { if (mijn === gen) { klaar = true; if (wacht) { clearTimeout(wacht); wacht = null; } } };
+      sp.onended = function () { if (mijn === gen) { opruimen(); cur = null; } };
+      sp.onerror = function () { if (mijn === gen && !klaar) reserve(); };
+      sp.src = url;
+      sp.playbackRate = Math.min(1.5, Math.max(0.5, rate || 1));
+      // Begint het afspelen niet op tijd (iOS houdt het tegen of de speler blijft hangen), dan de ingebouwde stem
+      wacht = setTimeout(reserve, WACHTTIJD);
+      var pr = sp.play();
+      if (pr && pr.then) pr.then(function () { if (mijn === gen) { klaar = true; if (wacht) { clearTimeout(wacht); wacht = null; } } }, reserve);
+    }).catch(reserve);
     return true;
   }
 
-  window.PiperTTS = { speak: speak, stop: stop, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady };
+  window.PiperTTS = { speak: speak, stop: stop, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady, ontgrendel: ontgrendel };
 })();

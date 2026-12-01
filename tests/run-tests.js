@@ -15,7 +15,8 @@ function check(name, ok, detail) {
 // 1. Versienummers lopen gelijk (app en service worker)
 const appVer = (read("js/app.js").match(/APP_VERSION = "([\d.]+)"/) || [])[1];
 const swVer = (read("sw.js").match(/CACHE_VERSION = "gespreksgids-v([\d.]+)"/) || [])[1];
-check("APP_VERSION en CACHE_VERSION zijn gelijk", appVer && appVer === swVer, `app=${appVer} sw=${swVer}`);
+// Cachenaam = versie, of versie met een herziening (.N) voor een kleine aanpassing binnen dezelfde versie
+check("APP_VERSION en CACHE_VERSION zijn gelijk (eventueel met een herziening .N)", appVer && (appVer === swVer || (swVer || "").indexOf(appVer + ".") === 0 && /^\d+$/.test(swVer.slice(appVer.length + 1))), `app=${appVer} sw=${swVer}`);
 
 // 2. Alle scripts en stijlen in index.html bestaan
 const html = read("index.html");

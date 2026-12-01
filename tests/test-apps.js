@@ -33,7 +33,7 @@ for (const map of Object.keys(APPS)) {
   check(map + ": offline-cache is compleet", refs.concat(["index.html", "privacy.html", "manifest.webmanifest", "img/achtergrond-kaart.png"]).every((f) => pre.includes(f)) && pre.every((f) => f === "" || fs.existsSync(path.join(dir, f))),
     refs.filter((f) => !pre.includes(f)).join(","));
   const av = (read("js/app.js").match(/APP_VERSION = "([\d.]+)"/) || [])[1], sv = (sw.match(/CACHE_VERSION = "speechpartner-(\w+)-v([\d.]+)"/) || []);
-  check(map + ": versie en cachenaam kloppen", av === sv[2] && sv[1] === T, av + " " + sv[0]);
+  check(map + ": versie en cachenaam kloppen (cachenaam = versie, eventueel met een herziening .N)", !!av && (sv[2] === av || new RegExp("^" + av.replace(/\./g, "\\.") + "\\.\\d+$").test(sv[2] || "")) && sv[1] === T, av + " " + sv[0]);
   check(map + ": eigen opslag, niet die van de Spaanse app", read("js/doel.js").includes('"' + T + '"') && !/Spanish/.test(html));
   // Zinherstel: eigen zinnenlijst (geen lijst van een andere taal) en de module staat in de app
   {
