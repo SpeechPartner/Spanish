@@ -88,8 +88,18 @@
     b.title = T("Luister");
     b.setAttribute("aria-label", T("Luister"));
     b.onclick = function () { speak(text); };
+    // Natuurlijke stem: zodra de knop in beeld komt, de zin alvast op de achtergrond uitrekenen, zodat een tik meteen klinkt
+    b.setAttribute("data-zin", text);
+    if (zichtbaarWacht) zichtbaarWacht.observe(b);
     return b;
   }
+  var zichtbaarWacht = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (!it.isIntersecting) return;
+      zichtbaarWacht.unobserve(it.target);
+      if (window.PiperTTS && PiperTTS.voorbereid) PiperTTS.voorbereid(it.target.getAttribute("data-zin"), "es");
+    });
+  }) : null;
   function shuffle(a) {
     var c = a.slice();
     for (var i = c.length - 1; i > 0; i--) {

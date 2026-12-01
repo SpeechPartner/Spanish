@@ -26,7 +26,7 @@ var OEFEN = (function () {
       versies: {
         1: [
           { p: "¡Hola! Soy Lucía. ¿Y tú cómo te llamas?", opts: [
-            o("Me llamo Anna. ¿Y tú?", "goed", { nl: "Ik heet Anna. En jij?", en: "My name is Anna. And you?", de: "Ich heiße Anna. Und du?", fr: "Je m'appelle Anna. Et toi ?" }, ["¡Mucho gusto! Qué bonito nombre."]),
+            o("Me llamo Anna. ¡Mucho gusto, Lucía!", "goed", { nl: "Ik heet Anna. Leuk je te ontmoeten, Lucía!", en: "My name is Anna. Nice to meet you, Lucía!", de: "Ich heiße Anna. Freut mich, Lucía!", fr: "Je m'appelle Anna. C'est un plaisir, Lucía !" }, ["¡Igualmente! Qué bonito nombre."]),
             o("Hola.", "matig", { nl: "Hallo.", en: "Hi.", de: "Hallo.", fr: "Salut." }, ["Ah, vale. Bueno, ya me tengo que ir. ¡Que tengas buen día!"]),
             o("Yo soy el pan de la cocina.", "fout", { nl: "Ik ben het brood in de keuken.", en: "I am the bread in the kitchen.", de: "Ich bin das Brot in der Küche.", fr: "Je suis le pain de la cuisine." })
           ] },
@@ -1439,7 +1439,8 @@ var OEFEN = (function () {
   SCENES.forEach(function (sc) { if (EXTRA[sc.id]) Object.keys(EXTRA[sc.id]).forEach(function (v) { sc.versies[v] = EXTRA[sc.id][v]; }); });
   // ---------- Herstel na een kort (matig) antwoord, aanvulling 30-11-2026 ----------
   // 1e korte antwoord in het gesprek: de partner stelt een passende vraag en je kiest opnieuw (zelfde beurt).
-  // 2e korte antwoord: de partner laat merken hoe dat overkomt (emotie) en rondt vriendelijk af.
+  // 2e korte antwoord: de partner laat merken hoe dat overkomt (emotie) en vraagt het nog één keer (laatste kans).
+  // 3e korte antwoord: de partner rondt vriendelijk af.
   var HERSTEL = {
     kennismaken: {
       1: ["¡Hola! ¿Y cómo te llamas tú?", "¿Holanda? ¡Qué bien! ¿Y de qué ciudad eres?", "¿Nada especial? Seguro que hay algo que te gusta. ¿Deporte, música, cocinar?"],
@@ -1544,6 +1545,7 @@ var OEFEN = (function () {
   // Op niveau 1 staat de vertaling direct onder de zin; op niveau 2 tik je erop om hem te zien.
   var VERTALING = {
     "¡Hola! Soy Lucía. ¿Y tú cómo te llamas?": g("Hoi! Ik ben Lucía. En hoe heet jij?", "Hi! I'm Lucía. And what's your name?", "Hallo! Ich bin Lucía. Und wie heißt du?", "Salut ! Je suis Lucía. Et toi, comment tu t'appelles ?"),
+    "¡Igualmente! Qué bonito nombre.": g("Insgelijks! Wat een mooie naam.", "Likewise! What a lovely name.", "Gleichfalls! Was für ein schöner Name.", "De même ! Quel joli prénom."),
     "¡Mucho gusto! Qué bonito nombre.": g("Aangenaam! Wat een mooie naam.", "Nice to meet you! What a lovely name.", "Freut mich! Was für ein schöner Name.", "Enchantée ! Quel joli prénom."),
     "Ah, vale. Bueno, ya me tengo que ir. ¡Que tengas buen día!": g("O, oké. Nou, ik moet gaan. Fijne dag!", "Oh, OK. Well, I have to go. Have a nice day!", "Ach so. Na ja, ich muss los. Schönen Tag noch!", "Ah, d'accord. Bon, je dois y aller. Bonne journée !"),
     "¿De dónde eres? Yo soy de Bogotá.": g("Waar kom je vandaan? Ik kom uit Bogotá.", "Where are you from? I'm from Bogotá.", "Woher kommst du? Ich komme aus Bogotá.", "Tu viens d'où ? Moi, je viens de Bogotá."),
@@ -2512,7 +2514,7 @@ var OEFEN = (function () {
   // Bij een fout antwoord krijg je een nieuwe kans: de partner reageert met één zin en je kiest opnieuw (zelfde beurt).
   // fouten = het aantal foute antwoorden in dit gesprek, deze meegeteld. 1e: "Wat bedoel je?", 2e: "Gaat het goed?",
   // 3e: de partner sluit het gesprek respectvol af.
-  var MAX_FOUT = 3, MAX_MATIG = 2;
+  var MAX_FOUT = 3, MAX_MATIG = 3;
   function reactie(sc, vers, beurt, opt, fouten, matigen) {
     if (opt.k === "fout") {
       var n = Math.min(Math.max(fouten || 1, 1), MAX_FOUT), sl = sc.u ? SLUIT_FOUT_U : SLUIT_FOUT;
@@ -2520,11 +2522,13 @@ var OEFEN = (function () {
     }
     if (opt.k === "matig") {
       var b = sc.versies[vers][beurt], m = Math.max(matigen || 1, 1);
-      // eerste korte antwoord: een passende vraag, zodat je het gesprek weer op gang kunt brengen
-      if (m < MAX_MATIG && b && b.h) return { lijnen: [b.h], verder: false, opnieuw: true };
-      // tweede korte antwoord: de partner laat merken hoe dat overkomt en rondt af
       var em = sc.u ? EMOTIE_U : EMOTIE;
-      return { lijnen: [em[beurt % em.length]].concat(opt.r || []), verder: false, opnieuw: false };
+      // eerste korte antwoord: een passende vraag, zodat je het gesprek weer op gang kunt brengen
+      if (m === 1 && b && b.h) return { lijnen: [b.h], verder: false, opnieuw: true };
+      // tweede korte antwoord: de partner laat merken hoe dat overkomt, maar vraagt het nog één keer (laatste kans)
+      if (m < MAX_MATIG && b && b.h) return { lijnen: [em[beurt % em.length], b.h], verder: false, opnieuw: true };
+      // derde korte antwoord: de partner rondt af
+      return { lijnen: [em[(beurt + 1) % em.length]].concat(opt.r || []), verder: false, opnieuw: false };
     }
     var volgende = opt.k === "goed" && beurt + 1 < sc.versies[vers].length;
     return { lijnen: (opt.r || []).slice(), verder: volgende, opnieuw: false };

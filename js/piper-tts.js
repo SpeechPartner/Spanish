@@ -23,11 +23,59 @@
     return !failed[voice] && !!window.PIPER && typeof window.PIPER.predict === "function" && typeof WebAssembly !== "undefined";
   }
 
-  // Alle synthese-aanvragen één voor één, zodat de werker niet door elkaar loopt.
-  function synth(text, voice, progress) {
-    chain = chain.then(function () { return window.PIPER.predict({ text: text, voiceId: voice }, progress); });
-    return chain;
+  // ---------- Uitrekenen: één voor één, met voorrang en geheugen ----------
+  // Een zin uitrekenen kost op een telefoon soms een paar seconden. Daarom:
+  // - zinnen die op het scherm staan worden op de achtergrond alvast uitgerekend (voorbereid), zodat een tik direct klinkt;
+  // - een uitgerekende zin wordt onthouden (de laatste 80), zodat herhalen direct klinkt;
+  // - wat je zelf aantikt gaat voor op het voorbereiden.
+  // Een mislukte zin blokkeert de rest niet meer (vroeger bleef de wachtrij na één fout op "mislukt" staan).
+  var hoog = [], laag = [], bezig = false, geheugen = {}, volgorde = [], onderweg = {}, MAX_GEHEUGEN = 80, MAX_LAAG = 12;
+  function sleutel(text, voice) { return voice + "|" + text; }
+  function onthoud(k, blob) {
+    if (!geheugen[k]) volgorde.push(k);
+    geheugen[k] = blob;
+    while (volgorde.length > MAX_GEHEUGEN) delete geheugen[volgorde.shift()];
   }
+  function pomp() {
+    if (bezig) return;
+    var taak = hoog.shift() || laag.pop();   // eigen tik eerst; bij voorbereiden de nieuwste zin eerst
+    if (!taak) return;
+    bezig = true;
+    var klaar = function () { bezig = false; pomp(); };
+    var pr;
+    try { pr = Promise.resolve(window.PIPER.predict({ text: taak.text, voiceId: taak.voice }, taak.progress)); }
+    catch (e) { pr = Promise.reject(e); }
+    pr.then(function (blob) { taak.ok(blob); klaar(); }, function (e) { taak.nee(e); klaar(); });
+  }
+  function synth(text, voice, progress, voorrang) {
+    var k = sleutel(text, voice);
+    if (geheugen[k]) return Promise.resolve(geheugen[k]);
+    if (onderweg[k]) {
+      // Staat al in de wachtrij: bij een eigen tik naar voren halen
+      if (voorrang) { var i = laag.indexOf(onderweg[k].taak); if (i >= 0) { laag.splice(i, 1); hoog.push(onderweg[k].taak); } }
+      return onderweg[k].p;
+    }
+    var taak = { text: text, voice: voice, progress: progress };
+    var p = new Promise(function (ok, nee) { taak.ok = ok; taak.nee = nee; }).then(function (blob) {
+      delete onderweg[k]; if (blob) onthoud(k, blob); return blob;
+    }, function (e) { delete onderweg[k]; throw e; });
+    onderweg[k] = { p: p, taak: taak };
+    if (voorrang) hoog.push(taak);
+    else {
+      laag.push(taak);
+      while (laag.length > MAX_LAAG) { var weg = laag.shift(); delete onderweg[sleutel(weg.text, weg.voice)]; weg.nee(new Error("overgeslagen")); }
+    }
+    p.catch(function () {});
+    pomp();
+    return p;
+  }
+  // Zin alvast uitrekenen (op de achtergrond), als de natuurlijke stem aan en klaar is
+  function voorbereid(text, code) {
+    var voice = VOICES[code];
+    if (!text || !allowed || !voice || !ready[voice] || !available(voice)) return;
+    synth(String(text), voice, null, false);
+  }
+  function inGeheugen(text, code) { return !!geheugen[sleutel(String(text), VOICES[code])]; }
 
   // Stemmodel downloaden en klaarzetten, met voortgang: onProgress(0..1), onDone(true/false)
   var luisteraars = {};
@@ -46,7 +94,7 @@
       var l = 0, t = 0;
       for (var k in files) { l += files[k][0]; t += files[k][1]; }
       meld("p", t ? l / t : 0);
-    }).then(function () {
+    }, true).then(function () {
       ready[voice] = true; warming[voice] = false; meld("d", true); luisteraars[voice] = [];
     }, function () {
       failed[voice] = true; warming[voice] = false; meld("d", false); luisteraars[voice] = [];
@@ -108,6 +156,9 @@
 
   // Geeft true terug als Piper de zin afspeelt. Anders false: de aanroeper gebruikt dan de ingebouwde stem.
   // De ingebouwde stem wordt ook gebruikt als het afspelen zelf mislukt (fallback).
+  // Zo lang mag uitrekenen duren; daarna spreekt meteen de ingebouwde stem (de natuurlijke versie wordt wel
+  // onthouden, zodat de volgende tik op dezelfde zin direct met de natuurlijke stem klinkt).
+  var SNEL = 1000;
   function speak(text, code, rate, fallback) {
     var voice = VOICES[code];
     if (!allowed || !voice || !available(voice)) return false;
@@ -121,10 +172,11 @@
       klaar = true; stop();
       if (fallback) fallback();
     }
-    synth(text, voice).then(function (blob) {
-      if (mijn !== gen) return;        // intussen is er een andere zin gevraagd
+    function speel(blob) {
+      if (mijn !== gen || klaar) return;   // intussen een andere zin, of de reservestem spreekt al
       var sp = maakSpeler();
       if (!sp) { reserve(); return; }
+      if (wacht) { clearTimeout(wacht); wacht = null; }
       url = URL.createObjectURL(blob);
       cur = sp;
       sp.volume = 1;
@@ -137,9 +189,14 @@
       wacht = setTimeout(reserve, WACHTTIJD);
       var pr = sp.play();
       if (pr && pr.then) pr.then(function () { if (mijn === gen) { klaar = true; if (wacht) { clearTimeout(wacht); wacht = null; } } }, reserve);
-    }).catch(reserve);
+    }
+    var k = sleutel(String(text), voice);
+    if (geheugen[k]) { speel(geheugen[k]); UIL_STEM.direct++; return true; }
+    wacht = setTimeout(function () { UIL_STEM.reserveSnel++; reserve(); }, SNEL);   // te traag: meteen de ingebouwde stem
+    synth(String(text), voice, null, true).then(speel, reserve);
     return true;
   }
+  var UIL_STEM = { direct: 0, reserveSnel: 0 };   // tellers voor de test
 
-  window.PiperTTS = { speak: speak, stop: stop, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady, ontgrendel: ontgrendel };
+  window.PiperTTS = { speak: speak, stop: stop, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady, ontgrendel: ontgrendel, voorbereid: voorbereid, inGeheugen: inGeheugen, tellers: UIL_STEM, zetSnel: function (ms) { SNEL = ms; } };
 })();
