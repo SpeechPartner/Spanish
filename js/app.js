@@ -3399,9 +3399,37 @@
   function oefStart(id) {
     var tok = oefTok() + 1;
     var vers = OEFEN.versie(oefStore(), id);
-    S.oefen = { scene: id, versie: vers, beurt: 0, shown: [], typing: false, opts: null, goed: 0, totaal: 0, fouten: 0, matigen: 0, klaar: false, afgerond: false, res: null, tok: tok };
+    S.oefen = { scene: id, versie: vers, beurt: 0, shown: [], typing: false, opts: null, goed: 0, totaal: 0, fouten: 0, matigen: 0, klaar: false, afgerond: false, res: null, tok: tok, ik: oefKiesIk() };
     oefPartner(OEFEN.scene(id).versies[vers][0].p, "p", oefOpties);
   }
+  // ---------- Jouw naam in de oefengesprekken ----------
+  // Heb je bij Nood je naam ingevuld, dan gebruiken de gesprekken die (voornaam en achternaam). Anders kiest de app per
+  // gesprek een willekeurige naam. De naam blijft op het toestel. Ook het uitgespelde e-mailadres (anna punto jansen ...)
+  // wordt met jouw naam gemaakt.
+  function oefMailDeel(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function oefKiesIk() {
+    var G = OEFEN.GEBRUIKER, naam = String((noodG().naam) || "").trim().replace(/\s+/g, " ");
+    var bezet = OEFEN.SCENES.map(function (s) { return s.partner.naam; });
+    function willekeurig(lijst) { var l = lijst.filter(function (n) { return bezet.indexOf(n) < 0; }); return l[Math.floor(Math.random() * l.length)] || lijst[0]; }
+    var voor, achter;
+    if (naam) {
+      var d = naam.split(" ");
+      voor = d[0]; achter = d.slice(1).join(" ") || willekeurig(G.achternamen);
+    } else { voor = willekeurig(G.voornamen); achter = willekeurig(G.achternamen); }
+    return { voor: voor, achter: achter, mailVoor: oefMailDeel(voor) || G.mailVoor, mailAchter: oefMailDeel(achter) || G.mailAchter, eigen: !!naam };
+  }
+  function oefNaam(t) {
+    var st = S.oefen, G = OEFEN.GEBRUIKER;
+    if (!st || !st.ik || t == null) return t;
+    var ik = st.ik, s = String(t);
+    function vv(van, naar) { s = s.replace(new RegExp("(?<!\\p{L})" + van + "(?!\\p{L})", "gu"), function () { return naar; }); }
+    vv(G.voor + " " + G.achter, ik.voor + " " + ik.achter);
+    vv(G.achter, ik.achter); vv(G.voor, ik.voor);
+    vv(G.mailVoor, ik.mailVoor); vv(G.mailAchter, ik.mailAchter);
+    return s;
+  }
+  function oefNaamL(o) { return oefNaam(L(o)); }
+  window.OEF_NAAM = { kies: oefKiesIk, naam: oefNaam, L: L, st: function () { return S.oefen; } };   // voor de test
   // Partner "is aan het typen…", daarna verschijnt de tekst. Verlopen timers na een nieuwe start doen niets.
   function oefPartner(tekst, k, dan) {
     var tok = oefTok();
@@ -3451,8 +3479,8 @@
       var b = el("button", "oef-keuze");
       b.type = "button";
       b.appendChild(el("span", "oef-letter", "ABC".charAt(i)));
-      b.appendChild(el("div", "oef-es", opt.es));
-      b.appendChild(el("div", "oef-gl", L(opt.gl)));
+      b.appendChild(el("div", "oef-es", oefNaam(opt.es)));
+      b.appendChild(el("div", "oef-gl", oefNaamL(opt.gl)));
       b.addEventListener("click", function () { oefKies(opt); });
       box.appendChild(b);
     });
@@ -3486,13 +3514,13 @@
     st.shown.forEach(function (x) {
       var b = el("div", "chat-b " + (x.me ? "me" : "partner"));
       var line = el("div", "chat-line");
-      line.appendChild(el("div", "chat-es", x.es));
-      line.appendChild(speakBtn(x.es));
+      line.appendChild(el("div", "chat-es", oefNaam(x.es)));
+      line.appendChild(speakBtn(oefNaam(x.es)));
       b.appendChild(line);
-      if (x.me && x.gl) b.appendChild(el("div", "chat-tr", L(x.gl)));
+      if (x.me && x.gl) b.appendChild(el("div", "chat-tr", oefNaamL(x.gl)));
       // Vertaling van de partner: op Basis altijd zichtbaar, op Verdieping na een tik
       var vt = x.p ? OEFEN.vertaling(x.es) : null;
-      if (vt && (st.versie === 1 || x.open)) b.appendChild(el("div", "chat-tr", L(vt)));
+      if (vt && (st.versie === 1 || x.open)) b.appendChild(el("div", "chat-tr", oefNaamL(vt)));
       else if (vt) b.appendChild(btn(T("Toon vertaling"), "small oef-vt", function () { x.open = true; render(); }));
       list.appendChild(b);
     });

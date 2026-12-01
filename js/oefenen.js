@@ -2551,11 +2551,17 @@ var OEFEN = (function () {
     return a;
   }
 
+  // De gebruiker in de gesprekken. De app vervangt dit door de naam uit het noodformulier (Nood), of kiest bij een leeg
+  // formulier een willekeurige naam. mail*: zoals de naam in een uitgespeld e-mailadres staat (anna punto jansen ...).
+  var GEBRUIKER = { voor: "Anna", achter: "Jansen", mailVoor: "anna", mailAchter: "jansen",
+    voornamen: ["Anna", "Sara", "Noa", "Eva", "Lucas", "Daniel", "Mila", "Sam", "Robin", "Julia", "Emma", "Thomas"],
+    achternamen: ["Jansen", "de Vries", "Visser", "Smit", "Meijer", "de Boer", "Mulder", "de Groot"] };
+
   return {
     SCENES: SCENES, SLUIT_FOUT: SLUIT_FOUT, SLUIT_FOUT_U: SLUIT_FOUT_U, DREMPEL: DREMPEL,
     scene: scene, volgendeScene: volgendeScene, versie: versie, resultaat: resultaat, bijwerken: bijwerken,
     MAX_FOUT: MAX_FOUT, MAX_MATIG: MAX_MATIG, HERSTEL: HERSTEL, EMOTIE: EMOTIE, EMOTIE_U: EMOTIE_U, NIVEAUS: NIVEAUS, aantal: aantal, stand: stand, voortgang: voortgang, reset: reset, vertaling: vertaling, VERTALING: VERTALING,
-    reactie: reactie, vertraging: vertraging, schud: schud
+    reactie: reactie, vertraging: vertraging, schud: schud, GEBRUIKER: GEBRUIKER
   };
 })();
 if (typeof module !== "undefined") module.exports = OEFEN;
