@@ -229,7 +229,137 @@
     if (ms) moodTimer = setTimeout(function () { owl.className = "mood-idle"; }, ms);
   }
   owl.className = "mood-idle";
-  owl.addEventListener("click", function () { setMood("happy", 1400); });
+
+  // ---------- Vliegen (alleen na een tik) ----------
+  // Tik: de uil kiest een van vijf routes: links of rechts het scherm uit (en aan de andere kant terug), omhoog
+  // het scherm uit, een rondje over het scherm, of ergens anders op het scherm gaan zitten. Daar vliegt hij na een tijdje (of bij een nieuwe tik) terug naar de koptekst.
+  // Wie op de telefoon "minder beweging" heeft gekozen, krijgt alleen het sprongetje.
+  var UIL = { stand: "thuis", bezig: false, plek: null, ZIT: 8000 };   // ZIT: zo lang blijft hij ergens anders zitten
+  var zitTimer = null;
+  window.UIL = UIL;   // voor de test
+  function minderBeweging() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  // Plan van een vlucht: keyframes (verschuiving t.o.v. het begin) en duur. Los te testen.
+  function vluchtPlan(soort, r, vw, vh, doel) {
+    var W = r.width || 56, uit = 90;
+    if (soort === "links" || soort === "rechts") {
+      var weg = soort === "links" ? -(r.left + W + uit) : (vw - r.left + uit);   // het scherm uit
+      var terug = soort === "links" ? (vw - r.left + uit) : -(r.left + W + uit); // aan de andere kant weer binnen
+      return { duur: 2400, frames: [
+        { transform: "translate(0px, 0px)", offset: 0 },
+        { transform: "translate(" + Math.round(weg * 0.4) + "px, -26px) rotate(" + (soort === "links" ? -10 : 10) + "deg)", offset: 0.2 },
+        { transform: "translate(" + Math.round(weg) + "px, 10px)", offset: 0.45 },
+        { transform: "translate(" + Math.round(terug) + "px, 40px)", offset: 0.4501 },
+        { transform: "translate(" + Math.round(terug * 0.35) + "px, -18px) rotate(" + (soort === "links" ? -8 : 8) + "deg)", offset: 0.8 },
+        { transform: "translate(0px, 0px)", offset: 1 }
+      ] };
+    }
+    if (soort === "omhoog") {
+      // Recht omhoog het scherm uit en van boven weer naar beneden
+      var op = -(r.top + (r.height || 56) + uit);
+      return { duur: 2200, frames: [
+        { transform: "translate(0px, 0px)", offset: 0 },
+        { transform: "translate(-14px, " + Math.round(op * 0.45) + "px) rotate(-6deg)", offset: 0.2 },
+        { transform: "translate(10px, " + Math.round(op) + "px)", offset: 0.45 },
+        { transform: "translate(-10px, " + Math.round(op) + "px)", offset: 0.55 },
+        { transform: "translate(8px, 18px) rotate(5deg)", offset: 0.88 },
+        { transform: "translate(0px, 0px)", offset: 1 }
+      ] };
+    }
+    if (soort === "rondje") {
+      // Een grote cirkel over het scherm en terug naar de koptekst
+      var R = Math.round(Math.max(80, Math.min(vw, vh) * 0.32)), cx = Math.round(vw / 2 - r.left - W / 2), fr = [];
+      // Van de koptekst naar de bovenkant van de cirkel (midden van het scherm), de cirkel rond, en terug
+      fr.push({ transform: "translate(0px, 0px)", offset: 0 });
+      for (var i = 0; i <= 12; i++) {
+        var hoek = -Math.PI / 2 + (i / 12) * 2 * Math.PI;
+        fr.push({ transform: "translate(" + Math.round(cx + R * Math.cos(hoek)) + "px, " + Math.round(R + R * Math.sin(hoek)) + "px)", offset: 0.12 + 0.76 * (i / 12) });
+      }
+      fr.push({ transform: "translate(0px, 0px)", offset: 1 });
+      return { duur: 2600, frames: fr };
+    }
+    // Naar een plek (doel = linksboven van de uil op die plek)
+    var dx = Math.round(doel.x - r.left), dy = Math.round(doel.y - r.top);
+    var boog = -Math.max(40, Math.min(120, Math.abs(dx) * 0.3));
+    return { duur: 1300, frames: [
+      { transform: "translate(0px, 0px)", offset: 0 },
+      { transform: "translate(" + Math.round(dx * 0.5) + "px, " + Math.round(Math.min(0, dy) * 0.5 + boog) + "px)", offset: 0.5 },
+      { transform: "translate(" + dx + "px, " + dy + "px)", offset: 1 }
+    ] };
+  }
+  // Een plek om te gaan zitten: binnen het scherm, onder de koptekst en boven de onderste balk
+  function kiesPlek(r, vw, vh, kopOnder, rnd) {
+    var W = r.width || 56, H = r.height || 56, marge = 12;
+    var minY = Math.max(kopOnder + 16, 80), maxY = Math.max(minY, vh - H - 130);
+    return { x: Math.round(marge + rnd() * Math.max(0, vw - W - 2 * marge)), y: Math.round(minY + rnd() * (maxY - minY)) };
+  }
+  UIL.vluchtPlan = vluchtPlan; UIL.kiesPlek = kiesPlek;
+  var plekhouder = null;
+  function losmaken() {
+    var r = owl.getBoundingClientRect();
+    if (!plekhouder) {
+      plekhouder = document.createElement("div");
+      plekhouder.id = "owlThuis";
+      plekhouder.setAttribute("aria-hidden", "true");
+      plekhouder.style.width = r.width + "px"; plekhouder.style.height = r.height + "px"; plekhouder.style.flexShrink = "0";
+      owl.parentNode.insertBefore(plekhouder, owl);
+    }
+    document.body.appendChild(owl);
+    owl.setAttribute("data-los", "1");   // geen class: de stemming (className) zou die wissen
+    owl.style.left = r.left + "px"; owl.style.top = r.top + "px";
+    return r;
+  }
+  function thuiskomen() {
+    if (plekhouder && plekhouder.parentNode) { plekhouder.parentNode.insertBefore(owl, plekhouder); plekhouder.parentNode.removeChild(plekhouder); }
+    plekhouder = null;
+    owl.removeAttribute("data-los");
+    owl.style.left = ""; owl.style.top = ""; owl.style.transform = "";
+    UIL.stand = "thuis"; UIL.plek = null;
+  }
+  function vlieg(plan, klaar) {
+    UIL.bezig = true;
+    owl.setAttribute("data-vliegt", "1");
+    var a = null;
+    try { a = owl.animate(plan.frames, { duration: plan.duur, easing: "ease-in-out" }); } catch (e) {}
+    var einde = function () { owl.removeAttribute("data-vliegt"); UIL.bezig = false; klaar(); };
+    if (a && a.finished) a.finished.then(einde, einde); else setTimeout(einde, plan.duur);
+  }
+  function naarHuis() {
+    clearTimeout(zitTimer); zitTimer = null;
+    if (UIL.stand !== "elders" || UIL.bezig) return;
+    var r0 = owl.getBoundingClientRect(), t = plekhouder ? plekhouder.getBoundingClientRect() : r0;
+    if (minderBeweging() || typeof owl.animate !== "function") { thuiskomen(); return; }
+    vlieg(vluchtPlan("plek", r0, window.innerWidth, window.innerHeight, { x: t.left, y: t.top }), thuiskomen);
+  }
+  UIL.naarHuis = naarHuis;
+  function kopOnder() { var h = document.querySelector("header.top"); return h ? h.getBoundingClientRect().bottom : 0; }
+  owl.addEventListener("click", function () {
+    setMood("happy", 1400);
+    if (UIL.bezig || minderBeweging() || typeof owl.animate !== "function") return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (UIL.stand === "elders") { naarHuis(); return; }
+    // Vijf routes: links uit, rechts uit, omhoog uit, een rondje over het scherm, of ergens anders gaan zitten
+    var k = Math.random(), r = losmaken();
+    if (k < 0.2) vlieg(vluchtPlan("links", r, vw, vh), thuiskomen);
+    else if (k < 0.4) vlieg(vluchtPlan("rechts", r, vw, vh), thuiskomen);
+    else if (k < 0.6) vlieg(vluchtPlan("omhoog", r, vw, vh), thuiskomen);
+    else if (k < 0.8) vlieg(vluchtPlan("rondje", r, vw, vh), thuiskomen);
+    else {
+      var p = kiesPlek(r, vw, vh, kopOnder(), Math.random);
+      vlieg(vluchtPlan("plek", r, vw, vh, p), function () {
+        owl.style.left = p.x + "px"; owl.style.top = p.y + "px";
+        UIL.stand = "elders"; UIL.plek = p;
+        // Na een tijdje vliegt hij vanzelf terug naar zijn vaste plek
+        clearTimeout(zitTimer); zitTimer = setTimeout(naarHuis, UIL.ZIT);
+      });
+    }
+  });
+  // Draait het scherm of verandert de grootte terwijl de uil ergens anders zit: binnen het scherm houden
+  window.addEventListener("resize", function () {
+    if (UIL.stand !== "elders" || UIL.bezig) return;
+    var r = owl.getBoundingClientRect();
+    owl.style.left = Math.max(8, Math.min(window.innerWidth - r.width - 8, r.left)) + "px";
+    owl.style.top = Math.max(8, Math.min(window.innerHeight - r.height - 8, r.top)) + "px";
+  });
 
   // Reageer op nieuwe beurten (blij), fouten (verward) en opnemen (oplettend)
   var lastTurns = document.querySelectorAll(".turn").length;

@@ -154,6 +154,10 @@ body.speels h1::before { content: none; }
 @keyframes owl-hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-7px); } }
 @keyframes owl-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 @keyframes owl-blink { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+/* Uil die vliegt of ergens anders op het scherm zit */
+#owl[data-los] { position: fixed; z-index: 9000; margin: 0; }
+#owl[data-vliegt] .wing-l { animation: owl-flap-l .18s ease-in-out infinite; }
+#owl[data-vliegt] .wing-r { animation: owl-flap-r .18s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { #owl svg, #owl .eye-blink, #owl .wing-l, #owl .wing-r { animation: none; } }
 
 /* ---------- Info-pagina: overzicht per tabblad ---------- */
