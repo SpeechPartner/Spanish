@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "gespreksgids-v3.18.3";
+const CACHE_VERSION = "gespreksgids-v3.18.4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -62,7 +62,9 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    // cache: "reload": altijd de nieuwe bestanden van de server halen, niet een oude kopie uit de browsercache
+    // (GitHub Pages laat bestanden 10 minuten bewaren; anders kan een nieuwe versie een oud bestand vasthouden)
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())
   );
 });
 

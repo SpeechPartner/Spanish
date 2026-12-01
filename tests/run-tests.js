@@ -16,6 +16,7 @@ function check(name, ok, detail) {
 const appVer = (read("js/app.js").match(/APP_VERSION = "([\d.]+)"/) || [])[1];
 const swVer = (read("sw.js").match(/CACHE_VERSION = "gespreksgids-v([\d.]+)"/) || [])[1];
 // Cachenaam = versie, of versie met een herziening (.N) voor een kleine aanpassing binnen dezelfde versie
+check("service worker haalt bij een nieuwe versie verse bestanden (cache: reload)", /cache\.addAll\(ASSETS\.map\(\(u\) => new Request\(u, \{ cache: "reload" \}\)\)\)/.test(read("sw.js")));
 check("APP_VERSION en CACHE_VERSION zijn gelijk (eventueel met een herziening .N)", appVer && (appVer === swVer || (swVer || "").indexOf(appVer + ".") === 0 && /^\d+$/.test(swVer.slice(appVer.length + 1))), `app=${appVer} sw=${swVer}`);
 
 // 2. Alle scripts en stijlen in index.html bestaan
