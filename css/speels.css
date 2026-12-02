@@ -693,9 +693,11 @@ main#view { position: relative; }
 #spSplash[data-vlag="en"] .spl-vlag { background: #012169 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 60'%3E%3Cg transform='translate(30 0) rotate(90)'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
 #spSplash .spl-balk { opacity: 0; }
 #spSplash { --lw: min(56vw, 260px); }
-#spSplash .spl-logo { position: absolute; left: 50%; top: 50%; width: var(--lw); height: auto; transform: translate(-50%, -50%); border-radius: 22%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+#spSplash .spl-logo { position: absolute; left: 50%; top: 50%; width: var(--lw); height: auto; transform: translate(-50%, -50%); border-radius: 22%; opacity: 0; }
+/* Pas tonen als het plaatje echt geladen is: anders zie je eerst even een lege, vage vorm van het logo */
+#spSplash .spl-logo.geladen { opacity: 1; box-shadow: 0 10px 40px rgba(0,0,0,.35); transition: opacity .15s ease-out; }
 @keyframes spl-vangnet { to { opacity: 0; visibility: hidden; } }
-#spSplash .spl-ara { position: absolute; width: calc(var(--lw) * .42); height: calc(var(--lw) * .42); left: calc(50% + var(--lw) * .02); top: calc(50% - var(--lw) / 2 - var(--lw) * .42 * .86); }
+#spSplash .spl-ara { position: absolute; width: calc(var(--lw) * .42); height: calc(var(--lw) * .42); left: calc(50% + var(--lw) * .02); top: calc(50% - var(--lw) / 2 - var(--lw) * .42 * .7); }
 #spSplash .spl-ara img, #spSplash .spl-ara svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .spl-ara .pose-34, .spl-ara .pose-voor, .spl-ara .tak, .spl-ara .zzz, .spl-ara .eyes-happy, .spl-ara .eyes-dicht, .spl-ara .eyes-oops { display: none; }
 .spl-ara .wing-l, .spl-ara .wing-r { transform-box: fill-box; }

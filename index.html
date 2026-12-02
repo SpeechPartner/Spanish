@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="SpeechPartner.Spanish">
+<link rel="preload" as="image" href="icons/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,7 +20,7 @@
 <!-- Openingsbeeld tijdens het laden: vlag van je taalinstelling (strepen verticaal, zoals de kleurenbalk) met het app-logo
      en de ara erop; daarna krimpt de vlag tot de kleurenbalk onder de banner, wordt het logo groter tot buiten beeld en
      vervaagt, en vliegt de ara omhoog het scherm uit (speels.js) -->
-<div id="spSplash" aria-hidden="true"><div class="spl-vlag"></div><div class="spl-balk"></div><img class="spl-logo" src="icons/icon-512.png" alt=""><div class="spl-ara"><img src="icons/ara.png" alt=""></div></div>
+<div id="spSplash" aria-hidden="true"><div class="spl-vlag"></div><div class="spl-balk"></div><img class="spl-logo" src="icons/icon-512.png" alt="" decoding="sync" onload="this.classList.add('geladen')"><div class="spl-ara"></div></div>
 <script>
 (function () {
   try {
@@ -31,6 +32,7 @@
       for (var i = 0; i < n.length && !l; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (ok.indexOf(c) >= 0 && c !== doel) l = c; }
     }
     document.getElementById("spSplash").setAttribute("data-vlag", l || (doel === "nl" ? "en" : "nl"));
+    var lg = document.querySelector("#spSplash .spl-logo"); if (lg && lg.complete && lg.naturalWidth) lg.classList.add("geladen");   // al in de cache
   } catch (e) {}
 })();
 </script>

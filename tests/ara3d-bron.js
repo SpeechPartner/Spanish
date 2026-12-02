@@ -172,22 +172,32 @@ function start(owl) {
     toestand: function () { return { yaw: st.yaw, yawDoel: st.yawDoel, pitch: st.pitch, hang: st.hang, frames: st.frames, oog: v.ogen[0].scale.y, vleugel: v.vL.rotation.z, tak: v.tak.visible, zichtbaar: v.lijf.visible }; },
     // Losse, klapperende kopie (voor het openingsbeeld)
     // Opties: stil (zittend, zonder klapperen; voor icons/ara.png), pixels, yaw, pitch, tak
+    // Losse kopie (openingsbeeld en icons/ara.png). Opties: stil, pixels, yaw, pitch, tak, flap.
+    // Geeft een bediening terug: yaw(graden) draait vloeiend, flap(aan/uit) laat de vleugels klapperen, stop().
     kloon: function (doel, opt) {
       opt = opt || {};
       var stil = !!opt.stil, c = document.createElement("canvas"); c.className = "ara3d-kloon";
       var K; try { K = maakScene(c, opt.pixels || 200); } catch (e) { return null; }
       K.v.tak.visible = !!opt.tak;
-      if (!stil) { K.v.lijf.rotation.y = 70 * D2R; K.v.lijf.rotation.x = 0.25; } else K.v.lijf.rotation.y = (opt.yaw == null ? 90 : opt.yaw) * D2R;
-      if (opt.pitch) K.v.kop.rotation.x = opt.pitch * D2R;
+      var yaw = opt.yaw == null ? 90 : opt.yaw, yawDoel = yaw, flap = !stil && opt.flap !== false, fk = flap ? 1 : 0, pitch = opt.pitch || 0;
       doel.innerHTML = ""; doel.appendChild(c);
-      var t0 = performance.now(), aan = true;
+      var t0 = performance.now(), vorige = t0, aan = true;
       (function l(nu) {
         if (!aan) return;
-        var t = (nu - t0) / 1000, fl = stil ? 0 : 0.9 + 0.7 * Math.sin(t * 40);
+        var t = (nu - t0) / 1000, dt = Math.min(0.05, (nu - vorige) / 1000); vorige = nu;
+        var f = 1 - Math.exp(-dt * 7);
+        yaw += (yawDoel - yaw) * f; fk += ((flap ? 1 : 0) - fk) * (1 - Math.exp(-dt * 10));
+        var fl = fk * (0.9 + 0.7 * Math.sin(t * 40));
+        K.v.lijf.rotation.y = yaw * D2R; K.v.lijf.rotation.x = 0.25 * fk;
+        K.v.kop.rotation.x = pitch * D2R;
         K.v.vL.rotation.z = fl; K.v.vR.rotation.z = -fl;
         K.r.render(K.sc, K.cam); requestAnimationFrame(l);
       })(t0);
-      return { stop: function () { aan = false; try { K.r.dispose(); } catch (e) {} } };
+      return {
+        stop: function () { aan = false; try { K.r.dispose(); } catch (e) {} },
+        yaw: function (v) { yawDoel = v; }, flap: function (b) { flap = !!b; },
+        toestand: function () { return { yaw: yaw, flap: flap }; }
+      };
     }
   };
   return true;

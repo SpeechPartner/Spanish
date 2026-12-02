@@ -582,7 +582,7 @@
   (function () {
     var sp = document.getElementById("spSplash");
     if (!sp) return;
-    UIL.splash = "wacht"; UIL.SPLASHMIN = 900; UIL.SPLASHDUUR = 2500; UIL.SPLASHKORT = 1000; UIL.SCHUD = 450; UIL.RUST2 = 450; UIL.SPLASHARA = 2500;
+    UIL.splash = "wacht"; UIL.SPLASHMIN = 900; UIL.SPLASHDUUR = 2500; UIL.SPLASHKORT = 1000; UIL.SCHUD = 450; UIL.RUST2 = 450; UIL.SPLASHARA = 2500; UIL.AANKOMST = 1400; UIL.VOORSCHUD = 1100; UIL.REACTIE = 800;
     function weg() { if (sp.parentNode) sp.parentNode.removeChild(sp); UIL.splash = "klaar"; }
     function start() {
       var vlag = sp.querySelector(".spl-vlag"), balk = sp.querySelector(".spl-balk"), logo = sp.querySelector(".spl-logo");
@@ -601,47 +601,74 @@
       balk.style.background = zicht && ps.backgroundImage && ps.backgroundImage !== "none" ? ps.backgroundImage : getComputedStyle(vlag).background;
       var eind = "translate(" + hr.left.toFixed(1) + "px," + top.toFixed(1) + "px) scale(" + (hr.width / vw).toFixed(4) + "," + (bh / vh).toFixed(5) + ")";
       UIL.splashDoel = { left: hr.left, top: top, width: hr.width, height: bh };
-      // Volgorde: het logo schudt één keer (de ara schrikt op), even rust, dan vergroot en vervaagt het logo
-      // (een seconde langer dan voorheen) terwijl de vlag in de kleurenbalk krimpt
-      var S = UIL.SCHUD, R = UIL.RUST2, Z = D + 1000;
-      UIL.splashZ = Z;
-      var opt = { duration: Z, delay: S + R, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" };
+      // Volgorde: de ara vliegt van rechts buiten beeld aan en landt op het (stilstaande) logo, en kijkt je aan.
+      // Na een poosje schudt het logo één keer; iets minder dan een seconde later schrikt de ara en vliegt op.
+      // Kort na het schudden vergroot en vervaagt het logo en krimpt de vlag in de kleurenbalk.
+      var AAN = UIL.AANKOMST, VOOR = UIL.VOORSCHUD, S = UIL.SCHUD, R = UIL.RUST2, REAG = UIL.REACTIE, Z = D + 1000;
+      var tSchud = AAN + VOOR, tZoom = tSchud + S + R, tOp = tSchud + REAG;
+      UIL.splashZ = Z; UIL.splashTijden = { aankomst: AAN, schud: tSchud, op: tOp, zoom: tZoom };
+      var opt = { duration: Z, delay: tZoom, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" };
       vlag.animate([{ transform: "none" }, { transform: eind }], opt);
       balk.animate([{ transform: "none", opacity: 0 }, { opacity: 0, offset: 0.5 }, { transform: eind, opacity: 1 }], opt);
       var T = "translate(-50%,-50%) ";
       logo.animate([{ transform: T + "rotate(0)" }, { transform: T + "rotate(-7deg) translateX(-6px)", offset: 0.2 }, { transform: T + "rotate(6deg) translateX(6px)", offset: 0.45 },
-        { transform: T + "rotate(-3deg)", offset: 0.7 }, { transform: T + "rotate(0)" }], { duration: S, easing: "ease-in-out" });
-      logo.animate([{ transform: T + "scale(1)", opacity: 1 }, { transform: T + "scale(7)", opacity: 0 }], { duration: Z, delay: S + R, easing: "ease-in", fill: "forwards" });   // "forwards": tijdens het schudden niet in de weg
-      // De ara schrikt bij het schudden op, fladdert en komt op gang, en vliegt dan in een flauwe bocht omhoog
-      // het scherm uit (met klapperende vleugels); daarna vliegt hij in de koptekst aan
-      var ara = sp.querySelector(".spl-ara"), A = UIL.SPLASHARA;
+        { transform: T + "rotate(-3deg)", offset: 0.7 }, { transform: T + "rotate(0)" }], { duration: S, delay: tSchud, easing: "ease-in-out" });
+      logo.animate([{ transform: T + "scale(1)", opacity: 1 }, { transform: T + "scale(7)", opacity: 0 }], { duration: Z, delay: tZoom, easing: "ease-in", fill: "forwards" });   // "forwards": tijdens het schudden niet in de weg
+      var ara = sp.querySelector(".spl-ara");
       if (ara) {
-        var k3 = window.ARA3D && window.ARA3D.kloon ? window.ARA3D.kloon(ara) : null;
-        if (k3) setTimeout(k3.stop, A + 100);
-        else { var kloon = owl.querySelector("svg"); if (kloon) { ara.innerHTML = kloon.outerHTML; ara.querySelector("svg").removeAttribute("style"); } }
+        // 3D-ara (of het plaatje als 3D niet kan); hij vliegt naar links, dus kijkt eerst naar links
+        var k3 = window.ARA3D && window.ARA3D.kloon ? window.ARA3D.kloon(ara, { yaw: -80, flap: true }) : null;
+        if (!k3) ara.innerHTML = '<img src="icons/ara.png" alt="">';
+        UIL.splashAra = k3;
         ara.setAttribute("data-vliegt", "1");
-        var f = function (ms) { return Math.min(1, ms / A); };
+        // Aanvliegen van rechts buiten beeld, met een bocht omlaag naar het logo; afremmen en landen (even inveren)
         ara.animate([
-          { transform: "translate(0,0) rotate(0)", offset: 0 },
-          { transform: "translate(-2px,-16px) rotate(-6deg)", offset: f(160) },                // schrikt op
-          { transform: "translate(0,-6px) rotate(3deg)", offset: f(330) },
-          { transform: "translate(3px,-14px) rotate(-2deg)", offset: f(560) },                 // fladdert, komt op gang
-          { transform: "translate(6px,-26px) rotate(-5deg)", offset: f(S + R) },
-          { transform: "translate(22px,-80px) rotate(-10deg)", offset: f(S + R + 450) },       // flauwe bocht omhoog
-          { transform: "translate(60px,-28vh) rotate(-16deg)", offset: f(S + R + 950) },
-          { transform: "translate(120px,-120vh) rotate(-22deg)", offset: 1 }
-        ], { duration: A, easing: "linear", fill: "forwards" });
+          { transform: "translate(75vw,-30vh) rotate(8deg)", offset: 0 },
+          { transform: "translate(45vw,-20vh) rotate(4deg)", offset: 0.35 },
+          { transform: "translate(16vw,-8vh) rotate(-4deg)", offset: 0.7 },
+          { transform: "translate(3vw,-14px) rotate(-8deg)", offset: 0.88 },
+          { transform: "translate(0,3px) rotate(0)", offset: 0.95 },
+          { transform: "translate(0,0) rotate(0)", offset: 1 }
+        ], { duration: AAN, easing: "ease-out", fill: "both" });
+        setTimeout(function () { ara.removeAttribute("data-vliegt"); if (k3) { k3.flap(false); k3.yaw(0); } }, AAN * 0.93);   // geland: kijkt je aan
+        // Opvliegen: schrikken, dan klapperend op gang komen. Bij elke vleugelslag gaat het lijf van links naar rechts,
+        // stijgt hij en zakt hij daarna iets minder terug; zo komt hij steeds sneller hoger, en verdwijnt dan met een
+        // flauwe bocht rechtsboven uit beeld.
+        var fr = [], t = 0, x = 0, y = 0, kant = 1, per = 300, op = 16;
+        function zet(tt, xx, yy, rot) { fr.push({ t: tt, transform: "translate(" + xx.toFixed(1) + "px," + yy.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg)" }); }
+        zet(0, 0, 0, 0);
+        zet(110, 0, -16, 0); zet(240, 0, -7, 0);           // schrikt op
+        t = 240; y = -7;
+        for (var i = 0; i < 6; i++) {                       // vleugelslagen: omhoog, iets minder terug
+          var omhoog = op + i * 9, zak = omhoog * 0.55, sway = (12 - i * 1.4) * kant;
+          x += 4 + i * 5;
+          t += per * 0.55; y -= omhoog; zet(t, x, y, sway);
+          t += per * 0.45; y += zak; zet(t, x + 2, y, -sway * 0.4);
+          kant = -kant; per *= 0.84;
+        }
+        zet(t + 320, x + 40, y - 90, -6);                   // flauwe bocht naar rechtsboven, steeds sneller
+        zet(t + 620, x + vw * 0.35, y - vh * 0.45, -14);
+        zet(t + 850, x + vw * 0.75, y - vh * 1.15, -20);
+        var duur = t + 850;
+        UIL.SPLASHARA = duur;
+        ara.animate(fr.map(function (f) { return { transform: f.transform, offset: f.t / duur }; }), { duration: duur, delay: tOp, easing: "linear", fill: "forwards" });
+        setTimeout(function () {
+          ara.setAttribute("data-vliegt", "1");
+          if (k3) { k3.flap(true); k3.yaw(0); setTimeout(function () { k3.yaw(55); }, 900); setTimeout(k3.stop, duur + 100); }
+        }, tOp);
       }
-      UIL.splash = "schudt";
-      setTimeout(function () { if (UIL.splash === "schudt") UIL.splash = "loopt"; }, S + R);
-      setTimeout(weg, S + R + Z + 80);
+      UIL.splash = "aankomst";
+      setTimeout(function () { if (UIL.splash === "aankomst") UIL.splash = "schudt"; }, tSchud);
+      setTimeout(function () { if (UIL.splash === "schudt") UIL.splash = "loopt"; }, tZoom);
+      setTimeout(weg, tZoom + Z + 80);
     }
     // Starten als alles geladen is (ook de 3D-ara, of als die niet kan), en het beeld minstens even te zien was
     var t0 = (window.performance && performance.now) ? performance.now() : 0, gestart = false;
     function klaarOmTeStarten() {
       if (gestart) return;
       var nu = (window.performance && performance.now) ? performance.now() : 0;
-      if (!(window.ARA3D || window.ARA3D_FOUT) && nu - t0 < 5000) { setTimeout(klaarOmTeStarten, 40); return; }
+      var lg = sp.querySelector(".spl-logo"), geladen = lg && lg.complete && lg.naturalWidth > 0;
+      if ((!(window.ARA3D || window.ARA3D_FOUT) || !geladen) && nu - t0 < 5000) { setTimeout(klaarOmTeStarten, 40); return; }
       gestart = true; setTimeout(start, Math.max(0, UIL.SPLASHMIN - nu));
     }
     klaarOmTeStarten();
