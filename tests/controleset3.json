@@ -1,0 +1,1299 @@
+[
+ {
+  "id": "sleutels-kwijt",
+  "cat": "dagelijks",
+  "nl": [
+   "Ik heb mijn sleutels verloren."
+  ],
+  "en": [
+   "I have lost my keys."
+  ],
+  "ook_en": [
+   "I lost my keys."
+  ],
+  "de": [
+   "Ich habe meine Schlüssel verloren."
+  ],
+  "fr": [
+   "J'ai perdu mes clés."
+  ],
+  "es": [
+   "He perdido mis llaves."
+  ],
+  "ook_es": [
+   "Perdí mis llaves."
+  ],
+  "ook_nl": [
+   "Ik ben mijn sleutels kwijt."
+  ]
+ },
+ {
+  "id": "trein-vertraging",
+  "cat": "reizen",
+  "nl": [
+   "De trein heeft vertraging."
+  ],
+  "en": [
+   "The train is delayed."
+  ],
+  "ook_en": [
+   "The train is late."
+  ],
+  "de": [
+   "Der Zug hat Verspätung."
+  ],
+  "fr": [
+   "Le train a du retard."
+  ],
+  "es": [
+   "El tren tiene retraso."
+  ],
+  "ook_es": [
+   "El tren llega con retraso.",
+   "El tren viene con retraso."
+  ]
+ },
+ {
+  "id": "tandarts",
+  "cat": "gezondheid",
+  "nl": [
+   "Ik heb morgen een afspraak bij de tandarts."
+  ],
+  "en": [
+   "I have an appointment at the dentist tomorrow."
+  ],
+  "ook_en": [
+   "I have a dentist appointment tomorrow.",
+   "I have an appointment with the dentist tomorrow."
+  ],
+  "de": [
+   "Ich habe morgen einen Termin beim Zahnarzt."
+  ],
+  "ook_de": [
+   "Ich habe morgen einen Zahnarzttermin."
+  ],
+  "fr": [
+   "J'ai rendez-vous chez le dentiste demain."
+  ],
+  "ook_fr": [
+   "J'ai un rendez-vous chez le dentiste demain.",
+   "Demain, j'ai rendez-vous chez le dentiste.",
+   "J'ai un rendez-vous avec le dentiste demain."
+  ],
+  "es": [
+   "Mañana tengo cita con el dentista."
+  ],
+  "ook_es": [
+   "Tengo una cita con el dentista mañana.",
+   "Mañana tengo una cita con el dentista.",
+   "Tengo mañana una cita con el dentista."
+  ],
+  "ook_nl": [
+   "Ik heb morgen een tandartsafspraak."
+  ]
+ },
+ {
+  "id": "keelpijn",
+  "cat": "gezondheid",
+  "nl": [
+   "Ik heb keelpijn."
+  ],
+  "en": [
+   "I have a sore throat."
+  ],
+  "de": [
+   "Ich habe Halsschmerzen."
+  ],
+  "fr": [
+   "J'ai mal à la gorge."
+  ],
+  "es": [
+   "Me duele la garganta."
+  ],
+  "ook_es": [
+   "Tengo dolor de garganta."
+  ]
+ },
+ {
+  "id": "boodschappen",
+  "cat": "dagelijks",
+  "nl": [
+   "Wij doen elke zaterdag boodschappen."
+  ],
+  "en": [
+   "We go shopping every Saturday."
+  ],
+  "ook_en": [
+   "We do the shopping every Saturday.",
+   "We do our shopping every Saturday."
+  ],
+  "de": [
+   "Wir kaufen jeden Samstag ein."
+  ],
+  "ook_de": [
+   "Wir gehen jeden Samstag einkaufen."
+  ],
+  "fr": [
+   "Nous faisons les courses tous les samedis."
+  ],
+  "ook_fr": [
+   "On fait les courses tous les samedis."
+  ],
+  "es": [
+   "Hacemos la compra todos los sábados."
+  ],
+  "ook_es": [
+   "Hacemos las compras todos los sábados."
+  ],
+  "ook_nl": [
+   "We doen elke zaterdag boodschappen."
+  ]
+ },
+ {
+  "id": "regenjas",
+  "cat": "dagelijks",
+  "nl": [
+   "Neem je regenjas mee."
+  ],
+  "en": [
+   "Take your raincoat."
+  ],
+  "ook_en": [
+   "Take your raincoat with you.",
+   "Bring your raincoat."
+  ],
+  "de": [
+   "Nimm deine Regenjacke mit."
+  ],
+  "ook_de": [
+   "Nimm deinen Regenmantel mit.",
+   "Nimm deinen Regenmantel!"
+  ],
+  "fr": [
+   "Prends ton imperméable."
+  ],
+  "es": [
+   "Llévate el impermeable."
+  ],
+  "ook_es": [
+   "Lleva tu impermeable.",
+   "Llévate tu impermeable."
+  ],
+  "ook_fr": [
+   "Emporte ton imperméable !"
+  ]
+ },
+ {
+  "id": "dochter-slaapt",
+  "cat": "familie",
+  "nl": [
+   "Mijn dochter slaapt nog."
+  ],
+  "en": [
+   "My daughter is still sleeping."
+  ],
+  "ook_en": [
+   "My daughter is still asleep."
+  ],
+  "de": [
+   "Meine Tochter schläft noch."
+  ],
+  "fr": [
+   "Ma fille dort encore."
+  ],
+  "ook_fr": [
+   "Ma fille dort toujours."
+  ],
+  "es": [
+   "Mi hija todavía duerme."
+  ],
+  "ook_es": [
+   "Mi hija todavía está durmiendo.",
+   "Mi hija sigue durmiendo.",
+   "Mi hija aún duerme.",
+   "Mi hija aún está durmiendo.",
+   "Mi hija duerme todavía.",
+   "Mi hija está durmiendo todavía."
+  ]
+ },
+ {
+  "id": "kamer-opgeruimd",
+  "cat": "dagelijks",
+  "nl": [
+   "Ik heb mijn kamer opgeruimd."
+  ],
+  "en": [
+   "I tidied my room."
+  ],
+  "ook_en": [
+   "I have tidied my room.",
+   "I cleaned my room.",
+   "I have cleaned my room.",
+   "I tidied up my room."
+  ],
+  "de": [
+   "Ich habe mein Zimmer aufgeräumt."
+  ],
+  "fr": [
+   "J'ai rangé ma chambre."
+  ],
+  "es": [
+   "He ordenado mi habitación."
+  ],
+  "ook_es": [
+   "Ordené mi habitación.",
+   "He ordenado mi cuarto.",
+   "Ordené mi cuarto.",
+   "He recogido mi habitación."
+  ]
+ },
+ {
+  "id": "auto-huren",
+  "cat": "reizen",
+  "nl": [
+   "We willen een auto huren."
+  ],
+  "en": [
+   "We want to rent a car."
+  ],
+  "ook_en": [
+   "We want to hire a car."
+  ],
+  "de": [
+   "Wir wollen ein Auto mieten."
+  ],
+  "ook_de": [
+   "Wir möchten ein Auto mieten."
+  ],
+  "fr": [
+   "Nous voulons louer une voiture."
+  ],
+  "ook_fr": [
+   "On veut louer une voiture."
+  ],
+  "es": [
+   "Queremos alquilar un coche."
+  ],
+  "ook_es": [
+   "Queremos rentar un carro.",
+   "Queremos alquilar un carro."
+  ],
+  "ook_nl": [
+   "Wij willen een auto huren."
+  ]
+ },
+ {
+  "id": "tafel-reserveren",
+  "cat": "eten",
+  "nl": [
+   "Kun je een tafel reserveren voor vanavond?"
+  ],
+  "en": [
+   "Can you reserve a table for tonight?"
+  ],
+  "ook_en": [
+   "Can you book a table for tonight?",
+   "Could you book a table for tonight?"
+  ],
+  "de": [
+   "Kannst du für heute Abend einen Tisch reservieren?"
+  ],
+  "ook_de": [
+   "Kannst du einen Tisch für heute Abend reservieren?"
+  ],
+  "fr": [
+   "Tu peux réserver une table pour ce soir ?"
+  ],
+  "ook_fr": [
+   "Peux-tu réserver une table pour ce soir ?",
+   "Est-ce que tu peux réserver une table pour ce soir ?"
+  ],
+  "es": [
+   "¿Puedes reservar una mesa para esta noche?"
+  ],
+  "ook_nl": [
+   "Kun jij een tafel reserveren voor vanavond?",
+   "Kun je voor vanavond een tafel reserveren?"
+  ]
+ },
+ {
+  "id": "hond-uitlaten",
+  "cat": "dagelijks",
+  "nl": [
+   "Hij laat de hond elke ochtend uit."
+  ],
+  "en": [
+   "He walks the dog every morning."
+  ],
+  "de": [
+   "Er geht jeden Morgen mit dem Hund spazieren."
+  ],
+  "ook_de": [
+   "Er führt jeden Morgen den Hund aus.",
+   "Er geht jeden Morgen mit dem Hund Gassi."
+  ],
+  "fr": [
+   "Il promène le chien tous les matins."
+  ],
+  "ook_fr": [
+   "Il sort le chien tous les matins.",
+   "Il se promène avec le chien chaque matin."
+  ],
+  "es": [
+   "Saca al perro todas las mañanas."
+  ],
+  "ook_es": [
+   "Pasea al perro todas las mañanas.",
+   "Saca a pasear al perro todas las mañanas.",
+   "Él pasea con el perro cada mañana."
+  ]
+ },
+ {
+  "id": "glas-water",
+  "cat": "eten",
+  "nl": [
+   "Mag ik een glas water?"
+  ],
+  "en": [
+   "Can I have a glass of water?"
+  ],
+  "ook_en": [
+   "May I have a glass of water?",
+   "Could I have a glass of water?"
+  ],
+  "de": [
+   "Kann ich ein Glas Wasser haben?"
+  ],
+  "ook_de": [
+   "Darf ich ein Glas Wasser haben?",
+   "Könnte ich ein Glas Wasser haben?"
+  ],
+  "fr": [
+   "Je peux avoir un verre d'eau ?"
+  ],
+  "ook_fr": [
+   "Puis-je avoir un verre d'eau ?",
+   "Est-ce que je peux avoir un verre d'eau ?"
+  ],
+  "es": [
+   "¿Me das un vaso de agua?"
+  ],
+  "ook_es": [
+   "¿Puedo tomar un vaso de agua?",
+   "¿Me puede dar un vaso de agua?",
+   "¿Me da un vaso de agua?",
+   "¿Puedo tener un vaso de agua?"
+  ]
+ },
+ {
+  "id": "fietsen-strand",
+  "cat": "reizen",
+  "nl": [
+   "Wij fietsen naar het strand."
+  ],
+  "en": [
+   "We cycle to the beach."
+  ],
+  "ook_en": [
+   "We are cycling to the beach.",
+   "We ride our bikes to the beach.",
+   "We're cycling to the beach.",
+   "We are going to the beach by bike."
+  ],
+  "de": [
+   "Wir fahren mit dem Fahrrad zum Strand."
+  ],
+  "ook_de": [
+   "Wir radeln zum Strand.",
+   "Wir fahren mit dem Rad zum Strand.",
+   "Wir fahren mit dem Fahrrad an den Strand."
+  ],
+  "fr": [
+   "Nous allons à la plage à vélo."
+  ],
+  "ook_fr": [
+   "On va à la plage à vélo.",
+   "Nous allons à vélo à la plage."
+  ],
+  "es": [
+   "Vamos a la playa en bicicleta."
+  ],
+  "ook_es": [
+   "Vamos en bicicleta a la playa.",
+   "Vamos en bici a la playa.",
+   "Vamos a la playa en bici."
+  ],
+  "ook_nl": [
+   "We fietsen naar het strand.",
+   "We gaan op de fiets naar het strand."
+  ]
+ },
+ {
+  "id": "buurman-tuin",
+  "cat": "dagelijks",
+  "nl": [
+   "Mijn buurman helpt me in de tuin."
+  ],
+  "en": [
+   "My neighbour helps me in the garden."
+  ],
+  "ook_en": [
+   "My neighbor helps me in the garden.",
+   "My neighbour is helping me in the garden.",
+   "My neighbor is helping me in the garden."
+  ],
+  "de": [
+   "Mein Nachbar hilft mir im Garten."
+  ],
+  "fr": [
+   "Mon voisin m'aide dans le jardin."
+  ],
+  "ook_fr": [
+   "Mon voisin m'aide au jardin."
+  ],
+  "es": [
+   "Mi vecino me ayuda en el jardín."
+  ],
+  "ook_es": [
+   "Mi vecino me está ayudando en el jardín."
+  ],
+  "ook_nl": [
+   "Mijn buurman helpt mij in de tuin."
+  ]
+ },
+ {
+  "id": "thuiswerken",
+  "cat": "werk",
+  "nl": [
+   "Ze werkt vandaag thuis."
+  ],
+  "en": [
+   "She is working from home today."
+  ],
+  "ook_en": [
+   "She works from home today.",
+   "She is working at home today.",
+   "She's working from home today.",
+   "She works at home today."
+  ],
+  "de": [
+   "Sie arbeitet heute zu Hause."
+  ],
+  "ook_de": [
+   "Sie arbeitet heute von zu Hause.",
+   "Heute arbeitet sie zu Hause."
+  ],
+  "fr": [
+   "Elle travaille à la maison aujourd'hui."
+  ],
+  "ook_fr": [
+   "Elle travaille de chez elle aujourd'hui.",
+   "Aujourd'hui, elle travaille à la maison.",
+   "Elle travaille chez elle aujourd'hui."
+  ],
+  "es": [
+   "Hoy trabaja desde casa."
+  ],
+  "ook_es": [
+   "Hoy trabaja en casa.",
+   "Ella trabaja en casa hoy.",
+   "Ella trabaja desde casa hoy.",
+   "Hoy ella trabaja en casa.",
+   "Ella está trabajando desde casa hoy.",
+   "Ella trabaja hoy en casa."
+  ],
+  "ook_nl": [
+   "Zij werkt vandaag thuis.",
+   "Vandaag werkt ze thuis.",
+   "Vandaag werkt zij thuis."
+  ]
+ },
+ {
+  "id": "naam-vergeten",
+  "cat": "dagelijks",
+  "nl": [
+   "Ik ben zijn naam vergeten."
+  ],
+  "en": [
+   "I have forgotten his name."
+  ],
+  "ook_en": [
+   "I forgot his name.",
+   "I've forgotten his name."
+  ],
+  "de": [
+   "Ich habe seinen Namen vergessen."
+  ],
+  "fr": [
+   "J'ai oublié son nom."
+  ],
+  "es": [
+   "He olvidado su nombre."
+  ],
+  "ook_es": [
+   "Olvidé su nombre.",
+   "Se me olvidó su nombre.",
+   "Se me ha olvidado su nombre."
+  ],
+  "ook_nl": [
+   "Ik heb zijn naam vergeten."
+  ]
+ },
+ {
+  "id": "museum-open",
+  "cat": "reizen",
+  "nl": [
+   "Hoe laat gaat het museum open?"
+  ],
+  "en": [
+   "What time does the museum open?"
+  ],
+  "ook_en": [
+   "When does the museum open?"
+  ],
+  "de": [
+   "Wann öffnet das Museum?"
+  ],
+  "ook_de": [
+   "Um wie viel Uhr öffnet das Museum?",
+   "Wann macht das Museum auf?"
+  ],
+  "fr": [
+   "À quelle heure ouvre le musée ?"
+  ],
+  "ook_fr": [
+   "À quelle heure le musée ouvre-t-il ?",
+   "Quand ouvre le musée ?"
+  ],
+  "es": [
+   "¿A qué hora abre el museo?"
+  ],
+  "ook_nl": [
+   "Wanneer gaat het museum open?"
+  ],
+  "ook_es": [
+   "¿Cuándo abre el museo?"
+  ]
+ },
+ {
+  "id": "kaart-betalen",
+  "cat": "winkel",
+  "nl": [
+   "Kan ik met de kaart betalen?"
+  ],
+  "en": [
+   "Can I pay by card?"
+  ],
+  "ook_en": [
+   "Can I pay with a card?",
+   "Can I pay with my card?"
+  ],
+  "de": [
+   "Kann ich mit Karte bezahlen?"
+  ],
+  "ook_de": [
+   "Kann ich mit der Karte bezahlen?"
+  ],
+  "fr": [
+   "Je peux payer par carte ?"
+  ],
+  "ook_fr": [
+   "Puis-je payer par carte ?",
+   "Est-ce que je peux payer par carte ?"
+  ],
+  "es": [
+   "¿Puedo pagar con tarjeta?"
+  ],
+  "ook_nl": [
+   "Kan ik met kaart betalen?",
+   "Kan ik pinnen?"
+  ]
+ },
+ {
+  "id": "film-saai",
+  "cat": "vrije tijd",
+  "nl": [
+   "De film was saai."
+  ],
+  "en": [
+   "The film was boring."
+  ],
+  "ook_en": [
+   "The movie was boring."
+  ],
+  "de": [
+   "Der Film war langweilig."
+  ],
+  "fr": [
+   "Le film était ennuyeux."
+  ],
+  "ook_fr": [
+   "Le film était ennuyant.",
+   "Le film a été ennuyeux."
+  ],
+  "es": [
+   "La película fue aburrida."
+  ],
+  "ook_es": [
+   "La película era aburrida.",
+   "La peli fue aburrida."
+  ]
+ },
+ {
+  "id": "schoenen-duur",
+  "cat": "winkel",
+  "nl": [
+   "Deze schoenen zijn te duur."
+  ],
+  "en": [
+   "These shoes are too expensive."
+  ],
+  "de": [
+   "Diese Schuhe sind zu teuer."
+  ],
+  "fr": [
+   "Ces chaussures sont trop chères."
+  ],
+  "es": [
+   "Estos zapatos son demasiado caros."
+  ],
+  "ook_es": [
+   "Estos zapatos son muy caros."
+  ]
+ },
+ {
+  "id": "vader-krant",
+  "cat": "familie",
+  "nl": [
+   "Mijn vader leest de krant."
+  ],
+  "en": [
+   "My father reads the newspaper."
+  ],
+  "ook_en": [
+   "My father is reading the newspaper.",
+   "My dad reads the newspaper.",
+   "My father reads the paper."
+  ],
+  "de": [
+   "Mein Vater liest die Zeitung."
+  ],
+  "fr": [
+   "Mon père lit le journal."
+  ],
+  "es": [
+   "Mi padre lee el periódico."
+  ],
+  "ook_es": [
+   "Mi padre está leyendo el periódico.",
+   "Mi papá lee el periódico."
+  ]
+ },
+ {
+  "id": "kinderen-zee",
+  "cat": "vrije tijd",
+  "nl": [
+   "De kinderen zwemmen in de zee."
+  ],
+  "en": [
+   "The children are swimming in the sea."
+  ],
+  "ook_en": [
+   "The children swim in the sea.",
+   "The kids are swimming in the sea."
+  ],
+  "de": [
+   "Die Kinder schwimmen im Meer."
+  ],
+  "fr": [
+   "Les enfants nagent dans la mer."
+  ],
+  "ook_fr": [
+   "Les enfants se baignent dans la mer."
+  ],
+  "es": [
+   "Los niños nadan en el mar."
+  ],
+  "ook_es": [
+   "Los niños están nadando en el mar."
+  ]
+ },
+ {
+  "id": "wachten-bus",
+  "cat": "reizen",
+  "nl": [
+   "We wachten op de bus."
+  ],
+  "en": [
+   "We are waiting for the bus."
+  ],
+  "ook_en": [
+   "We wait for the bus.",
+   "We're waiting for the bus."
+  ],
+  "de": [
+   "Wir warten auf den Bus."
+  ],
+  "fr": [
+   "Nous attendons le bus."
+  ],
+  "ook_fr": [
+   "On attend le bus."
+  ],
+  "es": [
+   "Esperamos el autobús."
+  ],
+  "ook_es": [
+   "Estamos esperando el autobús.",
+   "Esperamos el bus.",
+   "Estamos esperando el bus."
+  ],
+  "ook_nl": [
+   "Wij wachten op de bus."
+  ]
+ },
+ {
+  "id": "arm-gebroken",
+  "cat": "gezondheid",
+  "nl": [
+   "Hij heeft zijn arm gebroken."
+  ],
+  "en": [
+   "He has broken his arm."
+  ],
+  "ook_en": [
+   "He broke his arm.",
+   "He's broken his arm."
+  ],
+  "de": [
+   "Er hat sich den Arm gebrochen."
+  ],
+  "ook_de": [
+   "Er hat seinen Arm gebrochen."
+  ],
+  "fr": [
+   "Il s'est cassé le bras."
+  ],
+  "es": [
+   "Se ha roto el brazo."
+  ],
+  "ook_es": [
+   "Se rompió el brazo."
+  ]
+ },
+ {
+  "id": "brood-bakker",
+  "cat": "winkel",
+  "nl": [
+   "Ik koop brood bij de bakker."
+  ],
+  "en": [
+   "I buy bread at the bakery."
+  ],
+  "ook_en": [
+   "I buy bread at the baker's.",
+   "I'm buying bread at the bakery."
+  ],
+  "de": [
+   "Ich kaufe Brot beim Bäcker."
+  ],
+  "fr": [
+   "J'achète du pain à la boulangerie."
+  ],
+  "ook_fr": [
+   "J'achète du pain chez le boulanger."
+  ],
+  "es": [
+   "Compro pan en la panadería."
+  ],
+  "ook_de": [
+   "Ich kaufe Brot in der Bäckerei."
+  ]
+ },
+ {
+  "id": "slecht-geslapen",
+  "cat": "gezondheid",
+  "nl": [
+   "Ik heb slecht geslapen."
+  ],
+  "en": [
+   "I slept badly."
+  ],
+  "ook_en": [
+   "I have slept badly.",
+   "I didn't sleep well.",
+   "I slept poorly."
+  ],
+  "de": [
+   "Ich habe schlecht geschlafen."
+  ],
+  "fr": [
+   "J'ai mal dormi."
+  ],
+  "es": [
+   "He dormido mal."
+  ],
+  "ook_es": [
+   "Dormí mal."
+  ],
+  "ook_nl": [
+   "Ik sliep slecht."
+  ]
+ },
+ {
+  "id": "zus-baan",
+  "cat": "werk",
+  "nl": [
+   "Mijn zus zoekt een nieuwe baan."
+  ],
+  "en": [
+   "My sister is looking for a new job."
+  ],
+  "ook_en": [
+   "My sister looks for a new job."
+  ],
+  "de": [
+   "Meine Schwester sucht eine neue Stelle."
+  ],
+  "ook_de": [
+   "Meine Schwester sucht einen neuen Job.",
+   "Meine Schwester sucht eine neue Arbeit.",
+   "Meine Schwester sucht eine neue Arbeitsstelle."
+  ],
+  "fr": [
+   "Ma sœur cherche un nouveau travail."
+  ],
+  "ook_fr": [
+   "Ma sœur cherche un nouvel emploi.",
+   "Ma sœur cherche un nouveau boulot."
+  ],
+  "es": [
+   "Mi hermana busca un trabajo nuevo."
+  ],
+  "ook_es": [
+   "Mi hermana busca un nuevo trabajo.",
+   "Mi hermana está buscando un trabajo nuevo.",
+   "Mi hermana está buscando un nuevo trabajo.",
+   "Mi hermana busca un nuevo empleo.",
+   "Mi hermana busca un empleo nuevo."
+  ],
+  "ook_nl": [
+   "Mijn zus is op zoek naar een nieuwe baan."
+  ]
+ },
+ {
+  "id": "raam-openen",
+  "cat": "dagelijks",
+  "nl": [
+   "Kun je het raam openen?"
+  ],
+  "en": [
+   "Can you open the window?"
+  ],
+  "ook_en": [
+   "Could you open the window?"
+  ],
+  "de": [
+   "Kannst du das Fenster öffnen?"
+  ],
+  "ook_de": [
+   "Kannst du das Fenster aufmachen?"
+  ],
+  "fr": [
+   "Tu peux ouvrir la fenêtre ?"
+  ],
+  "ook_fr": [
+   "Peux-tu ouvrir la fenêtre ?",
+   "Est-ce que tu peux ouvrir la fenêtre ?"
+  ],
+  "es": [
+   "¿Puedes abrir la ventana?"
+  ],
+  "ook_nl": [
+   "Kun jij het raam openen?",
+   "Kun je het raam opendoen?"
+  ]
+ },
+ {
+  "id": "leren-koken",
+  "cat": "vrije tijd",
+  "nl": [
+   "Ik leer koken."
+  ],
+  "en": [
+   "I am learning to cook."
+  ],
+  "ook_en": [
+   "I'm learning to cook.",
+   "I learn to cook.",
+   "I learn how to cook."
+  ],
+  "de": [
+   "Ich lerne kochen."
+  ],
+  "ook_de": [
+   "Ich lerne zu kochen."
+  ],
+  "fr": [
+   "J'apprends à cuisiner."
+  ],
+  "ook_fr": [
+   "J'apprends à faire la cuisine."
+  ],
+  "es": [
+   "Aprendo a cocinar."
+  ],
+  "ook_es": [
+   "Estoy aprendiendo a cocinar."
+  ]
+ },
+ {
+  "id": "sneeuw-morgen",
+  "cat": "weer",
+  "nl": [
+   "Morgen gaat het sneeuwen."
+  ],
+  "en": [
+   "It is going to snow tomorrow."
+  ],
+  "ook_en": [
+   "It's going to snow tomorrow.",
+   "It will snow tomorrow.",
+   "Tomorrow it is going to snow.",
+   "Tomorrow it's going to snow."
+  ],
+  "de": [
+   "Morgen wird es schneien."
+  ],
+  "ook_de": [
+   "Morgen schneit es."
+  ],
+  "fr": [
+   "Demain, il va neiger."
+  ],
+  "ook_fr": [
+   "Il va neiger demain.",
+   "Demain il va neiger."
+  ],
+  "es": [
+   "Mañana va a nevar."
+  ],
+  "ook_es": [
+   "Va a nevar mañana."
+  ],
+  "ook_nl": [
+   "Het gaat morgen sneeuwen."
+  ]
+ },
+ {
+  "id": "ontbijt-inbegrepen",
+  "cat": "reizen",
+  "nl": [
+   "Is het ontbijt inbegrepen?"
+  ],
+  "en": [
+   "Is breakfast included?"
+  ],
+  "ook_en": [
+   "Is the breakfast included?"
+  ],
+  "de": [
+   "Ist das Frühstück inbegriffen?"
+  ],
+  "ook_de": [
+   "Ist das Frühstück inklusive?",
+   "Ist Frühstück inbegriffen?"
+  ],
+  "fr": [
+   "Le petit-déjeuner est-il compris ?"
+  ],
+  "ook_fr": [
+   "Le petit-déjeuner est compris ?",
+   "Est-ce que le petit-déjeuner est compris ?",
+   "Le petit déjeuner est compris ?"
+  ],
+  "es": [
+   "¿Está incluido el desayuno?"
+  ],
+  "ook_es": [
+   "¿El desayuno está incluido?"
+  ],
+  "ook_nl": [
+   "Is het ontbijt inclusief?"
+  ]
+ },
+ {
+  "id": "telefoon-kapot",
+  "cat": "dagelijks",
+  "nl": [
+   "Mijn telefoon is kapot."
+  ],
+  "en": [
+   "My phone is broken."
+  ],
+  "ook_en": [
+   "My telephone is broken."
+  ],
+  "de": [
+   "Mein Handy ist kaputt."
+  ],
+  "ook_de": [
+   "Mein Telefon ist kaputt."
+  ],
+  "fr": [
+   "Mon téléphone est cassé."
+  ],
+  "ook_fr": [
+   "Mon portable est cassé."
+  ],
+  "es": [
+   "Mi teléfono está roto."
+  ],
+  "ook_es": [
+   "Mi móvil está roto.",
+   "Se me ha roto el móvil.",
+   "Mi celular está roto."
+  ]
+ },
+ {
+  "id": "moeder-bloemen",
+  "cat": "familie",
+  "nl": [
+   "Mijn moeder plant bloemen in de tuin."
+  ],
+  "en": [
+   "My mother plants flowers in the garden."
+  ],
+  "ook_en": [
+   "My mother is planting flowers in the garden.",
+   "My mum plants flowers in the garden.",
+   "My mom plants flowers in the garden."
+  ],
+  "de": [
+   "Meine Mutter pflanzt Blumen im Garten."
+  ],
+  "ook_de": [
+   "Meine Mutter pflanzt Blumen in den Garten."
+  ],
+  "fr": [
+   "Ma mère plante des fleurs dans le jardin."
+  ],
+  "ook_fr": [
+   "Ma mère plante des fleurs au jardin."
+  ],
+  "es": [
+   "Mi madre planta flores en el jardín."
+  ],
+  "ook_es": [
+   "Mi madre está plantando flores en el jardín.",
+   "Mi mamá planta flores en el jardín."
+  ]
+ },
+ {
+  "id": "lang-gewacht",
+  "cat": "dagelijks",
+  "nl": [
+   "Wij hebben lang gewacht."
+  ],
+  "en": [
+   "We waited a long time."
+  ],
+  "ook_en": [
+   "We have waited a long time.",
+   "We waited for a long time.",
+   "We have waited for a long time."
+  ],
+  "de": [
+   "Wir haben lange gewartet."
+  ],
+  "fr": [
+   "Nous avons attendu longtemps."
+  ],
+  "ook_fr": [
+   "On a attendu longtemps.",
+   "Nous avons longtemps attendu."
+  ],
+  "es": [
+   "Hemos esperado mucho tiempo."
+  ],
+  "ook_es": [
+   "Esperamos mucho tiempo.",
+   "Hemos esperado mucho.",
+   "Esperamos mucho."
+  ],
+  "ook_nl": [
+   "We hebben lang gewacht."
+  ]
+ },
+ {
+  "id": "jas-ophangen",
+  "cat": "dagelijks",
+  "nl": [
+   "Waar kan ik mijn jas ophangen?"
+  ],
+  "en": [
+   "Where can I hang my coat?"
+  ],
+  "ook_en": [
+   "Where can I hang up my coat?",
+   "Where can I hang my jacket?"
+  ],
+  "de": [
+   "Wo kann ich meine Jacke aufhängen?"
+  ],
+  "ook_de": [
+   "Wo kann ich meinen Mantel aufhängen?"
+  ],
+  "fr": [
+   "Où est-ce que je peux accrocher ma veste ?"
+  ],
+  "ook_fr": [
+   "Où puis-je accrocher mon manteau ?",
+   "Où puis-je accrocher ma veste ?",
+   "Où est-ce que je peux accrocher mon manteau ?"
+  ],
+  "es": [
+   "¿Dónde puedo colgar mi abrigo?"
+  ],
+  "ook_es": [
+   "¿Dónde puedo colgar mi chaqueta?"
+  ]
+ },
+ {
+  "id": "zoon-geneeskunde",
+  "cat": "familie",
+  "nl": [
+   "Mijn zoon studeert geneeskunde."
+  ],
+  "en": [
+   "My son studies medicine."
+  ],
+  "ook_en": [
+   "My son is studying medicine."
+  ],
+  "de": [
+   "Mein Sohn studiert Medizin."
+  ],
+  "fr": [
+   "Mon fils fait des études de médecine."
+  ],
+  "ook_fr": [
+   "Mon fils étudie la médecine.",
+   "Mon fils fait médecine."
+  ],
+  "es": [
+   "Mi hijo estudia medicina."
+  ],
+  "ook_es": [
+   "Mi hijo está estudiando medicina."
+  ]
+ },
+ {
+  "id": "zo-terug",
+  "cat": "dagelijks",
+  "nl": [
+   "Ik ben zo terug."
+  ],
+  "en": [
+   "I'll be right back."
+  ],
+  "ook_en": [
+   "I will be right back.",
+   "I'll be back soon.",
+   "I'll be back in a moment."
+  ],
+  "de": [
+   "Ich bin gleich zurück."
+  ],
+  "ook_de": [
+   "Ich komme gleich zurück."
+  ],
+  "fr": [
+   "Je reviens tout de suite."
+  ],
+  "ook_fr": [
+   "Je reviens vite.",
+   "Je reviens dans un instant."
+  ],
+  "es": [
+   "Vuelvo enseguida."
+  ],
+  "ook_es": [
+   "Ahora vuelvo.",
+   "Vuelvo en seguida.",
+   "Vuelvo pronto."
+  ],
+  "ook_nl": [
+   "Ik ben zometeen terug.",
+   "Ik kom direct terug."
+  ]
+ },
+ {
+  "id": "kat-tafel",
+  "cat": "dagelijks",
+  "nl": [
+   "De kat ligt onder de tafel."
+  ],
+  "en": [
+   "The cat is lying under the table."
+  ],
+  "ook_en": [
+   "The cat is under the table.",
+   "The cat lies under the table."
+  ],
+  "de": [
+   "Die Katze liegt unter dem Tisch."
+  ],
+  "fr": [
+   "Le chat est couché sous la table."
+  ],
+  "ook_fr": [
+   "Le chat est sous la table."
+  ],
+  "es": [
+   "El gato está debajo de la mesa."
+  ],
+  "ook_es": [
+   "El gato está tumbado debajo de la mesa.",
+   "El gato está bajo la mesa."
+  ]
+ },
+ {
+  "id": "spanje-vorig-jaar",
+  "cat": "reizen",
+  "nl": [
+   "Vorig jaar zijn we naar Spanje gegaan."
+  ],
+  "en": [
+   "Last year we went to Spain."
+  ],
+  "ook_en": [
+   "We went to Spain last year."
+  ],
+  "de": [
+   "Letztes Jahr sind wir nach Spanien gefahren."
+  ],
+  "ook_de": [
+   "Letztes Jahr sind wir nach Spanien gereist.",
+   "Wir sind letztes Jahr nach Spanien gefahren."
+  ],
+  "fr": [
+   "L'année dernière, nous sommes allés en Espagne."
+  ],
+  "ook_fr": [
+   "L'année dernière, on est allés en Espagne.",
+   "Nous sommes allés en Espagne l'année dernière.",
+   "L'an dernier, nous sommes allés en Espagne."
+  ],
+  "es": [
+   "El año pasado fuimos a España."
+  ],
+  "ook_es": [
+   "Fuimos a España el año pasado."
+  ],
+  "ook_nl": [
+   "We zijn vorig jaar naar Spanje gegaan.",
+   "We gingen vorig jaar naar Spanje."
+  ]
+ }
+]

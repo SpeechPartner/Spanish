@@ -1,0 +1,895 @@
+[
+ {
+  "id": "zus-moe",
+  "cat": "gevoel",
+  "nl": [
+   "Mijn zus is erg moe."
+  ],
+  "en": [
+   "My sister is very tired."
+  ],
+  "de": [
+   "Meine Schwester ist sehr müde."
+  ],
+  "fr": [
+   "Ma sœur est très fatiguée."
+  ],
+  "es": [
+   "Mi hermana está muy cansada."
+  ],
+  "ook_nl": [
+   "Mijn zus is heel moe."
+  ]
+ },
+ {
+  "id": "trots-team",
+  "cat": "gevoel",
+  "nl": [
+   "We zijn trots op ons team."
+  ],
+  "en": [
+   "We are proud of our team.",
+   "We're proud of our team."
+  ],
+  "de": [
+   "Wir sind stolz auf unser Team."
+  ],
+  "fr": [
+   "Nous sommes fiers de notre équipe.",
+   "On est fiers de notre équipe."
+  ],
+  "es": [
+   "Estamos orgullosos de nuestro equipo."
+  ],
+  "ook_de": [
+   "Wir sind stolz auf unsere Mannschaft."
+  ]
+ },
+ {
+  "id": "blij-nieuws",
+  "cat": "gevoel",
+  "nl": [
+   "Ik ben blij met het nieuws."
+  ],
+  "en": [
+   "I'm happy with the news.",
+   "I am happy with the news.",
+   "I'm happy about the news."
+  ],
+  "de": [
+   "Ich freue mich über die Nachricht.",
+   "Ich bin froh über die Nachricht."
+  ],
+  "fr": [
+   "Je suis content de la nouvelle."
+  ],
+  "es": [
+   "Estoy contento con la noticia."
+  ],
+  "ook_en": [
+   "I am happy about the news."
+  ],
+  "ook_es": [
+   "Me alegro de la noticia.",
+   "Estoy contento con las noticias."
+  ],
+  "ook_fr": [
+   "Je me réjouis de la nouvelle.",
+   "Je suis content des nouvelles."
+  ],
+  "ook_de": [
+   "Ich bin zufrieden mit der Nachricht.",
+   "Ich bin zufrieden mit den Nachrichten."
+  ]
+ },
+ {
+  "id": "waar-bank",
+  "cat": "onderweg",
+  "nl": [
+   "Waar is de bank?"
+  ],
+  "en": [
+   "Where is the bank?"
+  ],
+  "de": [
+   "Wo ist die Bank?"
+  ],
+  "fr": [
+   "Où est la banque ?"
+  ],
+  "es": [
+   "¿Dónde está el banco?"
+  ]
+ },
+ {
+  "id": "trein-laat",
+  "cat": "onderweg",
+  "nl": [
+   "De trein is te laat."
+  ],
+  "en": [
+   "The train is late."
+  ],
+  "de": [
+   "Der Zug hat Verspätung.",
+   "Der Zug ist zu spät."
+  ],
+  "fr": [
+   "Le train est en retard."
+  ],
+  "es": [
+   "El tren llega tarde.",
+   "El tren va con retraso."
+  ],
+  "ook_de": [
+   "Der Zug kommt zu spät.",
+   "Der Zug kommt spät an."
+  ],
+  "ook_fr": [
+   "Le train arrive en retard.",
+   "Le train arrive tard."
+  ],
+  "ook_nl": [
+   "De trein komt te laat.",
+   "De trein heeft vertraging."
+  ],
+  "ook_en": [
+   "The train arrives late."
+  ],
+  "ook_es": [
+   "El tren tiene retraso."
+  ]
+ },
+ {
+  "id": "hoe-laat-film",
+  "cat": "onderweg",
+  "nl": [
+   "Hoe laat begint de film?"
+  ],
+  "en": [
+   "What time does the film start?",
+   "What time does the movie start?"
+  ],
+  "de": [
+   "Um wie viel Uhr beginnt der Film?",
+   "Wann beginnt der Film?"
+  ],
+  "fr": [
+   "À quelle heure commence le film ?"
+  ],
+  "es": [
+   "¿A qué hora empieza la película?"
+  ],
+  "ook_nl": [
+   "Wanneer begint de film?"
+  ],
+  "ook_de": [
+   "Um wie viel Uhr fängt der Film an?"
+  ],
+  "ook_en": [
+   "What time does the film begin?",
+   "When does the film begin?"
+  ],
+  "ook_es": [
+   "¿A qué hora comienza la película?",
+   "¿Cuándo comienza la película?"
+  ],
+  "ook_fr": [
+   "Quand commence le film ?"
+  ]
+ },
+ {
+  "id": "zoek-hotel",
+  "cat": "onderweg",
+  "nl": [
+   "Ik zoek een hotel."
+  ],
+  "en": [
+   "I'm looking for a hotel."
+  ],
+  "de": [
+   "Ich suche ein Hotel."
+  ],
+  "fr": [
+   "Je cherche un hôtel."
+  ],
+  "es": [
+   "Busco un hotel.",
+   "Estoy buscando un hotel."
+  ],
+  "ook_en": [
+   "I am looking for a hotel."
+  ]
+ },
+ {
+  "id": "twee-thee",
+  "cat": "bestellen",
+  "nl": [
+   "Twee thee, alsjeblieft."
+  ],
+  "en": [
+   "Two teas, please."
+  ],
+  "de": [
+   "Zwei Tee, bitte."
+  ],
+  "fr": [
+   "Deux thés, s'il te plaît.",
+   "Deux thés, s'il vous plaît."
+  ],
+  "es": [
+   "Dos tés, por favor."
+  ]
+ },
+ {
+  "id": "wil-salade",
+  "cat": "bestellen",
+  "nl": [
+   "Ik wil een salade."
+  ],
+  "en": [
+   "I want a salad.",
+   "I'd like a salad."
+  ],
+  "de": [
+   "Ich möchte einen Salat.",
+   "Ich will einen Salat."
+  ],
+  "fr": [
+   "Je veux une salade.",
+   "Je voudrais une salade."
+  ],
+  "es": [
+   "Quiero una ensalada."
+  ]
+ },
+ {
+  "id": "brood-vers",
+  "cat": "winkel",
+  "nl": [
+   "Het brood is vers."
+  ],
+  "en": [
+   "The bread is fresh."
+  ],
+  "de": [
+   "Das Brot ist frisch."
+  ],
+  "fr": [
+   "Le pain est frais."
+  ],
+  "es": [
+   "El pan está fresco.",
+   "El pan es fresco."
+  ],
+  "ook_nl": [
+   "Het brood is vers."
+  ]
+ },
+ {
+  "id": "te-groot",
+  "cat": "winkel",
+  "nl": [
+   "Deze schoenen zijn te groot."
+  ],
+  "en": [
+   "These shoes are too big."
+  ],
+  "de": [
+   "Diese Schuhe sind zu groß."
+  ],
+  "fr": [
+   "Ces chaussures sont trop grandes."
+  ],
+  "es": [
+   "Estos zapatos son demasiado grandes.",
+   "Estos zapatos me quedan grandes."
+  ]
+ },
+ {
+  "id": "keelpijn-zoon",
+  "cat": "gezondheid",
+  "nl": [
+   "Mijn zoon heeft keelpijn."
+  ],
+  "en": [
+   "My son has a sore throat."
+  ],
+  "de": [
+   "Mein Sohn hat Halsschmerzen."
+  ],
+  "fr": [
+   "Mon fils a mal à la gorge."
+  ],
+  "es": [
+   "A mi hijo le duele la garganta.",
+   "Mi hijo tiene dolor de garganta."
+  ]
+ },
+ {
+  "id": "rug-pijn",
+  "cat": "gezondheid",
+  "nl": [
+   "Ik heb rugpijn."
+  ],
+  "en": [
+   "I have a backache.",
+   "I've got a backache.",
+   "My back hurts."
+  ],
+  "de": [
+   "Ich habe Rückenschmerzen."
+  ],
+  "fr": [
+   "J'ai mal au dos."
+  ],
+  "es": [
+   "Me duele la espalda.",
+   "Tengo dolor de espalda."
+  ]
+ },
+ {
+  "id": "gisteren-gewerkt",
+  "cat": "verleden",
+  "nl": [
+   "Ik heb gisteren tot laat gewerkt."
+  ],
+  "en": [
+   "I worked late yesterday."
+  ],
+  "de": [
+   "Ich habe gestern bis spät gearbeitet."
+  ],
+  "fr": [
+   "Hier, j'ai travaillé tard.",
+   "J'ai travaillé tard hier."
+  ],
+  "es": [
+   "Ayer trabajé hasta tarde."
+  ],
+  "ook_nl": [
+   "Gisteren werkte ik tot laat."
+  ],
+  "ook_es": [
+   "Trabajé tarde ayer."
+  ]
+ },
+ {
+  "id": "vorig-jaar-spanje",
+  "cat": "verleden",
+  "nl": [
+   "Vorig jaar zijn we naar Spanje gegaan."
+  ],
+  "en": [
+   "Last year we went to Spain.",
+   "We went to Spain last year."
+  ],
+  "de": [
+   "Letztes Jahr sind wir nach Spanien gefahren.",
+   "Wir sind letztes Jahr nach Spanien gefahren."
+  ],
+  "fr": [
+   "L'année dernière, nous sommes allés en Espagne.",
+   "L'année dernière, on est allés en Espagne."
+  ],
+  "es": [
+   "El año pasado fuimos a España."
+  ],
+  "ook_nl": [
+   "We gingen vorig jaar naar Spanje.",
+   "We gingen naar Spanje vorig jaar."
+  ],
+  "ook_es": [
+   "Fuimos a España el año pasado."
+  ],
+  "ook_fr": [
+   "Nous sommes allés en Espagne l'année dernière."
+  ]
+ },
+ {
+  "id": "vriend-geholpen",
+  "cat": "verleden",
+  "nl": [
+   "Mijn vriend heeft me geholpen."
+  ],
+  "en": [
+   "My friend helped me.",
+   "My friend has helped me."
+  ],
+  "de": [
+   "Mein Freund hat mir geholfen."
+  ],
+  "fr": [
+   "Mon ami m'a aidé."
+  ],
+  "es": [
+   "Mi amigo me ha ayudado.",
+   "Mi amigo me ayudó."
+  ],
+  "ook_nl": [
+   "Mijn vriend hielp me."
+  ]
+ },
+ {
+  "id": "volgende-week-weg",
+  "cat": "toekomst",
+  "nl": [
+   "Volgende week ga ik op vakantie."
+  ],
+  "en": [
+   "Next week I'm going on holiday.",
+   "I'm going on holiday next week."
+  ],
+  "de": [
+   "Nächste Woche fahre ich in den Urlaub.",
+   "Nächste Woche mache ich Urlaub."
+  ],
+  "fr": [
+   "La semaine prochaine, je pars en vacances."
+  ],
+  "es": [
+   "La semana que viene me voy de vacaciones.",
+   "La semana que viene voy de vacaciones."
+  ],
+  "ook_de": [
+   "Ich fahre nächste Woche in den Urlaub."
+  ],
+  "ook_en": [
+   "I am going on holiday next week."
+  ],
+  "ook_es": [
+   "Me voy de vacaciones la semana que viene."
+  ],
+  "ook_fr": [
+   "Je pars en vacances la semaine prochaine.",
+   "Je vais en vacances la semaine prochaine."
+  ],
+  "ook_nl": [
+   "Ik ga volgende week op vakantie."
+  ]
+ },
+ {
+  "id": "morgen-regen",
+  "cat": "weer",
+  "nl": [
+   "Morgen gaat het regenen."
+  ],
+  "en": [
+   "It's going to rain tomorrow.",
+   "Tomorrow it's going to rain."
+  ],
+  "de": [
+   "Morgen wird es regnen.",
+   "Morgen regnet es."
+  ],
+  "fr": [
+   "Demain, il va pleuvoir.",
+   "Il va pleuvoir demain."
+  ],
+  "es": [
+   "Mañana va a llover."
+  ],
+  "ook_de": [
+   "Es wird morgen regnen."
+  ],
+  "ook_en": [
+   "It is going to rain tomorrow."
+  ],
+  "ook_es": [
+   "Va a llover mañana."
+  ],
+  "ook_nl": [
+   "Het gaat morgen regenen."
+  ]
+ },
+ {
+  "id": "warm-vandaag",
+  "cat": "weer",
+  "nl": [
+   "Het is vandaag erg warm."
+  ],
+  "en": [
+   "It's very hot today.",
+   "It's very warm today."
+  ],
+  "de": [
+   "Heute ist es sehr warm.",
+   "Es ist heute sehr warm."
+  ],
+  "fr": [
+   "Il fait très chaud aujourd'hui."
+  ],
+  "es": [
+   "Hoy hace mucho calor."
+  ],
+  "ook_en": [
+   "It is very hot today."
+  ],
+  "ook_nl": [
+   "Vandaag is het erg warm."
+  ],
+  "ook_de": [
+   "Es ist heute sehr heiß."
+  ]
+ },
+ {
+  "id": "geen-zin-werken",
+  "cat": "plannen",
+  "nl": [
+   "Ik heb geen zin om te werken."
+  ],
+  "en": [
+   "I don't feel like working."
+  ],
+  "de": [
+   "Ich habe keine Lust zu arbeiten."
+  ],
+  "fr": [
+   "Je n'ai pas envie de travailler."
+  ],
+  "es": [
+   "No tengo ganas de trabajar."
+  ]
+ },
+ {
+  "id": "zullen-we-wandelen",
+  "cat": "plannen",
+  "nl": [
+   "Zullen we een stukje wandelen?"
+  ],
+  "en": [
+   "Shall we go for a walk?"
+  ],
+  "de": [
+   "Wollen wir spazieren gehen?"
+  ],
+  "fr": [
+   "On va se promener ?"
+  ],
+  "es": [
+   "¿Damos un paseo?",
+   "¿Vamos a dar un paseo?"
+  ]
+ },
+ {
+  "id": "zij-kookt",
+  "cat": "bezig",
+  "nl": [
+   "Ze is aan het koken."
+  ],
+  "en": [
+   "She's cooking.",
+   "She is cooking."
+  ],
+  "de": [
+   "Sie kocht gerade."
+  ],
+  "fr": [
+   "Elle est en train de cuisiner."
+  ],
+  "es": [
+   "Está cocinando."
+  ],
+  "ook_nl": [
+   "Zij is aan het koken."
+  ]
+ },
+ {
+  "id": "wachten-trein",
+  "cat": "bezig",
+  "nl": [
+   "We wachten op de trein."
+  ],
+  "en": [
+   "We're waiting for the train.",
+   "We are waiting for the train."
+  ],
+  "de": [
+   "Wir warten auf den Zug."
+  ],
+  "fr": [
+   "Nous attendons le train.",
+   "On attend le train."
+  ],
+  "es": [
+   "Esperamos el tren.",
+   "Estamos esperando el tren."
+  ]
+ },
+ {
+  "id": "moeder-belt",
+  "cat": "relaties",
+  "nl": [
+   "Mijn moeder belt me elke dag."
+  ],
+  "en": [
+   "My mother calls me every day.",
+   "My mum calls me every day."
+  ],
+  "de": [
+   "Meine Mutter ruft mich jeden Tag an."
+  ],
+  "fr": [
+   "Ma mère m'appelle tous les jours."
+  ],
+  "es": [
+   "Mi madre me llama todos los días."
+  ]
+ },
+ {
+  "id": "met-haar-gesproken",
+  "cat": "relaties",
+  "nl": [
+   "Ik heb met haar gesproken."
+  ],
+  "en": [
+   "I spoke to her.",
+   "I talked to her.",
+   "I've spoken to her."
+  ],
+  "de": [
+   "Ich habe mit ihr gesprochen."
+  ],
+  "fr": [
+   "Je lui ai parlé.",
+   "J'ai parlé avec elle."
+  ],
+  "es": [
+   "He hablado con ella.",
+   "Hablé con ella."
+  ],
+  "ook_en": [
+   "I have spoken to her."
+  ],
+  "ook_nl": [
+   "Ik sprak met haar."
+  ]
+ },
+ {
+  "id": "ken-haar-niet",
+  "cat": "relaties",
+  "nl": [
+   "Ik ken haar niet."
+  ],
+  "en": [
+   "I don't know her."
+  ],
+  "de": [
+   "Ich kenne sie nicht."
+  ],
+  "fr": [
+   "Je ne la connais pas."
+  ],
+  "es": [
+   "No la conozco."
+  ]
+ },
+ {
+  "id": "waar-woont-hij",
+  "cat": "vragen",
+  "nl": [
+   "Waar woont hij?"
+  ],
+  "en": [
+   "Where does he live?"
+  ],
+  "de": [
+   "Wo wohnt er?"
+  ],
+  "fr": [
+   "Où habite-t-il ?",
+   "Il habite où ?"
+  ],
+  "es": [
+   "¿Dónde vive?"
+  ],
+  "ook_nl": [
+   "Waar woont hij/zij?"
+  ]
+ },
+ {
+  "id": "wat-eet-je",
+  "cat": "vragen",
+  "nl": [
+   "Wat eet je graag?"
+  ],
+  "en": [
+   "What do you like to eat?",
+   "What do you like eating?"
+  ],
+  "de": [
+   "Was isst du gern?",
+   "Was isst du gerne?"
+  ],
+  "fr": [
+   "Qu'est-ce que tu aimes manger ?"
+  ],
+  "es": [
+   "¿Qué te gusta comer?"
+  ]
+ },
+ {
+  "id": "hoe-lang",
+  "cat": "vragen",
+  "nl": [
+   "Hoe lang duurt het?"
+  ],
+  "en": [
+   "How long does it take?",
+   "How long will it take?"
+  ],
+  "de": [
+   "Wie lange dauert es?",
+   "Wie lange dauert das?"
+  ],
+  "fr": [
+   "Ça dure combien de temps ?",
+   "Combien de temps ça dure ?"
+  ],
+  "es": [
+   "¿Cuánto tiempo dura?",
+   "¿Cuánto dura?"
+  ]
+ },
+ {
+  "id": "waarom-niet",
+  "cat": "vragen",
+  "nl": [
+   "Waarom kom je niet?"
+  ],
+  "en": [
+   "Why aren't you coming?",
+   "Why don't you come?"
+  ],
+  "de": [
+   "Warum kommst du nicht?"
+  ],
+  "fr": [
+   "Pourquoi tu ne viens pas ?"
+  ],
+  "es": [
+   "¿Por qué no vienes?"
+  ]
+ },
+ {
+  "id": "kun-je-bellen",
+  "cat": "beleefd",
+  "nl": [
+   "Kun je me morgen bellen?"
+  ],
+  "en": [
+   "Can you call me tomorrow?",
+   "Could you call me tomorrow?"
+  ],
+  "de": [
+   "Kannst du mich morgen anrufen?"
+  ],
+  "fr": [
+   "Tu peux m'appeler demain ?"
+  ],
+  "es": [
+   "¿Puedes llamarme mañana?",
+   "¿Me puedes llamar mañana?"
+  ],
+  "ook_fr": [
+   "Est-ce que tu peux m'appeler demain ?"
+  ]
+ },
+ {
+  "id": "deur-dicht",
+  "cat": "beleefd",
+  "nl": [
+   "Wil je de deur dichtdoen?"
+  ],
+  "en": [
+   "Can you close the door?",
+   "Will you close the door?",
+   "Could you close the door?"
+  ],
+  "de": [
+   "Kannst du die Tür zumachen?",
+   "Machst du die Tür zu?"
+  ],
+  "fr": [
+   "Tu peux fermer la porte ?"
+  ],
+  "es": [
+   "¿Puedes cerrar la puerta?",
+   "¿Cierras la puerta?"
+  ],
+  "ook_de": [
+   "Kannst du die Tür schließen?",
+   "Schließt du die Tür?",
+   "Möchtest du die Tür schließen?"
+  ],
+  "ook_en": [
+   "Do you want to close the door?"
+  ],
+  "ook_es": [
+   "¿Quieres cerrar la puerta?"
+  ],
+  "ook_fr": [
+   "Est-ce que tu peux fermer la porte ?",
+   "Est-ce que tu veux fermer la porte ?"
+  ]
+ },
+ {
+  "id": "leuk-feest",
+  "cat": "smaak",
+  "nl": [
+   "Het feest was heel leuk."
+  ],
+  "en": [
+   "The party was great.",
+   "The party was really fun.",
+   "The party was a lot of fun."
+  ],
+  "de": [
+   "Die Party war sehr schön.",
+   "Die Party war echt toll."
+  ],
+  "fr": [
+   "La fête était super.",
+   "La fête était très sympa."
+  ],
+  "es": [
+   "La fiesta estuvo muy bien.",
+   "La fiesta fue genial."
+  ],
+  "ook_de": [
+   "Die Party war sehr lustig."
+  ],
+  "ook_fr": [
+   "La fête était très amusante."
+  ]
+ },
+ {
+  "id": "hou-van-muziek",
+  "cat": "smaak",
+  "nl": [
+   "Ik hou van muziek."
+  ],
+  "en": [
+   "I love music.",
+   "I like music."
+  ],
+  "de": [
+   "Ich mag Musik.",
+   "Ich liebe Musik."
+  ],
+  "fr": [
+   "J'aime la musique."
+  ],
+  "es": [
+   "Me gusta la música.",
+   "Me encanta la música."
+  ],
+  "ook_fr": [
+   "J'adore la musique."
+  ],
+  "ook_nl": [
+   "Ik hou heel erg van muziek."
+  ]
+ },
+ {
+  "id": "kat-slaapt",
+  "cat": "dieren",
+  "nl": [
+   "De kat slaapt op de bank."
+  ],
+  "en": [
+   "The cat is sleeping on the sofa.",
+   "The cat sleeps on the sofa."
+  ],
+  "de": [
+   "Die Katze schläft auf dem Sofa."
+  ],
+  "fr": [
+   "Le chat dort sur le canapé."
+  ],
+  "es": [
+   "El gato duerme en el sofá.",
+   "El gato está durmiendo en el sofá."
+  ]
+ }
+]

@@ -69,11 +69,18 @@ var ZINC = (function () {
     if (!ESG) { ESG = {}; if (typeof ZIN_GENDER !== "undefined" && ZIN_GENDER.es) ZIN_GENDER.es.split("|").forEach(function (p) { var i = p.indexOf("="); if (i > 0) ESG[p.slice(0, i)] = p.slice(i + 1); }); }
     return ESG[w] || null;
   }
+  var GG = null;   // geslacht uit Wiktionary voor geïmporteerde woorden waar de vuistregel niet klopt (zin-lex-groot.js)
+  function esGenGroot(w) {
+    if (!GG) { GG = {}; if (typeof ZIN_LEX_GROOT !== "undefined" && ZIN_LEX_GROOT.GEN_ES) ZIN_LEX_GROOT.GEN_ES.split("|").forEach(function (p) { var i = p.indexOf("="); if (i > 0) GG[p.slice(0, i)] = p.slice(i + 1); }); }
+    return GG[w] || null;
+  }
   function esFem(w) {
     if (has(ES_FEM, w)) return true;
     if (has(ES_MASC, w)) return false;
     var pg = esGenData(w);
     if (pg) return pg === "f";
+    var gg = esGenGroot(w);
+    if (gg) return gg === "f";
     if (/(ción|sión|dad|tad|tud|umbre|ie)$/.test(w)) return true;
     if (/a$/.test(w)) return true;
     return false;
@@ -240,31 +247,79 @@ var ZINC = (function () {
     if (o[tense]) { var arr = split6(o[tense]); var f = arr[p]; return f.replace(/^(me|te|se|nos|os) /, ""); }
     var inf = esBase(lemma);
     if (/ /.test(lemma)) return null;
-    var cls = inf.slice(-2), stem = inf.slice(0, -2), e = ES_END[cls];
+    var cls = stripAcc(inf.slice(-2)), stem = inf.slice(0, -2), e = ES_END[cls];
     if (!e) return null;
     if (tense === "pret" && p === 0 && cls === "ar") {
       if (/c$/.test(stem)) return stem.slice(0, -1) + "qué";
       if (/g$/.test(stem)) return stem + "ué";
       if (/z$/.test(stem)) return stem.slice(0, -1) + "cé";
     }
+    // Spellingregels en klankregels zonder opgegeven vormen (getoetst aan Wiktionary, tests/audit_vormen_es.py)
+    if (/eír$/.test(inf)) {                    // reír, sonreír, freír
+      var b = inf.slice(0, -4), mono = !/[aeiouáéíóú]/.test(b);
+      if (tense === "pres") return b + ["río", "ríes", "ríe", "reímos", "reís", "ríen"][p];
+      if (tense === "pret") return b + ["reí", "reíste", mono ? "rio" : "rió", "reímos", "reísteis", "rieron"][p];
+    }
+    var klinkerStam = cls !== "ar" && /[aeiou]$/.test(stem) && !/[gq]u$/.test(stem);
+    if (tense === "pres") {
+      if (cls === "ir" && klinkerStam && /u$/.test(stem)) return stem + ["yo", "yes", "ye", "imos", "ís", "yen"][p];   // construyo
+      if (p === 0 && cls !== "ar") {
+        if (/[gq]u$/.test(stem)) return stem.slice(0, -1) + "o";            // distingo
+        if (/g$/.test(stem)) return stem.slice(0, -1) + "jo";               // cojo, recojo
+        if (/[aeiouáéó]c$/.test(stem)) return stem.slice(0, -1) + "zco";    // nazco, conozco
+        if (/c$/.test(stem)) return stem.slice(0, -1) + "zo";               // venzo, convenzo
+      }
+    }
+    if (tense === "pret" && cls !== "ar") {
+      if (klinkerStam && /u$/.test(stem)) return stem + ["í", "iste", "yó", "imos", "isteis", "yeron"][p];     // construyó
+      if (klinkerStam) return stem + ["í", "íste", "yó", "ímos", "ísteis", "yeron"][p];                       // leyó, cayó
+      if (cls === "ir" && (p === 2 || p === 5)) stem = esStamwissel(lemma, stem);                            // sintió, durmieron
+    }
     // stamklinkerwissel in de tegenwoordige tijd voor wederkerende werkwoorden met een opgegeven vorm
     if (tense === "pres" && o.pres) return null;
     return stem + e[tense][p];
   }
+  // Gerundium. Regels (getoetst aan Wiktionary, zie tests/audit_vormen_es.py):
+  // - -ar: -ando; na ñ/ll: -endo (tiñendo, bullendo); stam op een klinker: -yendo (leyendo, huyendo, oyendo);
+  // - -ir met een stamwissel in de tegenwoordige tijd (pide, siente, duerme): e->i, o->u (pidiendo, durmiendo).
+  var ES_GER_IRR = { ir: "yendo", poder: "pudiendo", reír: "riendo", sonreír: "sonriendo", freír: "friendo" };
+  // -ir-werkwoorden met een stamwissel in de tegenwoordige tijd (pide, siente, duerme) wisselen in het gerundium
+  // en in de 3e persoon van de verleden tijd e->i en o->u (pidiendo, sintió, durmieron).
+  function esStamwissel(lemma, stem) {
+    var p3 = null; try { p3 = esForm(lemma, "pres", 2); } catch (e) {}
+    if (!p3 || p3.indexOf(stem) === 0) return stem;
+    return stem.replace(/([eo])([^aeiouáéíóú]*(?:[gq]u)?)$/, function (m, k, r) { return (k === "e" ? "i" : "u") + r; });
+  }
   function esGer(lemma) {
     var v = VERB[lemma] || {}, o = v.es || {};
     if (o.ger) return o.ger;
-    var inf = esBase(lemma), cls = inf.slice(-2), stem = inf.slice(0, -2);
-    return stem + (cls === "ar" ? "ando" : "iendo");
+    var inf = esBase(lemma);
+    if (has(ES_GER_IRR, inf)) return ES_GER_IRR[inf];
+    var cls = stripAcc(inf.slice(-2)), stem = inf.slice(0, -2);
+    if (cls === "ar") return stem + "ando";
+    if (/[aeiou]$/.test(stem) && !/[gq]u$/.test(stem)) return stem + "yendo";
+    if (cls === "ir") stem = esStamwissel(lemma, stem);
+    if (/(ñ|ll)$/.test(stem)) return stem + "endo";
+    return stem + "iendo";
   }
+  // Voltooid deelwoord: vaste uitzonderingen, ook in samenstellingen (componer -> compuesto, devolver -> devuelto).
   var ES_PP_IRR = { hacer: "hecho", decir: "dicho", ver: "visto", escribir: "escrito", volver: "vuelto", poner: "puesto", abrir: "abierto",
-    romper: "roto", ir: "ido", ser: "sido", estar: "estado" };
+    romper: "roto", ir: "ido", ser: "sido", estar: "estado", morir: "muerto", resolver: "resuelto", cubrir: "cubierto", freír: "frito",
+    imprimir: "impreso", proveer: "provisto", prever: "previsto", satisfacer: "satisfecho", predecir: "predicho", contradecir: "contradicho" };
+  var ES_PP_STAART = [["poner", "puesto"], ["volver", "vuelto"], ["solver", "suelto"], ["hacer", "hecho"], ["scribir", "scrito"],
+    ["cubrir", "cubierto"], ["abrir", "abierto"], ["romper", "roto"]];
   function esPP(lemma) {
+    var v = VERB[lemma] || {}, o = v.es || {};
+    if (o.pp) return o.pp;
     var inf = esBase(lemma);
     if (has(ES_PP_IRR, inf)) return ES_PP_IRR[inf];
-    var cls = inf.slice(-2), stem = inf.slice(0, -2);
+    for (var i = 0; i < ES_PP_STAART.length; i++) {
+      var st = ES_PP_STAART[i];
+      if (inf.length > st[0].length && inf.slice(-st[0].length) === st[0]) return inf.slice(0, -st[0].length) + st[1];
+    }
+    var cls = stripAcc(inf.slice(-2)), stem = inf.slice(0, -2);
     if (cls === "ar") return stem + "ado";
-    if (/[aeo]$/.test(stem)) return stem + "ído";     // leído, creído
+    if (/[aeo]$/.test(stem)) return stem + "ído";     // leído, creído, oído
     return stem + "ido";
   }
   var HABER = ["he", "has", "ha", "hemos", "habéis", "han"];
@@ -305,7 +360,7 @@ var ZINC = (function () {
     run: "run", drive: "driven", pay: "paid", get: "got", feel: "felt", send: "sent", cost: "cost", believe: "believed" };
   function enS3(e) { if (e.s3) return e.s3; var b = e.b; if (/(s|sh|ch|x|z|o)$/.test(b)) return b + "es"; if (/[^aeiou]y$/.test(b)) return b.slice(0, -1) + "ies"; return b + "s"; }
   function enPast(e) { if (e.past) return e.past; var b = e.b; if (/e$/.test(b)) return b + "d"; if (/[^aeiou]y$/.test(b)) return b.slice(0, -1) + "ied"; return b + "ed"; }
-  function enPPf(e) { return has(EN_PP, e.b) ? EN_PP[e.b] : enPast(e); }
+  function enPPf(e) { if (e.pp) return e.pp; return has(EN_PP, e.b) ? EN_PP[e.b] : enPast(e); }
   function enIng(e) { if (e.ing) return e.ing; var b = e.b; if (/ie$/.test(b)) return b.slice(0, -2) + "ying"; if (/[^e]e$/.test(b)) return b.slice(0, -1) + "ing"; return b + "ing"; }
 
   // ---- Duits

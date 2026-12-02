@@ -1930,6 +1930,19 @@
   // Hoofdletter aan het begin van een zin (ook na een ¿ of ¡)
   function capSent(s) { return String(s).replace(/^([¿¡]?)(\S)/, function (m, q, c) { return q + c.toUpperCase(); }); }
 
+  // Onbekend woord in de eigen taal: vervoegde vorm (huurde -> huren) of samenstelling (keelpijn -> keel + pijn = dolor de garganta).
+  function afgeleid(w, l, d) {
+    if (typeof LEMMA === "undefined") return null;
+    var bekend = function (x) { return d[x] !== undefined; };
+    var lem = LEMMA.zoek(w, l, bekend);
+    if (lem) return { v: d[lem], uitleg: lem };
+    if (typeof SPLITS === "undefined") return null;
+    var delen = SPLITS.splits(w, l, bekend);
+    if (!delen) return null;
+    var vert = delen.map(function (x) { return String(d[x]).split(/[;,\/]/)[0].trim(); });
+    var kern = vert[vert.length - 1], rest = vert.slice(0, -1);
+    return { v: kern + " de " + rest.reverse().join(" de "), uitleg: delen.join(" + ") };
+  }
   function wordByWord(t) {
     var ph = PHRASES_BY_LANG[lang];
     var d = DICTS[lang];
@@ -1950,7 +1963,11 @@
       if (matched) continue;
       var w = words[i];
       if (d[w] !== undefined) { out.push(d[w]); parts.push(w + " = " + d[w]); }
-      else { out.push("?"); parts.push(w + " = ?"); missing.push(w); }
+      else {
+        var afg = afgeleid(w, lang, d);
+        if (afg) { out.push(afg.v); parts.push(w + " = " + afg.v + " (" + afg.uitleg + ")"); }
+        else { out.push("?"); parts.push(w + " = ?"); missing.push(w); }
+      }
       i++;
     }
     fixSpanishArticles(out);
@@ -2227,6 +2244,10 @@
       var v = lw[norm(w)] !== undefined ? lw[norm(w)] : rev[w];
       if (v === undefined) v = revNorm(rev)[norm(w)]; // ook zonder accenten getypt (rapido = rápido)
       var inf = null;
+      if (v === undefined && typeof ES_LEMMA !== "undefined") { // eerst met de vormleer van de app (pidió -> pedir)
+        var rnl = revNorm(rev), lh = ES_LEMMA.herken(w, function (x) { return rev[x] !== undefined || rnl[norm(x)] !== undefined; });
+        if (lh) { inf = lh[0].v; v = rev[inf] !== undefined ? rev[inf] : rnl[norm(inf)]; }
+      }
       if (v === undefined) { // vervoegde vorm: zoek het hele werkwoord op (trabaja -> trabajar)
         var rn = revNorm(rev), nw = norm(w);
         VERB_ENDS.some(function (e) {
@@ -2753,6 +2774,30 @@
 
   // Opnemen op iPhone: het geluid wordt rechtstreeks als ruwe samples opgevangen (geen bestand
   // dat achteraf gedecodeerd moet worden), daarna naar 16 kHz gebracht en op volume gebracht.
+  // Volgorde: eerst de microfoon, daarna pas de audio-motor. Een audio-motor die vóór de microfoon
+  // start, kan op de iPhone niet meer opstarten ("Failed to start the audio device") en het systeem
+  // sluit dan de microfoon. Gaat de microfoon toch dicht voordat er geluid binnenkomt, dan begint de
+  // app één keer helemaal opnieuw met een verse microfoon en audio-motor.
+  function whSessie() {
+    var s = navigator.audioSession;
+    return s ? "; geluidssessie: " + s.type + "/" + (s.state || "?") : "";
+  }
+  function whOpruimen() {
+    clearTimeout(WH.watch);
+    try { WH.proc.onaudioprocess = null; WH.src.disconnect(); WH.proc.disconnect(); } catch (e) {}
+    if (WH.rec) { try { WH.rec.ondataavailable = null; WH.rec.stop(); } catch (e) {} WH.rec = null; }
+    WH.chunks = [];
+    if (WH.stream) { WH.stream.getTracks().forEach(function (t) { t.onended = null; t.stop(); }); WH.stream = null; }
+    if (WH.ac) { var oud = WH.ac; WH.ac = null; oud.onstatechange = null; try { oud.close().catch(function () {}); } catch (e) {} }
+  }
+  function whOpnieuw(reden) {
+    if (WH.opnieuw || !S.wrec || (WH.pcm && WH.pcm.length)) return false;
+    WH.opnieuw = true;
+    whLog(reden + "; opnieuw beginnen met een verse microfoon");
+    whOpruimen();
+    setTimeout(function () { if (S.wrec) whVang(); }, 400);
+    return true;
+  }
   function whStart() {
     if (!store.get("whModel", null)) { S.whAsk = true; S.note = ""; go("gesprek"); scrollGesprekEnd(); return; }
     if (!WH.ready) {
@@ -2763,20 +2808,29 @@
       return;
     }
     if (WH.starting) return;
+    WH.opnieuw = false; WH.pcm = [];
+    whLog("opname gevraagd" + whSessie());
+    whVang();
+  }
+  function whVang() {
     WH.starting = true;
     var AC = window.AudioContext || window.webkitAudioContext;
-    var ac = null;
-    try { ac = new AC(); ac.resume(); } catch (e) { ac = null; whLog("AudioContext FOUT: " + e.message); }
-    whLog("opname gevraagd; audio: " + (ac ? ac.state + " " + ac.sampleRate + " Hz" : "geen"));
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }).then(function (stream) {
       WH.starting = false;
+      if (WH.opnieuw && !S.wrec) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }   // intussen gestopt
       WH.stream = stream; WH.pcm = [];
       var trk = stream.getAudioTracks()[0];
-      whLog("microfoon ok: " + (trk ? trk.label + " (" + trk.readyState + ")" : "geen spoor"));
-      if (trk) { trk.onended = function () { whLog("microfoonspoor BEEINDIGD door het systeem"); }; trk.onmute = function () { whLog("microfoon gedempt door het systeem"); }; }
+      whLog("microfoon ok: " + (trk ? trk.label + " (" + trk.readyState + ")" : "geen spoor") + whSessie());
+      if (trk && trk.readyState !== "live" && !WH.opnieuw) {
+        S.wrec = true; S.listening = true;
+        if (whOpnieuw("microfoon was al dicht")) return;
+      }
+      if (trk) {
+        trk.onended = function () { whLog("microfoonspoor BEEINDIGD door het systeem"); whOpnieuw("microfoon gesloten voor er geluid was"); };
+        trk.onmute = function () { whLog("microfoon gedempt door het systeem"); };
+      }
 
-      // Route 1: ruwe samples via de audio-motor. Op iPhone kan die motor stilvallen zodra de
-      // microfoon start; daarom opnieuw starten, en zo nodig een nieuwe motor maken.
+      // Route 1: ruwe samples via de audio-motor, pas aangemaakt nu de microfoon loopt.
       function wire(ctx) {
         WH.ac = ctx; WH.rate = ctx.sampleRate;
         var src = ctx.createMediaStreamSource(stream);
@@ -2786,14 +2840,16 @@
         src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
         WH.src = src; WH.proc = proc;
         ctx.onstatechange = function () { whLog("audio-status: " + ctx.state); };
-        try { ctx.resume(); } catch (e) {}
+        try { var r = ctx.resume(); if (r && r.catch) r.catch(function (e) { whLog("audio-motor start FOUT: " + (e && e.message)); }); } catch (e) {}
         whLog("audio-motor gekoppeld: " + ctx.state + " " + ctx.sampleRate + " Hz");
       }
-      try { if (!ac) ac = new AC(); wire(ac); } catch (e) { whLog("audio-motor FOUT: " + e.message); }
+      try { wire(new AC()); } catch (e) { whLog("audio-motor FOUT: " + e.message); }
       WH.watch = setTimeout(function () {
         if (!S.wrec || WH.pcm.length) return;
-        whLog("geen samples na 0,8 s (status " + (WH.ac ? WH.ac.state : "-") + "); nieuwe audio-motor");
-        try { WH.proc.onaudioprocess = null; WH.src.disconnect(); WH.proc.disconnect(); WH.ac.close().catch(function () {}); } catch (e) {}
+        var live = WH.stream && WH.stream.getAudioTracks()[0] && WH.stream.getAudioTracks()[0].readyState === "live";
+        whLog("geen samples na 0,8 s (audio " + (WH.ac ? WH.ac.state : "-") + ", microfoon " + (live ? "open" : "dicht") + ")");
+        if (!live && whOpnieuw("microfoon dicht")) return;
+        try { WH.proc.onaudioprocess = null; WH.src.disconnect(); WH.proc.disconnect(); var oud = WH.ac; oud.onstatechange = null; oud.close().catch(function () {}); } catch (e) {}
         try { wire(new AC()); } catch (e) { whLog("nieuwe audio-motor FOUT: " + e.message); }
       }, 800);
 
@@ -2813,7 +2869,13 @@
     }).catch(function (e) {
       WH.starting = false;
       whLog("microfoon FOUT: " + (e && (e.name + " " + e.message)));
-      if (ac) { try { ac.close().catch(function () {}); } catch (x) {} }
+      if (WH.opnieuw) {
+        // de tweede poging mislukte: netjes stoppen zodat de gebruiker het opnieuw kan proberen
+        S.listening = false; S.wrec = false; S.whRapport = true;
+        S.note = T("Geen spraak gehoord. Probeer het opnieuw.");
+        updateMic(); go("gesprek"); scrollGesprekEnd();
+        return;
+      }
       S.note = T("Microfoon is niet toegestaan op deze pagina. Typ hieronder wat je gesprekspartner zei.");
       go("gesprek"); scrollGesprekEnd();
     });
@@ -2936,10 +2998,9 @@
   function stilVoorOpname() {
     try { if (window.PiperTTS) { if (PiperTTS.loslaten) PiperTTS.loslaten(); else PiperTTS.stop(); } } catch (e) {}
     try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
-    // iPhone (iOS 17+): de geluidssessie uitdrukkelijk op opnemen én afspelen zetten
-    try { if (navigator.audioSession) { navigator.audioSession.type = "play-and-record"; whLog("geluidssessie: play-and-record"); } } catch (e) {}
+    // De geluidssessie blijft op "auto": de iPhone schakelt zelf over op opnemen zodra de microfoon aangaat.
   }
-  function naOpname() { try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (e) {} }
+  function naOpname() {}
   function startMic(opts) {
     if (S.listening) return;
     stilVoorOpname();

@@ -456,7 +456,7 @@ var ZIN_LEX = (function () {
     "estar tumbado": { en: { b: "lie", past: "lay", ing: "lying" }, de: { inf: "liegen", pp: "gelegen", aux: "haben" }, fr: { inf: "être allongé", pp: "été allongé", aux: "e" } },
     "estar sentado": { en: { b: "sit", past: "sat", ing: "sitting" }, de: { inf: "sitzen", pp: "gesessen", aux: "haben" }, fr: { inf: "être assis", pp: "été assis", aux: "e" } },
     llover: { es: { pres: "lluevo llueves llueve llovemos llovéis llueven" }, en: { b: "rain", past: "rained", ing: "raining" }, de: { inf: "regnen", pp: "geregnet", aux: "haben" }, fr: { inf: "pleuvoir", pp: "plu", aux: "a" } },
-    nevar: { en: { b: "snow", past: "snowed", ing: "snowing" }, de: { inf: "schneien", pp: "geschneit", aux: "haben" }, fr: { inf: "neiger", pp: "neigé", aux: "a" } },
+    nevar: { es: { pres: "nievo nievas nieva nevamos neváis nievan" }, en: { b: "snow", past: "snowed", ing: "snowing" }, de: { inf: "schneien", pp: "geschneit", aux: "haben" }, fr: { inf: "neiger", pp: "neigé", aux: "a" } },
     soplar: { en: { b: "blow", past: "blew", ing: "blowing" }, de: { inf: "wehen", pp: "geweht", aux: "haben" }, fr: { inf: "souffler", pp: "soufflé", aux: "a" } },
     brillar: { en: { b: "shine", past: "shone", ing: "shining" }, de: { inf: "scheinen", pp: "geschienen", aux: "haben" }, fr: { inf: "briller", pp: "brillé", aux: "a" } },
     pasar: { en: { b: "happen", past: "happened", ing: "happening" }, de: { inf: "passieren", pp: "passiert", aux: "s" }, fr: { inf: "arriver", pp: "arrivé", aux: "e" } },
@@ -485,7 +485,7 @@ var ZIN_LEX = (function () {
       en: { b: "do", s3: "does", past: "did", ing: "doing" }, de: { inf: "machen" }, fr: { inf: "faire", pres: "fais fais fait faisons faites font", pp: "fait" } },
     decir: { es: { pres: "digo dices dice decimos decís dicen", pret: "dije dijiste dijo dijimos dijisteis dijeron", ger: "diciendo" },
       en: { b: "say", s3: "says", past: "said" }, de: { inf: "sagen" }, fr: { inf: "dire", pres: "dis dis dit disons dites disent", pp: "dit" } },
-    ver: { es: { pres: "veo ves ve vemos veis ven", pret: "vi viste vio vimos visteis vieron" },
+    ver: { es: { pres: "veo ves ve vemos veis ven", pret: "vi viste vio vimos visteis vieron", imp: "veía veías veía veíamos veíais veían" },
       en: { b: "see", past: "saw", ing: "seeing" }, de: { inf: "sehen", pres: "sehe siehst sieht sehen seht sehen", pp: "gesehen" },
       fr: { inf: "voir", pres: "vois vois voit voyons voyez voient", pp: "vu" } },
     venir: { es: { pres: "vengo vienes viene venimos venís vienen", pret: "vine viniste vino vinimos vinisteis vinieron", ger: "viniendo" },
@@ -582,7 +582,7 @@ var ZIN_LEX = (function () {
     rogar: { es: { pres: "ruego ruegas ruega rogamos rogáis ruegan", pret: "rogué rogaste rogó rogamos rogasteis rogaron" }, en: { b: "beg", past: "begged", ing: "begging" }, de: { inf: "bitten", pres: "bitte bittest bittet bitten bittet bitten", pp: "gebeten", prt: "bat batest bat baten batet baten" }, fr: { inf: "prier", pres: "prie pries prie prions priez prient", pp: "prié" } },
     romper: { en: { b: "break", past: "broke", ing: "breaking" }, de: { inf: "brechen", pres: "breche brichst bricht brechen brecht brechen", pp: "gebrochen", prt: "brach brachst brach brachen bracht brachen" }, fr: { inf: "rompre", pres: "romps romps rompt rompons rompez rompent", pp: "rompu" } },
     considerar: { en: { b: "consider" }, de: { inf: "erwägen", pres: "erwäge erwägst erwägt erwägen erwägt erwägen", pp: "erwogen", prt: "erwog erwogst erwog erwogen erwogt erwogen" }, fr: { inf: "envisager", pres: "envisage envisages envisage envisageons envisagez envisagent", pp: "envisagé" } },
-    fluir: { es: { pres: "fluyo fluyes fluye fluimos fluís fluyen", pret: "fluí fluiste fluyó fluimos fluisteis fluyeron" }, en: { b: "flow" }, de: { inf: "fließen", pres: "fließe fließt fließt fließen fließt fließen", pp: "geflossen", aux: "s", prt: "floss flossest floss flossen floss(e)t flossen" }, fr: { inf: "couler", pres: "coule coules coule coulons coulez coulent", pp: "coulé" } },
+    fluir: { es: { pres: "fluyo fluyes fluye fluimos fluis fluyen", pret: "flui fluiste fluyó fluimos fluisteis fluyeron" }, en: { b: "flow" }, de: { inf: "fließen", pres: "fließe fließt fließt fließen fließt fließen", pp: "geflossen", aux: "s", prt: "floss flossest floss flossen floss(e)t flossen" }, fr: { inf: "couler", pres: "coule coules coule coulons coulez coulent", pp: "coulé" } },
     agarrar: { en: { b: "grab", past: "grabbed", ing: "grabbing" }, de: { inf: "greifen", pres: "greife greifst greift greifen greift greifen", pp: "gegriffen", prt: "griff griffst griff griffen grifft griffen" }, fr: { inf: "saisir", pres: "saisis saisis saisit saisissons saisissez saisissent", pp: "saisi" } },
     sostener: { es: { pres: "sostengo sostienes sostiene sostenemos sostenéis sostienen", pret: "sostuve sostuviste sostuvo sostuvimos sostuvisteis sostuvieron" }, en: { b: "hold", past: "held", ing: "holding" }, de: { inf: "halten", pres: "halte hältst hält halten haltet halten", pp: "gehalten", prt: "hielt hielt(e)st hielt hielten hieltet hielten" }, fr: { inf: "tenir", pres: "tiens tiens tient tenons tenez tiennent", pp: "tenu" } },
     actuar: { es: { pres: "actúo actúas actúa actuamos actuáis actúan" }, en: { b: "act" }, de: { inf: "handeln", pres: "handle handelst handelt handeln handelt handeln", pp: "gehandelt", prt: "handelte handeltest handelte handelten handeltet handelten" }, fr: { inf: "agir", pres: "agis agis agit agissons agissez agissent", pp: "agi" } },
@@ -617,7 +617,7 @@ var ZIN_LEX = (function () {
     recoger: { es: { pres: "recojo recoges recoge recogemos recogéis recogen" }, en: { b: "pick", past: "picked", ing: "picking" }, de: { inf: "pflücken", pres: "pflücke pflückst pflückt pflücken pflückt pflücken", pp: "gepflückt" }, fr: { inf: "chercher", go: true, pp: "cherché" } },
     conmover: { es: { pres: "conmuevo conmueves conmueve conmovemos conmovéis conmueven" }, en: { b: "touch" }, de: { inf: "rühren", pres: "rühre rührst rührt rühren rührt rühren", pp: "gerührt" }, fr: { inf: "émouvoir", pres: "émeus émeus émeut émouvons émouvez émeuvent", pp: "ému" } },
     hojear: { en: { b: "browse" }, de: { inf: "blättern", pres: "blättere blätterst blättert blättern blättert blättern", pp: "geblättert" }, fr: { inf: "feuilleter", pres: "feuillette feuillettes feuillette feuilletons feuilletez feuillettent", pp: "feuilleté" } },
-    huir: { es: { pres: "huyo huyes huye huimos huís huyen", pret: "huí huiste huyó huimos huisteis huyeron" }, en: { b: "flee", past: "fled", ing: "fleeing" }, de: { inf: "fliehen", pres: "fliehe fliehst flieht fliehen flieht fliehen", pp: "geflohen", aux: "s" }, fr: { inf: "fuir", pres: "fuis fuis fuit fuyons fuyez fuient", pp: "fui" } },
+    huir: { es: { pres: "huyo huyes huye huimos huis huyen", pret: "hui huiste huyó huimos huisteis huyeron" }, en: { b: "flee", past: "fled", ing: "fleeing" }, de: { inf: "fliehen", pres: "fliehe fliehst flieht fliehen flieht fliehen", pp: "geflohen", aux: "s" }, fr: { inf: "fuir", pres: "fuis fuis fuit fuyons fuyez fuient", pp: "fui" } },
     odiar: { en: { b: "hate" }, de: { inf: "hassen", pres: "hasse hasst hasst hassen hasst hassen", pp: "gehasst" }, fr: { inf: "haïr", pres: "hais hais hait haïssons haïssez haïssent", pp: "haï" } },
     moler: { es: { pres: "muelo mueles muele molemos moléis muelen" }, en: { b: "grind", past: "ground", ing: "grinding" }, de: { inf: "mahlen", pres: "mahle mahlst mahlt mahlen mahlt mahlen", pp: "gemahlen" }, fr: { inf: "moudre", pres: "mouds mouds moud moulons moulez moulent", pp: "moulu" } },
     morir: { es: { pres: "muero mueres muere morimos morís mueren", pret: "morí moriste murió morimos moristeis murieron" }, en: { b: "die", past: "died", ing: "dying" }, de: { inf: "sterben", pres: "sterbe stirbst stirbt sterben sterbt sterben", pp: "gestorben", aux: "s" }, fr: { inf: "mourir", pres: "meurs meurs meurt mourons mourez meurent", pp: "mort", aux: "e" } },
@@ -676,7 +676,7 @@ var ZIN_LEX = (function () {
     limpiar: { en: { b: "clean" }, de: { inf: "putzen", pres: "putze putzt putzt putzen putzt putzen" },
       fr: { inf: "nettoyer", pres: "nettoie nettoies nettoie nettoyons nettoyez nettoient" } },
     preparar: { en: { b: "prepare", ing: "preparing" }, de: { inf: "bereiten", sep: "vor", pres: "bereite bereitest bereitet bereiten bereitet bereiten", pp: "vorbereitet" }, fr: { inf: "préparer" } },
-    enviar: { en: { b: "send", past: "sent" }, de: { inf: "schicken" }, fr: { inf: "envoyer", pres: "envoie envoies envoie envoyons envoyez envoient" } },
+    enviar: { es: { pres: "envío envías envía enviamos enviáis envían" }, en: { b: "send", past: "sent" }, de: { inf: "schicken" }, fr: { inf: "envoyer", pres: "envoie envoies envoie envoyons envoyez envoient" } },
     descansar: { en: { b: "rest" }, de: { inf: "ruhen", sep: "aus", pp: "ausgeruht", refl: true }, fr: { inf: "reposer", refl: true } },
     levantarse: { en: { b: "get", past: "got", ing: "getting", tail: "up" }, de: { inf: "stehen", sep: "auf", pp: "aufgestanden", aux: "s" },
       fr: { inf: "lever", pres: "lève lèves lève levons levez lèvent", refl: true, aux: "e" } },
@@ -980,6 +980,15 @@ var ZIN_LEX = (function () {
     add("qué te parece", "Wat vind je ervan?", "What do you think of it?", "Was hältst du davon?", "Qu'en penses-tu ?", { nl: ["Wat vind je daarvan?", "Wat vind je ervan"], en: ["What do you think about it?", "What do you think of that?", "What do you think?"], de: ["Was denkst du darüber?", "Was meinst du dazu?"], fr: ["Qu'est-ce que tu en penses ?", "Que penses-tu de ça ?", "Qu'en dis-tu ?"] });
   })();
 
+  // Extra woordenschat uit Wiktionary (zin-lex-groot.js, gemaakt door tests/maak_lex_groot.js). Wat hier met de hand staat, wint.
+  if (typeof ZIN_LEX_GROOT !== "undefined") {
+    var G = ZIN_LEX_GROOT, hebN = {}, hebA = {};
+    NOUNS.forEach(function (l) { hebN[l.split("|")[0].replace(/\*$/, "")] = 1; });
+    ADJS.forEach(function (l) { hebA[l.split("|")[0]] = 1; });
+    (G.NOUNS || []).forEach(function (l) { if (!hebN[l.split("|")[0]]) NOUNS.push(l); });
+    (G.ADJS || []).forEach(function (l) { if (!hebA[l.split("|")[0]]) ADJS.push(l); });
+    Object.keys(G.VERBS || {}).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(VERBS, k)) VERBS[k] = G.VERBS[k]; });
+  }
   return { FIXED_ALT: FIXED_ALT, FIXED_NL: FIXED_NL, NOUNS: NOUNS, PERSON: PERSON, PROFESSION: PROFESSION, ADJS: ADJS, AP: AP, APT: APT, ADJ_SER_ESTAR: ADJ_SER_ESTAR, NATS: NATS, LANGS: LANGS,
     PLACES: PLACES, VERBS: VERBS, ADVS: ADVS, TENER: TENER, WEATHER: WEATHER, FIXED: FIXED };
 })();

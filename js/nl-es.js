@@ -125,6 +125,8 @@ var NL_ES = (function () {
   EXTRA_VERBS.push(["naarbedgaan", "naarbedga", "naarbedgaat", "acostarse", ["me acuesto", "te acuestas", "se acuesta", "nos acostamos", "se acuestan", "se acuestan"]]);
   // "thuiskomen" is in het Spaans "llegar a casa"; de infinitief na "wil" werkt via dezelfde vormen
   EXTRA_VERBS.push(["thuiskomen", "thuiskom", "thuiskomt", "llegar a casa", ["llego a casa", "llegas a casa", "llega a casa", "llegamos a casa", "llegan a casa", "llegan a casa"]]);
+  // Extra werkwoorden uit Wiktionary (zin-lex-groot.js); bestaande gaan voor
+  if (typeof ZIN_LEX_GROOT !== "undefined" && ZIN_LEX_GROOT.NL_EXTRA) ZIN_LEX_GROOT.NL_EXTRA.forEach(function (x) { if (!VERB[x[0]]) EXTRA_VERBS.push(x); });
   EXTRA_VERBS.forEach(function (x) {
     var inf = x[0];
     if (!VERB[inf]) VERB[inf] = { es: x[3], p: x[4] };
@@ -216,10 +218,22 @@ var NL_ES = (function () {
     if (!/\s/.test(w) && !esGenData(w)) {
       var cand = [w.replace(/es$/, ""), w.replace(/s$/, ""), w.replace(/ses$/, "z"), w.replace(/es$/, "e")];
       for (var i = 0; i < cand.length; i++) if (cand[i] !== w && esGenData(cand[i])) return esGenData(cand[i]) === "f";
+      for (var j = 0; j < cand.length; j++) if (cand[j] !== w && typeof ZINC !== "undefined" && ZINC.NOUN[cand[j]] && ZINC.esPlural(cand[j]) === w) return isFem(cand[j]);
     }
     return isFem(w);
   }
+  // Is het Spaanse woord zelf een meervoud van een bekend zelfstandig naamwoord? ("nieuws" -> "noticias")
+  function esMeervoud(w) {
+    if (/\s/.test(w) || !/s$/.test(w) || esGenData(w) || typeof ZINC === "undefined" || !ZINC.esPlural) return false;
+    var cand = [w.replace(/s$/, ""), w.replace(/es$/, ""), w.replace(/ces$/, "z")];
+    for (var i = 0; i < cand.length; i++) {
+      var sg = cand[i];
+      if (sg !== w && sg.length > 2 && (esGenData(sg) || ZINC.NOUN[sg]) && ZINC.esPlural(sg) === w) return true;
+    }
+    return false;
+  }
   function artFor(w, plural, def) {
+    if (!plural && esMeervoud(w)) plural = true;
     if (def) {
       if (plural) return singFem(w) ? "las" : "los";
       if (STRESSED_A[w] && isFem(w)) return "el";

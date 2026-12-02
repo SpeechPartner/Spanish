@@ -4,6 +4,18 @@ var ZINI = (function () {
   var C = ZINC, L = C.L, VERB = C.VERB, NOUN = C.NOUN, ADJ = C.ADJ, has = C.has, fold = C.fold, low = C.low, cap = C.cap;
   var DICT = function (lang) { return (typeof DICTS !== "undefined" && DICTS[lang]) || {}; };
   var REV = function (lang) { return (typeof REVS !== "undefined" && REVS[lang]) || {}; };
+  // Bij een werkwoord met meer Spaanse kandidaten (prendre: tomar, coger, ...) zonder vaste voorkeur:
+  // kies het werkwoord waar ook de woordenlijst van de app naar wijst (prendre -> tomar).
+  // Maakt het werkwoord v zelf precies deze vorm? (anders telt de woordenlijst niet mee)
+  function maaktDe(v, f) { var d = VERB[v] && VERB[v].de; if (!d) return false; for (var p = 0; p < 6; p++) if (low(C.dePres(d, p) || "") === low(f)) return true; return false; }
+  function maaktFr(v, f) { var d = VERB[v] && VERB[v].fr; if (!d || !f) return false; for (var p = 0; p < 6; p++) if (low(C.frPres(d, p) || "") === low(f)) return true; return false; }
+  function maaktEn(v, f) { var e = VERB[v] && VERB[v].en; if (!e) return false; f = low(f); return f === e.b || f === C.enS3(e) || f === C.enPast(e) || f === C.enIng(e); }
+  function deInfVan(v) { var d = VERB[v] && VERB[v].de; return d ? (d.sep || "") + d.inf : ""; }
+  function lijstKiest(lang, woord, lemma) {
+    var d = DICT(lang), w = low(woord), es = C.esBase ? C.esBase(lemma) : lemma;
+    var hit = d[w] || (lang === "en" ? d["to " + w] : null);
+    return !!hit && (low(hit) === low(lemma) || low(hit) === low(es));
+  }
 
   // ---------------- gedeelde hulpfuncties ----------------
   var DITRANS = { dar: 1, mostrar: 1, traer: 1, enviar: 1, decir: 1, preguntar: 1, contar: 1 };
@@ -832,6 +844,7 @@ var ZINI = (function () {
       }
       if (h.obj) { if (T[end] === h.obj) { sc += 5; end++; } else sc -= 1; }
       if (EN_PREF[w] === h.v || EN_PREF[(VERB[h.v] && VERB[h.v].en && VERB[h.v].en.b) || ""] === h.v) sc += 1;
+      else if (VERB[h.v] && VERB[h.v].en && !has(EN_PREF, VERB[h.v].en.b) && maaktEn(h.v, w) && lijstKiest("en", VERB[h.v].en.b, h.v)) sc += 0.5;
       if (!best || sc > best.sc) best = { v: h.v, f: h.f, sc: sc, end: end };
     });
     if (!best || best.sc < -2) return null;
@@ -1187,6 +1200,7 @@ var ZINI = (function () {
         var plain = cand.filter(function (h) { return !h.sep && !h.tail; });
         if (!plain.length) return null;
         var pref = plain.filter(function (h) { return DE_PREF[low(VERB[h.v].de.inf)] === h.v; });
+        if (!pref.length) pref = plain.filter(function (h) { return maaktDe(h.v, fin) && lijstKiest("de", deInfVan(h.v), h.v); });
         mainV = { v: (pref[0] || plain[0]).v };
       }
     }
@@ -1603,6 +1617,7 @@ var ZINI = (function () {
       var pick = cand.filter(function (h) { return isRefl ? h.refl : !h.refl; });
       if (!pick.length) return null;
       var pref = pick.filter(function (h) { return FR_PREF[VERB[h.v].fr.inf] === h.v; });
+      if (!pref.length) pref = pick.filter(function (h) { return maaktFr(h.v, fin) && lijstKiest("fr", VERB[h.v].fr.inf, h.v); });
       main = (pref[0] || pick[0]).v;
     }
     c.v = main; c.t = tense === "impf" ? "impf" : tense;

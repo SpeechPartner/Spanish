@@ -86,6 +86,8 @@ var ES_NL = (function () {
     deberia:   { es: ["debería", "deberías", "debería", "deberíamos", "deberían"], d: ["zou", "zou", "zou", "zouden"], inf: "moeten", modal: true },
     mogen:     { es: [], d: ["mag", "mag", "mag", "mogen"], inf: "mogen", modal: true }
   };
+  // Extra werkwoorden uit Wiktionary (zin-lex-groot.js); bestaande gaan voor
+  if (typeof ZIN_LEX_GROOT !== "undefined" && ZIN_LEX_GROOT.ES_NL) Object.keys(ZIN_LEX_GROOT.ES_NL).forEach(function (k) { if (!VERBS[k]) VERBS[k] = ZIN_LEX_GROOT.ES_NL[k]; });
   // Vorm -> werkwoord en persoon (0 yo, 1 tú, 2 él/ella/usted, 3 nosotros, 4 ustedes, 5 ellos/ellas)
   var FORM = {};
   Object.keys(VERBS).forEach(function (k) {
