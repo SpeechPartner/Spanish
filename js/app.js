@@ -2921,8 +2921,14 @@
     if (micDoel && micDoel.onText) micDoel.onText(t);
     else S.convo.push(makeTurn(herstelZin(t)));
   }
+  // Voorlezen stoppen voordat de microfoon aangaat (op de iPhone verstoort geluid dat nog speelt de opname)
+  function stilVoorOpname() {
+    try { if (window.PiperTTS && PiperTTS.stop) PiperTTS.stop(); } catch (e) {}
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
+  }
   function startMic(opts) {
     if (S.listening) return;
+    stilVoorOpname();
     micDoel = opts && opts.onText ? opts : null;
     if (typeof prRelease === "function") prRelease();
     if (isIOS() && (window.AudioContext || window.webkitAudioContext) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) { whStart(); return; }
@@ -3964,6 +3970,7 @@
 
   function prStartRecording(onStop) {
     if (!navigator.mediaDevices || !window.MediaRecorder) return Promise.resolve(false);
+    stilVoorOpname();
     // Geen ruis- of echo-onderdrukking (die dempen een gesprekspartner op afstand),
     // en het signaal wordt versterkt en begrensd zodat de partner goed hoorbaar is.
     var constraints = { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } };
@@ -4071,7 +4078,7 @@
   function prRecordBlock(target) {
     var box = el("div");
     var row = el("div", "chips");
-    var recB = btn("● " + T("Opnemen"), "primary small", null);
+    var recB = btn("● " + T("Opnemen"), "primary small opname-knop", null);
     var stopB = btn("■ " + T("Stop"), "small", null);
     var playB = btn("▶ " + T("Mijn opname"), "small", null);
     stopB.disabled = true; playB.disabled = true;
@@ -4263,7 +4270,7 @@
     var rc = el("div", "card");
     rc.appendChild(el("div", "nl", T("Jouw antwoord:")));
     var fb = el("div");
-    var mic = btn("🎤 " + T("Spreek"), "primary small", null);
+    var mic = btn("🎤 " + T("Spreek"), "primary small opname-knop", null);
     var pass = btn(T("Ik heb het gezegd"), "small", function () { PR.dt++; render(); });
     pass.style.display = "none";
     var status = el("span", "note", "");
