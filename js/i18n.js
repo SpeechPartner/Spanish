@@ -218,6 +218,7 @@ var UI = {
   "Stap voor stap": m("Stap voor stap", "Step by step", "Schritt für Schritt", "Pas à pas"),
   "Zo gebruik je deze pagina": m("Zo gebruik je deze pagina", "How to use this page", "So benutzt du diese Seite", "Comment utiliser cette page"),
   "Uitleg over deze pagina": m("Uitleg over deze pagina", "Explanation of this page", "Erklärung zu dieser Seite", "Explication de cette page"),
+  "Meer uitleg in Info": m("Meer uitleg in Info", "More help in Info", "Mehr Erklärung in Info", "Plus d'explications dans Info"),
   "Sluiten": m("Sluiten", "Close", "Schließen", "Fermer"),
   "Wat je gesprekspartner kan antwoorden": m("Wat je gesprekspartner kan antwoorden", "What your partner may answer", "Was dein Gesprächspartner antworten kann", "Ce que ton interlocuteur peut répondre"),
   "Ik": m("Ik", "Me", "Ich", "Moi"),

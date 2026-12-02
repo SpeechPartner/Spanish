@@ -10,9 +10,15 @@ function run() {
   const m = /var SWIPE_TABS = (\[[^\]]*\]);/.exec(app);
   const swipe = m ? JSON.parse(m[1].replace(/'/g, '"')) : [];
   check("SWIPE_TABS gevonden", !!m);
-  check("Vastlopen zit in de veeg-volgorde", swipe.indexOf("vastlopen") >= 0, JSON.stringify(swipe));
-  check("Vastlopen direct na Zinnen en vóór Onderwerpen", swipe.indexOf("vastlopen") === swipe.indexOf("zinnen") + 1 && swipe.indexOf("onderwerpen") === swipe.indexOf("vastlopen") + 1, JSON.stringify(swipe));
+  check("Vastlopen zit niet meer in de veeg-volgorde (het is een knop op Zinnen)", swipe.indexOf("vastlopen") < 0, JSON.stringify(swipe));
+  check("Onderwerpen direct na Zinnen", swipe.indexOf("onderwerpen") === swipe.indexOf("zinnen") + 1, JSON.stringify(swipe));
   check("Nood, Info en Webshop worden niet geveegd", ["nood", "info", "shop"].every((t) => swipe.indexOf(t) < 0), JSON.stringify(swipe));
+  // Leren heeft een tab Notities (eigen woorden en vertalingen), in deze bron en in de Spaanse app
+  const spaans = path.join(ROOT, "..", "..", "speels", "js", "app.js");
+  [["bron", app]].concat(fs.existsSync(spaans) ? [["spaans", fs.readFileSync(spaans, "utf8")]] : []).forEach(([n, src]) => {
+    check(n + ": Leren heeft de tab Notities", /\["notities", "Notities"\]/.test(src) && /S\.lMode === "notities"\) w\.appendChild\(viewNotities\(\)\)/.test(src) && /function viewNotities\(/.test(src));
+    check(n + ": notities worden op het toestel bewaard en verwijderen vraagt een tweede tik", /store\.set\("notities"/.test(src) && /Zeker\? Tik om te verwijderen/.test(src));
+  });
   return fail;
 }
 module.exports = run;

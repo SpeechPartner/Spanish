@@ -15,7 +15,24 @@
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/speels.css">
 </head>
-<body class="speels">
+<body class="speels" data-pfx="gg_">
+<!-- Openingsbeeld tijdens het laden: vlag van je taalinstelling met het app-logo; daarna krimpt de vlag tot de
+     kleurenbalk onder de banner en wordt het logo groter tot buiten beeld en vervaagt (speels.js) -->
+<div id="spSplash" aria-hidden="true"><div class="spl-vlag"></div><div class="spl-balk"></div><img class="spl-logo" src="icons/icon-512.png" alt=""></div>
+<script>
+(function () {
+  try {
+    var b = document.body, p = b.getAttribute("data-pfx") || "gg_", doel = p === "gg_" ? "es" : p.slice(2, 4), l = null, ok = ["nl", "en", "de", "fr", "es"];
+    try { l = JSON.parse(localStorage.getItem(p + "lang")); } catch (e) {}
+    if (ok.indexOf(l) < 0 || l === doel) {
+      l = null;
+      var n = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < n.length && !l; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (ok.indexOf(c) >= 0 && c !== doel) l = c; }
+    }
+    document.getElementById("spSplash").setAttribute("data-vlag", l || (doel === "nl" ? "en" : "nl"));
+  } catch (e) {}
+})();
+</script>
 <div id="bgBand" aria-hidden="true"></div>
 <header class="top">
   <div class="brand">

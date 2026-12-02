@@ -345,7 +345,7 @@
   var TAB_ORDER = TABS.map(function (t) { return t[0]; });
   // Zinnen en Gesprek staan niet in de veeg-volgorde: die bereik je met een tik
   // Veeg-volgorde: Zinnen vooraan, Gesprek achteraan. Vastlopen en Info doen niet mee.
-  var SWIPE_TABS = ["zinnen", "vastlopen", "onderwerpen", "bouwen", "reageren", "leren", "regels", "uitspraak", "gesprek"];
+  var SWIPE_TABS = ["zinnen", "onderwerpen", "bouwen", "reageren", "leren", "regels", "uitspraak", "gesprek"];
   function tabIdx(t) { return TAB_ORDER.indexOf(t); }
   // Pagina wisselen: de knoppen onderaan verdwijnen en de nieuwe pagina verschijnt zacht.
   // Geen omslag-animatie meer.
@@ -376,6 +376,7 @@
     return function () { S.tab = nt; S.build = null; render(); window.scrollTo(0, 0); };
   }
   function go(tab) {
+    if (tab === "vastlopen") { S.zinVast = true; tab = "zinnen"; }   // Vastlopen staat op de pagina Zinnen
     if (typeof prRelease === "function") prRelease();
     // De belpagina van Nood is alleen te zien direct na de dubbele bevestiging
     S.noodBel = null; S.noodVraag = null; S.noodWis = false;
@@ -453,7 +454,8 @@
     nav.innerHTML = "";
     dock.innerHTML = "";
     TABS.forEach(function (t) {
-      if (t[0] === "info") return;   // Info staat niet meer onderaan: die opent u via het ?-knopje in de banner
+      if (t[0] === "info") return;   // Info staat niet meer onderaan: die opent u via het i-knopje in de banner
+      if (t[0] === "vastlopen") return;   // Vastlopen is een knop op de pagina Zinnen (naast Doorvragen)
       var where = DOCK_POS[t[0]] && dockOk ? dock : nav;
       var cls = DOCK_POS[t[0]] && dockOk ? "dock-btn " + DOCK_POS[t[0]] + (t[0] === "nood" ? " dock-nood" : "") + (S.tab === t[0] ? " active" : "") : (S.tab === t[0] ? "active small" : "small");
       var b = btn(t[0] === "nood" ? L(NOOD.ui.tab) : T(t[1]), cls, function () { go(t[0]); });
@@ -476,10 +478,15 @@
   function viewZinnen() {
     var w = el("div");
     var row = el("div", "chips");
+    var vastBtn = function () { row.appendChild(btn(T("Vastlopen"), S.zinVast ? "primary small" : "small", function () { S.zinVast = true; render(); })); };
     Object.keys(PHRASES).forEach(function (cat) {
-      row.appendChild(btn(T(cat), S.cat === cat ? "primary small" : "small", function () { S.cat = cat; render(); }));
+      row.appendChild(btn(T(cat), !S.zinVast && S.cat === cat ? "primary small" : "small", function () { S.cat = cat; S.zinVast = false; render(); }));
+      if (cat === "Doorvragen") vastBtn();
     });
+    if (!PHRASES["Doorvragen"]) vastBtn();
     w.appendChild(row);
+    // Vastlopen: zinnen voor als je even niets weet, op dezelfde pagina
+    if (S.zinVast) { w.appendChild(viewVastlopen()); return w; }
     var canBuild = false;   // Zin bouwen heeft een eigen pagina
     var shown = 0;
     if (S.cat === "Gesprek openen") { w.appendChild(openersCard()); shown++; }
@@ -3027,8 +3034,8 @@
            "Phrases toutes prêtes par situation, comme saluer, manger, le travail et les vacances, avec traduction et explication."),
       k: [m("Kies bovenaan een groep.", "Choose a group at the top.", "Wähle oben eine Gruppe.", "Choisis un groupe en haut."),
           m("Tik op het luidsprekertje om een zin te horen.", "Tap the speaker icon to hear a sentence.", "Tippe auf das Lautsprechersymbol, um einen Satz zu hören.", "Touche le haut-parleur pour entendre une phrase."),
-          m("Bij sommige zinnen kun je met 'Bouw verder' zelf een zin maken.", "For some sentences, 'Continue' lets you make your own sentence.", "Bei manchen Sätzen kannst du mit 'Weiter' deinen eigenen Satz bauen.", "Pour certaines phrases, « Continuer » te permet de faire ta propre phrase."),
-          m("Zinnen die je begrijpt verdwijnen. Zet ze terug via Instellingen.", "Sentences you understand disappear. Bring them back via Settings.", "Verstandene Sätze verschwinden. Hol sie über die Einstellungen zurück.", "Les phrases que tu comprends disparaissent. Remets-les via les réglages.")] },
+          m("Zinnen die je begrijpt verdwijnen. Zet ze terug via Instellingen.", "Sentences you understand disappear. Bring them back via Settings.", "Verstandene Sätze verschwinden. Hol sie über die Einstellungen zurück.", "Les phrases que tu comprends disparaissent. Remets-les via les réglages."),
+          m("Naast Doorvragen staat de knop Vastlopen: zinnen voor als je even niets weet.", "Next to Ask follow-ups is the Stuck button: phrases for when you don't know what to say.", "Neben Nachfragen steht der Knopf Hänger: Sätze, wenn dir nichts einfällt.", "À côté de Poser des questions se trouve le bouton Bloqué : des phrases pour quand tu ne sais plus quoi dire.")] },
     { n: m("Onderwerpen", "Topics", "Themen", "Sujets"),
       w: m("Vragen per onderwerp om een gesprek te beginnen of gaande te houden.",
            "Questions per topic to start or keep a conversation going.",
@@ -3041,6 +3048,7 @@
     { n: m("Vastlopen", "Stuck", "Hänger", "Bloqué"),
       w: m("Wat je zegt als je even niets weet.", "What to say when you don't know what to say.", "Was du sagst, wenn dir nichts einfällt.", "Que dire quand tu ne sais plus quoi dire."),
       k: [m("Een grote zin met luisterknop.", "A large sentence with a listen button.", "Ein großer Satz mit Hörknopf.", "Une grande phrase avec bouton d'écoute."),
+          m("Je vindt Vastlopen als knop bovenaan de pagina Zinnen, naast Doorvragen.", "You'll find Stuck as a button at the top of the Phrases page, next to Ask follow-ups.", "Du findest Hänger als Knopf oben auf der Seite Sätze, neben Nachfragen.", "Tu trouves Bloqué comme bouton en haut de la page Phrases, à côté de Poser des questions."),
           m("'Andere zin' laat een nieuwe zin zien.", "'Another phrase' shows a new one.", "'Anderer Satz' zeigt einen neuen.", "« Autre phrase » en affiche une nouvelle."),
           m("Onderaan staat de volledige lijst.", "The full list is at the bottom.", "Unten steht die vollständige Liste.", "La liste complète est en bas.")] },
     { n: m("Nood", "Emergency", "Notfall", "Urgence"),
@@ -4478,6 +4486,7 @@
     renderNav();
     var view = document.getElementById("view");
     view.innerHTML = "";
+    if (S.tab === "vastlopen") { S.tab = "zinnen"; S.zinVast = true; }
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
     paginaVraagteken(view);
     updateMic();
@@ -4506,6 +4515,23 @@
     document.removeEventListener("keydown", gidsEsc);
   }
   function gidsEsc(e) { if (e.key === "Escape") sluitPaginaGids(); }
+  // Laat punten weg die (bijna) hetzelfde zeggen als een eerder punt: vergelijkt de belangrijke woorden van de Nederlandse tekst
+  var GIDS_STOP = " de het een en of je jij u op in om te van met als dan die dat dit is zijn wordt naar bij voor ook nog er aan je kunt kun tik tikt hier daar alle elke";
+  function gidsWoorden(t) {
+    return String(t || "").toLowerCase().replace(/[^a-zà-ÿ0-9 ]+/g, " ").split(/\s+/).filter(function (w) { return w.length > 2 && GIDS_STOP.indexOf(" " + w + " ") < 0; });
+  }
+  function gidsUniek(lijst) {
+    var uit = [], sets = [];
+    lijst.forEach(function (st) {
+      var w = gidsWoorden(st.nl);
+      var dubbel = sets.some(function (o) {
+        var n = w.filter(function (x) { return o.indexOf(x) >= 0; }).length;
+        return w.length && o.length && n / Math.min(w.length, o.length) >= 0.6;
+      });
+      if (!dubbel) { uit.push(st); sets.push(w); }
+    });
+    return uit;
+  }
   function toonPaginaGids(tab) {
     sluitPaginaGids();
     var pg = paginaGids(tab);
@@ -4524,37 +4550,39 @@
     x.onclick = sluitPaginaGids;
     kop.appendChild(x);
     k.appendChild(kop);
-    if (pg.g) {
-      k.appendChild(el("p", "gids-wat", L(pg.g.w)));
-      if (pg.g.k && pg.g.k.length) {
-        k.appendChild(el("h3", "", T("Zo gebruik je deze pagina")));
-        var ul = el("ul", "gids-lijst");
-        pg.g.k.forEach(function (x2) { ul.appendChild(el("li", "", L(x2))); });
-        k.appendChild(ul);
+    // Kort en zonder dubbele uitleg: wat de pagina is, de vaste punten uit de tabbladuitleg (of anders de stappen),
+    // en op Gesprek alleen de stappen van het onderdeel dat open staat (Chat, Tolkmodus of Oefenen).
+    // De volledige handleiding staat in Info.
+    var mag = function (st) { return !(typeof DOELTAAL !== "undefined" && DOELTAAL.vervalt && DOELTAAL.vervalt(st)); };
+    if (pg.g) k.appendChild(el("p", "gids-wat", L(pg.g.w)));
+    var hoofd = pg.stappen.filter(function (sec) { return sec.t.nl === pg.naam; })[0];
+    var punten = gidsUniek(((pg.g && pg.g.k && pg.g.k.length) ? pg.g.k : (hoofd ? hoofd.s : [])).filter(mag));
+    if (punten.length) {
+      k.appendChild(el("h3", "", T("Zo gebruik je deze pagina")));
+      var ol = el("ol", "help-steps gids-lijst");
+      punten.forEach(function (st) { ol.appendChild(el("li", "", L(st))); });
+      k.appendChild(ol);
+    }
+    var deelNaam = tab === "gesprek" ? { chat: "Gesprek: chat", tolk: "Gesprek: tolkmodus", oefen: "Gesprek: oefenen" }[gMode()] : null;
+    var deel = deelNaam ? pg.stappen.filter(function (sec) { return sec.t.nl === deelNaam; })[0] : null;
+    if (deel) {
+      var eigen = gidsUniek(punten.concat(deel.s.filter(mag))).slice(punten.length);
+      if (eigen.length) {
+        k.appendChild(el("h3", "", L(deel.t).replace(/^[^:]+:\s*/, "").replace(/^./, function (c) { return c.toUpperCase(); })));
+        var ol2 = el("ol", "help-steps gids-deel");
+        eigen.forEach(function (st) { ol2.appendChild(el("li", "", L(st))); });
+        k.appendChild(ol2);
       }
     }
-    if (pg.stappen.length) {
-      k.appendChild(el("h3", "", T("Stap voor stap")));
-      pg.stappen.forEach(function (sec, i) {
-        var d = el("details", "help-sec");
-        if (i === 0 && pg.stappen.length === 1) d.open = true;
-        d.appendChild(el("summary", "", L(sec.t)));
-        var ol = el("ol", "help-steps");
-        sec.s.forEach(function (st) {
-          if (typeof DOELTAAL !== "undefined" && DOELTAAL.vervalt && DOELTAAL.vervalt(st)) return;
-          ol.appendChild(el("li", "", L(st)));
-        });
-        d.appendChild(ol);
-        k.appendChild(d);
-      });
-    }
+    var meer = btn(T("Meer uitleg in Info"), "small gids-meer", function () { sluitPaginaGids(); go("info"); });
+    k.appendChild(meer);
     ov.appendChild(k);
     document.body.appendChild(ov);
     document.addEventListener("keydown", gidsEsc);
     x.focus();
   }
   function paginaVraagteken(view) {
-    var tab = S.build ? "bouwen" : S.tab;
+    var tab = S.build ? "bouwen" : (S.tab === "zinnen" && S.zinVast ? "vastlopen" : S.tab);
     if (!paginaGids(tab)) return;
     var b = el("button", "pagina-hulp", "?");
     b.type = "button";

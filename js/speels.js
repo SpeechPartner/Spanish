@@ -13,12 +13,14 @@
   owl.innerHTML =
     '<svg viewBox="0 0 64 64" width="52" height="52">' +
     '<g class="vogel">' +
+    '<g class="pose-zij">' +
     '<path d="M24 44 L5 62 L11 63.5 L29 48 Z" fill="#1d6fd1" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M25 46 L11 61 L15 61.5 L28 49 Z" fill="#ffb703"/>' +
     '<path class="wing-r" d="M30 34 Q40 36 38 48 L33 46 Z" fill="#1d6fd1" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M26 28 Q16 44 25 53 Q37 58 42 44 Q44 33 37 27 Z" fill="#e63946" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path class="wing-l" d="M27 33 Q18 44 22 55 L27 51 L28 55 L32 49 Q35 41 33 33 Z" fill="#ffb703" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M22 55 L27 51 L28 55" fill="none" stroke="#1d6fd1" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<g class="kop">' +
     '<circle cx="37" cy="21" r="11" fill="#e63946" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<ellipse cx="40" cy="21" rx="6.5" ry="5.2" fill="#fff" stroke="var(--ink-k)" stroke-width="1.4"/>' +
     '<g class="eyes-open eye-blink">' +
@@ -39,10 +41,77 @@
     '<path d="M45 15 Q58 13 57 26 Q55.5 31 52 29 Q54 22.5 46.5 24.5 Z" fill="#f4ead5" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M46.5 24.5 Q52 25 50.5 30 Q47 30.5 45.5 27 Z" fill="#3a3a3a" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '</g>' +
+    '</g>' +
+    '<g class="pose-34">' +
+    '<path d="M26 45 L13 62 L19 63 L31 49 Z" fill="#1d6fd1" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M27 47 L17 61 L20 61.5 L29 50 Z" fill="#ffb703"/>' +
+    '<path d="M32 27 Q21 29 22 42 Q24 54 33 54 Q42 52 42 40 Q41 28 32 27 Z" fill="#e63946" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M25 32 Q17 43 22 54 L26 50 L27 54 L31 48 Q32 40 30 32 Z" fill="#ffb703" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M22 54 L26 50 L27 54" fill="none" stroke="#1d6fd1" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<g class="kop">' +
+    '<circle cx="34" cy="20" r="11" fill="#e63946" stroke="var(--ink-k)" stroke-width="2.2"/>' +
+    '<ellipse cx="27.6" cy="19.6" rx="2.2" ry="3.8" fill="#fff" stroke="var(--ink-k)" stroke-width="1.1"/>' +
+    '<ellipse cx="37.8" cy="20" rx="5.6" ry="5.2" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/>' +
+    '<g class="eyes-open">' +
+    '<circle cx="28.3" cy="19.6" r="1.7" fill="var(--ink-k)"/><circle cx="28.86" cy="19.04" r="0.59" fill="#fff"/>' +
+    '<circle cx="38.6" cy="19.6" r="2.6" fill="var(--ink-k)"/><circle cx="39.46" cy="18.74" r="0.91" fill="#fff"/>' +
+    '</g>' +
+    '<g class="eyes-happy">' +
+    '<path d="M26.26 20.6 Q28.3 16.6 30.34 20.6" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M35.48 20.6 Q38.6 16.6 41.72 20.6" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '</g>' +
+    '<g class="eyes-dicht">' +
+    '<path d="M26.26 19.3 Q28.3 22.2 30.34 19.3" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M35.48 19.3 Q38.6 22.2 41.72 19.3" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '</g>' +
+    '<g class="eyes-oops">' +
+    '<circle cx="28.3" cy="19.6" r="2.21" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/><circle cx="28.3" cy="20.0" r="1.02" fill="var(--ink-k)"/>' +
+    '<circle cx="38.6" cy="19.6" r="3.38" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/><circle cx="38.6" cy="20.0" r="1.56" fill="var(--ink-k)"/>' +
+    '</g>' +
+    '<path d="M41.5 14 Q53 12 52 24.5 Q50.5 29.5 48 28 Q49.5 21.5 43 23.5 Z" fill="#f4ead5" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M43 23.5 Q48.5 24 47 29 Q44 29.5 42.5 26 Z" fill="#3a3a3a" stroke="var(--ink-k)" stroke-width="2" stroke-linejoin="round"/>' +
+    '</g>' +
+    '</g>' +
+    '<g class="pose-voor">' +
+    '<path d="M28 46 L25 63 L31 61 L32 64 L33 61 L39 63 L36 46 Z" fill="#1d6fd1" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M30.5 48 L29 61 L32 62 L35 61 L33.5 48 Z" fill="#ffb703"/>' +
+    '<path d="M23 31 Q14 42 19 53 L23 50 L24 54 L28 47 Q28 38 26 31 Z" fill="#ffb703" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M41 31 Q50 42 45 53 L41 50 L40 54 L36 47 Q36 38 38 31 Z" fill="#ffb703" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M19 53 L23 50 L24 54 M45 53 L41 50 L40 54" fill="none" stroke="#1d6fd1" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M32 27 Q21 28 22 41 Q23 53 32 54 Q41 53 42 41 Q43 28 32 27 Z" fill="#e63946" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<g class="kop">' +
+    '<circle cx="32" cy="20" r="11" fill="#e63946" stroke="var(--ink-k)" stroke-width="2.2"/>' +
+    '<path d="M29 15 Q20 13.5 21 21 Q22 27.5 29 27 Z" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3" stroke-linejoin="round"/>' +
+    '<path d="M35 15 Q44 13.5 43 21 Q42 27.5 35 27 Z" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3" stroke-linejoin="round"/>' +
+    '<path d="M23 23.5 L26.5 23 M23.5 25.5 L27 25 M41 23.5 L37.5 23 M40.5 25.5 L37 25" stroke="#e63946" stroke-width="0.9" stroke-linecap="round"/>' +
+    '<g class="eyes-open">' +
+    '<circle cx="25.2" cy="19.2" r="2.3" fill="var(--ink-k)"/><circle cx="27.56" cy="18.84" r="0.8" fill="#fff"/>' +
+    '<circle cx="38.8" cy="19.2" r="2.3" fill="var(--ink-k)"/><circle cx="37.96" cy="18.84" r="0.8" fill="#fff"/>' +
+    '</g>' +
+    '<g class="eyes-happy">' +
+    '<path d="M22.44 20.6 Q25.2 16.6 27.96 20.6" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M36.04 20.6 Q38.8 16.6 41.56 20.6" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '</g>' +
+    '<g class="eyes-dicht">' +
+    '<path d="M22.44 19.3 Q25.2 22.2 27.96 19.3" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M36.04 19.3 Q38.8 22.2 41.56 19.3" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
+    '</g>' +
+    '<g class="eyes-oops">' +
+    '<circle cx="25.2" cy="19.2" r="2.99" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/><circle cx="26.8" cy="20.0" r="1.38" fill="var(--ink-k)"/>' +
+    '<circle cx="38.8" cy="19.2" r="2.99" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/><circle cx="37.2" cy="20.0" r="1.38" fill="var(--ink-k)"/>' +
+    '</g>' +
+    '<path d="M28.5 26 Q32 30 35.5 26 Q35.5 31.5 32 33.5 Q28.5 31.5 28.5 26 Z" fill="#3a3a3a" stroke="var(--ink-k)" stroke-width="1.8" stroke-linejoin="round"/>' +
+    '<path d="M28 18.5 Q32 15.5 36 18.5 Q38 26 32 34.5 Q26 26 28 18.5 Z" fill="#f4ead5" stroke="var(--ink-k)" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M32 30 L32 34" stroke="#3a3a3a" stroke-width="1.2" stroke-linecap="round"/>' +
+    '</g>' +
+    '</g>' +
+    '</g>' +
     '<g class="zzz" fill="var(--ink-k)" font-family="sans-serif" font-weight="700"><text class="z1" x="50" y="10" font-size="8">z</text><text class="z2" x="56" y="3" font-size="10">z</text></g>' +
     '<path class="tak" d="M6 55 Q30 51 60 54" fill="none" stroke="#7a4b2a" stroke-width="4" stroke-linecap="round"/>' +
     '<g class="vogel">' +
-    '<path d="M30 52 q-1 3 1 4 M34 52 q0 3 2 4" stroke="#5c6470" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '<path class="pose-zij" d="M30 52 q-1 3 1 4 M34 52 q0 3 2 4" stroke="#5c6470" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '<path class="pose-34" d="M29 52 q-1 3 1 4 M35 52 q0 3 2 4" stroke="#5c6470" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '<path class="pose-voor" d="M28.5 52 q-1 3 0 4 M35.5 52 q1 3 0 4" stroke="#5c6470" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
     '</g>' +
     '</svg>';
   // Bij het openen eerst onzichtbaar (lege stok), tot het aanvliegen begint; zie aanvliegen() hieronder
@@ -500,6 +569,38 @@
     });
   }
   window.SP_MASCOTTE = { antwoord: antwoord };
+
+  // ---------- Openingsbeeld: na het laden krimpt de vlag tot de kleurenbalk onder de banner ----------
+  // (implosie; de balk heeft de kleuren van de taalinstelling), en het logo wordt groter tot buiten beeld en vervaagt.
+  (function () {
+    var sp = document.getElementById("spSplash");
+    if (!sp) return;
+    UIL.splash = "wacht"; UIL.SPLASHMIN = 900; UIL.SPLASHDUUR = 1000;
+    function weg() { if (sp.parentNode) sp.parentNode.removeChild(sp); UIL.splash = "klaar"; }
+    function start() {
+      var vlag = sp.querySelector(".spl-vlag"), balk = sp.querySelector(".spl-balk"), logo = sp.querySelector(".spl-logo");
+      var vw = window.innerWidth, vh = window.innerHeight, D = UIL.SPLASHDUUR;
+      if (!kan() || !vlag.animate) {
+        try { sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); } catch (e) {}
+        UIL.splash = "loopt"; setTimeout(weg, 320); return;
+      }
+      var head = document.querySelector("header.top"), hr = head ? head.getBoundingClientRect() : { left: 0, width: vw, bottom: 0 };
+      var ps = head ? getComputedStyle(head, "::after") : null, zicht = !!ps && ps.display !== "none" && ps.content !== "none";
+      var bh = zicht ? (parseFloat(ps.height) || 10) : 6, onder = zicht ? (parseFloat(ps.bottom) || 0) : 0;
+      var top = hr.bottom - onder - bh;
+      balk.style.background = zicht && ps.backgroundImage && ps.backgroundImage !== "none" ? ps.backgroundImage : getComputedStyle(vlag).background;
+      var eind = "translate(" + hr.left.toFixed(1) + "px," + top.toFixed(1) + "px) scale(" + (hr.width / vw).toFixed(4) + "," + (bh / vh).toFixed(5) + ")";
+      UIL.splashDoel = { left: hr.left, top: top, width: hr.width, height: bh };
+      var opt = { duration: D, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" };
+      vlag.animate([{ transform: "none" }, { transform: eind }], opt);
+      balk.animate([{ transform: "none", opacity: 0 }, { opacity: 0, offset: 0.5 }, { transform: eind, opacity: 1 }], opt);
+      logo.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: "translate(-50%,-50%) scale(7)", opacity: 0 }], { duration: D, easing: "ease-in", fill: "forwards" });
+      UIL.splash = "loopt";
+      setTimeout(weg, D + 80);
+    }
+    var t0 = (window.performance && performance.now) ? performance.now() : 0;
+    setTimeout(start, Math.max(0, UIL.SPLASHMIN - t0));
+  })();
   function dansen(regen) {
     setMood("happy", 1900); UIL.dansen = (UIL.dansen || 0) + 1;
     if (!kan()) return;
@@ -525,18 +626,58 @@
   function nood() { return document.body.classList.contains("nood-modus"); }
   function praatAan() { return document.body.getAttribute("data-pap-praat") !== "0"; }
 
-  // Meekijken: tik je ergens op de pagina, dan draait hij zijn kop die kant op (links of rechts, iets omhoog of omlaag)
-  var kijkTimer = null;
-  function kijkReset() { clearTimeout(kijkTimer); var s = owl.querySelector("svg"); if (s) s.style.transform = ""; owl.removeAttribute("data-kijkt"); }
+  // Meekijken met vijf houdingen (2D, als een draaiend figuurtje): zij rechts (2), schuin rechts (1), voorkant (0),
+  // schuin links (-1), zij links (-2). Tik je onder hem, dan draait hij voorlangs naar je toe en buigt zijn kop;
+  // tik je achter hem, dan draait hij via de voorkant om. Daarna draait hij weer terug naar zijn gewone houding.
+  var kijkTimer = null, stapTimer = null;
+  UIL.pose = 2;
+  function zetPose(i) {
+    UIL.pose = i;
+    var a = Math.abs(i);
+    owl.setAttribute("data-pose", a === 2 ? "zij" : a === 1 ? "34" : "voor");
+    owl.querySelector("svg").style.transform = i < 0 ? "scaleX(-1)" : "";
+  }
+  function kopVan() { var a = Math.abs(UIL.pose); return owl.querySelector(a === 2 ? ".pose-zij .kop" : a === 1 ? ".pose-34 .kop" : ".pose-voor .kop"); }
+  function kopZet(hoek) {
+    [].forEach.call(owl.querySelectorAll(".kop"), function (k) { k.style.transform = ""; });
+    var k = kopVan(); if (!k || !hoek) return;
+    if (Math.abs(UIL.pose) === 0) {
+      // Van voren: omlaag kijken = kop iets zakken en korter (voorover), omhoog = iets omhoog
+      var b = Math.max(-1, Math.min(1, hoek / 55));
+      k.style.transform = b >= 0 ? "translateY(" + (b * 3.5).toFixed(2) + "px) scaleY(" + (1 - b * 0.13).toFixed(3) + ")" : "translateY(" + (b * 2).toFixed(2) + "px)";
+    } else k.style.transform = "rotate(" + (Math.abs(UIL.pose) === 1 ? hoek * 0.8 : hoek).toFixed(1) + "deg)";
+  }
+  function draaiNaar(doel, hoek, klaar) {
+    clearTimeout(stapTimer);
+    var stap = function () {
+      if (UIL.pose !== doel) zetPose(UIL.pose + (doel > UIL.pose ? 1 : -1));
+      kopZet(UIL.pose === doel ? hoek : 0);
+      if (UIL.pose !== doel) stapTimer = setTimeout(stap, UIL.STAP);
+      else if (klaar) klaar();
+    };
+    stap();
+  }
+  UIL.STAP = 85;
+  function kijkReset() {
+    clearTimeout(kijkTimer); clearTimeout(stapTimer);
+    zetPose(2);
+    [].forEach.call(owl.querySelectorAll(".kop"), function (k) { k.style.transform = ""; });
+    owl.removeAttribute("data-kijkt");
+  }
+  function terugDraaien() { owl.removeAttribute("data-kijkt"); draaiNaar(2, 0); }
   function meekijken(x, y) {
     if (UIL.bezig || UIL.stand !== "thuis" || owl.hasAttribute("data-kop") || owl.hasAttribute("data-slaapt") || owl.hasAttribute("data-dans") || nood() || !kan() || !owl.isConnected) return;
     var r = owl.getBoundingClientRect(); if (!r.width) return;
     var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.35);
     if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
-    var links = dx < -12, hoek = Math.max(-18, Math.min(18, Math.atan2(dy, Math.abs(dx) + 1) * 180 / Math.PI * 0.4));
-    owl.querySelector("svg").style.transform = (links ? "scaleX(-1) " : "") + "rotate(" + hoek.toFixed(1) + "deg)";
-    owl.setAttribute("data-kijkt", links ? "links" : "rechts");
-    clearTimeout(kijkTimer); kijkTimer = setTimeout(kijkReset, 2500);
+    var hoek = Math.max(-35, Math.min(55, Math.atan2(dy, Math.max(Math.abs(dx), 1)) * 180 / Math.PI));
+    var ri = Math.atan2(dy, dx) * 180 / Math.PI, doel;   // 0 = rechts, 90 = recht omlaag, 180 = links
+    if (dy <= 0) doel = dx < -12 ? -2 : 2;
+    else doel = ri < 30 ? 2 : ri < 62 ? 1 : ri < 118 ? 0 : ri < 150 ? -1 : -2;
+    owl.setAttribute("data-kijkt", doel > 0 ? "rechts" : doel < 0 ? "links" : "voor");
+    UIL.kopHoek = Math.round(hoek); UIL.doelPose = doel;
+    draaiNaar(doel, hoek);
+    clearTimeout(kijkTimer); kijkTimer = setTimeout(terugDraaien, 2500);
   }
   UIL.meekijken = meekijken;
   document.addEventListener("pointerdown", function (e) { if (e.target && e.target.closest && e.target.closest("#owl, #papWolk")) return; meekijken(e.clientX, e.clientY); }, { capture: true, passive: true });

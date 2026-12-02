@@ -168,6 +168,14 @@ body.speels h1::before { content: none; }
 @media (prefers-reduced-motion: reduce) { #owl svg, #owl .vogel, #owl .eye-blink, #owl .wing-l, #owl .wing-r { animation: none; } }
 /* Ara: meekijken, slapen, uitrekken, dansen, vervelen en tekstwolkjes */
 #owl svg { transition: transform .25s ease-out; }
+#owl .kop { transform-box: view-box; transform-origin: 35px 29px; transition: transform .3s ease-out; }
+#owl[data-slaapt] .kop, #owl[data-kop] .kop { transform: none !important; }
+/* Houdingen bij het meekijken: zij (standaard), schuin en voorkant */
+#owl .pose-34, #owl .pose-voor { display: none; }
+#owl[data-pose="34"] .pose-zij, #owl[data-pose="voor"] .pose-zij { display: none; }
+#owl[data-pose="34"] .pose-34, #owl[data-pose="voor"] .pose-voor { display: inline; }
+#owl .pose-voor .kop { transform-origin: 32px 29px; }
+#owl .pose-34 .kop { transform-origin: 33px 29px; }
 #owl .eyes-dicht, #owl .zzz { display: none; }
 #owl[data-slaapt] .eyes-open, #owl[data-slaapt] .eyes-happy, #owl[data-slaapt] .eyes-oops { display: none; }
 #owl[data-slaapt] .eyes-dicht, #owl[data-slaapt] .zzz { display: inline; }
@@ -668,5 +676,20 @@ main#view { position: relative; }
 .gids-kaart h3 { font-size: 1.02rem; margin: 14px 0 6px; }
 .gids-wat { margin: 4px 0 0; }
 .gids-lijst { margin: 0; padding-left: 1.2em; }
-.gids-lijst li { margin: 4px 0; }
+.gids-lijst li, .gids-deel li { margin: 4px 0; }
+.gids-deel { margin: 0; padding-left: 1.2em; }
+.gids-meer { margin-top: 12px; }
 .gids-kaart .help-sec { margin: 6px 0; }
+
+/* Openingsbeeld (tijdens het laden): vlag van de taalinstelling met het app-logo */
+#spSplash { position: fixed; inset: 0; z-index: 10000; pointer-events: none; overflow: hidden; animation: spl-vangnet .4s ease 10s forwards; }
+#spSplash .spl-vlag, #spSplash .spl-balk { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; }
+#spSplash .spl-vlag { background: #21468B; }
+#spSplash[data-vlag="nl"] .spl-vlag { background: linear-gradient(180deg, #AE1C28 0 33.34%, #fff 33.34% 66.67%, #21468B 66.67%); }
+#spSplash[data-vlag="de"] .spl-vlag { background: linear-gradient(180deg, #000 0 33.34%, #DD0000 33.34% 66.67%, #FFCE00 66.67%); }
+#spSplash[data-vlag="fr"] .spl-vlag { background: linear-gradient(90deg, #002395 0 33.34%, #fff 33.34% 66.67%, #ED2939 66.67%); }
+#spSplash[data-vlag="es"] .spl-vlag { background: linear-gradient(180deg, #AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75%); }
+#spSplash[data-vlag="en"] .spl-vlag { background: #012169 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E") center / cover no-repeat; }
+#spSplash .spl-balk { opacity: 0; }
+#spSplash .spl-logo { position: absolute; left: 50%; top: 50%; width: min(56vw, 260px); height: auto; transform: translate(-50%, -50%); border-radius: 22%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+@keyframes spl-vangnet { to { opacity: 0; visibility: hidden; } }
