@@ -166,6 +166,38 @@ body.speels h1::before { content: none; }
 #owl[data-kop] .vogel { animation: none; }
 #owl[data-weg] .vogel { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { #owl svg, #owl .vogel, #owl .eye-blink, #owl .wing-l, #owl .wing-r { animation: none; } }
+/* Ara: meekijken, slapen, uitrekken, dansen, vervelen en tekstwolkjes */
+#owl svg { transition: transform .25s ease-out; }
+#owl .eyes-dicht, #owl .zzz { display: none; }
+#owl[data-slaapt] .eyes-open, #owl[data-slaapt] .eyes-happy, #owl[data-slaapt] .eyes-oops { display: none; }
+#owl[data-slaapt] .eyes-dicht, #owl[data-slaapt] .zzz { display: inline; }
+#owl[data-slaapt] .vogel { animation: owl-slaap 4.5s ease-in-out infinite; }
+#owl .zzz text { transform-box: fill-box; transform-origin: center; }
+#owl[data-slaapt] .z1 { animation: owl-z 3s ease-in-out infinite; }
+#owl[data-slaapt] .z2 { animation: owl-z 3s ease-in-out 1.5s infinite; }
+@keyframes owl-slaap { 0%,100% { transform: translateY(1.5px) rotate(5deg) scale(1); } 50% { transform: translateY(1.5px) rotate(5deg) scale(1.03); } }
+@keyframes owl-z { 0% { opacity: 0; transform: translate(0, 4px) scale(.6); } 30%,70% { opacity: 1; } 100% { opacity: 0; transform: translate(4px, -6px) scale(1.1); } }
+#owl[data-rekt] .vogel { animation: owl-rek 1.8s ease-in-out; }
+#owl[data-rekt] .wing-l { animation: owl-rek-l 1.8s ease-in-out; }
+#owl[data-rekt] .wing-r { animation: owl-rek-r 1.8s ease-in-out; }
+@keyframes owl-rek { 0%,100% { transform: scale(1); } 30%,55% { transform: translateY(-2px) scale(.96, 1.12); } 75% { transform: scale(1.04, .96); } }
+@keyframes owl-rek-l { 0%,100% { transform: rotate(0); } 25%,60% { transform: rotate(55deg); } }
+@keyframes owl-rek-r { 0%,100% { transform: rotate(0); } 25%,60% { transform: rotate(-55deg); } }
+#owl[data-dans] .vogel { animation: owl-dans .95s ease-in-out 2; }
+#owl[data-dans] .wing-l { animation: owl-flap-l .2s ease-in-out 9; }
+#owl[data-dans] .wing-r { animation: owl-flap-r .2s ease-in-out 9; }
+@keyframes owl-dans { 0%,100% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-8px) rotate(-14deg); } 40% { transform: translateY(0) rotate(0); } 60% { transform: translateY(-8px) rotate(14deg); } 80% { transform: translateY(0) rotate(0); } }
+#owl[data-verveelt] .vogel { animation: owl-verveel 4.2s ease-in-out; }
+@keyframes owl-verveel { 0%,100% { transform: rotate(0); } 6%,18%,30% { transform: rotate(16deg) translateX(2px); } 12%,24% { transform: rotate(0); } 40%,88% { transform: translateY(3px) rotate(9deg) scale(.96); } }
+#owl[data-kop] .vogel { animation: none; }
+.pap-wolk { position: fixed; z-index: 9001; max-width: min(260px, 72vw); padding: 9px 12px; background: #fff; color: #1d1414; border: 2px solid #1d1414; border-radius: 16px; font-size: 15px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer; animation: pap-wolk-in .3s ease-out; }
+.pap-wolk.pap-spreek::before { content: ""; position: absolute; left: 18px; top: -9px; width: 14px; height: 14px; background: #fff; border-left: 2px solid #1d1414; border-top: 2px solid #1d1414; transform: rotate(45deg); }
+.pap-wolk.pap-denk { border-radius: 22px; }
+.pap-wolk.pap-denk::before, .pap-wolk.pap-denk::after { content: ""; position: absolute; background: #fff; border: 2px solid #1d1414; border-radius: 50%; }
+.pap-wolk.pap-denk::before { left: 20px; top: -12px; width: 11px; height: 11px; }
+.pap-wolk.pap-denk::after { left: 12px; top: -22px; width: 7px; height: 7px; }
+@keyframes pap-wolk-in { from { opacity: 0; transform: translateY(-6px) scale(.95); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #owl svg { transition: none; } .pap-wolk, #owl[data-slaapt] .vogel, #owl .zzz text { animation: none; } }
 
 /* ---------- Info-pagina: overzicht per tabblad ---------- */
 body.speels .guide-list { margin: 8px 0 0; padding-left: 20px; }

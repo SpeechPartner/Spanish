@@ -28,6 +28,9 @@
     '<g class="eyes-happy">' +
     '<path d="M37.3 21.5 Q40.5 17.1 43.7 21.5" fill="none" stroke="var(--ink-k)" stroke-width="2.2" stroke-linecap="round"/>' +
     '</g>' +
+    '<g class="eyes-dicht">' +
+    '<path d="M37.3 20.2 Q40.5 23.4 43.7 20.2" fill="none" stroke="var(--ink-k)" stroke-width="2.2" stroke-linecap="round"/>' +
+    '</g>' +
     '<g class="eyes-oops">' +
     '<circle cx="40.5" cy="20.5" r="3.7" fill="#fff" stroke="var(--ink-k)" stroke-width="1.4"/>' +
     '<circle cx="40.5" cy="20.9" r="1.68" fill="var(--ink-k)"/>' +
@@ -36,6 +39,7 @@
     '<path d="M45 15 Q58 13 57 26 Q55.5 31 52 29 Q54 22.5 46.5 24.5 Z" fill="#f4ead5" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M46.5 24.5 Q52 25 50.5 30 Q47 30.5 45.5 27 Z" fill="#3a3a3a" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '</g>' +
+    '<g class="zzz" fill="var(--ink-k)" font-family="sans-serif" font-weight="700"><text class="z1" x="50" y="10" font-size="8">z</text><text class="z2" x="56" y="3" font-size="10">z</text></g>' +
     '<path class="tak" d="M6 55 Q30 51 60 54" fill="none" stroke="#7a4b2a" stroke-width="4" stroke-linecap="round"/>' +
     '<g class="vogel">' +
     '<path d="M30 52 q-1 3 1 4 M34 52 q0 3 2 4" stroke="#5c6470" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
@@ -326,9 +330,9 @@
 
   // Een veer die uitvalt en dwarrelend naar beneden valt
   var VEERKLEUR = ["#e63946", "#ffb703", "#1d6fd1"];
-  function veer() {
-    var r = owl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    if (x < 0 || x > window.innerWidth || y < 0 || y > window.innerHeight) return null;
+  function veer(px, py) {
+    var r = owl.getBoundingClientRect(), x = px != null ? px : r.left + r.width / 2, y = py != null ? py : r.top + r.height / 2;
+    if (x < 0 || x > window.innerWidth || y < -40 || y > window.innerHeight) return null;
     var v = document.createElement("div"), kl = VEERKLEUR[Math.floor(Math.random() * 3)];
     v.className = "pap-veer"; v.setAttribute("aria-hidden", "true");
     v.innerHTML = '<svg viewBox="0 0 20 40" width="12" height="24"><path d="M10 2 Q18 14 12 30 L10 38 L8 30 Q2 14 10 2 Z" fill="' + kl + '" stroke="#1d1414" stroke-width="1.5"/><path d="M10 6 L10 38" stroke="#1d1414" stroke-width="1"/></svg>';
@@ -395,6 +399,7 @@
   UIL.naarHuis = naarHuis;
   // Vijf routes: links uit, rechts uit, omhoog uit, een rondje over het scherm, of ergens anders gaan zitten
   function vertrek(k) {
+    kijkReset(); wolkWeg();
     var vw = window.innerWidth, vh = window.innerHeight, r = losmaken();
     setMood("happy", 1400);
     if (k < 0.2) vlieg(vluchtPlan("links", r, vw, vh), thuiskomen);
@@ -412,6 +417,11 @@
     }
   }
   owl.addEventListener("click", function () {
+    if (nood()) return;
+    wolkWeg(); kijkReset();
+    // Slaapt hij ('s nachts), dan maakt een tik hem eerst wakker
+    if (owl.hasAttribute("data-slaapt")) { wakker(); if (!rekken()) setMood("happy", 1400); return; }
+    if (isNacht()) wakker();
     setMood("happy", 1400);
     if (UIL.bezig || !kan()) return;
     if (UIL.stand === "elders") { naarHuis(); return; }
@@ -424,7 +434,7 @@
     clearTimeout(rustTimer);
     if (document.visibilityState === "hidden") return;
     rustTimer = setTimeout(function () {
-      if (document.visibilityState !== "hidden" && rustAan() && !UIL.bezig && UIL.stand === "thuis" && kan() && owl.isConnected) { UIL.rustVluchten = (UIL.rustVluchten || 0) + 1; vertrek(Math.random()); }
+      if (document.visibilityState !== "hidden" && rustAan() && !UIL.bezig && UIL.stand === "thuis" && kan() && owl.isConnected && !nood() && !owl.hasAttribute("data-slaapt")) { UIL.rustVluchten = (UIL.rustVluchten || 0) + 1; vertrek(Math.random()); }
       else rustOpnieuw();
     }, UIL.RUST);
   }
@@ -446,14 +456,14 @@
   // de ara van boven aan en landt op zijn stok.
   UIL.AANVLIEG = 3000;
   function aanvliegen() {
-    if (!kan() || UIL.bezig || UIL.stand !== "thuis" || !owl.isConnected) { owl.removeAttribute("data-weg"); return; }
+    if (!kan() || UIL.bezig || UIL.stand !== "thuis" || !owl.isConnected) { owl.removeAttribute("data-weg"); UIL.aanvlieg = "klaar"; naLanden(); return; }
     var r = losmaken(), plan = vluchtPlan("aanvlieg", r, window.innerWidth, window.innerHeight);
     UIL.bezig = true; UIL.aanvlieg = "wacht";
     var a = null;
     try { a = owl.animate(plan.frames, { duration: plan.duur, delay: UIL.AANVLIEG, easing: "linear", fill: "backwards" }); } catch (e) {}
     owl.removeAttribute("data-weg");   // staat nu boven het scherm; de tak blijft zichtbaar in de koptekst
     setTimeout(function () { owl.setAttribute("data-vliegt", "1"); setMood("happy", 1800); UIL.aanvlieg = "vliegt"; }, UIL.AANVLIEG);
-    var einde = function () { owl.removeAttribute("data-vliegt"); UIL.bezig = false; UIL.aanvlieg = "klaar"; thuiskomen(); rustOpnieuw(); };
+    var einde = function () { owl.removeAttribute("data-vliegt"); UIL.bezig = false; UIL.aanvlieg = "klaar"; thuiskomen(); rustOpnieuw(); naLanden(); };
     if (a && a.finished) a.finished.then(einde, einde); else setTimeout(einde, UIL.AANVLIEG + plan.duur);
   }
   UIL.aanvliegen = aanvliegen;
@@ -464,8 +474,16 @@
   // hangen en na 2,5 seconden terug. app.js roept window.SP_MASCOTTE.antwoord(true/false) aan.
   var kopTot = 0;
   function antwoord(goed) {
+    schrijf("papGeoefend", UIL.nu());
+    UIL.reeks = goed ? UIL.reeks + 1 : 0;   // goede antwoorden op rij; een fout begint opnieuw
+    if (nood()) return;
+    if (owl.hasAttribute("data-slaapt")) wakker();
     if (UIL.bezig || UIL.stand !== "thuis") return;
-    if (goed) { setMood("happy", 1500); return; }
+    kijkReset(); wolkWeg();
+    if (goed) {
+      if (UIL.reeks % 5 === 0) { dansen(UIL.reeks % 10 === 0); return; }   // 5 op rij: dansje; 10 op rij: ook veren
+      setMood("happy", 1500); return;
+    }
     kopTot = Date.now() + 2900;
     setMood("oops", 2900);
     if (!kan()) return;
@@ -482,6 +500,161 @@
     });
   }
   window.SP_MASCOTTE = { antwoord: antwoord };
+  function dansen(regen) {
+    setMood("happy", 1900); UIL.dansen = (UIL.dansen || 0) + 1;
+    if (!kan()) return;
+    owl.setAttribute("data-dans", "1");
+    setTimeout(function () { owl.removeAttribute("data-dans"); }, 1900);
+    if (regen) verenregen();
+  }
+  function verenregen() {
+    UIL.regens = (UIL.regens || 0) + 1;
+    for (var i = 0; i < 10; i++) setTimeout(function () { veer(20 + Math.random() * (window.innerWidth - 40), -20); }, i * 130);
+  }
+
+  // ---------- Meekijken, dag en nacht, tekstwolkjes en rustig op de Nood-pagina ----------
+  // Alles wat hij onthoudt staat alleen op het toestel (met de opslagsleutel van deze app).
+  var DAG = 86400000;
+  UIL.reeks = 0; UIL.WEG = 3 * DAG; UIL.WOLKDUUR = 7000; UIL.WAKKER = 300000;
+  UIL.nu = function () { return Date.now(); };                                  // de test kan de tijd verzetten
+  UIL.uur = function () { return window.SP_TEST_UUR != null ? window.SP_TEST_UUR : new Date(UIL.nu()).getHours(); };   // SP_TEST_UUR: alleen voor de test
+  UIL.tz = function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } };
+  function pfx() { return window.SP_PFX || "gg_"; }
+  function lees(k, d) { try { var v = localStorage.getItem(pfx() + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function schrijf(k, v) { try { localStorage.setItem(pfx() + k, JSON.stringify(v)); } catch (e) {} }
+  function nood() { return document.body.classList.contains("nood-modus"); }
+  function praatAan() { return document.body.getAttribute("data-pap-praat") !== "0"; }
+
+  // Meekijken: tik je ergens op de pagina, dan draait hij zijn kop die kant op (links of rechts, iets omhoog of omlaag)
+  var kijkTimer = null;
+  function kijkReset() { clearTimeout(kijkTimer); var s = owl.querySelector("svg"); if (s) s.style.transform = ""; owl.removeAttribute("data-kijkt"); }
+  function meekijken(x, y) {
+    if (UIL.bezig || UIL.stand !== "thuis" || owl.hasAttribute("data-kop") || owl.hasAttribute("data-slaapt") || owl.hasAttribute("data-dans") || nood() || !kan() || !owl.isConnected) return;
+    var r = owl.getBoundingClientRect(); if (!r.width) return;
+    var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.35);
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+    var links = dx < -12, hoek = Math.max(-18, Math.min(18, Math.atan2(dy, Math.abs(dx) + 1) * 180 / Math.PI * 0.4));
+    owl.querySelector("svg").style.transform = (links ? "scaleX(-1) " : "") + "rotate(" + hoek.toFixed(1) + "deg)";
+    owl.setAttribute("data-kijkt", links ? "links" : "rechts");
+    clearTimeout(kijkTimer); kijkTimer = setTimeout(kijkReset, 2500);
+  }
+  UIL.meekijken = meekijken;
+  document.addEventListener("pointerdown", function (e) { if (e.target && e.target.closest && e.target.closest("#owl, #papWolk")) return; meekijken(e.clientX, e.clientY); }, { capture: true, passive: true });
+
+  // Dag en nacht: 's nachts (22-6 uur) slaapt hij en vliegt hij niet uit zichzelf; een tik of een antwoord maakt hem
+  // wakker (dan blijft hij 5 minuten wakker). 's Ochtends (6-10 uur) rekt hij zich één keer per dag uit.
+  var wakkerTot = 0, slaapTimer = null;
+  function isNacht() { var u = UIL.uur(); return u >= 22 || u < 6; }
+  function isOchtend() { var u = UIL.uur(); return u >= 6 && u < 10; }
+  function slaap() { if (UIL.stand !== "thuis" || UIL.bezig || nood() || wolkEl) return; kijkReset(); owl.setAttribute("data-slaapt", "1"); }
+  function wakker() { wakkerTot = UIL.nu() + UIL.WAKKER; owl.removeAttribute("data-slaapt"); }
+  function dagritme() {
+    clearTimeout(slaapTimer);
+    if (isNacht()) { if (UIL.nu() >= wakkerTot) slaap(); }
+    else owl.removeAttribute("data-slaapt");
+    slaapTimer = setTimeout(dagritme, 60000);
+  }
+  function rekken() {
+    if (!kan() || UIL.bezig || UIL.stand !== "thuis" || nood()) return false;
+    owl.setAttribute("data-rekt", "1"); setMood("happy", 1800); UIL.gerekt = (UIL.gerekt || 0) + 1;
+    setTimeout(function () { owl.removeAttribute("data-rekt"); }, 1800);
+    return true;
+  }
+  function ochtend() {
+    var d = new Date(UIL.nu()).toDateString();
+    if (isOchtend() && lees("papGerekt", "") !== d && rekken()) { schrijf("papGerekt", d); return true; }
+    return false;
+  }
+  UIL.dagritme = dagritme; UIL.ochtend = ochtend;
+
+  // Tekstwolkjes: na het openen zegt hij iets als je lang weg was, op reis bent (andere tijdzone op je telefoon),
+  // of lang niet hebt geoefend (dan verveelt hij zich eerst: tikken tegen het scherm en hangen). Eén keer per opening.
+  var WOLK_TXT = {
+    nl: { terug: "Daar ben je weer! Ik heb je gemist.", oefenen: "Zullen we weer even oefenen?", reis: "Op reis? Ik ga met je mee!", doel: "Je bent nu waar ze {taal} spreken. Probeer eens een zin in het echt!" },
+    en: { terug: "There you are again! I missed you.", oefenen: "Shall we practise a bit again?", reis: "Travelling? I'm coming with you!", doel: "You're now where they speak {taal}. Try a sentence for real!" },
+    de: { terug: "Da bist du ja wieder! Ich habe dich vermisst.", oefenen: "Wollen wir wieder ein bisschen üben?", reis: "Auf Reisen? Ich komme mit!", doel: "Du bist jetzt da, wo man {taal} spricht. Probier mal einen Satz in echt!" },
+    fr: { terug: "Te revoilà ! Tu m'as manqué.", oefenen: "On s'entraîne un peu ?", reis: "En voyage ? Je viens avec toi !", doel: "Tu es là où on parle {taal}. Essaie une phrase pour de vrai !" },
+    es: { terug: "¡Ya estás aquí otra vez! Te he echado de menos.", oefenen: "¿Practicamos un poco otra vez?", reis: "¿De viaje? ¡Voy contigo!", doel: "Ahora estás donde se habla {taal}. ¡Prueba una frase de verdad!" }
+  };
+  var TAALNAAM = {
+    es: { nl: "Spaans", en: "Spanish", de: "Spanisch", fr: "espagnol", es: "español" },
+    de: { nl: "Duits", en: "German", de: "Deutsch", fr: "allemand", es: "alemán" },
+    fr: { nl: "Frans", en: "French", de: "Französisch", fr: "français", es: "francés" },
+    en: { nl: "Engels", en: "English", de: "Englisch", fr: "anglais", es: "inglés" },
+    nl: { nl: "Nederlands", en: "Dutch", de: "Niederländisch", fr: "néerlandais", es: "neerlandés" }
+  };
+  var GROET = { es: "¡Hola!", de: "Hallo!", fr: "Bonjour !", en: "Hello!", nl: "Hoi!" };
+  // Tijdzones van landen waar de doeltaal gesproken wordt
+  var DOEL_TZ = {
+    es: /^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Mazatlan|Tijuana|Hermosillo|Bahia_Banderas|Ojinaga|Ciudad_Juarez|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico|Bogota|Caracas|Guayaquil|Lima|La_Paz|Santiago|Punta_Arenas|Asuncion|Montevideo|Buenos_Aires|Argentina\/.+))$/,
+    de: /^Europe\/(Berlin|Vienna|Zurich|Busingen|Vaduz)$/,
+    fr: /^(Europe\/(Paris|Monaco|Brussels|Luxembourg)|Indian\/Reunion|America\/(Martinique|Guadeloupe|Cayenne)|Pacific\/(Noumea|Tahiti))$/,
+    en: /^(Europe\/(London|Dublin)|America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.+|Kentucky\/.+|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns)|Pacific\/(Honolulu|Auckland)|Australia\/.+)$/,
+    nl: /^(Europe\/(Amsterdam|Brussels)|America\/(Paramaribo|Curacao|Aruba|Kralendijk|Lower_Princes))$/
+  };
+  function uiTaal() { var t = document.body.getAttribute("data-taal") || "nl"; return WOLK_TXT[t] ? t : "nl"; }
+  var wolkEl = null, wolkTimer = null;
+  function wolkWeg() { clearTimeout(wolkTimer); if (wolkEl && wolkEl.parentNode) wolkEl.parentNode.removeChild(wolkEl); wolkEl = null; }
+  function wolk(tekst, soort) {
+    wolkWeg();
+    if (nood() || !owl.isConnected) return null;
+    var r = owl.getBoundingClientRect(), w = document.createElement("div");
+    w.id = "papWolk"; w.className = "pap-wolk pap-" + soort; w.setAttribute("role", "status");
+    w.textContent = tekst;
+    w.style.left = Math.max(8, Math.round(r.left)) + "px"; w.style.top = Math.round(Math.max(4, r.bottom) + 8) + "px";
+    w.addEventListener("click", wolkWeg);
+    document.body.appendChild(w); wolkEl = w;
+    UIL.wolk = { soort: soort, tekst: tekst };
+    wolkTimer = setTimeout(wolkWeg, UIL.WOLKDUUR);
+    return w;
+  }
+  function vervelen() {
+    UIL.verveeld = (UIL.verveeld || 0) + 1;
+    if (!kan()) return;
+    owl.setAttribute("data-verveelt", "1");
+    setTimeout(function () { owl.removeAttribute("data-verveelt"); }, 4200);
+  }
+  function begroeten() {
+    if (nood()) return null;
+    var nu = UIL.nu(), gezien = lees("papGezien", 0), geoefend = lees("papGeoefend", 0), tz = UIL.tz();
+    schrijf("papGezien", nu);
+    if (!geoefend) { geoefend = nu; schrijf("papGeoefend", nu); }   // eerste keer: vanaf nu tellen
+    var thuisTz = lees("papThuisTz", ""), reisTz = lees("papReisTz", ""), t = WOLK_TXT[uiTaal()], soort = null, tekst = "";
+    if (!thuisTz && tz) { thuisTz = tz; schrijf("papThuisTz", tz); }
+    if (tz && tz === thuisTz && reisTz) schrijf("papReisTz", "");
+    else if (tz && tz !== thuisTz && tz !== reisTz) {
+      schrijf("papReisTz", tz); soort = "reis";
+      var doel = window.SP_DOEL || "es";
+      if (DOEL_TZ[doel] && DOEL_TZ[doel].test(tz)) tekst = (GROET[doel] || "") + " " + t.doel.replace("{taal}", (TAALNAAM[doel] || {})[uiTaal()] || "");
+    }
+    if (!soort && gezien && nu - gezien >= UIL.WEG) soort = "terug";
+    if (!soort && nu - geoefend >= UIL.WEG && nu - lees("papVerveeld", 0) >= UIL.WEG) soort = "oefenen";
+    if (!soort || !praatAan()) return null;
+    UIL.begroet = soort;
+    if (soort === "oefenen") { schrijf("papVerveeld", nu); vervelen(); setTimeout(function () { wolk(t.oefenen, "denk"); }, kan() ? 1500 : 0); }
+    else wolk(tekst || t[soort], "spreek");
+    return soort;
+  }
+  UIL.begroeten = begroeten; UIL.wolkWeg = wolkWeg;
+  function naLanden() {
+    var s = begroeten();
+    if (isNacht()) { clearTimeout(slaapTimer); slaapTimer = setTimeout(dagritme, s ? UIL.WOLKDUUR + 1700 : 2500); }
+    else { if (s !== "oefenen") ochtend(); dagritme(); }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { schrijf("papGezien", UIL.nu()); wolkWeg(); return; }
+    if (UIL.aanvlieg !== "klaar") return;
+    var s = begroeten(); if (!isNacht() && s !== "oefenen") ochtend(); dagritme();
+  });
+
+  // Op de Nood-pagina blijft hij rustig: geen wolkje, niet meekijken of uit zichzelf vliegen; vliegt hij net, dan
+  // staat hij meteen weer op zijn stok.
+  new MutationObserver(function () {
+    if (!nood()) return;
+    wolkWeg(); kijkReset(); clearTimeout(zitTimer);
+    if (UIL.bezig && UIL.aanvlieg !== "wacht" && UIL.aanvlieg !== "vliegt") { try { owl.getAnimations().forEach(function (a) { a.cancel(); }); } catch (e) {} }
+    else if (UIL.stand === "elders") thuiskomen();
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
   // Reageer op nieuwe beurten (blij), fouten (verward) en opnemen (oplettend)
   var lastTurns = document.querySelectorAll(".turn").length;
