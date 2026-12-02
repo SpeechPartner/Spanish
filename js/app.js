@@ -2626,6 +2626,15 @@
       "standalone: " + (!!navigator.standalone) + " | model: " + store.get("whModel", "-") + " | ready: " + WH.ready + "\n" +
       (WH_LOG.length ? WH_LOG.join("\n") : "(nog geen stappen)");
   }
+  // Knop onder "Geen spraak gehoord (opname 0 s)": het stappenverslag van de opname kopiëren, om mee te sturen
+  function whRapportKnop() {
+    var b = btn(T("Foutrapport kopiëren"), "small", function () {
+      var tekst = whReport();
+      var ok = function () { b.textContent = T("Gekopieerd. Plak het in een bericht, dan kan de fout worden opgezocht."); };
+      try { navigator.clipboard.writeText(tekst).then(ok, function () { window.prompt("", tekst); }); } catch (e) { window.prompt("", tekst); }
+    });
+    return b;
+  }
   window.addEventListener("error", function (e) { whLog("JS-fout: " + (e && e.message)); });
   window.addEventListener("unhandledrejection", function (e) { whLog("Promise-fout: " + (e && e.reason && (e.reason.message || e.reason))); });
 
@@ -2833,6 +2842,7 @@
     updateMic(); go("gesprek"); scrollGesprekEnd();
 
     function release() {
+      naOpname();
       if (WH.stream) { WH.stream.getTracks().forEach(function (t) { t.stop(); }); WH.stream = null; }
       if (WH.ac) { try { WH.ac.close().catch(function () {}); } catch (e) {} WH.ac = null; }
     }
@@ -2872,6 +2882,7 @@
       if (!out || out.length < 16000 * 0.3) {
         whLog("geen bruikbaar geluid uit beide routes");
         S.note = T("Geen spraak gehoord. Probeer het opnieuw.") + " (" + T("opname") + " 0 s)";
+        S.whRapport = true;
         go("gesprek"); scrollGesprekEnd(); return null;
       }
       // Eerst achtergrondgeluid dempen (brom, ruis), daarna pas het volume gelijkmaken.
@@ -2923,12 +2934,16 @@
   }
   // Voorlezen stoppen voordat de microfoon aangaat (op de iPhone verstoort geluid dat nog speelt de opname)
   function stilVoorOpname() {
-    try { if (window.PiperTTS && PiperTTS.stop) PiperTTS.stop(); } catch (e) {}
+    try { if (window.PiperTTS) { if (PiperTTS.loslaten) PiperTTS.loslaten(); else PiperTTS.stop(); } } catch (e) {}
     try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
+    // iPhone (iOS 17+): de geluidssessie uitdrukkelijk op opnemen én afspelen zetten
+    try { if (navigator.audioSession) { navigator.audioSession.type = "play-and-record"; whLog("geluidssessie: play-and-record"); } } catch (e) {}
   }
+  function naOpname() { try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (e) {} }
   function startMic(opts) {
     if (S.listening) return;
     stilVoorOpname();
+    S.whRapport = false;
     micDoel = opts && opts.onText ? opts : null;
     if (typeof prRelease === "function") prRelease();
     if (isIOS() && (window.AudioContext || window.webkitAudioContext) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) { whStart(); return; }
@@ -3690,6 +3705,7 @@
       w.appendChild(ws);
     }
     if (S.note) w.appendChild(el("div", "bad", S.note));
+    if (S.note && S.whRapport) w.appendChild(whRapportKnop());
     var heeftSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     if (!heeftSR && !isIOS()) w.appendChild(el("div", "note", T("Spraak hangt af van je browser. Het typvak werkt altijd.")));
 
@@ -3903,6 +3919,7 @@
     });
     w.appendChild(lijst);
     if (S.note) w.appendChild(el("div", "bad", S.note));
+    if (S.note && S.whRapport) w.appendChild(whRapportKnop());
     if (isIOS()) {
       if (S.whAsk) w.appendChild(whConsentCard());
       else if (store.get("whModel", null) && !WH.ready && !WH.pending) whLoadWithNote();
@@ -3993,6 +4010,7 @@
       prRec.ondataavailable = function (e) { prChunks.push(e.data); };
       prRec.onstop = function () {
         rawStream.getTracks().forEach(function (t) { t.stop(); });
+        naOpname();
         if (ctx && ctx.state !== "closed") { try { ctx.close().catch(function () {}); } catch (e) {} }
         if (prUrl) URL.revokeObjectURL(prUrl);
         var prBlob = new Blob(prChunks, { type: prRec.mimeType || "audio/webm" });

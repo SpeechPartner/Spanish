@@ -146,6 +146,15 @@
     opruimen();
     if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
   }
+  // Vóór het opnemen: de vaste speler en de ingebouwde stem helemaal loslaten. Op de iPhone kan een speler die
+  // (stil) heeft afgespeeld de microfoon blokkeren: de opname blijft dan leeg ("opname 0 s"). Bij de volgende tik
+  // na het opnemen wordt het geluid weer vrijgegeven.
+  function loslaten() {
+    stop();
+    if (speler) { try { speler.pause(); speler.removeAttribute("src"); speler.load(); } catch (e) {} }
+    vrij = false; sysVrij = false;
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  }
 
   if (typeof document !== "undefined" && document.addEventListener) {
     // De eerste tik ergens in de app geeft het geluid vrij
@@ -203,5 +212,5 @@
   }
   var UIL_STEM = { direct: 0, reserveSnel: 0 };   // tellers voor de test
 
-  window.PiperTTS = { speak: speak, stop: stop, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady, ontgrendel: ontgrendel, voorbereid: voorbereid, inGeheugen: inGeheugen, tellers: UIL_STEM, zetSnel: function (ms) { SNEL = ms; } };
+  window.PiperTTS = { speak: speak, stop: stop, loslaten: loslaten, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady, ontgrendel: ontgrendel, voorbereid: voorbereid, inGeheugen: inGeheugen, tellers: UIL_STEM, zetSnel: function (ms) { SNEL = ms; } };
 })();

@@ -666,7 +666,7 @@ body.nood-modus .nood-uit { display: block; width: 100%; margin: 0 0 12px; font-
 #infoBtn .info-i { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.25em; line-height: 1; }
 /* Uitleg per pagina: vraagteken rechtsboven op de pagina en de kaart met uitleg */
 main#view { position: relative; }
-.pagina-hulp { position: absolute; top: 8px; right: 8px; z-index: 5; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+.pagina-hulp { position: absolute; top: 8px; right: 8px; z-index: 4;   /* onder de banner (z-index 5) bij scrollen */ width: 36px; height: 36px; padding: 0; border-radius: 50%;
   background: var(--card); color: var(--ink-k); border: 3px solid var(--ink-k); box-shadow: var(--hard); font-weight: 800; font-size: 1.1rem; line-height: 1; cursor: pointer; }
 .gids-achter { position: fixed; inset: 0; z-index: 9500; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; padding: max(24px, env(safe-area-inset-top)) 14px 24px; overflow-y: auto; }
 .gids-kaart { width: min(560px, 100%); background: var(--card); color: var(--ink, #1d1414); border: 3px solid var(--ink-k); border-radius: 18px; box-shadow: var(--hard); padding: 16px 18px 18px; }

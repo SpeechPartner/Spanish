@@ -582,7 +582,7 @@
   (function () {
     var sp = document.getElementById("spSplash");
     if (!sp) return;
-    UIL.splash = "wacht"; UIL.SPLASHMIN = 900; UIL.SPLASHDUUR = 2500; UIL.SPLASHKORT = 1000; UIL.SCHUD = 450; UIL.RUST2 = 450; UIL.SPLASHARA = 2500; UIL.AANKOMST = 1400; UIL.VOORSCHUD = 1100; UIL.REACTIE = 800;
+    UIL.splash = "wacht"; UIL.SPLASHMIN = 900; UIL.SPLASHDUUR = 2500; UIL.SPLASHKORT = 1000; UIL.SCHUD = 450; UIL.RUST2 = 450; UIL.SPLASHARA = 2500; UIL.AANKOMST = 1400; UIL.VOORSCHUD = 1100; UIL.REACTIE = 650; UIL.SCHRIK = 550;
     function weg() { if (sp.parentNode) sp.parentNode.removeChild(sp); UIL.splash = "klaar"; }
     function start() {
       var vlag = sp.querySelector(".spl-vlag"), balk = sp.querySelector(".spl-balk"), logo = sp.querySelector(".spl-logo");
@@ -604,9 +604,11 @@
       // Volgorde: de ara vliegt van rechts buiten beeld aan en landt op het (stilstaande) logo, en kijkt je aan.
       // Na een poosje schudt het logo één keer; iets minder dan een seconde later schrikt de ara en vliegt op.
       // Kort na het schudden vergroot en vervaagt het logo en krimpt de vlag in de kleurenbalk.
-      var AAN = UIL.AANKOMST, VOOR = UIL.VOORSCHUD, S = UIL.SCHUD, R = UIL.RUST2, REAG = UIL.REACTIE, Z = D + 1000;
-      var tSchud = AAN + VOOR, tZoom = tSchud + S + R, tOp = tSchud + REAG;
-      UIL.splashZ = Z; UIL.splashTijden = { aankomst: AAN, schud: tSchud, op: tOp, zoom: tZoom };
+      // Na het schudden schrikt de ara (vleugels even half open, klein sprongetje), en vliegt daarna pas op;
+      // het logo vergroot en vervaagt pas als hij opvliegt.
+      var AAN = UIL.AANKOMST, VOOR = UIL.VOORSCHUD, S = UIL.SCHUD, REAG = UIL.REACTIE, SCHRIK = UIL.SCHRIK, Z = D + 1000;
+      var tSchud = AAN + VOOR, tSchrik = tSchud + REAG, tOp = tSchrik + SCHRIK, tZoom = tOp;
+      UIL.splashZ = Z; UIL.splashTijden = { aankomst: AAN, schud: tSchud, schrik: tSchrik, op: tOp, zoom: tZoom };
       var opt = { duration: Z, delay: tZoom, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" };
       vlag.animate([{ transform: "none" }, { transform: eind }], opt);
       balk.animate([{ transform: "none", opacity: 0 }, { opacity: 0, offset: 0.5 }, { transform: eind, opacity: 1 }], opt);
@@ -634,11 +636,15 @@
         // Opvliegen: schrikken, dan klapperend op gang komen. Bij elke vleugelslag gaat het lijf van links naar rechts,
         // stijgt hij en zakt hij daarna iets minder terug; zo komt hij steeds sneller hoger, en verdwijnt dan met een
         // flauwe bocht rechtsboven uit beeld.
+        // Schrikken: klein sprongetje met de vleugels half open, even stil, dan weer neer
+        ara.animate([{ transform: "translate(0,0)" }, { transform: "translate(0,-9px) rotate(-3deg)", offset: 0.25 },
+          { transform: "translate(0,-7px) rotate(-2deg)", offset: 0.6 }, { transform: "translate(0,0)" }], { duration: SCHRIK, delay: tSchrik, easing: "ease-out" });
+        setTimeout(function () { if (k3 && k3.vleugels) { k3.vleugels(0.85); setTimeout(function () { k3.vleugels(0.35); }, SCHRIK * 0.6); } UIL.splashSchrik = true; }, tSchrik);
         var fr = [], t = 0, x = 0, y = 0, kant = 1, per = 300, op = 16;
         function zet(tt, xx, yy, rot) { fr.push({ t: tt, transform: "translate(" + xx.toFixed(1) + "px," + yy.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg)" }); }
         zet(0, 0, 0, 0);
-        zet(110, 0, -16, 0); zet(240, 0, -7, 0);           // schrikt op
-        t = 240; y = -7;
+        zet(140, 0, -12, 0);                                // afzetten
+        t = 140; y = -12;
         for (var i = 0; i < 6; i++) {                       // vleugelslagen: omhoog, iets minder terug
           var omhoog = op + i * 9, zak = omhoog * 0.55, sway = (12 - i * 1.4) * kant;
           x += 4 + i * 5;

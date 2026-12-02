@@ -179,7 +179,7 @@ function start(owl) {
       var stil = !!opt.stil, c = document.createElement("canvas"); c.className = "ara3d-kloon";
       var K; try { K = maakScene(c, opt.pixels || 200); } catch (e) { return null; }
       K.v.tak.visible = !!opt.tak;
-      var yaw = opt.yaw == null ? 90 : opt.yaw, yawDoel = yaw, flap = !stil && opt.flap !== false, fk = flap ? 1 : 0, pitch = opt.pitch || 0;
+      var yaw = opt.yaw == null ? 90 : opt.yaw, yawDoel = yaw, flap = !stil && opt.flap !== false, fk = flap ? 1 : 0, pitch = opt.pitch || 0, open = 0, openDoel = 0;
       doel.innerHTML = ""; doel.appendChild(c);
       var t0 = performance.now(), vorige = t0, aan = true;
       (function l(nu) {
@@ -187,7 +187,8 @@ function start(owl) {
         var t = (nu - t0) / 1000, dt = Math.min(0.05, (nu - vorige) / 1000); vorige = nu;
         var f = 1 - Math.exp(-dt * 7);
         yaw += (yawDoel - yaw) * f; fk += ((flap ? 1 : 0) - fk) * (1 - Math.exp(-dt * 10));
-        var fl = fk * (0.9 + 0.7 * Math.sin(t * 40));
+        open += (openDoel - open) * (1 - Math.exp(-dt * 22));   // vleugels snel (half) open bij schrikken
+        var fl = fk * (0.9 + 0.7 * Math.sin(t * 40)) + (1 - fk) * open;
         K.v.lijf.rotation.y = yaw * D2R; K.v.lijf.rotation.x = 0.25 * fk;
         K.v.kop.rotation.x = pitch * D2R;
         K.v.vL.rotation.z = fl; K.v.vR.rotation.z = -fl;
@@ -196,7 +197,8 @@ function start(owl) {
       return {
         stop: function () { aan = false; try { K.r.dispose(); } catch (e) {} },
         yaw: function (v) { yawDoel = v; }, flap: function (b) { flap = !!b; },
-        toestand: function () { return { yaw: yaw, flap: flap }; }
+        vleugels: function (hoek) { openDoel = hoek || 0; },   // stilstaand openen (radialen), bijv. bij schrikken
+        toestand: function () { return { yaw: yaw, flap: flap, open: open }; }
       };
     }
   };

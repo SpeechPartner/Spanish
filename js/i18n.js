@@ -218,6 +218,8 @@ var UI = {
   "Stap voor stap": m("Stap voor stap", "Step by step", "Schritt für Schritt", "Pas à pas"),
   "Zo gebruik je deze pagina": m("Zo gebruik je deze pagina", "How to use this page", "So benutzt du diese Seite", "Comment utiliser cette page"),
   "Uitleg over deze pagina": m("Uitleg over deze pagina", "Explanation of this page", "Erklärung zu dieser Seite", "Explication de cette page"),
+  "Foutrapport kopiëren": m("Foutrapport kopiëren", "Copy error report", "Fehlerbericht kopieren", "Copier le rapport d'erreur"),
+  "Gekopieerd. Plak het in een bericht, dan kan de fout worden opgezocht.": m("Gekopieerd. Plak het in een bericht, dan kan de fout worden opgezocht.", "Copied. Paste it into a message so the error can be looked into.", "Kopiert. Füge es in eine Nachricht ein, damit der Fehler gesucht werden kann.", "Copié. Colle-le dans un message pour qu'on puisse chercher l'erreur."),
   "Meer uitleg in Info": m("Meer uitleg in Info", "More help in Info", "Mehr Erklärung in Info", "Plus d'explications dans Info"),
   "Sluiten": m("Sluiten", "Close", "Schließen", "Fermer"),
   "Wat je gesprekspartner kan antwoorden": m("Wat je gesprekspartner kan antwoorden", "What your partner may answer", "Was dein Gesprächspartner antworten kann", "Ce que ton interlocuteur peut répondre"),
