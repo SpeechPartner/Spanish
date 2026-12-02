@@ -705,7 +705,7 @@ main#view { position: relative; }
 .spl-ara[data-vliegt] .wing-r { animation: owl-flap-r .16s ease-in-out infinite; }
 /* Ara in 3D (js/ara3d.js): het canvas ligt over de SVG-tekening, die blijft als reserve (zonder WebGL) */
 #owl { position: relative; }
-#owl .ara3d { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; transform: translate(-50%, -60%); pointer-events: none; }
+#owl .ara3d { position: absolute; left: 50%; top: 50%; width: 100px; height: 100px; transform: translate(-50%, -58%); pointer-events: none; }
 #owl[data-3d] svg .vogel, #owl[data-3d] svg .tak, #owl[data-3d] svg .zzz { visibility: hidden; }
 #owl[data-3d][data-slaapt]::after { content: "z z"; position: absolute; right: -6px; top: -12px; font: 700 11px/1 sans-serif; color: var(--ink-k); letter-spacing: 2px; animation: owl-z 3s ease-in-out infinite; pointer-events: none; }
 #spSplash .spl-ara canvas { width: 100%; height: 100%; display: block; transform: scale(1.7); transform-origin: 50% 60%; }
