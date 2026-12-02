@@ -461,7 +461,7 @@
       where.appendChild(b);
     });
     // Het belletje toont de knop van de geselecteerde pagina (zelfde ontwerp, met glans)
-    // Het ?-knopje is geselecteerd als je op Info bent (witte tekst op de kleur van het thema of de vlag)
+    // Het i-knopje (Info) is geselecteerd als je op Info bent (witte tekst op de kleur van het thema of de vlag)
     var ib = document.getElementById("infoBtn");
     if (ib) ib.classList.toggle("on", S.tab === "info");
     var h = document.getElementById("navHandle");
@@ -3430,6 +3430,11 @@
     vv(G.voor + " " + G.achter, ik.voor + " " + ik.achter);
     vv(G.achter, ik.achter); vv(G.voor, ik.voor);
     vv(G.mailVoor, ik.mailVoor); vv(G.mailAchter, ik.mailAchter);
+    // Frans: "d'Anna" wordt "de Pieter" als de nieuwe voornaam niet met een klinker of h begint.
+    if (!/^[aeiouyhàâäéèêëîïôöûüÿæœ]/i.test(ik.voor)) {
+      var esc = ik.voor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      s = s.replace(new RegExp("(?<!\\p{L})([dD]|[qQ]u)['’](?=" + esc + "(?!\\p{L}))", "gu"), function (m, w) { return w + "e "; });
+    }
     return s;
   }
   function oefNaamL(o) { return oefNaam(L(o)); }
@@ -4471,7 +4476,88 @@
     var view = document.getElementById("view");
     view.innerHTML = "";
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
+    paginaVraagteken(view);
     updateMic();
+  }
+
+  // ---------- Uitleg per pagina: "?" rechtsboven op de pagina ----------
+  // Een tik op het vraagteken opent een kaart met wat je op deze pagina kunt doen (de korte omschrijving en de punten
+  // uit het overzicht van de Info-pagina) en stap voor stap hoe het werkt (de hulptekst van die pagina). Sluiten met het
+  // kruisje, met Esc of met een tik naast de kaart.
+  function paginaGids(tab) {
+    var cur = TABS.filter(function (t) { return t[0] === tab; })[0];
+    if (!cur) return null;
+    var naam = cur[1];
+    var g = TAB_GUIDE.filter(function (x) { return x.n.nl === naam; })[0];
+    var stappen = (typeof HELP_GUIDE !== "undefined" ? HELP_GUIDE : []).filter(function (sec) {
+      var t = sec.t.nl;
+      if (typeof DOELTAAL !== "undefined" && DOELTAAL.vervalt && DOELTAAL.vervalt(sec.t)) return false;
+      return t === naam || t.indexOf(naam + ": ") === 0;
+    });
+    if (!g && !stappen.length) return null;
+    return { naam: naam, g: g, stappen: stappen };
+  }
+  function sluitPaginaGids() {
+    var o = document.getElementById("paginaGids");
+    if (o) o.parentNode.removeChild(o);
+    document.removeEventListener("keydown", gidsEsc);
+  }
+  function gidsEsc(e) { if (e.key === "Escape") sluitPaginaGids(); }
+  function toonPaginaGids(tab) {
+    sluitPaginaGids();
+    var pg = paginaGids(tab);
+    if (!pg) return;
+    var ov = el("div", "gids-achter");
+    ov.id = "paginaGids";
+    ov.onclick = function (e) { if (e.target === ov) sluitPaginaGids(); };
+    var k = el("div", "gids-kaart");
+    k.setAttribute("role", "dialog"); k.setAttribute("aria-modal", "true");
+    var kop = el("div", "gids-kop");
+    var titel = el("h2", "", T(pg.naam));
+    titel.id = "gidsTitel"; k.setAttribute("aria-labelledby", "gidsTitel");
+    kop.appendChild(titel);
+    var x = el("button", "gids-sluit", "✕");
+    x.type = "button"; x.setAttribute("aria-label", T("Sluiten"));
+    x.onclick = sluitPaginaGids;
+    kop.appendChild(x);
+    k.appendChild(kop);
+    if (pg.g) {
+      k.appendChild(el("p", "gids-wat", L(pg.g.w)));
+      if (pg.g.k && pg.g.k.length) {
+        k.appendChild(el("h3", "", T("Zo gebruik je deze pagina")));
+        var ul = el("ul", "gids-lijst");
+        pg.g.k.forEach(function (x2) { ul.appendChild(el("li", "", L(x2))); });
+        k.appendChild(ul);
+      }
+    }
+    if (pg.stappen.length) {
+      k.appendChild(el("h3", "", T("Stap voor stap")));
+      pg.stappen.forEach(function (sec, i) {
+        var d = el("details", "help-sec");
+        if (i === 0 && pg.stappen.length === 1) d.open = true;
+        d.appendChild(el("summary", "", L(sec.t)));
+        var ol = el("ol", "help-steps");
+        sec.s.forEach(function (st) {
+          if (typeof DOELTAAL !== "undefined" && DOELTAAL.vervalt && DOELTAAL.vervalt(st)) return;
+          ol.appendChild(el("li", "", L(st)));
+        });
+        d.appendChild(ol);
+        k.appendChild(d);
+      });
+    }
+    ov.appendChild(k);
+    document.body.appendChild(ov);
+    document.addEventListener("keydown", gidsEsc);
+    x.focus();
+  }
+  function paginaVraagteken(view) {
+    var tab = S.build ? "bouwen" : S.tab;
+    if (!paginaGids(tab)) return;
+    var b = el("button", "pagina-hulp", "?");
+    b.type = "button";
+    b.setAttribute("aria-label", T("Uitleg over deze pagina"));
+    b.onclick = function () { toonPaginaGids(tab); };
+    view.insertBefore(b, view.firstChild);
   }
 
   // ---------- Instellingen en vertaalvak koppelen ----------
