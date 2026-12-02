@@ -50,22 +50,17 @@
     '<path d="M22 54 L26 50 L27 54" fill="none" stroke="#1d6fd1" stroke-width="2.4" stroke-linecap="round"/>' +
     '<g class="kop">' +
     '<circle cx="34" cy="20" r="11" fill="#e63946" stroke="var(--ink-k)" stroke-width="2.2"/>' +
-    '<ellipse cx="27.6" cy="19.6" rx="2.2" ry="3.8" fill="#fff" stroke="var(--ink-k)" stroke-width="1.1"/>' +
     '<ellipse cx="37.8" cy="20" rx="5.6" ry="5.2" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/>' +
     '<g class="eyes-open">' +
-    '<circle cx="28.3" cy="19.6" r="1.7" fill="var(--ink-k)"/><circle cx="28.86" cy="19.04" r="0.59" fill="#fff"/>' +
     '<circle cx="38.6" cy="19.6" r="2.6" fill="var(--ink-k)"/><circle cx="39.46" cy="18.74" r="0.91" fill="#fff"/>' +
     '</g>' +
     '<g class="eyes-happy">' +
-    '<path d="M26.26 20.6 Q28.3 16.6 30.34 20.6" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
     '<path d="M35.48 20.6 Q38.6 16.6 41.72 20.6" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
     '</g>' +
     '<g class="eyes-dicht">' +
-    '<path d="M26.26 19.3 Q28.3 22.2 30.34 19.3" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
     '<path d="M35.48 19.3 Q38.6 22.2 41.72 19.3" fill="none" stroke="var(--ink-k)" stroke-width="2" stroke-linecap="round"/>' +
     '</g>' +
     '<g class="eyes-oops">' +
-    '<circle cx="28.3" cy="19.6" r="2.21" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/><circle cx="28.3" cy="20.0" r="1.02" fill="var(--ink-k)"/>' +
     '<circle cx="38.6" cy="19.6" r="3.38" fill="#fff" stroke="var(--ink-k)" stroke-width="1.3"/><circle cx="38.6" cy="20.0" r="1.56" fill="var(--ink-k)"/>' +
     '</g>' +
     '<path d="M41.5 14 Q53 12 52 24.5 Q50.5 29.5 48 28 Q49.5 21.5 43 23.5 Z" fill="#f4ead5" stroke="var(--ink-k)" stroke-width="2.2" stroke-linejoin="round"/>' +
@@ -525,15 +520,21 @@
   // de ara van boven aan en landt op zijn stok.
   UIL.AANVLIEG = 3000;
   function aanvliegen() {
+    // Met openingsbeeld: pas aanvliegen als dat klaar is (de ara is daarin net omhoog weggevlogen)
+    if (document.getElementById("spSplash") && UIL.splash !== "klaar") { UIL.aanvlieg = "wacht"; setTimeout(aanvliegen, 100); return; }
+    if (UIL.splash === "klaar" && !UIL.naSplash) { UIL.naSplash = true; UIL.AANVLIEG = 300; }
     if (!kan() || UIL.bezig || UIL.stand !== "thuis" || !owl.isConnected) { owl.removeAttribute("data-weg"); UIL.aanvlieg = "klaar"; naLanden(); return; }
     var r = losmaken(), plan = vluchtPlan("aanvlieg", r, window.innerWidth, window.innerHeight);
     UIL.bezig = true; UIL.aanvlieg = "wacht";
     var a = null;
-    try { a = owl.animate(plan.frames, { duration: plan.duur, delay: UIL.AANVLIEG, easing: "linear", fill: "backwards" }); } catch (e) {}
+    // Met openingsbeeld: pas aanvliegen als dat klaar is (de ara is daarin net omhoog weggevlogen)
+    var wacht = UIL.AANVLIEG;
+    UIL.aanvliegWacht = wacht;
+    try { a = owl.animate(plan.frames, { duration: plan.duur, delay: wacht, easing: "linear", fill: "backwards" }); } catch (e) {}
     owl.removeAttribute("data-weg");   // staat nu boven het scherm; de tak blijft zichtbaar in de koptekst
-    setTimeout(function () { owl.setAttribute("data-vliegt", "1"); setMood("happy", 1800); UIL.aanvlieg = "vliegt"; }, UIL.AANVLIEG);
+    setTimeout(function () { owl.setAttribute("data-vliegt", "1"); setMood("happy", 1800); UIL.aanvlieg = "vliegt"; }, wacht);
     var einde = function () { owl.removeAttribute("data-vliegt"); UIL.bezig = false; UIL.aanvlieg = "klaar"; thuiskomen(); rustOpnieuw(); naLanden(); };
-    if (a && a.finished) a.finished.then(einde, einde); else setTimeout(einde, UIL.AANVLIEG + plan.duur);
+    if (a && a.finished) a.finished.then(einde, einde); else setTimeout(einde, wacht + plan.duur);
   }
   UIL.aanvliegen = aanvliegen;
   if (document.readyState === "complete") setTimeout(aanvliegen, 0);
@@ -575,11 +576,14 @@
   (function () {
     var sp = document.getElementById("spSplash");
     if (!sp) return;
-    UIL.splash = "wacht"; UIL.SPLASHMIN = 900; UIL.SPLASHDUUR = 1000;
+    UIL.splash = "wacht"; UIL.SPLASHMIN = 900; UIL.SPLASHDUUR = 2500; UIL.SPLASHKORT = 1000; UIL.SPLASHARA = 1100;
     function weg() { if (sp.parentNode) sp.parentNode.removeChild(sp); UIL.splash = "klaar"; }
     function start() {
       var vlag = sp.querySelector(".spl-vlag"), balk = sp.querySelector(".spl-balk"), logo = sp.querySelector(".spl-logo");
-      var vw = window.innerWidth, vh = window.innerHeight, D = UIL.SPLASHDUUR;
+      // Duurde het laden lang (bijv. door de 3D-ara), dan is de animatie korter: 2,5 s bij snel laden, minimaal 1 s
+      var nu0 = (window.performance && performance.now) ? performance.now() : 0;
+      var vw = window.innerWidth, vh = window.innerHeight, D = Math.round(Math.max(UIL.SPLASHKORT, Math.min(UIL.SPLASHDUUR, UIL.SPLASHDUUR - (nu0 - UIL.SPLASHMIN))));
+      UIL.splashD = D;
       if (!kan() || !vlag.animate) {
         try { sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); } catch (e) {}
         UIL.splash = "loopt"; setTimeout(weg, 320); return;
@@ -595,11 +599,28 @@
       vlag.animate([{ transform: "none" }, { transform: eind }], opt);
       balk.animate([{ transform: "none", opacity: 0 }, { opacity: 0, offset: 0.5 }, { transform: eind, opacity: 1 }], opt);
       logo.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: "translate(-50%,-50%) scale(7)", opacity: 0 }], { duration: D, easing: "ease-in", fill: "forwards" });
+      // De ara op het logo vliegt omhoog het scherm uit (met klapperende vleugels); daarna vliegt hij in de koptekst aan
+      var ara = sp.querySelector(".spl-ara");
+      if (ara) {
+        var k3 = window.ARA3D && window.ARA3D.kloon ? window.ARA3D.kloon(ara) : null;
+        if (k3) setTimeout(k3.stop, UIL.SPLASHARA + 100);
+        else { var kloon = owl.querySelector("svg"); if (kloon) { ara.innerHTML = kloon.outerHTML; ara.querySelector("svg").removeAttribute("style"); } }
+        ara.setAttribute("data-vliegt", "1");
+        ara.animate([{ transform: "none" }, { transform: "translate(6vw,-14vh) rotate(-10deg)", offset: 0.35 }, { transform: "translate(22vw,-120vh) rotate(-22deg)" }],
+          { duration: UIL.SPLASHARA, easing: "ease-in", fill: "forwards" });
+      }
       UIL.splash = "loopt";
       setTimeout(weg, D + 80);
     }
-    var t0 = (window.performance && performance.now) ? performance.now() : 0;
-    setTimeout(start, Math.max(0, UIL.SPLASHMIN - t0));
+    // Starten als alles geladen is (ook de 3D-ara, of als die niet kan), en het beeld minstens even te zien was
+    var t0 = (window.performance && performance.now) ? performance.now() : 0, gestart = false;
+    function klaarOmTeStarten() {
+      if (gestart) return;
+      var nu = (window.performance && performance.now) ? performance.now() : 0;
+      if (!(window.ARA3D || window.ARA3D_FOUT) && nu - t0 < 5000) { setTimeout(klaarOmTeStarten, 40); return; }
+      gestart = true; setTimeout(start, Math.max(0, UIL.SPLASHMIN - nu));
+    }
+    klaarOmTeStarten();
   })();
   function dansen(regen) {
     setMood("happy", 1900); UIL.dansen = (UIL.dansen || 0) + 1;
@@ -660,11 +681,16 @@
   UIL.STAP = 85;
   function kijkReset() {
     clearTimeout(kijkTimer); clearTimeout(stapTimer);
+    if (window.ARA3D) { window.ARA3D.reset(true); UIL.yaw = 90; }
     zetPose(2);
     [].forEach.call(owl.querySelectorAll(".kop"), function (k) { k.style.transform = ""; });
     owl.removeAttribute("data-kijkt");
   }
-  function terugDraaien() { owl.removeAttribute("data-kijkt"); draaiNaar(2, 0); }
+  function terugDraaien() {
+    owl.removeAttribute("data-kijkt");
+    if (window.ARA3D) { window.ARA3D.reset(); UIL.pose = 2; UIL.yaw = 90; return; }
+    draaiNaar(2, 0);
+  }
   function meekijken(x, y) {
     if (UIL.bezig || UIL.stand !== "thuis" || owl.hasAttribute("data-kop") || owl.hasAttribute("data-slaapt") || owl.hasAttribute("data-dans") || nood() || !kan() || !owl.isConnected) return;
     var r = owl.getBoundingClientRect(); if (!r.width) return;
@@ -676,8 +702,14 @@
     else doel = ri < 30 ? 2 : ri < 62 ? 1 : ri < 118 ? 0 : ri < 150 ? -1 : -2;
     owl.setAttribute("data-kijkt", doel > 0 ? "rechts" : doel < 0 ? "links" : "voor");
     UIL.kopHoek = Math.round(hoek); UIL.doelPose = doel;
-    draaiNaar(doel, hoek);
     clearTimeout(kijkTimer); kijkTimer = setTimeout(terugDraaien, 2500);
+    if (window.ARA3D) {
+      // 3D: hij draait echt rond (voorlangs) naar de plek: 90 = rechts, 0 = naar je toe, -90 = links; kop omhoog/omlaag
+      UIL.yaw = dy <= 0 ? (dx < -12 ? -90 : 90) : Math.max(-90, Math.min(90, Math.round(90 - ri)));
+      UIL.pose = doel; window.ARA3D.kijk(UIL.yaw, hoek);
+      return;
+    }
+    draaiNaar(doel, hoek);
   }
   UIL.meekijken = meekijken;
   document.addEventListener("pointerdown", function (e) { if (e.target && e.target.closest && e.target.closest("#owl, #papWolk")) return; meekijken(e.clientX, e.clientY); }, { capture: true, passive: true });

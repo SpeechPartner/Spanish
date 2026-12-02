@@ -685,11 +685,27 @@ main#view { position: relative; }
 #spSplash { position: fixed; inset: 0; z-index: 10000; pointer-events: none; overflow: hidden; animation: spl-vangnet .4s ease 10s forwards; }
 #spSplash .spl-vlag, #spSplash .spl-balk { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; }
 #spSplash .spl-vlag { background: #21468B; }
-#spSplash[data-vlag="nl"] .spl-vlag { background: linear-gradient(180deg, #AE1C28 0 33.34%, #fff 33.34% 66.67%, #21468B 66.67%); }
-#spSplash[data-vlag="de"] .spl-vlag { background: linear-gradient(180deg, #000 0 33.34%, #DD0000 33.34% 66.67%, #FFCE00 66.67%); }
+/* De strepen staan verticaal (links, midden, rechts), net als de kleurenbalk, zodat de vlag er vloeiend in overgaat */
+#spSplash[data-vlag="nl"] .spl-vlag { background: linear-gradient(90deg, #AE1C28 0 33.34%, #fff 33.34% 66.67%, #21468B 66.67%); }
+#spSplash[data-vlag="de"] .spl-vlag { background: linear-gradient(90deg, #000 0 33.34%, #DD0000 33.34% 66.67%, #FFCE00 66.67%); }
 #spSplash[data-vlag="fr"] .spl-vlag { background: linear-gradient(90deg, #002395 0 33.34%, #fff 33.34% 66.67%, #ED2939 66.67%); }
-#spSplash[data-vlag="es"] .spl-vlag { background: linear-gradient(180deg, #AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75%); }
-#spSplash[data-vlag="en"] .spl-vlag { background: #012169 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E") center / cover no-repeat; }
+#spSplash[data-vlag="es"] .spl-vlag { background: linear-gradient(90deg, #AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75%); }
+#spSplash[data-vlag="en"] .spl-vlag { background: #012169 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 60'%3E%3Cg transform='translate(30 0) rotate(90)'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
 #spSplash .spl-balk { opacity: 0; }
-#spSplash .spl-logo { position: absolute; left: 50%; top: 50%; width: min(56vw, 260px); height: auto; transform: translate(-50%, -50%); border-radius: 22%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+#spSplash { --lw: min(56vw, 260px); }
+#spSplash .spl-logo { position: absolute; left: 50%; top: 50%; width: var(--lw); height: auto; transform: translate(-50%, -50%); border-radius: 22%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
 @keyframes spl-vangnet { to { opacity: 0; visibility: hidden; } }
+#spSplash .spl-ara { position: absolute; width: calc(var(--lw) * .42); height: calc(var(--lw) * .42); left: calc(50% + var(--lw) * .02); top: calc(50% - var(--lw) / 2 - var(--lw) * .42 * .86); }
+#spSplash .spl-ara img, #spSplash .spl-ara svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.spl-ara .pose-34, .spl-ara .pose-voor, .spl-ara .tak, .spl-ara .zzz, .spl-ara .eyes-happy, .spl-ara .eyes-dicht, .spl-ara .eyes-oops { display: none; }
+.spl-ara .wing-l, .spl-ara .wing-r { transform-box: fill-box; }
+.spl-ara .wing-l { transform-origin: 80% 15%; }
+.spl-ara .wing-r { transform-origin: 20% 15%; }
+.spl-ara[data-vliegt] .wing-l { animation: owl-flap-l .16s ease-in-out infinite; }
+.spl-ara[data-vliegt] .wing-r { animation: owl-flap-r .16s ease-in-out infinite; }
+/* Ara in 3D (js/ara3d.js): het canvas ligt over de SVG-tekening, die blijft als reserve (zonder WebGL) */
+#owl { position: relative; }
+#owl .ara3d { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; transform: translate(-50%, -60%); pointer-events: none; }
+#owl[data-3d] svg .vogel, #owl[data-3d] svg .tak, #owl[data-3d] svg .zzz { visibility: hidden; }
+#owl[data-3d][data-slaapt]::after { content: "z z"; position: absolute; right: -6px; top: -12px; font: 700 11px/1 sans-serif; color: var(--ink-k); letter-spacing: 2px; animation: owl-z 3s ease-in-out infinite; pointer-events: none; }
+#spSplash .spl-ara canvas { width: 100%; height: 100%; display: block; transform: scale(1.7); transform-origin: 50% 60%; }

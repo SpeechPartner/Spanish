@@ -1,12 +1,13 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "gespreksgids-v3.18.12";
+const CACHE_VERSION = "gespreksgids-v3.18.13";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/app.css",
   "./css/speels.css",
   "./js/speels.js",
+  "./js/ara3d.js",
   "./js/i18n.js",
   "./js/content.js",
   "./js/dict-wiki.js",
@@ -57,7 +58,8 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/logo.png"
+  "./icons/logo.png",
+  "./icons/ara.png"
 ];
 
 self.addEventListener("install", (event) => {
