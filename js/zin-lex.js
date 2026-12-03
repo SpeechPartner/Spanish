@@ -247,6 +247,10 @@ var ZIN_LEX = (function () {
   // ---- Bijvoeglijke naamwoorden
   // es | en | de | fr mannelijk | fr vrouwelijk | vlaggen
   // vlaggen: e = toestand (estar), b = Frans vóór het zelfstandig naamwoord
+  // Andere woorden voor een bestaand bijvoeglijk naamwoord, alleen voor het herkennen (de vertaling gebruikt het hoofdwoord)
+  // Andere woorden voor een bestaand zelfstandig naamwoord, alleen voor het herkennen: taal:woord=es:meervoud
+  var NOUN_ALIAS = ["de:Team=equipo:Teams", "en:mum=madre:mums", "en:mom=madre:moms", "en:dad=padre:dads", "en:grandma=abuela:grandmas", "en:grandpa=abuelo:grandpas"];
+  var ADJ_ALIAS = ["en:sick=enfermo", "en:awesome=genial", "en:amazing=genial", "de:super=genial", "de:klasse=genial", "fr:super=genial"];
   var ADJS = [
     "cansado|tired|müde|fatigué|fatiguée|e",
     "orgulloso|proud|stolz|fier|fière|e",
@@ -286,6 +290,9 @@ var ZIN_LEX = (function () {
     "interesante|interesting|interessant|intéressant|intéressante|",
     "divertido|fun|lustig|amusant|amusante|",
     "simpático|nice|nett|sympathique|sympathique|",
+    "genial|great|toll|génial|géniale|",
+    "fresco|fresh|frisch|frais|fraîche|",
+    "incluido|included|inbegriffen|compris|comprise|e",
     "amable|kind|freundlich|gentil|gentille|",
     "alto|tall|groß|grand|grande|",
     "bajo|short|klein|petit|petite|",
@@ -387,6 +394,7 @@ var ZIN_LEX = (function () {
     "enfadado|con|with,at|auf:acc|contre,avec",
     "enojado|con|with,at|auf:acc|contre,avec",
     "contento|con|with|mit:dat:zufrieden|de",
+    "contento|por|about|über:acc|de",
     "satisfecho|con|with|mit:dat|de",
     "preocupado|por|about|um:acc|pour",
     "casado|con|to|mit:dat|avec",
@@ -989,6 +997,6 @@ var ZIN_LEX = (function () {
     (G.ADJS || []).forEach(function (l) { if (!hebA[l.split("|")[0]]) ADJS.push(l); });
     Object.keys(G.VERBS || {}).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(VERBS, k)) VERBS[k] = G.VERBS[k]; });
   }
-  return { FIXED_ALT: FIXED_ALT, FIXED_NL: FIXED_NL, NOUNS: NOUNS, PERSON: PERSON, PROFESSION: PROFESSION, ADJS: ADJS, AP: AP, APT: APT, ADJ_SER_ESTAR: ADJ_SER_ESTAR, NATS: NATS, LANGS: LANGS,
+  return { NOUN_ALIAS: NOUN_ALIAS, ADJ_ALIAS: ADJ_ALIAS, FIXED_ALT: FIXED_ALT, FIXED_NL: FIXED_NL, NOUNS: NOUNS, PERSON: PERSON, PROFESSION: PROFESSION, ADJS: ADJS, AP: AP, APT: APT, ADJ_SER_ESTAR: ADJ_SER_ESTAR, NATS: NATS, LANGS: LANGS,
     PLACES: PLACES, VERBS: VERBS, ADVS: ADVS, TENER: TENER, WEATHER: WEATHER, FIXED: FIXED };
 })();

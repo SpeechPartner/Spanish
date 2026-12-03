@@ -34,6 +34,11 @@ var ZINC = (function () {
     addIdx("de", e.de, es, e.dg === "pl"); if (e.dePl && e.dg !== "pl") { addIdx("de", e.dePl, es, true); if (!/[ns]$/.test(e.dePl)) addIdx("de", e.dePl + "n", es, true); }
     addIdx("fr", e.fr, es, e.frPlOnly); if (!e.frPlOnly) addIdx("fr", frPlural(e), es, true);
   });
+  (L.NOUN_ALIAS || []).forEach(function (x) {
+    var m = /^(en|de|fr):([^=]+)=([^:]+)(?::(.+))?$/.exec(x); if (!m || !NOUN[m[3]]) return;
+    if (!has(NIDX[m[1]], low(m[2]))) addIdx(m[1], m[2], m[3], false);
+    if (m[4] && !has(NIDX[m[1]], low(m[4]))) addIdx(m[1], m[4], m[3], true);
+  });
   var PERSON = {}; L.PERSON.split(" ").forEach(function (w) { PERSON[w] = 1; });
   var PROF = {}; L.PROFESSION.split(" ").forEach(function (w) { PROF[w] = 1; });
 
@@ -202,6 +207,7 @@ var ZINC = (function () {
     TENER[f[0]] = { en: f[1], de: f[2], fr: f[3] };
     TIDX.en[f[1]] = f[0]; TIDX.de[low(f[2].slice(2))] = f[0]; TIDX.fr[f[3]] = f[0];
   });
+  TIDX.en.scared = "miedo"; TIDX.en.frightened = "miedo";    // I'm scared of = I'm afraid of
   var WEATHER = {}, WIDX = { en: {}, de: {}, fr: {} };
   L.WEATHER.forEach(function (line) {
     var f = line.split("|"), k = fold(f[0]);
@@ -416,7 +422,13 @@ var ZINC = (function () {
     "durante": { en: "during", de: "während", fr: "pendant" },
     "en lugar de": { en: "instead of", de: "statt", fr: "au lieu de" },
     "dentro de": { en: "inside", de: "innerhalb", fr: "à l'intérieur de" },
-    "fuera de": { en: "outside", de: "außerhalb", fr: "en dehors de" }
+    "fuera de": { en: "outside", de: "außerhalb", fr: "en dehors de" },
+    // plaats (Duits met de derde naamval): debajo de la mesa = under the table = unter dem Tisch = sous la table
+    "debajo de": { en: "under", de: "unter", deCase: "dat", fr: "sous" },
+    "detrás de": { en: "behind", de: "hinter", deCase: "dat", fr: "derrière" },
+    "delante de": { en: "in front of", de: "vor", deCase: "dat", deIn: false, fr: "devant" },
+    "al lado de": { en: "next to", de: "neben", deCase: "dat", fr: "à côté de" },
+    "entre": { en: "between", de: "zwischen", deCase: "dat", fr: "entre" }
   };
   var PV = {
     soñar: { es: "con", en: "about", de: ["von", "dat"], fr: "de" },
@@ -477,6 +489,33 @@ var ZINC = (function () {
     ayudar: { es: "con", en: "with", de: ["bei", "dat"], fr: "à" },
     pensar: { es: "en", en: "about", de: ["an", "acc"], fr: "à" }
   };
+  // Andere woorden voor een bestaand bijvoeglijk naamwoord (sick -> enfermo), alleen voor het herkennen
+  (L.ADJ_ALIAS || []).forEach(function (x) {
+    var m = /^(en|de|fr):(.+)=(.+)$/.exec(x); if (!m || !has(ADJ, m[3])) return;
+    addA(m[1], m[2], m[3]); if (m[1] === "fr") addA("fr", frAdjPl(m[2]), m[3]);
+  });
+  // Voltooid deelwoord als bijvoeglijk naamwoord (The shop is closed, Le magasin est fermé, Das Geschäft ist geschlossen):
+  // voor elk werkwoord met een lijdend voorwerp dat nog geen eigen bijvoeglijk naamwoord heeft; als toestand (estar).
+  var PP_NIET = {};
+  ("ser estar haber tener ir venir poder deber querer saber gustar encantar parecer quedar llegar salir volver entrar pasar ocurrir " +
+   "vivir morir nacer dormir caminar correr andar viajar trabajar llover nevar soler necesitar hacer decir dar " +
+   "llamar esperar costar depender pertenecer actuar sufrir girar mirar escuchar soñar preguntar sentir jugar bailar cantar descansar").split(" ").forEach(function (v) { PP_NIET[v] = 1; });
+  Object.keys(VERB).forEach(function (v) {
+    if (/ /.test(v) || /se$/.test(v) || PP_NIET[v]) return;
+    var o = VERB[v]; if (!o.en || !o.de || !o.fr) return;
+    if (o.en.prt || o.de.aux === "s" || o.fr.aux === "e") return;                        // aussteigen, get off, descendre: geen toestand
+    if (o.en.past && !o.en.pp && !has(EN_PP, o.en.b)) return;                             // onregelmatig zonder bekend deelwoord
+    var es; try { es = esPP(v); } catch (e) { return; }
+    if (!es || !/o$/.test(es) || has(ADJ, es)) return;
+    var en = enPPf(o.en), de = dePP(o.de), fr = frPP(o.fr);
+    if (!en || !de || !fr || / /.test(de)) return;
+    if (has(AIDX.en, low(en)) || has(AIDX.de, low(de)) || has(AIDX.fr, low(fr))) return;
+    var a = { es: es, en: en, de: de, frm: fr, frf: /e$/.test(fr) ? fr : fr + "e", estar: true, before: false, pp: v };
+    ADJ[es] = a;
+    addA("en", en, es); addA("de", de, es); addA("fr", a.frm, es); addA("fr", a.frf, es); addA("fr", frAdjPl(a.frm), es); addA("fr", frAdjPl(a.frf), es);
+    ["e", "en", "er", "es", "em"].forEach(function (s) { addA("de", deAdjStem(de) + s, es); });
+  });
+
   return {
     PV: PV,
     GENP: GENP,

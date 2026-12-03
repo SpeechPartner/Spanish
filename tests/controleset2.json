@@ -71,7 +71,8 @@
   ],
   "ook_es": [
    "Me alegro de la noticia.",
-   "Estoy contento con las noticias."
+   "Estoy contento con las noticias.",
+   "Estoy contento por la noticia."
   ],
   "ook_fr": [
    "Je me réjouis de la nouvelle.",
@@ -438,7 +439,8 @@
    "I am going on holiday next week."
   ],
   "ook_es": [
-   "Me voy de vacaciones la semana que viene."
+   "Me voy de vacaciones la semana que viene.",
+   "Voy de vacaciones la semana que viene."
   ],
   "ook_fr": [
    "Je pars en vacances la semaine prochaine.",
@@ -837,10 +839,20 @@
    "La fiesta fue genial."
   ],
   "ook_de": [
-   "Die Party war sehr lustig."
+   "Die Party war sehr lustig.",
+   "Die Party war toll."
   ],
   "ook_fr": [
-   "La fête était très amusante."
+   "La fête était très amusante.",
+   "La fête a été géniale.",
+   "La fête a été très amusante."
+  ],
+  "ook_es": [
+   "La fiesta era genial.",
+   "La fiesta era muy divertida."
+  ],
+  "ook_nl": [
+   "Het feest was geweldig."
   ]
  },
  {

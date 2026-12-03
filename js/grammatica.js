@@ -437,7 +437,7 @@ var GRAM = (function () {
     "mujer": { nl: ["c", "vrouw"] },
     "hombre": { nl: ["c", "man"] },
     "música": { nl: ["c", "muziek"] },
-    "pescado": { nl: ["n", "vis"] },
+    "pescado": { nl: ["c", "vis"] },
     "pan": { nl: ["n", "brood"] },
     "coche": { nl: ["c", "auto"], de: ["n", "Auto"], fr: ["f", "voiture"] },
     "autobús": { nl: ["c", "bus"], de: ["m", "Bus"], fr: ["m", "bus"] },

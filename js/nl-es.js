@@ -161,7 +161,7 @@ var NL_ES = (function () {
   };
 
   var TIME = { vroeg: "temprano", elkedag: "todos los días", elkeweek: "cada semana", elkeochtend: "cada mañana", elkemiddag: "cada tarde", elkeavond: "todas las noches", morgen: "mañana", vandaag: "hoy", gisteren: "ayer", nu: "ahora", altijd: "siempre", nooit: "nunca",
-    ook: "también", heel: "muy", erg: "muy", veel: "mucho", weinig: "poco", al: "ya", nog: "todavía", zo: "así",
+    tezeer: "demasiado", teveel: "demasiado", ook: "también", heel: "muy", erg: "muy", veel: "mucho", weinig: "poco", al: "ya", nog: "todavía", zo: "así",
     thuis: "en casa", hier: "aquí", daar: "allí", buiten: "afuera", binnen: "adentro", vaak: "a menudo",
     vorigeweek: "la semana pasada", volgendeweek: "la semana que viene", vorigjaar: "el año pasado", volgendjaar: "el año que viene",
     vorigemaand: "el mes pasado", volgendemaand: "el mes que viene", heledag: "todo el día", dezeweek: "esta semana", ditjaar: "este año",
@@ -335,7 +335,7 @@ var NL_ES = (function () {
     if (t === undefined) return null;
     if (t === "de" || t === "het") { def = true; det = "art"; j++; }
     else if (t === "een") { det = "ind"; j++; }
-    else if (t === "dit" || t === "dat" || t === "die") { det = t; j++; }
+    else if (t === "dit" || t === "dat" || t === "die" || t === "deze") { det = t === "deze" ? "dit" : t; j++; }
     else if (POSS[t] !== undefined) { det = "poss:" + t; j++; }
     var rest = toks.slice(j);
     if (!rest.length) return null;
@@ -820,6 +820,11 @@ var smk = /^\s*(.+?) smaakt (?:(vandaag|elke dag|morgen|nu) )?(lekker|goed|zout|
   function translateCore(text, dict, gen) {
     if (!text || !dict) return null;
     var raw = lower(String(text).trim());
+    // "te" voor een bijvoeglijk naamwoord = demasiado ("te duur"); "te" voor een infinitief (-en) en "te laat" blijven zoals ze zijn
+    // werkwoord + "te" + infinitief ("Ik probeer te slapen") kan de module nog niet opbouwen: liever geen zin dan onzin
+    // ("Intento demasiado lacios"); de app toont dan de losse woorden
+    if (/\bte\s+(?!laat\b)[a-zà-ÿ]+en\b/.test(raw)) return null;
+    raw = raw.replace(/\bte veel\b/g, "teveel").replace(/\bte\s+(?!laat\b)([a-zà-ÿ]+)\b/g, function (m0, w) { return /(en|n)$/.test(w) || w === "veel" ? m0 : "tezeer " + w; });
     var q = /\?\s*$/.test(String(text).trim());
     var toks = raw.split(/\s+/).filter(Boolean);
     if (!toks.length) return null;
@@ -1558,7 +1563,7 @@ var smk = /^\s*(.+?) smaakt (?:(vandaag|elke dag|morgen|nu) )?(lekker|goed|zout|
       blij: ["contento", { met: "con" }], tevreden: ["satisfecho", { met: "con" }], bezorgd: ["preocupado", { om: "por", over: "por" }],
       ongerust: ["preocupado", { om: "por", over: "por" }], getrouwd: ["casado", { met: "con" }], verliefd: ["enamorado", { op: "de" }],
       jaloers: ["celoso", { op: "de" }], moe: ["cansado", { van: "de" }] };
-    var AP_INT = { heel: "muy ", erg: "muy ", zo: "muy ", echt: "muy " };
+    var AP_INT = { heel: "muy ", erg: "muy ", zo: "muy ", echt: "muy ", tezeer: "demasiado " };
     var apI = AP_INT[words[0]] ? 1 : 0, apInt = apI ? AP_INT[words[0]] : "";
     var apA = NL_AP[words[apI]], apBang = words[apI] === "bang" && (words[apI + 1] === "voor" || words[apI + 1] === "van");
     if ((apA && apA[1][words[apI + 1]]) || apBang) {
@@ -1621,7 +1626,7 @@ var smk = /^\s*(.+?) smaakt (?:(vandaag|elke dag|morgen|nu) )?(lekker|goed|zout|
       if (nn && words.length === 2) return prefix + conj + " " + (nn.plural ? pluralOf(nn.es) : nn.es) + ".";
     }
     // Eigen bijvoeglijk naamwoord met "heel/erg/heel erg"
-    var inten = words[0] === "heel" || words[0] === "erg" ? "muy " : "";
+    var inten = words[0] === "heel" || words[0] === "erg" ? "muy " : (words[0] === "tezeer" ? "demasiado " : "");
     var rest2 = inten ? words.slice(1) : words;
     if (rest2.length === 1 && dict[rest2[0]] !== undefined) {
       var ad2 = dict[rest2[0]];

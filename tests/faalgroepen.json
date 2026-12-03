@@ -1,0 +1,14 @@
+[
+ {"groep": "Alleen de Nederlandse uitvoer faalt", "uitleg": "Andere doeltalen lukken; es-nl.js kan de Spaanse zin niet in het Nederlands opbouwen", "alleen_nl": true},
+ {"groep": "Vraag met kunnen/mogen/zullen + infinitief", "patroon": "^(¿)?(can|could|will|may|shall|kannst|kann ich|darf|kun|kan ik|mag|zullen|puedes|me puedes|damos|vamos a dar|tu peux|on va)\\b|dónde puedo|où est-ce que je peux|where can i|wo kann ich|waar kan ik"},
+ {"groep": "Duur, sinds, elke, tot laat", "patroon": "how long|wie lange|hoe lang|cuánto( tiempo)? dura|combien de temps|ça dure|for a year|\\bseit\\b|depuis|desde hace|llevo un año|al een jaar|\\bevery\\b|jeden|todos los|todas las|tous les|\\belke\\b|bis spät|hasta tarde|tot laat|long time|lange gewartet|longtemps|lang gewacht|mucho tiempo|all day"},
+ {"groep": "Weer en toekomst", "patroon": "wird es|going to be|va faire|il y aura|va a hacer|regnet|scheint|shine|been raining|sehr warm|very warm|erg warm"},
+ {"groep": "Voltooide tijd met onbekend deelwoord, of wederkerend", "patroon": "tidied|gearbeitet|aufgeräumt|vergessen|gewartet|opgeruimd|gebroken|forgotten|broken|cassé|roto|allés|parlé|olvidado|ordenado|esperado|oublié|rangé|attendu|gewerkt|verloren|kwijt|spoken|\\bsich\\b|s'est|se ha|i've got"},
+ {"groep": "Scheidbare werkwoorden en vaste werkwoordgroepen", "patroon": "aufmachen|zumachen|aufhängen|kaufen .* ein|nimm .* mit|anrufen|laat .* uit|bel .* op|ophangen|opendoen|neem .* mee|go shopping|boodschappen|la compra|les courses|saca al perro|promène|go for a walk|paseo|wandelen|promener|broken down|averiado|en panne|machst .* zu|hang my coat|colgar|accrocher"},
+ {"groep": "Werkwoord + infinitief", "patroon": "learning to cook|lerne kochen|aprendo a|apprends à|leer koken|like (to )?eat|isst du gern|eet je graag|lees graag|gusta comer|aimes manger|to buy|ein zugticket kaufen|quiero comprar|acheter un|will ich nach|wil ik naar|to go to|aller au"},
+ {"groep": "Houden van, gustar, lievelings", "patroon": "\\bgusta\\b|encanta|\\bliebt\\b|\\baime\\b|houdt van|\\bloves?\\b|liebe musik"},
+ {"groep": "Naamwoordgroep: samenstelling, 'van', pijn, bij iemand", "patroon": "billete de|train ticket|zugticket|dolor de|sore throat|halsschmerzen|keelpijn|mal à|stomach ache|\\bchez\\b|\\bbeim\\b|retraso|verspätung|vertraging|retard|delayed|rendez-vous|cita con|termin|a bit of|ein wenig|des études|grandmother|grandma"},
+ {"groep": "Waar/wat-vraag of bijwoord (nu, ook, nog, terug)", "patroon": "\\boù\\b|\\bquoi\\b|^wo |where|^waar|dónde|ahora|\\bnow\\b|jetzt|\\bnu\\b|también|\\btoo\\b|\\balso\\b|\\book\\b|todavía|\\bstill\\b|zurück|right back|zo terug|enseguida|tout de suite|^wann|^warum|^why|pourquoi|por qué|qu'est-ce|^what|^was "},
+ {"groep": "Zijn + bijvoeglijk naamwoord of deelwoord", "patroon": "\\b(is|are|was|were|am|i'm|ist|sind|war|bin|zijn|ben|est|était|sont|suis|está|estás|estoy|estuvo|fue|son|es|quedan)\\b"},
+ {"groep": "Overig: onbekend werkwoord of woord", "patroon": "."}
+]

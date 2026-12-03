@@ -495,9 +495,14 @@ var ZINI = (function () {
       if (t === "muy" || t === "bastante") return null;
       // voorzetsels met de tweede naamval in het Duits (a causa de, a pesar de, durante, ...)
       var gpHit = null;
-      Object.keys(C.GENP).forEach(function (k) { var kt = k.split(" "); if (!gpHit && kt.every(function (w, q) { return T[i + q] === w; }) && (!gpHit || kt.length > gpHit.len)) gpHit = { key: k, len: kt.length }; });
+      Object.keys(C.GENP).forEach(function (k) {
+        var kt = k.split(" ");
+        // de laatste "de" mag ook "del" zijn: detrás del sofá, a causa del tiempo
+        var del = kt[kt.length - 1] === "de" && T[i + kt.length - 1] === "del";
+        if (!gpHit && kt.every(function (w, q) { return T[i + q] === fold(w) || (del && q === kt.length - 1); }) && (!gpHit || kt.length > gpHit.len)) gpHit = { key: k, len: kt.length, del: del };
+      });
       if (gpHit) {
-        var gTT = T, gOO = O, gS = i + gpHit.len, gDel = false;
+        var gTT = T, gOO = O, gS = i + gpHit.len - (gpHit.del ? 1 : 0), gDel = false;
         if (/ de$/.test(gpHit.key) && T[gS] === "del") { gTT = T.slice(0, gS).concat(["el"], T.slice(gS + 1)); gOO = O.slice(0, gS).concat(["el"], O.slice(gS + 1)); gDel = true; }
         var gnp = esNP(gTT, gOO, gS, { bare: true });
         if (!gnp) return null;
@@ -882,7 +887,7 @@ var ZINI = (function () {
   function enBe(T, O, i, c) {
     c.v = "estar";
     var deg = null;
-    if (T[i] === "very") { deg = "muy"; i++; } else if (T[i] === "quite") { deg = "bastante"; i++; } else if (T[i] === "too" && T[i + 1] !== undefined) { deg = "demasiado"; i++; }
+    if (/^(very|really|so)$/.test(T[i] || "") && T[i + 1] !== undefined) { deg = "muy"; i++; } else if (T[i] === "quite") { deg = "bastante"; i++; } else if (T[i] === "too" && T[i + 1] !== undefined) { deg = "demasiado"; i++; }
     var t = T[i];
     if (t === undefined) {
       if (c.type === "wh" && (c.wh === "donde" || c.wh === "como" || c.wh === "dedonde" || c.wh === "cuando")) { c.v = c.wh === "dedonde" ? "ser" : (c.wh === "cuando" ? "ser" : "estar"); if (c.wh === "dedonde") { c.sp = null; } return c; }
@@ -918,7 +923,7 @@ var ZINI = (function () {
     if (has(C.NATIDX.en, t) && !deg) { c.v = "ser"; c.pred = { t: "nat", key: C.NATIDX.en[t].k }; var r3 = enRest(T, O, i + 1, c, false); return r3 && !r3.o ? c : null; }
     if (deg) return null;
     // plaats
-    if (/^(in|at|on|here|there|home|near)$/.test(t)) {
+    if (/^(in|at|on|here|there|home|near|under|behind|next|between)$/.test(t)) {
       c.v = "estar";
       var r4 = enRest(T, O, i, c, false); if (!r4 || r4.o) return null;
       if (c.obl.length === 1 && !c.advs.length) { c.pred = { t: "loc", pp: c.obl[0] }; c.obl = []; }
@@ -953,7 +958,9 @@ var ZINI = (function () {
         var bk = { train: "tren", bus: "autobús", car: "coche", plane: "avión", bike: "bici", taxi: "taxi", boat: "barco" }[T[i + 1]];
         c.obl.push({ prep: "en", np: { k: "n", n: bk, det: "none" } }); i += 2; continue;
       }
-      var PREPS = { "in": "en", at: "en", to: "a", "with": "con", "for": "para", without: "sin", from: "de", about: "sobre", near: "cerca", until: "hasta" };
+      // "on holiday/on vacation" = de vacaciones, im Urlaub, en vacances (vaste uitdrukking, niet "en vacaciones")
+      if (t === "on" && /^(holiday|holidays|vacation)$/.test(T[i + 1] || "")) { if (/^(ir|irse|estar)$/.test(c.v)) { c.obl.push({ prep: "idiom", key: "vacaciones" }); i += 2; continue; } return null; }
+      var PREPS = { "in": "en", at: "en", on: "en", to: "a", "with": "con", "for": "para", without: "sin", from: "de", about: "sobre", near: "cerca", until: "hasta" };
       if (C.PV[c.v] && (C.PV[c.v].en === t || (c.v === "soñar" && t === "of")) && !has(ENOBJ, T[i + 1] || "")) {
         var npv = enNP(T, O, i + 1, { bare: true });
         if (npv && npv.np.k === "n") { c.obl.push({ prep: C.PV[c.v].es, np: npv.np }); i = npv.end; continue; }
@@ -1310,8 +1317,8 @@ var ZINI = (function () {
   var DE_PREPS = { in: "en", im: "en", ins: "a", nach: "a", zu: "a", zum: "a", zur: "a", mit: "con", "für": "para", ohne: "sin", aus: "de", von: "de", vom: "de", an: "en", am: "en", ans: "a", auf: "en", bei: "con", beim: "con", "über": "sobre", bis: "hasta", um: "um", vor: "vor", gegen: "contra" };
   function dePrep(T, O, i, c) {
     var t = T[i];
-    var gpk = null; Object.keys(C.GENP).forEach(function (k) { if (C.GENP[k].de === t) gpk = k; });
-    if (gpk) { var gdn = deNP(T, O, i + 1, { bare: true, gen: true }); if (!gdn) return false; c.obl.push({ prep: gpk, np: gdn.np }); return { end: gdn.end }; }
+    var gpk = null; Object.keys(C.GENP).forEach(function (k) { if (C.GENP[k].de === t && C.GENP[k].deIn !== false) gpk = k; });
+    if (gpk) { var gdn = deNP(T, O, i + 1, { bare: true, gen: !C.GENP[gpk].deCase }); if (!gdn) return false; c.obl.push({ prep: gpk, np: gdn.np }); return { end: gdn.end }; }
     var apD = apVoor(c, "de", { vorm: "vor", vom: "von" }[t] || t);
     if (apD && T[i + 1] !== undefined) {
       var DPR = { mich: [0], mir: [0], dich: [1], dir: [1], ihn: [2, "m"], ihm: [2, "m"], sie: [2, "f"], ihr: [2, "f"], uns: [3], euch: [4], ihnen: [5] };
@@ -1368,7 +1375,7 @@ var ZINI = (function () {
       if (c.type === "wh" && /^(donde|como|cuando)$/.test(c.wh)) { c.v = c.wh === "cuando" ? "ser" : "estar"; return c; }
       return null;
     }
-    if (/^(sehr|ziemlich|zu|so)$/.test(CT[0]) && CT.length >= 2 && deAdj(CT[1]) && (CT.length === 2 || CT[0] !== "zu")) { deg = { sehr: "muy", ziemlich: "bastante", zu: "demasiado", so: "muy" }[CT[0]]; CT = CT.slice(1); CO = CO.slice(1); }
+    if (/^(sehr|ziemlich|zu|so|echt|wirklich|richtig)$/.test(CT[0]) && CT.length >= 2 && deAdj(CT[1]) && (CT.length === 2 || CT[0] !== "zu")) { deg = { sehr: "muy", ziemlich: "bastante", zu: "demasiado", so: "muy", echt: "muy", wirklich: "muy", richtig: "muy" }[CT[0]]; CT = CT.slice(1); CO = CO.slice(1); }
     // leeftijd
     if (CT.length === 3 && (has(DENUM, CT[0]) || /^\d+$/.test(CT[0])) && CT[1] === "jahre" && CT[2] === "alt") { if (c.type !== "stmt") return null; c.sp = "edad"; c.v = "tener"; c.age = has(DENUM, CT[0]) ? DENUM[CT[0]] : +CT[0]; return c; }
     if (CT.length === 1) {
@@ -1519,6 +1526,7 @@ var ZINI = (function () {
     return s.split(" ").filter(Boolean);
   }
   function parseFr(text) {
+    var frOn = false;
     var raw = String(text || "").trim();
     var q = /\?\s*$/.test(raw);
     var key = C.normKey(raw);
@@ -1556,7 +1564,7 @@ var ZINI = (function () {
     var startI = i;
     var snp = (T[i] !== "ne" && !has(FRV, T[i])) ? frNP(T, i) : null;
     if (snp && (has(FRV, T[snp.end] || "") || T[snp.end] === "ne" || (has(FRCLIT, T[snp.end] || "") && has(FRV, T[snp.end + 1] || "")))) { subj = { p: snp.np.pl ? 5 : 2, np: snp.np }; i = snp.end; }
-    else if (has(FRPRON, T[i])) { var sp = FRPRON[T[i]]; subj = subjOf(sp[0], sp[1], sp[2], true); i++; }
+    else if (has(FRPRON, T[i])) { var sp = FRPRON[T[i]]; subj = subjOf(sp[0], sp[1], sp[2], true); frOn = T[i] === "on"; i++; }
     else if (T[i] === "ce" && /^(est|sont|était|n'|ne)$/.test(T[i + 1] || "")) { subj = subjOf(T[i + 1] === "sont" ? 5 : 2, "n", false, false); i++; }
     // ontkenning en clitica
     if (T[i] === "ne") { c.neg = true; i++; }
@@ -1578,6 +1586,7 @@ var ZINI = (function () {
     if (T[i] === "pas" || T[i] === "jamais" || T[i] === "plus") { if (T[i] === "plus") return null; c.neg = T[i] === "pas"; c.never = T[i] === "jamais"; if (c.never) c.neg = false; i++; }
     else if (c.neg) { if (!/^(pas|jamais)$/.test(T[i] || "")) { /* "ne" zonder pas na het deelwoord */ } }
     var sp3 = subj.np ? (subj.np.pl ? 5 : 2) : (subj.formal ? 4 : subj.p);
+    if (frOn) sp3 = 2;                     // "on" (= wij) heeft de werkwoordsvorm van il/elle: on est, on attend, on va se promener
     var cand = vf.filter(function (h) { return h.p === sp3; });
     if (!cand.length) return null;
     var isRefl = clits.indexOf("se") >= 0 || clits.indexOf(["me", "te", "se", "nous", "vous", "se"][sp3]) >= 0 && cand.some(function (h) { return h.refl; });
@@ -1669,7 +1678,7 @@ var ZINI = (function () {
   }
   function frBe(T, i, c) {
     var deg = null;
-    if (/^(très|assez|trop)$/.test(T[i] || "")) { deg = { "très": "muy", assez: "bastante", trop: "demasiado" }[T[i]]; i++; }
+    if (/^(très|assez|trop|vraiment|super)$/.test(T[i] || "") && T[i + 1] !== undefined) { deg = { "très": "muy", assez: "bastante", trop: "demasiado", vraiment: "muy", "super": "muy" }[T[i]]; i++; }
     var t = T[i];
     if (t === undefined) {
       if (c.type === "wh" && /^(donde|como|cuando|dedonde)$/.test(c.wh)) { c.v = c.wh === "dedonde" || c.wh === "cuando" ? "ser" : "estar"; return c; }
@@ -1685,7 +1694,7 @@ var ZINI = (function () {
     if (has(C.NATIDX.fr, t) && !deg) { var n = C.NATIDX.fr[t]; c.v = "ser"; c.pred = { t: "nat", key: n.k, g: n.g }; if (!c.s.np && !c.s.g) c.s.g = n.g; var r2 = frRest(T, i + 1, c, false); return r2 && !r2.o ? c : null; }
     if (deg) return null;
     if (t === "de" || t === "d'") { var pl = frNP(T, i + 1, { bare: true }); if (pl && pl.np.k === "place") { c.sp = "origen"; c.v = "ser"; c.from = pl.np; var r3 = frRest(T, pl.end, c, false); return r3 && !r3.o ? c : null; } return null; }
-    if (/^(à|au|aux|en|dans|ici|là|chez)$/.test(t)) {
+    if (/^(à|au|aux|en|dans|ici|là|chez|sous|sur|derrière|devant|entre)$/.test(t)) {
       c.v = "estar";
       var r4 = frRest(T, i, c, false); if (!r4 || r4.o) return null;
       if (c.obl.length === 1 && !c.advs.length) { c.pred = { t: "loc", pp: c.obl[0] }; c.obl = []; }

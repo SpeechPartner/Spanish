@@ -98,6 +98,13 @@ var ES_NL = (function () {
   });
   // Verleden tijd van "ir" (fui, fuiste, fue, fuimos, fueron -> ging/gingen)
   var PAST_GO = { fui: 0, fuiste: 1, fue: 2, fuimos: 3, fueron: 4 };
+  // "fue" is ser (was) voor een bijvoeglijk naamwoord of een versterker (fue genial, fue muy bonito), anders ir (ging)
+  function fueEsSer(w) {
+    if (w === undefined) return false;
+    var k = nf(w);
+    if (ADJ[k] !== undefined || /^(muy|tan|bastante|demasiado|realmente|super|re)$/.test(k)) return true;
+    return typeof ZINC !== "undefined" && (Object.prototype.hasOwnProperty.call(ZINC.ADJ, k) || Object.prototype.hasOwnProperty.call(ZINC.ADJ, k.replace(/a$/, "o")));
+  }
   var PAST_NL = ["ging", "ging", "ging", "gingen", "gingen"];
   // Verleden tijd: [enkelvoud, meervoud, voltooid deelwoord, hulpwerkwoord]
   var PAST_D = {
@@ -274,7 +281,7 @@ var ES_NL = (function () {
   // de/het uit de PDF-lijst (wordlist.pdf) als het eigen lexicon het woord niet kent
   var NLG = null;
   var NLG_EXTRA = {};
-  "thee=c|meisje=n|jongen=c|opa=c|oma=c|arts=c|baas=c|bazin=c|buurman=c|buurvrouw=c|collega=c|school=c|markt=c|sap=n|fiets=c|avondeten=n|bar=c|kaartje=n|mobiel=c|examen=n|vlees=n|fruit=n|appel=c|soep=c|rijst=c|kip=c|groente=c|chocolade=c|toetje=n|pizza=c|appartement=n|overhemd=n|menu=n|pauze=c|aankoop=c|verjaardag=c|taxi=c|luchthaven=c|kaart=c|boom=c|zwembad=n|bibliotheek=c|gitaar=c|team=n|paard=n|vogel=c|tv=c".split("|").forEach(function (p) { var i = p.indexOf("="); NLG_EXTRA[p.slice(0, i)] = p.slice(i + 1); });
+  "vis=c|thee=c|meisje=n|jongen=c|opa=c|oma=c|arts=c|baas=c|bazin=c|buurman=c|buurvrouw=c|collega=c|school=c|markt=c|sap=n|fiets=c|avondeten=n|bar=c|kaartje=n|mobiel=c|examen=n|vlees=n|fruit=n|appel=c|soep=c|rijst=c|kip=c|groente=c|chocolade=c|toetje=n|pizza=c|appartement=n|overhemd=n|menu=n|pauze=c|aankoop=c|verjaardag=c|taxi=c|luchthaven=c|kaart=c|boom=c|zwembad=n|bibliotheek=c|gitaar=c|team=n|paard=n|vogel=c|tv=c".split("|").forEach(function (p) { var i = p.indexOf("="); NLG_EXTRA[p.slice(0, i)] = p.slice(i + 1); });
   function nlGen(w) {
     if (!NLG) { NLG = {}; if (typeof ZIN_GENDER !== "undefined" && ZIN_GENDER.nl) ZIN_GENDER.nl.split("|").forEach(function (p) { var i = p.indexOf("="); if (i > 0) NLG[p.slice(0, i)] = p.slice(i + 1); }); }
     var g = NLG[String(w).toLowerCase()];
@@ -576,7 +583,7 @@ var ES_NL = (function () {
     var t = toks[i];
     if (t === undefined) return null;
     if (FORM[t]) return FORM[t];
-    if (PAST_GO[t] !== undefined) return { v: (toks[i + 1] !== undefined && ADJ[nf(toks[i + 1])] !== undefined) ? "ser" : "ir", p: PAST_GO[t], past: true };
+    if (PAST_GO[t] !== undefined) return { v: fueEsSer(toks[i + 1]) ? "ser" : "ir", p: PAST_GO[t], past: true };
     buildPast();
     if (PASTES[t] !== undefined) return { v: PASTES[t].v, p: PASTES[t].p, past: true };
     if (HABER_P[t] !== undefined && toks[i + 1] !== undefined && PPES[toks[i + 1]] !== undefined && PPES[toks[i + 1]] !== "deber") return { v: PPES[toks[i + 1]], p: HABER_P[t], past: true, perfect: true, len: 2 };
@@ -1121,6 +1128,13 @@ var ES_NL = (function () {
     // "hasta tarde" = tot laat; "desde hace un año" = al een jaar
     raw = raw.replace(/\bhasta tarde\b/gi, "hastatarde").replace(/\bdesde hace (un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|mucho) (a[ñn]os?|mes|meses|semanas?|d[ií]as?|tiempo)\b/gi, function (m0, n, u) {
       return "dh" + nf(n) + nf(u).replace(/(es|s)$/, "").replace(/^ano$/, "ano");
+    });
+    // Tijd achteraan ("Voy de vacaciones la semana que viene"): ook direct na het werkwoord, want in het Nederlands
+    // komt de tijd vóór de plaats ("Ik ga volgende week op vakantie", niet "Ik ga op vakantie volgende week")
+    raw = raw.replace(/^\s*([^¿?]+?)\s+(semanapasada|anopasado|mespasado|semanaqueviene|anoqueviene|mesqueviene|estasemana|esteano|estanoche|estamanana|estatarde|pasadomanana|anteayer)\s*([.!]?)\s*$/i, function (m0, rest, t, end) {
+      var w = rest.split(/\s+/);
+      if (w.length < 3) return m0;                 // "Trabajé la semana pasada": niets te verplaatsen
+      return t + " " + rest + end;                 // de regel hieronder zet de tijd na het werkwoord
     });
     // Tijd vooraan ("La semana pasada trabajé mucho"): direct na het werkwoord zetten, zoals in het Nederlands ("Ik werkte vorige week veel")
     raw = raw.replace(/^\s*(semanapasada|anopasado|mespasado|semanaqueviene|anoqueviene|mesqueviene|estasemana|esteano|todoeldia|estanoche|estamanana|estatarde|pasadomanana|anteayer),?\s+([^¿?]+?)\s*([.!]?)\s*$/i, function (m0, t, rest, end) {

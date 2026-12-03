@@ -2,6 +2,9 @@
 // Elke functie geeft een zin of null. Null betekent: niet zeker genoeg, de app toont dan alleen de woorden.
 var ZINO = (function () {
   var C = ZINC, L = C.L, NOUN = C.NOUN, ADJ = C.ADJ, VERB = C.VERB, has = C.has, cap = C.cap, low = C.low;
+  // Woorden die al "heel" betekenen krijgen geen "muy/very/sehr/très" (genial, perfecto): "echt toll" -> "genial"
+  var ABSOLUUT = { genial: 1, perfecto: 1, excelente: 1, "increíble": 1, "fantástico": 1, maravilloso: 1, delicioso: 1, horrible: 1, terrible: 1, "magnífico": 1 };
+  function graad(p) { var b = String(p && p.a || "").split("#")[0]; return p && p.deg === "muy" && ABSOLUUT[b] ? null : p && p.deg; }
   var GEN = { de: {}, fr: {} };
   if (typeof ZIN_GENDER !== "undefined") {
     ["de", "fr"].forEach(function (l) { ZIN_GENDER[l].split("|").forEach(function (p) { var i = p.indexOf("="); if (i > 0) GEN[l][p.slice(0, i)] = p.slice(i + 1); }); });
@@ -348,7 +351,7 @@ var ZINO = (function () {
   // predicaat bij ser/estar
   function enPred(c, s) {
     var p = c.pred; if (!p) return "";
-    var deg = p.deg === "muy" ? "very " : (p.deg === "bastante" ? "quite " : (p.deg === "demasiado" ? "too " : ""));
+    var deg = graad(p) === "muy" ? "very " : (graad(p) === "bastante" ? "quite " : (graad(p) === "demasiado" ? "too " : ""));
     if (p.t === "adj") { var a = adjEn(p.a, c.v === "estar"); return a ? deg + a : null; }
     if (p.t === "nat") return C.NAT[p.key].en;
     if (p.t === "idiom") return IDIOM[p.key].en;
@@ -367,6 +370,8 @@ var ZINO = (function () {
     return null;
   }
   // voorzetselgroepen Engels
+  // Dingen waar iets óp ligt of staat: "en la mesa" = on the table, auf dem Tisch, sur la table
+  var OPPERVLAK = { mesa: 1, "sofá": 1, silla: 1, suelo: 1, escritorio: 1, "balcón": 1, plato: 1, tejado: 1, mostrador: 1 };
   var EN_AT = { playa: "at the beach", "estación": "at the station", trabajo: "at work", escuela: "at school", colegio: "at school",
     universidad: "at university", aeropuerto: "at the airport", fiesta: "at the party" };
   var EN_TO = { casa: "home", trabajo: "to work", escuela: "to school", colegio: "to school", universidad: "to university", cama: "to bed" };
@@ -401,7 +406,7 @@ var ZINO = (function () {
       } else if (pp.prep === "en") {
         if (np.k === "n" && np.n === "casa" && np.det === "none") r = "at home";
         else if (bare && has(EN_AT, np.n)) r = EN_AT[np.n];
-        else { var w3 = enNP(np, "obj"); r = w3 ? "in " + w3 : null; }
+        else { var w3 = enNP(np, "obj"); r = w3 ? (np.k === "n" && OPPERVLAK[np.n] ? "on " : "in ") + w3 : null; }
       } else {
         var map = { con: "with", para: "for", sin: "without", de: "from", desde: "from", hasta: "until", sobre: "about", a: "to", por: null, cerca: "near" };
         var pr = map[pp.prep]; if (!pr) return null;
@@ -541,7 +546,7 @@ var ZINO = (function () {
       if (pp.prep === "idiom") { out.push(MOTION[c.v] || c.v === "irse" ? IDIOM[pp.key].deDir : IDIOM[pp.key].de); continue; }
       var apD = apUit(c, pp);
       if (apD) { var rad = dePP(apD.de[0], np, apD.de[1]); if (!rad) return null; (c.pred ? apNa : out).push(rad); continue; }
-      if (C.GENP[pp.prep]) { var rgp = dePP(C.GENP[pp.prep].de, np, "gen"); if (!rgp) return null; manner.push(rgp); continue; }
+      if (C.GENP[pp.prep]) { var rgp = dePP(C.GENP[pp.prep].de, np, C.GENP[pp.prep].deCase || "gen"); if (!rgp) return null; manner.push(rgp); continue; }
       if (C.PV[c.v] && C.PV[c.v].de && pp.prep === C.PV[c.v].es) { var rpv = dePP(C.PV[c.v].de[0], np, C.PV[c.v].de[1]); if (!rpv) return null; out.push(rpv); continue; }
       if (pp.prep === "en" && c.v === "pensar") { var rpn = dePP("an", np, "acc"); if (!rpn) return null; out.push(rpn); continue; }
       if (pp.prep === "en" && c.v === "sentarse") { var rsn = dePP("auf", np, "acc"); if (!rsn) return null; out.push(rsn); continue; }
@@ -560,7 +565,7 @@ var ZINO = (function () {
       } else if (pp.prep === "en") {
         if (np.k === "n" && np.n === "casa" && np.det === "none") r = "zu Hause";
         else if (np.k === "place") r = "in " + deNP(np, "dat");
-        else if (np.k === "n") r = dePP(DE_LOC[np.n] || "in", np, "dat");
+        else if (np.k === "n") r = dePP(DE_LOC[np.n] || (OPPERVLAK[np.n] ? "auf" : "in"), np, "dat");
       } else {
         var map = { con: ["mit", "dat"], para: ["für", "acc"], sin: ["ohne", "acc"], de: ["aus", "dat"], sobre: ["über", "acc"], hasta: ["bis", "acc"], cerca: ["von", "dat"] };
         var m = map[pp.prep]; if (!m) return null;
@@ -692,7 +697,7 @@ var ZINO = (function () {
   }
   function dePred(c, negOK) {
     var p = c.pred; if (!p) return { s: "" };
-    var deg = p.deg === "muy" ? "sehr " : (p.deg === "bastante" ? "ziemlich " : (p.deg === "demasiado" ? "zu " : ""));
+    var deg = graad(p) === "muy" ? "sehr " : (graad(p) === "bastante" ? "ziemlich " : (graad(p) === "demasiado" ? "zu " : ""));
     if (p.t === "adj") {
       var k = p.a.split("#"), a;
       if (has(C.SER_ESTAR, k[0])) a = C.SER_ESTAR[k[0]][k[1] !== undefined ? +k[1] : (c.v === "estar" ? 1 : 0)][1];
@@ -926,6 +931,7 @@ var ZINO = (function () {
       else if ((pp.prep === "a" && MOTION[c.v]) || pp.prep === "en") {
         if (np.k === "n" && np.n === "casa" && np.det === "none") r = "à la maison";
         else if (np.k === "place") r = frPlaceA(np.key);
+        else if (np.k === "n" && pp.prep === "en" && OPPERVLAK[np.n]) { var ds = frNP(np); r = ds ? "sur " + ds : null; }
         else if (np.k === "n" && pp.prep === "en" && (FR_IN[np.n] || /^(ind|poss|dem)$/.test(np.det))) { var d = frNP(np); r = d ? "dans " + d : null; }
         else if (np.k === "n" && isPerson(np.n) && pp.prep === "a") { var pn = frNP(np); r = pn ? "chez " + pn : null; }
         else { var w = frNP(np); r = w ? frA(w) : null; }
@@ -1082,7 +1088,7 @@ var ZINO = (function () {
     var s = c.s;
     var fem = s.np ? (s.np.k === "n" && nounEntry(s.np.n).fg === "f") : s.g === "f";
     var pl = s.np ? !!s.np.pl : (s.p >= 3 && !(s.formal && s.p === 2));
-    var deg = p.deg === "muy" ? "très " : (p.deg === "bastante" ? "assez " : (p.deg === "demasiado" ? "trop " : ""));
+    var deg = graad(p) === "muy" ? "très " : (graad(p) === "bastante" ? "assez " : (graad(p) === "demasiado" ? "trop " : ""));
     if (p.t === "adj") { var a = frAdjForm(p.a, fem, pl, c.v === "estar"); return a ? deg + a : null; }
     if (p.t === "nat") { var n = C.NAT[p.key]; var g = p.g || s.g; var w = g === "f" ? n.frf : n.frm; return pl ? C.frAdjPl(w) : w; }
     if (p.t === "np") {
@@ -1411,7 +1417,7 @@ var ZINO = (function () {
   function esPred(c, g, p) {
     var pr = c.pred; if (!pr) return { s: "", estar: c.v === "estar" };
     var fem = g === "f", pl = p >= 3;
-    var deg = pr.deg ? pr.deg + " " : "";
+    var deg = graad(pr) ? graad(pr) + " " : "";
     if (pr.t === "adj") {
       var k = pr.a.split("#");
       var a = k[0];
