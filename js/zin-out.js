@@ -3,6 +3,11 @@
 var ZINO = (function () {
   var C = ZINC, L = C.L, NOUN = C.NOUN, ADJ = C.ADJ, VERB = C.VERB, has = C.has, cap = C.cap, low = C.low;
   // Woorden die al "heel" betekenen krijgen geen "muy/very/sehr/très" (genial, perfecto): "echt toll" -> "genial"
+  // "laat/vroeg" tussen de andere tijdsbepalingen: Engels/Frans ervoor (worked late yesterday), Duits/Nederlands erna (gestern bis spät)
+  function laatVoor(arr, re, voor) {
+    var a = arr.filter(function (x) { return re.test(x); }), b = arr.filter(function (x) { return !re.test(x); });
+    return voor ? a.concat(b) : b.concat(a);
+  }
   var ABSOLUUT = { genial: 1, perfecto: 1, excelente: 1, "increíble": 1, "fantástico": 1, maravilloso: 1, delicioso: 1, horrible: 1, terrible: 1, "magnífico": 1 };
   function graad(p) { var b = String(p && p.a || "").split("#")[0]; return p && p.deg === "muy" && ABSOLUUT[b] ? null : p && p.deg; }
   var GEN = { de: {}, fr: {} };
@@ -73,7 +78,23 @@ var ZINO = (function () {
     return "at " + EN_MIN[60 - m] + " to " + enNum(nx);
   }
   // role: subj/obj; generic = bij "like": lidwoord weg bij ontelbaar of meervoud
+  // "esta noche / esta mañana / esta tarde" als naamwoordgroep: tonight, heute Abend, ce soir
+  var DEZE_DAGDEEL = { noche: { en: "tonight", de: "heute Abend", fr: "ce soir" }, "mañana": { en: "this morning", de: "heute Morgen", fr: "ce matin" }, tarde: { en: "this afternoon", de: "heute Nachmittag", fr: "cet après-midi" } };
+  function dezeDagdeel(np, t) { return np && np.k === "n" && np.det === "dem" && !np.far && !np.pl && !(np.adjs || []).length && !np.of && has(DEZE_DAGDEEL, np.n) ? DEZE_DAGDEEL[np.n][t] : null; }
+  // maat + inhoud ("a glass of water", "ein Glas Wasser", "un verre d'eau", "een glas water", "un vaso de agua")
+  function metInhoud(np, lang, f) {
+    var h = f(Object.assign({}, np, { inhoud: null })); if (!h) return null;
+    var e = nounEntry(np.inhoud.n), bare;
+    if (lang === "en") { bare = e.en ? (np.inhoud.pl && !e.enMass ? C.enPlural(e) : e.en) : null; return bare ? h + " of " + bare : null; }
+    if (lang === "de") { bare = e.de ? (np.inhoud.pl ? e.dePl || e.de : e.de) : null; return bare ? h + " " + bare : null; }
+    if (lang === "fr") { bare = e.fr ? (np.inhoud.pl ? C.frPlural(e) : e.fr) : null; return bare ? h + " " + frElide("de " + bare) : null; }
+    if (lang === "es") return h + " de " + (np.inhoud.pl ? C.esPlural(np.inhoud.n) : np.inhoud.n);
+    if (lang === "nl") { var nn = nlNoun(np.inhoud.n); return nn ? h + " " + (np.inhoud.pl && nn.pl ? nn.pl : nn.w) : null; }
+    return null;
+  }
   function enNP(np, role, generic, anyCtx) {
+    if (np && np.inhoud) return metInhoud(np, "en", function (x) { return enNP(x, role, generic, anyCtx); });
+    if (dezeDagdeel(np, "en")) return dezeDagdeel(np, "en");
     if (!np) return null;
     if (np.k === "coord") { var parts = np.items.map(function (x) { return enNP(x, role, generic, anyCtx); }); if (parts.some(function (x) { return !x; })) return null; return parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1]; }
     if (np.k === "pron") return enPron(np, role);
@@ -87,6 +108,8 @@ var ZINO = (function () {
     if (!e.en) return null;
     var pl = numFor(np, e, "en");
     var w;
+    // "un trabajo / trabajos" = a job / jobs (telbaar); "el trabajo" = work
+    if (np.n === "trabajo" && (np.det === "ind" || pl || np.num)) e = Object.assign({}, e, { en: "job", enMass: false, enPl: "jobs" });
     if (e.enPlOnly) w = e.en;
     else if (pl) { if (e.enMass && !np.num) w = e.en; else w = C.enPlural(e); }
     else w = e.en;
@@ -104,7 +127,8 @@ var ZINO = (function () {
     if (np.qty === "poco") return (pl ? "few " : "little ") + head;
     if (np.qty === "otro") return pl ? "other " + head : "another " + head;
     switch (np.det) {
-      case "def": return (generic && (e.enMass || pl)) ? head : "the " + head;
+      case "def": if (!pl && !adjs.length && !np.of && /^(desayuno|almuerzo|cena)$/.test(np.n)) return head;   // "breakfast is included"
+        return (generic && (e.enMass || pl)) ? head : "the " + head;
       case "ind": if (pl) return "some " + head; if (e.enPlOnly) return head; return enA(head) + " " + head;
       case "none": if (!pl && !e.enMass && !e.enPlOnly) return null; return anyCtx && pl ? "any " + head : head;
       case "poss": var ps = enPoss(np.own, np.ownG, np.ownFormal); return ps ? ps + " " + head : null;
@@ -144,15 +168,26 @@ var ZINO = (function () {
       if (k === "también") { too = true; return; }
       if (a.k === "f") freq.push(a.en); else if (a.k === "t") tAdv.push(a.en); else if (a.k === "p") pAdv.push(a.en); else dAdv.push(a.en);
     });
+    tAdv = laatVoor(tAdv, /^(late|early)$/, true);
     if (never) { freq.unshift("never"); neg = false; }
     if (freq.length && (neg || c.type !== "stmt")) { if (freq.indexOf("never") < 0 && neg) return null; }
     var tail = [];
     var obl = enObl(c);
     if (obl === null) return null;
     if (c.hour) tail.push(c.until ? enTime(c.hour, c.min || 0).replace(/^at /, "until ") : enTime(c.hour, c.min || 0));
-    if (c.day) tail.push("on " + nounEntry(c.day.key).en + (c.day.pl ? "s" : ""));
+    if (c.day) tail.push(c.day.every ? "every " + nounEntry(c.day.key).en : "on " + nounEntry(c.day.key).en + (c.day.pl ? "s" : ""));
     var endAdv = [].concat(dAdv, obl, pAdv, tail, tAdv);
     if (too) endAdv.push(neg ? "either" : "too");
+    if (c.per) endAdv.push(C.durUit(c.per, "en", "per"));
+    // duur tot nu toe: "I've been learning German for a year" (alleen gewone zinnen in de tegenwoordige tijd)
+    var durEn = null;
+    if (c.dur) {
+      if (c.type !== "stmt" || c.mod || c.sp || (c.t !== "pres" && c.t !== "prog")) return null;
+      endAdv.push(C.durUit(c.dur, "en"));
+      var hv = /^(I|you|we|they)$/.test(subj) && !neg ? subj + "'ve" : (/^(he|she|it)$/.test(subj) && !neg ? subj + "'s" : subj + " " + (sp.s3 ? "has" : "have") + (neg ? " not" : ""));
+      durEn = hv + (freq.length ? " " + freq.join(" ") : "") + " been";
+      if (c.v === "ser" || c.v === "estar") { var prD = enPred(c, s); if (!prD) return null; return finish(durEn + " " + prD + rest(endAdv), c); }
+    }
 
     // ---- bijzondere constructies
     if (c.sp === "hay") {
@@ -247,17 +282,24 @@ var ZINO = (function () {
     var vbody = function (form) {
       var parts = [form];
       if (ve.obj && objS) parts.push(ve.obj);
+      // partikel vóór een zelfstandig voorwerp: "tidy up my room", "turn off the light" (maar "tidy it up")
+      var partVoor = ve.tail && /^(off|on|up|out)$/.test(ve.tail) && objS && c.o && c.o.k === "n" && !c.lng;
+      if (partVoor) parts.push(ve.tail);
       if (objS) parts.push(objS);
-      if (ve.tail) parts.push(ve.tail);
+      if (ve.tail && !partVoor) parts.push(ve.tail);
       return parts.join(" ");
     };
     // Engelse tegenwoordige tijd: bij "gaan" met een bestemming liever de duurvorm
-    var prog = c.t === "prog" || (c.t === "pres" && !c.mod && (ve.prog || (lemma === "ir" && (c.obl || []).length)) && !freq.length && !c.day);
+    var prog = c.t === "prog" || (c.t === "pres" && !c.mod && (ve.prog || ((lemma === "ir" || lemma === "venir") && (c.obl || []).length) ||
+      // "still" + bezigheid: "My daughter is still sleeping"
+      ((c.advs || []).indexOf("todavía") >= 0 && /^(dormir|trabajar|comer|leer|estudiar|esperar|llover|jugar|hablar|cocinar|escribir|ducharse|desayunar|cenar)$/.test(lemma))) &&
+      !freq.filter(function (x) { return !((c.advs || []).indexOf("todavía") >= 0 && x === "still"); }).length && !c.day);
     // Modaal werkwoord zonder infinitief ("Puedo." = "I can."): alleen het modaal werkwoord, geen lege infinitief
     if (ve.modal && sp.p === 0 && !c.infV && !c.mod && !c.o && c.type === "stmt" && !neg && !freq.length && !(endAdv && endAdv.length)) {
       var bmf = (c.t === "past" || c.t === "impf") ? ve.past : ve.modal;
       if (bmf) return finish(subj + " " + bmf + ".", c);
     }
+    if (durEn) { var stat = /^(saber|conocer|querer|tener|gustar|necesitar|amar|odiar|creer|entender)$/.test(lemma); return finish(durEn + " " + vbody(stat ? C.enPPf(ve) : C.enIng(ve)) + rest(endAdv), c); }
     if (c.mod) return enModal(c, sp, subj, ve, vbody, neg, freq, endAdv);
     if (c.t === "fut") return enAux(sp, subj, enBe(sp.p, sp.s3, "pres", sp.formal) + (neg ? " not" : ""), "going to " + vbody(ve.b), c, freq, endAdv, true);
     if (prog) return enAux(sp, subj, enBe(sp.p, sp.s3, "pres", sp.formal) + (neg ? " not" : ""), vbody(C.enIng(ve)), c, freq, endAdv, true);
@@ -352,7 +394,7 @@ var ZINO = (function () {
   function enPred(c, s) {
     var p = c.pred; if (!p) return "";
     var deg = graad(p) === "muy" ? "very " : (graad(p) === "bastante" ? "quite " : (graad(p) === "demasiado" ? "too " : ""));
-    if (p.t === "adj") { var a = adjEn(p.a, c.v === "estar"); return a ? deg + a : null; }
+    if (p.t === "adj") { var a = adjEn(p.a, c.v === "estar"); if (a === "fun" && deg === "very ") return "a lot of fun"; return a ? deg + a : null; }
     if (p.t === "nat") return C.NAT[p.key].en;
     if (p.t === "idiom") return IDIOM[p.key].en;
     if (p.t === "np") {
@@ -390,6 +432,7 @@ var ZINO = (function () {
     for (var i = 0; i < obl.length; i++) {
       var pp = obl[i], np = pp.np, r = null;
       if (pp.prep === "idiom") { out.push(IDIOM[pp.key].en); continue; }
+      if (pp.prep === "bij") { var bjE = C.BIJ[np.n] && C.BIJ[np.n].winkel && !(c.o && c.o.n === "cita") ? enNP({ k: "n", n: C.BIJ[np.n].winkel, det: "def", adjs: [] }, "obj") : enNP(np, "obj"); if (!bjE) return null; late.push("at " + bjE); continue; }
       var apE = apUit(c, pp);
       if (apE) { var wae = enNP(np, "obj"); if (!wae) return null; out.push(apE.en + " " + wae); continue; }
       if (C.GENP[pp.prep]) { var wgp = enNP(np, "obj"); if (!wgp) return null; late.push(C.GENP[pp.prep].en + " " + wgp); continue; }
@@ -397,14 +440,16 @@ var ZINO = (function () {
       var bare = np.k === "n" && np.det === "def" && !np.pl && !(np.adjs || []).length && !np.of;
       if (pp.prep === "en" && np.k === "n" && np.det === "none" && has(EN_BY, np.n)) r = EN_BY[np.n];
       else if (pp.prep === "a" && MOTION[c.v]) {
-        if (np.k === "n" && np.n === "casa" && np.det === "none") r = "home";
+        if (bijThuis(np)) { var bte = enNP(bijThuis(np), "obj"); r = bte ? "to " + bte + "'s" : null; }
+        else if (np.k === "n" && np.n === "casa" && np.det === "none") r = "home";
         else if (bare && has(EN_TO, np.n) && np.n !== "casa") r = EN_TO[np.n];
         else if (c.v === "llegar") { var w1 = enNP(np, "obj"); r = w1 ? (np.k === "place" ? "in " : "at ") + w1 : null; }
         else { var w2 = enNP(np, "obj"); r = w2 ? "to " + w2 : null; }
       } else if (pp.prep === "en" && c.v === "pensar") {
         var wp = enNP(np, "obj"); r = wp ? "about " + wp : null;
       } else if (pp.prep === "en") {
-        if (np.k === "n" && np.n === "casa" && np.det === "none") r = "at home";
+        if (bijThuis(np)) { var bte2 = enNP(bijThuis(np), "obj"); r = bte2 ? "at " + bte2 + "'s" : null; }
+        else if (np.k === "n" && np.n === "casa" && np.det === "none") r = "at home";
         else if (bare && has(EN_AT, np.n)) r = EN_AT[np.n];
         else { var w3 = enNP(np, "obj"); r = w3 ? (np.k === "n" && OPPERVLAK[np.n] ? "on " : "in ") + w3 : null; }
       } else {
@@ -416,7 +461,9 @@ var ZINO = (function () {
       if (!r) return null;
       out.push(r);
     }
-    return out.concat(late);
+    // vervoermiddel achter de bestemming: "to the beach by bike"
+    var res = out.concat(late), by = res.filter(function (x) { return /^by (bike|train|bus|car|plane|boat|taxi|metro|underground)$/.test(x); });
+    return res.filter(function (x) { return by.indexOf(x) < 0; }).concat(by);
   }
 
   // ================= DUITS =================
@@ -462,6 +509,8 @@ var ZINO = (function () {
   }
   // NP in het Duits; cas: nom/acc/dat; neg: kein- gebruiken
   function deNP(np, cas, neg) {
+    if (np && np.inhoud) return metInhoud(np, "de", function (x) { return deNP(x, cas, neg); });
+    if (dezeDagdeel(np, "de")) return dezeDagdeel(np, "de");
     if (!np) return null;
     if (np.k === "coord") { if (neg) return null; var parts = np.items.map(function (x) { return deNP(x, cas); }); if (parts.some(function (x) { return !x; })) return null; return parts.slice(0, -1).join(", ") + " und " + parts[parts.length - 1]; }
     if (np.k === "pron") return dePron(np, cas === "gen" ? "dat" : cas);
@@ -544,6 +593,7 @@ var ZINO = (function () {
     for (var i = 0; i < obl.length; i++) {
       var pp = obl[i], np = pp.np, r = null;
       if (pp.prep === "idiom") { out.push(MOTION[c.v] || c.v === "irse" ? IDIOM[pp.key].deDir : IDIOM[pp.key].de); continue; }
+      if (pp.prep === "bij") { var bjD = dePP("bei", np, "dat"); if (!bjD) return null; out.push(bjD.replace(/^bei dem /, "beim ")); continue; }
       var apD = apUit(c, pp);
       if (apD) { var rad = dePP(apD.de[0], np, apD.de[1]); if (!rad) return null; (c.pred ? apNa : out).push(rad); continue; }
       if (C.GENP[pp.prep]) { var rgp = dePP(C.GENP[pp.prep].de, np, C.GENP[pp.prep].deCase || "gen"); if (!rgp) return null; manner.push(rgp); continue; }
@@ -555,7 +605,8 @@ var ZINO = (function () {
         var bn = deNP({ k: "n", n: np.n, det: "def" }, "dat"); r = bn ? dePP("mit", { k: "n", n: np.n, det: "def" }, "dat") : null;
         if (r) { manner.push(r); continue; }
       } else if (pp.prep === "a" && MOTION[c.v]) {
-        if (np.k === "n" && np.n === "casa" && np.det === "none") r = "nach Hause";
+        if (bijThuis(np)) r = dePP("zu", bijThuis(np), "dat");
+        else if (np.k === "n" && np.n === "casa" && np.det === "none") r = "nach Hause";
         else if (np.k === "place") r = /^die /.test(C.PLACE[np.key].de) ? "in " + C.PLACE[np.key].de : "nach " + C.PLACE[np.key].de;
         else if (np.k === "n" && isPerson(np.n)) r = dePP("zu", np, "dat");
         else if (np.k === "n" && DE_LOC[np.n] === "an") r = dePP("an", np, "acc");
@@ -563,7 +614,8 @@ var ZINO = (function () {
         else if (np.k === "n" && c.v !== "llegar") r = dePP("zu", np, "dat");
         else if (np.k === "n" && c.v === "llegar") r = dePP("in", np, "dat");
       } else if (pp.prep === "en") {
-        if (np.k === "n" && np.n === "casa" && np.det === "none") r = "zu Hause";
+        if (bijThuis(np)) r = dePP("bei", bijThuis(np), "dat");
+        else if (np.k === "n" && np.n === "casa" && np.det === "none") r = "zu Hause";
         else if (np.k === "place") r = "in " + deNP(np, "dat");
         else if (np.k === "n") r = dePP(DE_LOC[np.n] || (OPPERVLAK[np.n] ? "auf" : "in"), np, "dat");
       } else {
@@ -603,8 +655,11 @@ var ZINO = (function () {
       if (k === "también") { auch = true; return; }
       if (a.k === "t") tAdv.push(a.de); else if (a.k === "f") fAdv.push(a.de); else if (a.k === "p") pAdv.push(a.de); else dAdv.push(a.de);
     });
+    tAdv = laatVoor(tAdv, /^(spät|früh|bis spät)$/, false);
+    if (c.dur) { if (c.t !== "pres" && c.t !== "prog") return null; tAdv.push(C.durUit(c.dur, "de")); }
+    if (c.per) tAdv.push(C.durUit(c.per, "de", "per"));
     if (c.hour) tAdv.push(c.until ? deTime(c.hour, c.min || 0).replace(/^um /, "bis ") : deTime(c.hour, c.min || 0));
-    if (c.day) { var de = nounEntry(c.day.key).de; tAdv.push(c.day.pl ? low(de) + "s" : "am " + de); }
+    if (c.day) { var de = nounEntry(c.day.key).de; tAdv.push(c.day.every ? "jeden " + de : (c.day.pl ? low(de) + "s" : "am " + de)); }
     var obl = deObl(c); if (obl === null) return null;
     var negW = never ? "nie" : (neg ? "nicht" : null);
 
@@ -854,6 +909,8 @@ var ZINO = (function () {
   }
   var FR_TONIC = ["moi", "toi", null, "nous", "vous", "eux"];
   function frNP(np, opts) {
+    if (np && np.inhoud) return metInhoud(np, "fr", function (x) { return frNP(x, opts); });
+    if (dezeDagdeel(np, "fr")) return dezeDagdeel(np, "fr");
     opts = opts || {};
     if (!np) return null;
     if (np.k === "coord") { if (opts.negDe) return null; var parts = np.items.map(function (x) { return frNP(x, opts); }); if (parts.some(function (x) { return !x; })) return null; return parts.slice(0, -1).join(", ") + " et " + parts[parts.length - 1]; }
@@ -923,13 +980,15 @@ var ZINO = (function () {
     for (var i = 0; i < obl.length; i++) {
       var pp = obl[i], np = pp.np, r = null;
       if (pp.prep === "idiom") { out.push(IDIOM[pp.key].fr); continue; }
+      if (pp.prep === "bij") { var bjF = frNP(np); if (!bjF) return null; out.push("chez " + bjF); continue; }
       var apF = apUit(c, pp);
       if (apF) { var waf = frNP(np.det === "none" && np.pl ? Object.assign({}, np, { det: "def" }) : np); if (!waf) return null; out.push(apF.fr === "de" ? frDe(waf) : (apF.fr === "à" ? frA(waf) : apF.fr + " " + waf)); continue; }
       if (C.GENP[pp.prep]) { var wgf = frNP(np); if (!wgf) return null; var gf = C.GENP[pp.prep].fr; late.push(/ de$/.test(gf) ? gf.slice(0, -3) + " " + frDe(wgf) : gf + " " + wgf); continue; }
       if (C.PV[c.v] && pp.prep === C.PV[c.v].es) { var wf = frNP(np); if (!wf) return null; var fp = C.PV[c.v].fr; out.push(fp === "à" ? frA(wf) : (fp === "de" ? frDe(wf) : (fp ? fp + " " + wf : wf))); continue; }
       if (pp.prep === "en" && np.k === "n" && np.det === "none" && has(FR_BY, np.n)) r = FR_BY[np.n];
       else if ((pp.prep === "a" && MOTION[c.v]) || pp.prep === "en") {
-        if (np.k === "n" && np.n === "casa" && np.det === "none") r = "à la maison";
+        if (bijThuis(np)) { var btf = frNP(bijThuis(np)); r = btf ? "chez " + btf : null; }
+        else if (np.k === "n" && np.n === "casa" && np.det === "none") r = "à la maison";
         else if (np.k === "place") r = frPlaceA(np.key);
         else if (np.k === "n" && pp.prep === "en" && OPPERVLAK[np.n]) { var ds = frNP(np); r = ds ? "sur " + ds : null; }
         else if (np.k === "n" && pp.prep === "en" && (FR_IN[np.n] || /^(ind|poss|dem)$/.test(np.det))) { var d = frNP(np); r = d ? "dans " + d : null; }
@@ -972,8 +1031,11 @@ var ZINO = (function () {
       if (a.k === "t") tAdv.push(a.fr); else if (a.k === "p") pAdv.push(a.fr); else vAdv.push(a.fr);
     });
     if (aussi) { if (neg) return null; vAdv.push("aussi"); }
+    tAdv = laatVoor(tAdv, /^(tard|tôt)$/, true);
+    if (c.dur) { if (c.t !== "pres" && c.t !== "prog") return null; tAdv.push(C.durUit(c.dur, "fr")); }
+    if (c.per) tAdv.push(C.durUit(c.per, "fr", "per"));
     if (c.hour) tAdv.push(c.until ? frTime(c.hour, c.min || 0).replace(/^à /, "jusqu'à ") : frTime(c.hour, c.min || 0));
-    if (c.day) { var dn = nounEntry(c.day.key).fr; tAdv.push(c.day.pl ? "le " + dn : dn); }
+    if (c.day) { var dn = nounEntry(c.day.key).fr; tAdv.push(c.day.every ? "tous les " + dn + "s" : (c.day.pl ? "le " + dn : dn)); }
     var obl = frObl(c); if (obl === null) return null;
 
     if (c.sp === "hay") {
@@ -1010,6 +1072,9 @@ var ZINO = (function () {
         var infS = frInfPhrase(c.infV, iv, c.infO, s, pp);
         if (!infS) return null;
         var oblI = frObl({ obl: c.infObl || [], v: c.infV }); if (oblI === null) return null;
+        // "Qu'est-ce que tu aimes manger ?"
+        if (c.type === "wh" && c.wh === "que" && !c.infO && !oblI.length && !s.np && !neg && !tAdv.length)
+          return finFr(frElide("qu'est-ce que " + subj + " " + C.frPres(vf, pp)) + " " + infS, c);
         return frClause(c, subj, pp, vf, { tailObj: infS + (oblI.length ? " " + oblI.join(" ") : "") }, neg, pas, tAdv, vAdv, pAdv, obl);
       }
       var og = frNP(c.o, { generic: true }); if (!og) return null;
@@ -1043,8 +1108,9 @@ var ZINO = (function () {
         if (pr && /^(porque|cuando|donde)$/.test(c.wh) && !s.np) { var est2 = (c.t === "past" || c.t === "impf") ? C.split6(VERB.ser.fr.imp)[pp] : C.FR_ETRE[pp]; return finFr(ww + " " + est2 + "-" + frInvPron(subj, est2) + " " + pr, c); }
         if (pr || c.whNP) return null;
         var est = (c.t === "past" || c.t === "impf") ? C.split6(VERB.ser.fr.imp)[pp] : C.FR_ETRE[pp];
-        if (s.np) return finFr(ww + " " + est + " " + subj, c);
-        return finFr(ww + " " + est + "-" + frInvPron(subj, est), c);
+        var tw = tAdv.length ? " " + tAdv.join(" ") : "";   // "Où es-tu maintenant ?"
+        if (s.np) return finFr(ww + " " + est + " " + subj + tw, c);
+        return finFr(ww + " " + est + "-" + frInvPron(subj, est) + tw, c);
       }
       if (c.t === "impf") return frClause(c, subj, pp, VERB.ser.fr, { tailObj: pr, impf: true }, neg, pas, tAdv, vAdv, pAdv, obl);
       return frClause(c, subj, pp, VERB.ser.fr, { tailObj: pr }, neg, pas, tAdv, vAdv, pAdv, obl);
@@ -1114,7 +1180,7 @@ var ZINO = (function () {
         fin = C.FR_AVOIR[pp];
         nonfin = "besoin de " + (refl ? frElide(refl + " " + fv.inf) : fv.inf); clitOnInf = true;
         if (part.clit) return null;
-      } else { fin = C.frPres(mod, pp); nonfin = (refl ? refl + " " : "") + fv.inf; clitOnInf = true; }
+      } else { fin = C.frPres(mod, pp); nonfin = (c.mod === "aprender" ? "à " : "") + (refl ? refl + " " : "") + fv.inf; clitOnInf = true; }
     } else if (c.t === "fut") {
       fin = C.FR_ALLER[pp]; nonfin = (refl ? refl + " " : "") + fv.inf; clitOnInf = true;
     } else if (part.impf || (c.t === "impf" && fv.imp)) {
@@ -1167,6 +1233,8 @@ var ZINO = (function () {
         return finFr(ww + " " + verbGroup + " " + subj + (afterS ? " " + afterS : ""), c);
       }
       if (ww === "que") return finFr(frElide("qu'est-ce que " + subj + " " + verbGroup) + (afterS ? " " + afterS : ""), c);
+      // "je" achter het werkwoord alleen in deftige vormen (puis-je): gewoon "Où est-ce que je peux ...?"
+      if (subj === "je") return finFr(frElide(ww + " est-ce que " + subj + " " + verbGroup) + (afterS ? " " + afterS : ""), c);
       return finFr(ww + " " + verbGroup + "-" + frInvPron(subj, fin) + (afterS ? " " + afterS : ""), c);
     }
     // Meerwoordige finiete vorm ("ai le droit de"): "pas" komt na het eerste woord -> "je n'ai pas le droit de nager"
@@ -1207,6 +1275,7 @@ var ZINO = (function () {
     return "a " + esHrs(nx) + " menos " + ES_MIN[60 - m];
   }
   function esNP(np, opts) {
+    if (np && np.inhoud) return metInhoud(np, "es", function (x) { return esNP(x, opts); });
     opts = opts || {};
     if (!np) return null;
     if (np.k === "coord") { var parts = np.items.map(function (x) { return esNP(x, opts); }); if (parts.some(function (x) { return !x; })) return null; return parts.slice(0, -1).join(", ") + " y " + parts[parts.length - 1]; }
@@ -1257,6 +1326,7 @@ var ZINO = (function () {
     return ES_OBJ[o.p];
   }
   function esVerbForm(lemma, tense, p) {
+    if (lemma === "partir") lemma = "salir";   // vertrekken van een voertuig: "El tren sale" (niet "parte")
     var f = C.esForm(lemma, tense, p);
     if (!f && lemma === "tener que") { var t = C.esForm("tener", tense, p); return t ? t + " que" : null; }
     return f;
@@ -1268,6 +1338,13 @@ var ZINO = (function () {
     return "pres";
   }
   function genEs(c, gen) {
+    if (c && c.sp === "pijn") return pijnUit(c, "es");
+    if (c && c.sp === "lijf") return lijfUit(c, "es");
+    // "Darf ich …? / May I …?" is in het Spaans gewoon "¿Puedo …? / Je peux …?" (niet "tengo permiso", "j'ai le droit")
+    if (c && c.mod === "tener permiso" && c.type === "yn" && c.s && c.s.p === 0 && !c.neg) c = Object.assign({}, c, { mod: "poder", v: c.v === "estar sentado" ? "sentarse" : c.v });
+    if (c && c.v === "pasear al perro") c = Object.assign({}, c, { v: "sacar" });
+    // "¿Damos un paseo?": een voorstel om te wandelen
+    if (isProp(c) && c.v === "pasear" && !c.o && !(c.obl || []).length) c = Object.assign({}, c, { v: "dar", o: { k: "n", n: "paseo", det: "ind", adjs: [] } });
     var ioNpStr = null;
     var s = c.s;
     var p = s.np ? (s.np.pl ? 5 : 2) : (s.formal ? (s.p >= 3 ? 5 : 2) : s.p);
@@ -1278,9 +1355,11 @@ var ZINO = (function () {
       (!s.np && s.p === 5 ? (s.formal ? "ustedes" : (s.g === "f" ? "ellas" : "ellos")) : null);
     var neg = c.neg, never = c.never;
     var advEnd = [], advFront = [];
-    (c.advs || []).forEach(function (k) { if (k === "siempre" || k === "a veces" || k === "también" && false) advFront.push(k); else advEnd.push(k); });
+    (c.advs || []).forEach(function (k) { if (k === "siempre" || k === "a veces" || k === "también" && c.type === "yn") advFront.push(k); else advEnd.push(k); });
     if (c.hour) advEnd.push(c.until ? esTime(c.hour, c.min || 0).replace(/^a /, "hasta ") : esTime(c.hour, c.min || 0));
-    if (c.day) advEnd.push(c.day.pl ? "los " + C.esPlural(c.day.key) : "el " + c.day.key);
+    if (c.day) advEnd.push(c.day.every ? "todos los " + C.esPlural(c.day.key) : (c.day.pl ? "los " + C.esPlural(c.day.key) : "el " + c.day.key));
+    if (c.dur) { if (c.t !== "pres" && c.t !== "prog") return null; advEnd.push(C.durUit(c.dur, "es")); }
+    if (c.per) advEnd.push(C.durUit(c.per, "es", "per"));
     var obl = esObl(c); if (obl === null) return null;
     var tense = esTense(c);
     var noPart = never ? "nunca" : (neg ? "no" : null);
@@ -1350,6 +1429,9 @@ var ZINO = (function () {
       } else { objS = esNP(c.o, { generic: true }); if (!objS) return null; if (c.o.det === "none" && c.o.k === "n") objS = esNP(Object.assign({}, c.o, { det: "def" })); }
       var pre = s.p === 2 && !s.formal && s.g ? "a " + (s.g === "f" ? "ella" : "él") + " " : (s.formal ? "a usted " : "");
       var vp = exp + " " + gf;
+      // "¿Qué te gusta comer?": vraag naar het voorwerp van de infinitief
+      if (c.type === "wh" && c.wh === "que" && c.infV && !c.infO && !(c.infObl || []).length && !pre && !tail.length)
+        return "¿Qué " + (noPart ? noPart + " " : "") + vp + " " + C.esBase(c.infV) + "?";
       if (c.type === "wh") return null;
       var core = (pre ? pre : "") + (noPart ? noPart + " " : "") + vp + " " + objS + (tail.length ? " " + tail.join(" ") : "");
       core = core.replace(/\s+/g, " ").trim();
@@ -1386,6 +1468,7 @@ var ZINO = (function () {
         var os = esNP(c.o); if (!os) return null;
         if (neg && c.o.det === "ind" && !c.o.pl && !(c.o.adjs || []).length) os = os.replace(/^(un|una) /, "");
         if (personNP(c.o) && lemma !== "tener") os = esContr("a", os);   // geen persoonlijke a bij tener: "tengo tres hijos"
+        else if (c.o.k === "n" && /^(perro|perra|gato|gata|mascota)$/.test(c.o.n) && /^(sacar|pasear)$/.test(lemma) && c.o.det !== "ind" && c.o.det !== "none") os = esContr("a", os);   // "saca al perro"
         if (lemma === "jugar" && c.o.k === "n" && /^(fútbol|tenis|deporte)$/.test(c.o.n)) os = "al " + c.o.n;
         objParts.push(os);
       }
@@ -1395,6 +1478,7 @@ var ZINO = (function () {
     var verbPart;
     if (c.mod) {
       var mf = esVerbForm(c.mod, tense === "imp" ? "imp" : tense, p); if (!mf) return null;
+      if (c.mod === "aprender") mf += " a";   // aprendo a cocinar
       var inf = C.esBase(lemma) + (refl ? C.REFL_ES[p] : "");
       var cl = clit.filter(function (x) { return x !== C.REFL_ES[p] || !refl; });
       if (refl) cl = clit.slice(1);
@@ -1402,6 +1486,10 @@ var ZINO = (function () {
     } else if (c.t === "fut") {
       var inf2 = C.esBase(lemma) + clit.join("");
       verbPart = esVerbForm("ir", "pres", p) + " a " + inf2;
+    } else if (c.t === "prog" && /^(venir|ir|irse|llegar|salir|partir|volver)$/.test(lemma)) {
+      // gaan/komen in de duurvorm is in het Spaans gewoon tegenwoordige tijd: "Are you coming?" = ¿Vienes?
+      var vfp = esVerbForm(lemma, "pres", p); if (!vfp) return null;
+      verbPart = (clit.length ? clit.join(" ") + " " : "") + vfp;
     } else if (c.t === "prog") {
       verbPart = (clit.length ? clit.join(" ") + " " : "") + esVerbForm("estar", "pres", p) + " " + C.esGer(lemma);
     } else if (c.t === "perf") {
@@ -1447,7 +1535,13 @@ var ZINO = (function () {
     for (var i = 0; i < obl.length; i++) {
       var pp = obl[i], np = pp.np, r;
       if (pp.prep === "idiom") { out.push("de " + pp.key); continue; }
+      if (pp.prep === "bij") {
+        // afspraak: "cita con el dentista"; winkel: "en la panadería"; anders "en el médico"
+        if (c.o && c.o.n === "cita") { var bjC = esNP(np); if (!bjC) return null; out.push("con " + bjC); continue; }
+        var bjS = esNP(C.BIJ[np.n] && C.BIJ[np.n].winkel ? { k: "n", n: C.BIJ[np.n].winkel, det: "def", adjs: [] } : np); if (!bjS) return null; out.push("en " + bjS); continue;
+      }
       if (C.GENP[pp.prep]) { if (np.k === "pron") return null; var sgp = esNP(np); if (!sgp) return null; out.push(/ de$/.test(pp.prep) ? pp.prep.slice(0, -3) + " " + esContr("de", sgp) : pp.prep + " " + sgp); continue; }
+      if (bijThuis(np)) { var bts = esNP(bijThuis(np)); if (!bts) return null; out.push((pp.prep === "a" ? "a casa " : "en casa ") + esContr("de", bts)); continue; }
       if (np.k === "n" && np.n === "casa" && np.det === "none") { r = (pp.prep === "a" ? "a casa" : "en casa"); out.push(r); continue; }
       if (pp.prep === "en" && np.k === "n" && np.det === "none") { out.push("en " + np.n); continue; }
       if (np.k === "pron" && C.PV[c.v] && pp.prep === C.PV[c.v].es) { var TN = np.formal ? "usted" : ["mí", "ti", np.g === "f" ? "ella" : np.g === "n" ? null : "él", "nosotros", "vosotros", np.g === "f" ? "ellas" : "ellos"][np.p]; if (!TN) return null; out.push(pp.prep === "con" && np.p < 2 ? (np.p === 0 ? "conmigo" : "contigo") : pp.prep + " " + TN); continue; }
@@ -1593,21 +1687,715 @@ var ZINO = (function () {
     if (to === "es") return r;
     return r.replace(/[.?!]+$/, "") + "!";
   }
-  function genEnW(c) { var o = genEn(c); if (o && c && c.v === "mirar" && c.o && !(c.o.k === "n" && /^(televisión|película|partido|programa|serie)$/.test(c.o.n))) o = o.replace(/\bwatches\b/, "looks at").replace(/\bwatching\b/, "looking at").replace(/\bwatched\b/, "looked at").replace(/\bwatch\b/, "look at"); if (o && c && c.v === "decir" && c.io) o = o.replace(/\bsays\b/, "tells").replace(/\bsay\b/, "tell").replace(/\bsaid\b/, "told").replace(/\bsaying\b/, "telling"); return o; }
-  function genDeW(c) { if (c && c.v === "escuchar" && c.o && c.o.k === "n" && c.o.det === "none") c = Object.assign({}, c, { o: Object.assign({}, c.o, { det: "def" }) }); return genDe(c); }
+  // ---------------- Nederlands: zin uit de gedeelde zinsbouw (terugval als es-nl.js niets oplevert) ----------------
+  // Woorden uit js/zin-lex-nl.js (ZIN_LEX_NL, per Spaans woord). Ontbreekt er iets, dan geeft genNl null (geen gok).
+  function NLX() { return typeof ZIN_LEX_NL !== "undefined" ? ZIN_LEX_NL : null; }
+  var NL_SUBJ = ["ik", "je", null, "we", "jullie", "zij"], NL_OBJ = ["me", "je", null, "ons", "jullie", "ze"];
+  var NL_STRK = ["mij", "jou", null, "ons", "jullie", "hen"];          // na een voorzetsel: op mij, naar jou
+  var NL_REFL = ["me", "je", "zich", "ons", "je", "zich"];
+  var NL_3 = { m: ["hij", "hem", "hem"], f: ["zij", "haar", "haar"], n: ["het", "het", "het"] };
+  var NL_NUM = ["nul", "een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "elf", "twaalf"];
+  function nlNumW(n) { return n <= 12 ? NL_NUM[n] : String(n); }
+  var NL_ZIJN = { inf: "zijn", pres: "ben bent is zijn zijn zijn", prt: "was waren", pp: "geweest", aux: "z" };
+  var NL_HEBBEN = { inf: "hebben", pres: "heb hebt heeft hebben hebben hebben", prt: "had hadden", pp: "gehad", aux: "h" };
+  var NL_GAAN = { inf: "gaan", pres: "ga gaat gaat gaan gaan gaan", prt: "ging gingen", pp: "gegaan", aux: "z" };
+  var NL_ZULLEN = { inf: "zullen", pres: "zal zult zal zullen zullen zullen", prt: "zou zouden", aux: "h" };
+  var NL_MOGEN = { inf: "mogen", pres: "mag mag mag mogen mogen mogen", prt: "mocht mochten", pp: "gemogen", aux: "h" };
+  var NL_VINDEN = { inf: "vinden", pres: "vind vindt vindt vinden vinden vinden", prt: "vond vonden", pp: "gevonden", aux: "h" };
+  var NL_HOUDEN = { inf: "houden", pres: "hou houdt houdt houden houden houden", prt: "hield hielden", pp: "gehouden", aux: "h" };
+  var NL_HETEN = { inf: "heten", pres: "heet heet heet heten heten heten", prt: "heette heetten", pp: "geheten", aux: "h" };
+  var NL_KOMEN = { inf: "komen", pres: "kom komt komt komen komen komen", prt: "kwam kwamen", pp: "gekomen", aux: "z" };
+  var NL_LEVEN = { inf: "leven", pres: "leef leeft leeft leven leven leven", prt: "leefde leefden", pp: "geleefd", aux: "h" };
+  var NL_MODAAL = { kunnen: 1, willen: 1, moeten: 1, mogen: 1, zullen: 1, hoeven: 1, leren: 1 };
+  var NL_ADV = { hoy: "vandaag", "mañana": "morgen", ayer: "gisteren", "todos los días": "elke dag", "cada semana": "elke week",
+    "cada mañana": "elke ochtend", "cada tarde": "elke middag", "todas las noches": "elke avond", ahora: "nu", luego: "straks",
+    "después": "daarna", antes: "eerder", pronto: "binnenkort", "esta noche": "vanavond", "esta mañana": "vanochtend",
+    "esta tarde": "vanmiddag", "este fin de semana": "dit weekend", "el fin de semana": "in het weekend",
+    "la semana que viene": "volgende week", "el año que viene": "volgend jaar", "la semana pasada": "vorige week",
+    "el año pasado": "vorig jaar", "el mes pasado": "vorige maand", "el mes que viene": "volgende maand", "todo el día": "de hele dag",
+    "esta semana": "deze week", "este año": "dit jaar", "mañana por la mañana": "morgenochtend", "pasado mañana": "overmorgen",
+    anteayer: "eergisteren", anoche: "gisteravond", temprano: "vroeg", tarde: "laat", "hasta tarde": "tot laat", "mucho tiempo": "lang", siempre: "altijd", "a menudo": "vaak",
+    "a veces": "soms", nunca: "nooit", "también": "ook", "todavía": "nog", ya: "al", mucho: "veel", "desde casa": "vanuit huis",
+    "por teléfono": "telefonisch", "con cuidado": "voorzichtig", "con prudencia": "voorzichtig", "más": "meer", "un poco": "een beetje",
+    poco: "weinig", bien: "goed", mal: "slecht", "muy bien": "heel goed", despacio: "langzaam", "rápido": "snel", juntos: "samen",
+    solo: "alleen", "otra vez": "opnieuw", "aquí": "hier", "allí": "daar", "ahí": "daar", "en casa": "thuis", fuera: "buiten",
+    cerca: "dichtbij", lejos: "ver weg" };
+  var NL_PLACE = { madrid: "Madrid", barcelona: "Barcelona", sevilla: "Sevilla", valencia: "Valencia", "málaga": "Málaga", granada: "Granada",
+    "ámsterdam": "Amsterdam", amsterdam: "Amsterdam", rotterdam: "Rotterdam", "róterdam": "Rotterdam", utrecht: "Utrecht", "la haya": "Den Haag",
+    londres: "Londen", "parís": "Parijs", "berlín": "Berlijn", bruselas: "Brussel", roma: "Rome", "nueva york": "New York", "españa": "Spanje",
+    holanda: "Nederland", "países bajos": "Nederland", francia: "Frankrijk", alemania: "Duitsland", inglaterra: "Engeland", "bélgica": "België",
+    italia: "Italië", portugal: "Portugal", "méxico": "Mexico", marruecos: "Marokko", argentina: "Argentinië", colombia: "Colombia",
+    "perú": "Peru", chile: "Chili", "turquía": "Turkije", europa: "Europa" };
+  var NL_LANG = { "español": "Spaans", "inglés": "Engels", "alemán": "Duits", "francés": "Frans", "holandés": "Nederlands",
+    "neerlandés": "Nederlands", italiano: "Italiaans", "árabe": "Arabisch" };
+  var NL_NAT = { "holandés": "Nederlands", "neerlandés": "Nederlands", "español": "Spaans", "inglés": "Engels", "alemán": "Duits",
+    "francés": "Frans", belga: "Belgisch", italiano: "Italiaans", mexicano: "Mexicaans", "marroquí": "Marokkaans", turco: "Turks" };
+  // tener + zelfstandig naamwoord: n = hebben + woord (geen honger), h = het ... hebben (het koud), a = zijn + bijv. nw. (bang)
+  var NL_TENER = { hambre: "n:honger", sed: "n:dorst", "frío": "h:koud", calor: "h:warm", "sueño": "n:slaap", miedo: "a:bang",
+    "razón": "n:gelijk", prisa: "n:haast", retraso: "n:vertraging" };
+  var NL_SER_ESTAR = { aburrido: ["saai saaie", "verveeld verveelde"], rico: ["rijk rijke", "lekker lekkere"], listo: ["slim slimme", "klaar -"] };
+  var NL_GENP = { "a causa de": "vanwege", "a pesar de": "ondanks", durante: "tijdens", "en lugar de": "in plaats van", "dentro de": "in",
+    "fuera de": "buiten", "debajo de": "onder", "detrás de": "achter", "delante de": "voor", "al lado de": "naast", entre: "tussen" };
+  // vast voorzetsel bij het werkwoord (dromen over, denken aan); ontbreekt het, dan geen zin
+  var NL_PV = { "soñar": "over", depender: "van", participar: "aan", preguntar: "naar", invitar: "voor", pertenecer: "bij", consistir: "uit",
+    contribuir: "aan", creer: "in", interesarse: "voor", concentrarse: "op", confiar: "op", protestar: "tegen", disfrutar: "van",
+    enamorarse: "op", enfadarse: "om", informar: "over", quejarse: "over", discutir: "over", "reírse": "om", despedirse: "van",
+    ayudar: "met", pensar: "aan", reaccionar: "op", especializarse: "in", prepararse: "op", disculparse: "voor", invertir: "in",
+    convencer: "van", diferir: "van", comparar: "met", felicitar: "met", advertir: "voor", reflexionar: "over", acostumbrarse: "aan",
+    luchar: "voor", alegrarse: "met" };
+  // het lijdend voorwerp krijgt in het Nederlands een voorzetsel (wachten op de bus, luisteren naar muziek)
+  var NL_OBJP = { esperar: "op", escuchar: "naar", amar: "van" };
+  var NL_TIJD_OBJ = { tener: 1, necesitar: 1, perder: 1, pasar: 1, tomar: 1, ahorrar: 1, dar: 1, buscar: 1, encontrar: 1, querer: 1, usar: 1 };
+  var NL_MAAT = { uur: 1, jaar: 1, kilo: 1, meter: 1, euro: 1, keer: 1, liter: 1, procent: 1, gram: 1, kilometer: 1, cent: 1 };
+  var NL_DUUR = { tiempo: 1, rato: 1, hora: 1, minuto: 1, "día": 1, semana: 1, mes: 1, "año": 1, segundo: 1 };
+  // "esta noche / esta mañana / esta tarde" als naamwoordgroep: vanavond, vanochtend, vanmiddag
+  var NL_VAN = { noche: "vanavond", "mañana": "vanochtend", tarde: "vanmiddag" };
+  var NL_AP = { "orgulloso|de": "op", "enfadado|con": "op", "enojado|con": "op", "contento|con": "met", "contento|por": "met",
+    "satisfecho|con": "met", "preocupado|por": "over", "casado|con": "met", "enamorado|de": "op", "celoso|de": "op", "cansado|de": "van",
+    "miedo|de": "voor" };
+  var NL_LOC = { playa: "op", "estación": "op", trabajo: "op", fiesta: "op", aeropuerto: "op", mercado: "op", universidad: "op",
+    calle: "op", plaza: "op", "balcón": "op", terraza: "op", campo: "op" };
+  var NL_BY = { tren: 1, "autobús": 1, coche: 1, "avión": 1, bici: 1, bicicleta: 1, metro: 1, taxi: 1, barco: 1 };
+  var NL_WH = { que: "Wat", donde: "Waar", cuando: "Wanneer", como: "Hoe", quien: "Wie", porque: "Waarom", cual: "Welke", adonde: "Waar", cuanto: "Hoeveel" };
+  var NL_INTJ = { Ja: "Ja", Nein: "Nee" };
+
+  function nlVerb(v) {
+    var X = NLX(); var e = X && has(X.VERBS, v) ? X.VERBS[v] : null; return e ? nlVorm(e) : null;
+  }
+  function nlVorm(e) { if (!e._p) { e._p = e.pres.split(" "); e._t = e.prt.split(" "); } return e; }
+  // vervoegde vorm; i = persoon 0..5; inv = "je" staat erachter (werk je, kun je)
+  function nlFin(e, i, tijd, inv) {
+    e = nlVorm(e);
+    if (tijd === "prt") return e._t[i <= 2 ? 0 : 1];
+    if (inv && i === 1) return e.inf === "kunnen" ? "kun" : (e.inf === "zullen" ? "zul" : e._p[0]);
+    return e._p[i];
+  }
+  function nlPron(s, rol) {
+    if (s.amb && s.g === "m") return null;
+    if (s.formal) return rol === "refl" ? "zich" : "u";
+    if (rol === "refl") return NL_REFL[s.p];
+    if (s.p === 2) { if (!s.g) return null; return NL_3[s.g][rol === "subj" ? 0 : (rol === "strk" ? 2 : 1)]; }
+    return (rol === "subj" ? NL_SUBJ : (rol === "strk" ? NL_STRK : NL_OBJ))[s.p];
+  }
+  function nlNoun(es) {
+    var X = NLX(), r = X && has(X.NOUNS, es) ? X.NOUNS[es] : null;
+    if (r) { var p = r.split(" "); return { w: p[0], g: p[1], pl: p[2] && p[2] !== "-" ? p[2] : null, mv: p[3] === "mv" }; }
+    var rv = REV("nl")[es], m = /^(de|het) (\S+)$/.exec(rv || "");
+    return m ? { w: m[2], g: m[1], pl: null } : null;
+  }
+  // bijvoeglijk naamwoord: [grondvorm, verbogen vorm of null]
+  function nlAdj(key, estar) {
+    var k = String(key).split("#"), r;
+    if (has(NL_SER_ESTAR, k[0])) r = NL_SER_ESTAR[k[0]][k[1] !== undefined ? +k[1] : (estar ? 1 : 0)];
+    else { var X = NLX(); r = X && has(X.ADJS, k[0]) ? X.ADJS[k[0]] : null; }
+    if (!r) return null;
+    var p = r.split(" "); return [p[0], p[1] === "-" ? null : (p[1] || p[0])];
+  }
+  function nlPoss(p, g, formal, hetEnk) {
+    if (formal) return "uw";
+    if (p === 2) return g === "f" ? "haar" : (g ? "zijn" : null);
+    if (p === 3) return hetEnk ? "ons" : "onze";
+    return ["mijn", "je", null, null, "jullie", "hun"][p];
+  }
+  function nlNP(np, rol, neg) {
+    if (!np) return null;
+    if (np.inhoud) return metInhoud(np, "nl", function (x) { return nlNP(x, rol, neg); });
+    if (np.k === "coord") { if (neg) return null; var ps = np.items.map(function (x) { return nlNP(x, rol); }); if (ps.some(function (x) { return !x; })) return null; return ps.slice(0, -1).join(", ") + " en " + ps[ps.length - 1]; }
+    if (np.k === "pron") return nlPron(np, rol);
+    if (np.k === "this") return "dit"; if (np.k === "that") return "dat";
+    if (np.k === "name") return np.s;
+    if (np.k === "place") return NL_PLACE[np.key] || null;
+    if (np.k === "lang") return NL_LANG[np.key] || null;
+    if (np.k !== "n") return null;
+    if (np.det === "dem" && !np.far && !np.pl && has(NL_VAN, np.n) && !(np.adjs || []).length && !np.of) return NL_VAN[np.n];
+    var e = nounEntry(np.n), n = nlNoun(np.n); if (!n) return null;
+    if (np.n === "trabajo" && (np.det === "ind" || np.pl || np.num)) n = { w: "baan", g: "de", pl: "banen" };   // een nieuwe baan
+    var plur = nlMeervoud(np);
+    if (plur && !n.pl && !n.mv) { if (e.enMass && !np.num) plur = false; else return null; }
+    var w = plur && !n.mv ? n.pl : n.w, het = !plur && n.g === "het", det = "", kaal = false;
+    if (plur && np.num > 1 && NL_MAAT[n.w]) w = n.w;   // twee uur, drie jaar, vijf euro   // kaal: onverbogen bijv. nw. (een groot huis)
+    if (np.num) { det = np.num === 1 ? "een" : nlNumW(np.num); kaal = het; }
+    else if (np.qty === "mucho") { det = "veel"; kaal = het; }
+    else if (np.qty === "poco") { det = "weinig"; kaal = het; }
+    else if (neg && (np.det === "ind" || np.det === "none")) { det = "geen"; kaal = het; }
+    else if (np.det === "def") det = het ? "het" : "de";
+    else if (np.det === "ind") { det = plur ? "" : "een"; kaal = het; }
+    else if (np.det === "none") { det = ""; kaal = het; }
+    else if (np.det === "neg") { det = "geen"; kaal = het; }
+    else if (np.det === "poss") { det = nlPoss(np.own, np.ownG, np.ownFormal, het); if (!det) return null; }
+    else if (np.det === "dem") det = np.far ? (het ? "dat" : "die") : (het ? "dit" : "deze");
+    else if (np.det === "all") { if (!plur) return null; det = "alle"; }
+    else return null;
+    var adjs = [];
+    for (var i = 0; i < (np.adjs || []).length; i++) {
+      var a = nlAdj(np.adjs[i]); if (!a) return null;
+      if (kaal) adjs.push(a[0]); else { if (!a[1]) return null; adjs.push(a[1]); }
+    }
+    var out = (det ? det + " " : "") + (adjs.length ? adjs.join(" ") + " " : "") + w;
+    if (np.of) { var of = nlNP(np.of, "strk"); if (!of) return null; out += " van " + of; }
+    return out;
+  }
+  // meervoud in het Nederlands (ook "kinderen" voor "los hijos"; "gafas" = bril, enkelvoud)
+  function nlMeervoud(np) {
+    if (!np) return false;
+    if (np.k === "coord") return true;
+    if (np.k !== "n") return !!np.pl;
+    var n = nlNoun(np.n); if (n && n.mv) return true;
+    var pl = !!np.pl; if (pl && !np.num && nounEntry(np.n).esPlOnly) pl = false;
+    return pl;
+  }
+  function nlPP(prep, np) { var o = nlNP(np, "strk"); return o ? prep + " " + o : null; }
+  function nlIsIndef(np) { return np && np.k === "n" && (np.det === "ind" || np.det === "none") && !np.num && !np.qty; }
+  function nlHr(n) { n = n % 12; return NL_NUM[n === 0 ? 12 : n]; }
+  function nlTime(h, m) {
+    var nx = h % 12 + 1;
+    if (!m) return "om " + nlHr(h) + " uur";
+    if (m === 30) return "om half " + nlHr(nx);
+    if (m === 15) return "om kwart over " + nlHr(h);
+    if (m === 45) return "om kwart voor " + nlHr(nx);
+    if (m === 5 || m === 10) return "om " + NL_NUM[m] + " over " + nlHr(h);
+    if (m === 20 || m === 25) return "om " + NL_NUM[30 - m] + " voor half " + nlHr(nx);
+    if (m === 35 || m === 40) return "om " + NL_NUM[m - 30] + " over half " + nlHr(nx);
+    if (m === 50 || m === 55) return "om " + NL_NUM[60 - m] + " voor " + nlHr(nx);
+    return null;
+  }
+  function nlObl(c) {
+    var out = [], manner = [], apNa = [], obl = c.obl || [];
+    for (var i = 0; i < obl.length; i++) {
+      var pp = obl[i], np = pp.np, r = null;
+      if (pp.prep === "idiom") { if (pp.key !== "vacaciones") return null; out.push("op vakantie"); continue; }
+      if (pp.prep === "bij") { var bjN = nlPP("bij", np); if (!bjN) return null; out.push(bjN); continue; }
+      var apD = apUit(c, pp);
+      if (apD) {
+        var ak = (c.pred && c.pred.t === "adj" ? String(c.pred.a).split("#")[0] : c.tn) + "|" + pp.prep;
+        if (!has(NL_AP, ak)) return null;
+        var rad = nlPP(NL_AP[ak], np); if (!rad) return null; (c.pred ? apNa : out).push(rad); continue;
+      }
+      if (C.GENP[pp.prep]) { if (!has(NL_GENP, pp.prep)) return null; var rg = nlPP(NL_GENP[pp.prep], np); if (!rg) return null; manner.push(rg); continue; }
+      if (C.PV[c.v] && pp.prep === C.PV[c.v].es) { if (!has(NL_PV, c.v)) return null; var rpv = nlPP(NL_PV[c.v], np); if (!rpv) return null; out.push(rpv); continue; }
+      if (pp.prep === "en" && c.v === "sentarse") { r = nlPP("op", np); if (!r) return null; out.push(r); continue; }
+      if (pp.prep === "con") { r = nlPP("met", np); if (!r) return null; manner.push(r); continue; }
+      if (pp.prep === "en" && np.k === "n" && np.det === "none" && has(NL_BY, np.n)) {
+        r = nlPP("met", { k: "n", n: np.n, det: "def" }); if (!r) return null; manner.push(r); continue;
+      }
+      if (pp.prep === "a" && MOTION[c.v]) {
+        if (bijThuis(np)) r = nlPP("naar", bijThuis(np));
+        else if (np.k === "n" && np.n === "casa" && np.det === "none") r = "naar huis";
+        else if (np.k === "n" && np.n === "cama" && np.det === "none") r = "naar bed";
+        else if (np.k === "place") r = c.v === "llegar" ? nlPP("in", np) : nlPP("naar", np);
+        else if (np.k === "n" && c.v === "llegar") r = nlPP("bij", np);
+        else if (np.k === "n") r = nlPP("naar", np);
+      } else if (pp.prep === "en") {
+        if (bijThuis(np)) r = nlPP("bij", bijThuis(np));
+        else if (np.k === "n" && np.n === "casa" && np.det === "none") r = "thuis";
+        else if (np.k === "n" && /^(escuela|colegio)$/.test(np.n) && (np.det === "def" || np.det === "none") && !np.pl) r = "op school";
+        else if (np.k === "place") r = nlPP("in", np);
+        else if (np.k === "n") r = nlPP(NL_LOC[np.n] || (OPPERVLAK[np.n] ? "op" : "in"), np);
+      } else {
+        var map = { para: "voor", sin: "zonder", de: "uit", hasta: "tot", cerca: "in de buurt van" };
+        if (pp.prep === "sobre") map.sobre = np.k === "n" && OPPERVLAK[np.n] ? "op" : "over";
+        var m = map[pp.prep]; if (!m) return null;
+        if (pp.prep === "de" && np.k === "n" && isPerson(np.n)) m = "van";
+        if (pp.prep === "de" && np.k === "n" && np.n === "casa" && np.det === "none") r = "van huis";
+        else r = nlPP(m, np);
+      }
+      if (!r) return null;
+      out.push(r);
+    }
+    var res = manner.concat(out); res.apNa = apNa; return res;
+  }
+  function nlPred(c, negOK) {
+    var p = c.pred; if (!p) return { s: "" };
+    var gr = graad(p), deg = gr === "muy" ? "heel " : (gr === "bastante" ? "best " : (gr === "demasiado" ? "te " : ""));
+    if (gr && !deg) return null;
+    // "el pescado está bueno" = de vis is lekker (eten), niet "goed"
+    if (p.t === "adj" && String(p.a).split("#")[0] === "bueno" && c.v === "estar" && c.s && c.s.np && c.s.np.k === "n" && !isPerson(c.s.np.n)) return { s: deg + "lekker" };
+    if (p.t === "adj") { var a = nlAdj(p.a, c.v === "estar"); return a ? { s: deg + a[0] } : null; }
+    if (p.t === "nat") return has(NL_NAT, p.key) ? { s: NL_NAT[p.key] } : null;
+    if (p.t === "np") {
+      var np = p.np;
+      if (negOK && np.k === "n" && (np.det === "none" || np.det === "ind")) { var g0 = nlNP(np, "subj", true); return g0 ? { s: g0, geen: true } : null; }
+      var o = nlNP(np, "subj"); return o ? { s: o } : null;
+    }
+    if (p.t === "loc") { if (p.pp.prep === "con") return null; var ob = nlObl({ obl: [p.pp], v: "estar" }); return ob && ob.length ? { s: ob.join(" ") } : null; }
+    if (p.t === "idiom") return p.key === "vacaciones" ? { s: "op vakantie" } : null;
+    return null;
+  }
+  var NL_TIJDEN = { pres: 1, prog: 1, past: 1, perf: 1, impf: 1, fut: 1 };
+  function genNl(c) {
+    if (c && c.sp === "pijn") return pijnUit(c, "nl");
+    if (c && c.sp === "lijf") return lijfUit(c, "nl");
+    if (!NLX() || !c || !c.s || c.fixed || c.fixedEs || !NL_TIJDEN[c.t || "pres"]) return null;
+    c = vgroep(c, "nl");
+    // "hace sol / va a hacer calor": onpersoonlijk weer, geen "hij doet zon"
+    if (c.v === "hacer" && c.s && c.s.p === 2 && !c.s.np && c.o && c.o.k === "n" && /^(sol|calor|frío|viento|fresco|tiempo|buen tiempo|mal tiempo|niebla)$/.test(c.o.n)) return null;
+    if (c.intj && !has(NL_INTJ, c.intj.de)) return null;
+    var s = c.s, i = s.formal ? 1 : s.p;
+    var subj = s.np ? nlNP(s.np, "subj") : nlPron(s, "subj");
+    var isWieSubj = c.type === "wh" && c.wh === "quien" && !s.np && !s.pron && s.p === 2;
+    if (!subj && !isWieSubj) return null;
+    if (s.np) i = nlMeervoud(s.np) ? 5 : 2;
+    if (isWieSubj) i = 2;
+    var neg = c.neg, never = c.never;
+    var tAdv = [], fAdv = [], dAdv = [], pAdv = [], ook = false;
+    for (var k = 0; k < (c.advs || []).length; k++) {
+      var ak = c.advs[k], a = C.ADV[ak]; if (!a) continue;
+      if (!has(NL_ADV, ak)) return null;
+      if (ak === "también") { ook = true; continue; }
+      if (a.k === "t") tAdv.push(NL_ADV[ak]); else if (a.k === "f") fAdv.push(NL_ADV[ak]); else if (a.k === "p") pAdv.push(NL_ADV[ak]); else dAdv.push(NL_ADV[ak]);
+    }
+    tAdv = laatVoor(tAdv, /^(laat|vroeg|tot laat)$/, false);
+    if (c.dur) { if (c.t !== "pres" && c.t !== "prog") return null; tAdv.push(C.durUit(c.dur, "nl")); }
+    if (c.per) tAdv.push(C.durUit(c.per, "nl", "per"));
+    if (c.hour) { var tm = nlTime(c.hour, c.min || 0); if (!tm) return null; tAdv.push(c.until ? tm.replace(/^om /, "tot ") : tm); }
+    if (c.day) { var dn = nlNoun(c.day.key); if (!dn) return null; tAdv.push((c.day.every ? "elke " : "op ") + dn.w); }
+    var obl = nlObl(c); if (obl === null) return null;
+    var negW = never ? "nooit" : (neg ? "niet" : null);
+    var A = [c, subj, i, negW, tAdv, fAdv, dAdv, pAdv, obl, ook];
+    // ---- er is / er zijn
+    if (c.sp === "hay") {
+      var geen = neg && !never && nlIsIndef(c.o);
+      if (neg && !never && !geen) return null;
+      var o = nlNP(c.o, "obj", geen); if (!o) return null;
+      var mv = nlMeervoud(c.o);
+      var past = c.t === "past" || c.t === "impf" || c.t === "perf";
+      var fin = past ? (mv ? "waren" : "was") : (mv ? "zijn" : "is");
+      var rest = mid(tAdv, never ? "nooit" : null, [o], obl, pAdv);
+      if (c.t === "fut") { if (c.type === "yn") return finNl("Zal er " + rest + " zijn?", c); if (c.type !== "stmt") return null; return finNl("Er zal " + rest + " zijn", c); }
+      if (c.type === "yn") return finNl(cap(fin) + " er " + rest + "?", c);
+      if (c.type !== "stmt") return null;
+      return finNl("Er " + fin + " " + rest, c);
+    }
+    if (c.sp === "llamarse") {
+      if (c.type === "wh" && c.wh === "como") return finNl("Hoe " + nlFin(NL_HETEN, i, "pres", subj === "je") + " " + subj + "?", c);
+      if (c.type !== "stmt" || !c.name) return null;
+      return nlClause(A, NL_HETEN, { tail: c.name });
+    }
+    if (c.sp === "tener") {
+      var tn = NL_TENER[c.tn]; if (!tn) return null;
+      var soort = tn.slice(0, 1), woord = tn.slice(2);
+      if (soort === "a") return nlClause(A, NL_ZIJN, { pred: woord });
+      if (soort === "h") return nlClause(A, NL_HEBBEN, { pron: "het", pred: woord });
+      if (neg && !never) { A[3] = null; return nlClause(A, NL_HEBBEN, { indefObj: "geen " + woord }); }
+      return nlClause(A, NL_HEBBEN, { indefObj: woord });
+    }
+    if (c.sp === "edad") {
+      if (c.type !== "stmt") return null;
+      return nlClause(A, NL_ZIJN, { pred: nlNumW(c.age) + " jaar" });
+    }
+    if (c.sp === "gustar" || c.sp === "encantar") {
+      if (c.infV) {
+        var ve = nlVerb(c.infV); if (!ve || NL_MODAAL[ve.inf]) return null;
+        var cc = Object.assign({}, c, { v: c.infV, o: c.infO || null, obl: c.infObl || [], sp: null });
+        var oblI = nlObl(cc); if (oblI === null) return null;
+        var A2 = A.slice(); A2[0] = cc; A2[8] = oblI;
+        return nlVerbClause(A2, ve, c.sp === "gustar" ? "graag" : "heel graag");
+      }
+      var oG = genericDe(c.o), ob = nlNP(oG, "obj"); if (!ob) return null;
+      if (c.sp === "encantar") return nlClause(A, NL_HOUDEN, { ppObj: nlPP("van", oG) });
+      var def = oG.k !== "n" || oG.det === "def" || oG.det === "poss" || oG.det === "dem";
+      return nlClause(A, NL_VINDEN, def ? { defObj: ob, pred: "leuk" } : { indefObj: ob, pred: "leuk", predNaNeg: true });
+    }
+    if (c.sp === "origen" || (c.v === "venir" && c.from) || (c.type === "wh" && c.wh === "dedonde")) {
+      if (c.type === "wh") { if (c.wh !== "dedonde") return null; return finNl("Waar " + nlFin(NL_KOMEN, i, "pres", subj === "je") + " " + subj + " vandaan?", c); }
+      var vu = nlPP("uit", c.from); if (!vu) return null;
+      return nlClause(A, NL_KOMEN, { pred: vu });
+    }
+    if (c.v === "alegrarse") { if (c.mod) return null; var oa = obl.slice(); oa.apNa = obl.slice(); A[8] = []; A[8].apNa = oa.apNa; return nlClause(A, NL_ZIJN, { pred: "blij" }); }
+    // "tener" zonder lijdend voorwerp (heeft slecht in de keel) is geen Nederlandse zin
+    if (c.v === "tener" && !c.o && !c.sp) return null;
+    if (c.v === "ser" || c.v === "estar") {
+      if (c.mod) return null;
+      var pr = nlPred(c, neg && !never); if (pr === null) return null;
+      if (pr.geen) A[3] = null;
+      if (c.type === "wh") {
+        var ww = NL_WH[c.wh]; if (!ww || c.whNP || (pr.s && !/^(porque|cuando|donde)$/.test(c.wh))) return null;
+        var past2 = c.t === "past" || c.t === "impf" || c.t === "perf";
+        return finNl(ww + " " + nlFin(NL_ZIJN, i, past2 ? "prt" : "pres", subj === "je") + " " + subj + (negW ? " " + negW : "") + (tAdv.length ? " " + tAdv.join(" ") : "") + (pr.s ? " " + pr.s : "") + "?", c);
+      }
+      return nlClause(A, NL_ZIJN, { pred: pr.s });
+    }
+    var ve2 = nlVerb(c.v); if (!ve2) return null;
+    return nlVerbClause(A, ve2, null);
+  }
+  function nlVerbClause(A, ve, graag) {
+    var c = A[0], part = {};
+    if (c.o) {
+      var op = has(NL_OBJP, c.v) ? NL_OBJP[c.v] : (c.v === "mirar" && ve.inf === "kijken" ? "naar" : null);
+      // een tijdsduur is geen lijdend voorwerp met voorzetsel: "we wachten een lange tijd"
+      if (op && c.o.k === "n" && NL_DUUR[c.o.n]) op = null;
+      // "veel tijd" bij een werkwoord dat duurt is "lang": "we hebben lang gewacht" (maar: ik heb veel tijd)
+      if (c.o.k === "n" && c.o.n === "tiempo" && (c.o.qty === "mucho" || c.o.qty === "poco") && !(c.o.adjs || []).length && !NL_TIJD_OBJ[c.v]) {
+        var c2 = Object.assign({}, c, { o: null }); A = A.slice(); A[0] = c2; A[6] = A[6].concat(c.o.qty === "mucho" ? "lang" : "kort");
+        return nlVerbClause(A, ve, graag);
+      }
+      if (op) { var r = nlPP(op, c.o); if (!r) return null; part.ppObj = r; }
+      else {
+        var geen = A[3] === "niet" && nlIsIndef(c.o);
+        var o = nlNP(c.o, "obj", geen); if (!o) return null;
+        if (geen) A[3] = null;
+        if (c.o.k === "pron") part.pron = o;
+        else if (geen || nlIsIndef(c.o) || c.o.qty || c.o.num) part.indefObj = o;
+        else part.defObj = o;
+      }
+    }
+    if (c.io && c.io.np) { var ion = nlNP(c.io.np, "obj"); if (!ion || !c.o) return null; part.ioObj = ion; }
+    else if (c.io) { var iop = nlPron(c.io, "obj"); if (!iop || (!c.o && c.v !== "decir")) return null; part.pron = part.pron ? iop + " " + part.pron : iop; }
+    if (c.lng) { if (!has(NL_LANG, c.lng)) return null; if (A[3] === "niet" && !c.o) { part.indefObj = "geen " + NL_LANG[c.lng]; A[3] = null; } else part.indefObj = NL_LANG[c.lng]; }
+    if (graag) part.graag = graag;
+    if (c.v === "vivir" && !A[8].length && !(c.type === "wh" && c.wh === "donde")) ve = NL_LEVEN;
+    return nlClause(A, ve, part);
+  }
+  // Zinsbouw: onderwerp + persoonsvorm + middenveld + werkwoorden aan het eind
+  function nlClause(A, ve, part) {
+    var c = A[0], subj = A[1], i = A[2], negW = A[3], tAdv = A[4], fAdv = A[5], dAdv = A[6], pAdv = A[7], obl = A[8], ook = A[9];
+    var t = c.t || "pres", past = t === "past" || t === "perf";
+    var vraag = c.type === "yn" || c.type === "wh", inv = vraag && subj === "je";
+    var fin, end = [], refl = ve.refl ? nlPron(c.s, "refl") : null;
+    var mod = c.mod === "tener permiso" ? NL_MOGEN : c.mod ? nlVerb(c.mod === "tener que" ? "deber" : c.mod) : (isProp(c) ? NL_ZULLEN : null);   // tener permiso = mogen   // tener que = moeten   // "Zullen we samen eten?"
+    if (c.mod && (!mod || !NL_MODAAL[mod.inf])) return null;
+    // "¿Podías / Could you ...?" is een beleefd verzoek, geen verleden tijd: "Kun je ...?"
+    if (mod && mod.inf === "kunnen" && c.type === "yn" && c.s.p === 1 && !c.s.np && (t === "past" || t === "impf")) { t = "pres"; past = false; }
+    if (mod) { fin = nlFin(mod, i, past || t === "impf" ? "prt" : "pres", inv); end.push(ve.inf); }
+    else if (t === "fut") {
+      if (ve.inf === "gaan") { fin = nlFin(ve, i, "pres", inv); if (ve.sep) end.push(ve.sep); }
+      else { var hulp = ve === NL_ZIJN || ve === NL_HEBBEN ? NL_ZULLEN : NL_GAAN; fin = nlFin(hulp, i, "pres", inv); end.push(ve.inf); }
+    } else if (past && (ve.inf === "zijn" || ve.inf === "hebben" || NL_MODAAL[ve.inf] || ve.inf === "weten")) fin = nlFin(ve, i, "prt");
+    else if (past) { if (!ve.pp) return null; fin = nlFin(ve.aux === "z" ? NL_ZIJN : NL_HEBBEN, i, "pres", inv); end.push(ve.pp); }
+    else if (t === "impf") { fin = nlFin(ve, i, "prt"); if (ve.sep) end.push(ve.sep); else if (ve.vg) end.push(ve.vg); }
+    else { fin = nlFin(ve, i, "pres", inv); if (ve.sep) end.push(ve.sep); else if (ve.vg) end.push(ve.vg); }
+    if (!fin) return null;
+    // vaste woordgroep (naar bed gaan) staat bij een hulpwerkwoord al in de infinitief
+    if (ve.vg && (mod || t === "fut") && ve.inf !== "gaan") { /* inf bevat de woordgroep al */ }
+    var M = [];
+    if (refl) M.push(refl);
+    if (part.pron) M.push(part.pron);
+    if (ook) M.push("ook");
+    M = M.concat(tAdv, fAdv);
+    if (part.ioObj) M.push(part.ioObj);
+    if (part.defObj) M.push(part.defObj);
+    M = M.concat(pAdv);
+    if (part.predNaNeg && part.indefObj) M.push(part.indefObj);
+    if (negW) M.push(negW);
+    if (part.graag) M.push(part.graag);
+    M = M.concat(dAdv);
+    if (part.indefObj && !part.predNaNeg) M.push(part.indefObj);
+    if (part.ppObj) M.push(part.ppObj);
+    M = M.concat(obl);
+    if (part.pred) M.push(part.pred);
+    if (obl.apNa && obl.apNa.length) M = M.concat(obl.apNa);
+    if (part.tail) M.push(part.tail);
+    var midS = M.concat(end).join(" ");
+    if (c.type === "yn") return finNl(cap(fin) + " " + subj + (midS ? " " + midS : "") + "?", c);
+    if (c.type === "wh") {
+      var ww = NL_WH[c.wh]; if (!ww) return null;
+      if (c.whNP) {
+        var wn = c.whNP, wnl = nlNoun(wn.n); if (!wnl) return null;
+        if (c.wh === "cuanto" && wn.n === "tiempo" && !wn.pl) ww = "Hoe lang";
+        else if (c.wh === "cuanto") { if (wn.pl && !wnl.pl) return null; ww = "Hoeveel " + (wn.pl ? wnl.pl : wnl.w); }
+        else return null;
+      }
+      if (c.wh === "quien" && !c.s.np && !c.s.pron && c.s.p === 2) return finNl("Wie " + fin + (midS ? " " + midS : "") + "?", c);
+      if (c.wh === "que" && (part.defObj || part.indefObj || part.ppObj)) return null;
+      if (c.wh === "adonde") { if (obl.length) return null; midS = midS + " naartoe"; }
+      return finNl(ww + " " + fin + " " + subj + (midS ? " " + midS : "") + "?", c);
+    }
+    return finNl(subj + " " + fin + (midS ? " " + midS : ""), c);
+  }
+  function finNl(s, c) {
+    var out = cap(s.replace(/\s+/g, " ").trim());
+    if (c.intj) out = NL_INTJ[c.intj.de] + ", " + (/^U\b/.test(out) ? out : out.charAt(0).toLowerCase() + out.slice(1));
+    if (c.please) out = out.replace(/[?.]?$/, "") + (c.s && c.s.formal ? ", alstublieft" : ", alsjeblieft");
+    if (!/[?.!]$/.test(out)) out += c.type !== "stmt" ? "?" : ".";
+    if (c.type !== "stmt" && /\.$/.test(out)) out = out.slice(0, -1) + "?";
+    return out;
+  }
+  // Vaste werkwoordgroepen: in de zinsbouw staan ze als Spaans werkwoord + voorwerp (hacer la compra, sacar al perro);
+  // per taal een eigen werkwoord (einkaufen, den Hund ausführen, boodschappen doen, de hond uitlaten).
+  function bijThuis(np) { return np && np.k === "n" && np.n === "casa" && np.det === "none" && np.of && np.of.k === "n" && isPerson(np.of.n) ? np.of : null; }
+  function isCompra(c) { return c && c.v === "hacer" && c.o && c.o.k === "n" && c.o.n === "compra" && (c.o.det === "def" || c.o.det === "none") && !(c.o.adjs || []).length; }
+  function isHond(c) { return c && c.v === "pasear al perro"; }
+  function vgroep(c, taal) {
+    if (isCompra(c) && (taal === "de" || taal === "nl")) return Object.assign({}, c, { v: "hacer la compra", o: null });
+    return c;
+  }
+  // ---- Pijn (c.sp === "pijn", c.deel = lichaamsdeel) ----
+  // lichaamsdeel breken/snijden (c.sp === "lijf", zie C.LIJF)
+  function lijfUit(c, lang) {
+    var e = C.LIJF[c.deel], vv = C.LIJF_V[c.v]; if (!e || !vv) return null;
+    if (c.type !== "stmt" && c.type !== "yn") return null;
+    var s = c.s, p = s.p, yn = c.type === "yn", past = c.t === "past", fm = !!s.formal;
+    var g = s.g, eind = function (x, fr) { return yn ? x + (fr ? " ?" : "?") : x + "."; };
+    if (p === 2 && !fm && !g && lang !== "es") return null;
+    if (lang === "es") {
+      var art = e.es[1] === "f" ? "la" : "el", rf = ["me", "te", "se", "nos", "os", "se"][p];
+      var vf = past ? C.esForm(c.v, "pret", p) : ["he", "has", "ha", "hemos", "habéis", "han"][p] + " " + vv.es[0];
+      if (!vf) return null;
+      var core = rf + " " + vf + " " + art + " " + e.es[0];
+      return yn ? "¿" + cap(core) + "?" : cap(core) + ".";
+    }
+    if (lang === "en") {
+      var sub = fm ? "you" : ["I", "you", g === "f" ? "she" : "he", "we", "you", "they"][p];
+      var po = fm ? "your" : ["my", "your", g === "f" ? "her" : "his", "our", "your", "their"][p];
+      var obj = po + " " + e.en;
+      if (past) return yn ? "Did " + sub + " " + (c.v === "romper" ? "break" : "cut") + " " + obj + "?" : cap(sub) + " " + vv.en[1] + " " + obj + ".";
+      var hv = p === 2 && !fm ? "has" : "have";
+      return yn ? cap(hv) + " " + sub + " " + vv.en[0] + " " + obj + "?" : cap(sub) + " " + hv + " " + vv.en[0] + " " + obj + ".";
+    }
+    if (lang === "de") {
+      var pd = fm ? 5 : p;
+      var sd = fm ? "Sie" : ["ich", "du", g === "f" ? "sie" : "er", "wir", "ihr", "sie"][p];
+      var ha = ["habe", "hast", "hat", "haben", "habt", "haben"][pd], rd = ["mir", "dir", "sich", "uns", "euch", "sich"][pd];
+      var od = (vv.inDe ? "in " : "") + { m: "den", f: "die", n: "das" }[e.de[1]] + " " + e.de[0] + " " + vv.de;
+      return yn ? cap(ha) + " " + sd + " " + rd + " " + od + "?" : cap(sd) + " " + ha + " " + rd + " " + od + ".";
+    }
+    if (lang === "fr") {
+      var pf = fm ? 4 : p;
+      var sf = fm ? "vous" : ["je", "tu", g === "f" ? "elle" : "il", "nous", "vous", g === "f" ? "elles" : "ils"][p];
+      var et = ["suis", "es", "est", "sommes", "êtes", "sont"][pf], rfr = ["me", "te", "se", "nous", "vous", "se"][pf];
+      var rv = /^(me|te|se)$/.test(rfr) && /^[eéê]/.test(et) ? rfr.charAt(0) + "'" + et : rfr + " " + et;
+      var lf = /^[aeiouéèêh]/i.test(e.fr[0]) ? "l'" + e.fr[0] : (e.fr[1] === "f" ? "la " : "le ") + e.fr[0];
+      var core = sf + " " + rv + " " + vv.fr + " " + lf;
+      if (yn) return "Est-ce " + (/^[aeiouéèêh]/.test(sf) ? "qu'" + core : "que " + core) + " ?";
+      return cap(core) + ".";
+    }
+    if (lang === "nl") {
+      var sn = fm ? "u" : ["ik", "je", g === "f" ? "zij" : "hij", "we", "jullie", "ze"][p];
+      var hn = fm ? "heeft" : ["heb", "hebt", "heeft", "hebben", "hebben", "hebben"][p];
+      if (yn && p === 1 && !fm) hn = "heb";
+      var pn = fm ? "uw" : ["mijn", "je", g === "f" ? "haar" : "zijn", c.deel === "pierna" ? "ons" : "onze", "jullie", "hun"][p];
+      var on = (vv.inDe ? "in " : "") + pn + " " + e.nl + " " + vv.nl;
+      return yn ? cap(hn) + " " + sn + " " + on + "?" : cap(sn) + " " + hn + " " + on + ".";
+    }
+    return null;
+  }
+  function pijnUit(c, lang) {
+    var e = C.PIJN[c.deel]; if (!e) return null;
+    var s = c.s, neg = c.neg, yn = c.type === "yn", past = c.t === "impf" || c.t === "past";
+    if (c.type !== "stmt" && c.type !== "yn") return null;
+    var np = s.np, i = s.formal ? 1 : s.p, eind = function (x) { return yn ? x + "?" : x + "."; };
+    if (lang === "es") {
+      var cl = s.formal ? "le" : ["me", "te", "le", "nos", "os", "les"][i];
+      var pre = np ? "a " + esNP(np) + " " : "";
+      if (np && !esNP(np)) return null;
+      var v = (past ? "dolía" : "duele") + (e.pl ? "n" : "");
+      var core = pre + (neg ? "no " : "") + cl + " " + v + " " + e.es;
+      return yn ? "¿" + cap(core) + "?" : cap(core) + ".";
+    }
+    if (lang === "en") {
+      var sub = np ? enNP(np, "subj") : enPron(s, "subj"); if (!sub) return null;
+      var s3 = np ? !np.pl : i === 2;
+      if (e.en[1]) {
+        if (yn) return (past ? "Did " : (s3 ? "Does " : "Do ")) + (np ? sub : sub) + (neg ? " not" : "") + " have " + e.en[1] + "?";
+        var hv = past ? (neg ? "didn't have" : "had") : (neg ? (s3 ? "doesn't have" : "don't have") : (s3 ? "has" : "have"));
+        return cap(sub) + " " + hv + " " + e.en[1] + ".";
+      }
+      if (np) return null;
+      var po = s.formal ? "your" : ["my", "your", s.g === "f" ? "her" : (s.g === "m" ? "his" : null), "our", "your", "their"][i]; if (!po) return null;
+      var pl = e.pl || /s$/.test(e.en[0]) && e.en[0] === "feet";
+      var hurt = past ? (neg ? "didn't hurt" : "hurt") : (neg ? (pl ? "don't hurt" : "doesn't hurt") : (pl ? "hurt" : "hurts"));
+      if (yn) return (past ? "Did " : (pl ? "Do " : "Does ")) + po + " " + e.en[0] + (neg ? " not" : "") + " hurt?";
+      return cap(po + " " + e.en[0] + " " + hurt) + ".";
+    }
+    if (lang === "de") {
+      if (e.de[2]) {
+        var subD = np ? deNP(np, "nom") : dePron(s, "nom"); if (!subD) return null;
+        var pD = np ? (np.pl ? 5 : 2) : (s.formal ? 5 : i);
+        var ha = past ? ["hatte", "hattest", "hatte", "hatten", "hattet", "hatten"][pD] : C.DE_HABEN[pD];
+        var obj = (neg ? "keine " : "") + e.de[2];
+        return yn ? cap(ha) + " " + subD + " " + obj + "?" : cap(subD) + " " + ha + " " + obj + ".";
+      }
+      if (np || yn) return null;
+      var pd = s.formal ? "Ihr" : ["mein", "dein", s.g === "f" ? "ihr" : (s.g === "m" ? "sein" : null), "unser", "euer", "ihr"][i]; if (!pd) return null;
+      if (e.de[1] === "f" || e.de[1] === "pl") pd += "e";
+      return cap(pd + " " + e.de[0] + " " + (e.de[1] === "pl" ? (past ? "taten" : "tun") : (past ? "tat" : "tut")) + (neg ? " nicht" : "") + " weh") + ".";
+    }
+    if (lang === "fr") {
+      var subF = np ? frNP(np) : frSubj(s); if (!subF) return null;
+      var pF = np ? (np.pl ? 5 : 2) : (s.formal ? 4 : i);
+      var av = past ? ["avais", "avais", "avait", "avions", "aviez", "avaient"][pF] : C.FR_AVOIR[pF];
+      var kern = neg ? frElide(subF + " n'" + av) + " pas mal " + e.fr : frElide(subF + " " + av) + " mal " + e.fr;
+      if (neg) kern = frElide(subF + " ne") .replace(/ne$/, "n'") + av + " pas mal " + e.fr;
+      return yn ? "Est-ce " + frElide("que " + kern) + " ?" : cap(kern) + ".";
+    }
+    if (lang === "nl") {
+      if (e.nl[1]) {
+        var subN = np ? nlNP(np, "subj") : nlPron(s, "subj"); if (!subN) return null;
+        var pN = np ? (np.pl ? 5 : 2) : (s.formal ? 1 : i);
+        var hb = past ? (pN <= 2 ? "had" : "hadden") : nlFin(NL_HEBBEN, pN, "pres", yn && subN === "je");
+        var oN = (neg ? "geen " : "") + e.nl[1];
+        return yn ? cap(hb) + " " + subN + " " + oN + "?" : cap(subN) + " " + hb + " " + oN + ".";
+      }
+      if (np || yn) return null;
+      var pn = s.formal ? "uw" : ["mijn", "je", s.g === "f" ? "haar" : (s.g === "m" ? "zijn" : null), "onze", "jullie", "hun"][i]; if (!pn) return null;
+      var doet = e.pl ? (past ? "deden" : "doen") : (past ? "deed" : "doet");
+      return cap(pn + " " + e.nl[0] + " " + doet + (neg ? " geen" : "") + " pijn") + ".";
+    }
+    return null;
+  }
+  // voorstel ("Shall we ...?", "Wollen wir ...?", "Zullen we ...?"): c.prop bij een ja/nee-vraag met "wij"
+  function isProp(c) { return c && c.prop && c.type === "yn" && c.s && c.s.p === 3 && !c.s.np && !c.mod && (c.t === "pres" || c.t === "prog"); }
+  function genEnW(c) {
+    if (c && c.sp === "pijn") return pijnUit(c, "en");
+    if (c && c.sp === "lijf") return lijfUit(c, "en");
+    if (isProp(c)) {
+      var st = genEnW(Object.assign({}, c, { type: "stmt", prop: false, t: "pres" }));
+      var mm = st && /^We (?!are\b|were\b|do not\b|don't\b)(.+)\.$/.exec(st);
+      if (mm) return "Shall we " + mm[1] + "?";
+      var mg = st && /^We are ([a-z]+)ing\b(.*)\.$/.exec(st);   // "We are going to the cinema" = Shall we go to the cinema?
+      if (mg && C.VERB[c.v] && C.VERB[c.v].en && C.enIng(C.VERB[c.v].en) === mg[1] + "ing") return "Shall we " + C.VERB[c.v].en.b + mg[2] + "?";
+      c = Object.assign({}, c, { prop: false });
+    }
+    var o = genEn(c); if (o && c && c.v === "mirar" && c.o && !(c.o.k === "n" && /^(televisión|película|partido|programa|serie)$/.test(c.o.n))) o = o.replace(/\bwatches\b/, "looks at").replace(/\bwatching\b/, "looking at").replace(/\bwatched\b/, "looked at").replace(/\bwatch\b/, "look at"); if (o && c && c.v === "decir" && c.io) o = o.replace(/\bsays\b/, "tells").replace(/\bsay\b/, "tell").replace(/\bsaid\b/, "told").replace(/\bsaying\b/, "telling"); return o; }
+  // "estudiar": een vak of op een plek = studieren (Mein Sohn studiert Medizin, Ich studiere in Utrecht); anders lernen
+  var STUDIE = /^(medicina|derecho|historia|matemáticas|economía|física|química|biología|arquitectura|informática|filosofía|psicología|ingeniería|enfermería|periodismo)$/;
+  function deStudie(c) {
+    if (!c || c.v !== "estudiar" || !VERB["estudiar (carrera)"]) return c;
+    var vak = c.o && c.o.k === "n" && STUDIE.test(c.o.n), plek = (c.obl || []).some(function (p) { return p.prep === "en" && p.np && (p.np.k === "place" || (p.np.k === "n" && /^(universidad|extranjero)$/.test(p.np.n))); });
+    return vak || plek ? Object.assign({}, c, { v: "estudiar (carrera)" }) : c;
+  }
+  function genDeW(c) {
+    if (c && c.sp === "pijn") return pijnUit(c, "de");
+    if (c && c.sp === "lijf") return lijfUit(c, "de");
+    c = deStudie(c);
+    if (isProp(c)) { var dp = genDeW(Object.assign({}, c, { mod: "querer", prop: false, t: "pres" })); if (dp) return dp.replace(/^Möchten wir\b/, "Wollen wir"); c = Object.assign({}, c, { prop: false }); } c = vgroep(c, "de"); if (c && c.v === "escuchar" && c.o && c.o.k === "n" && c.o.det === "none") c = Object.assign({}, c, { o: Object.assign({}, c.o, { det: "def" }) }); return genDe(c); }
   // Losse naamwoordgroep in de doeltaal (bestellen: "Einen Kaffee", "Deux cafés")
   function npUit(np, lang) {
     try { return lang === "en" ? enNP(np, "obj") : lang === "de" ? deNP(np, "acc") : lang === "fr" ? frNP(np) : lang === "es" ? esNP(np) : null; } catch (e) { return null; }
   }
   // Frans "retrouver" neemt wie je ontmoet als lijdend voorwerp: "quedo con él" = "je le retrouve"
   function genFrQ(c) {
+    if (c && c.sp === "pijn") return pijnUit(c, "fr");
+    if (c && c.sp === "lijf") return lijfUit(c, "fr");
+    // "Darf ich …? / May I …?" is in het Frans gewoon "¿Puedo …? / Je peux …?" (niet "tengo permiso", "j'ai le droit")
+    if (c && c.mod === "tener permiso" && c.type === "yn" && c.s && c.s.p === 0 && !c.neg) c = Object.assign({}, c, { mod: "poder", v: c.v === "estar sentado" ? "sentarse" : c.v });
     if (c && c.v === "quedar" && !c.o && c.obl && c.obl.length === 1 && c.obl[0].prep === "con" && c.obl[0].np) {
       c = Object.assign({}, c, { o: c.obl[0].np, obl: [] });
     }
+    c = vgroep(c, "fr");
+    // "étudier la médecine": een vak als voorwerp van studeren/leren krijgt het lidwoord, geen "de la"
+    if (c && /^(estudiar|aprender)$/.test(c.v) && c.o && c.o.k === "n" && c.o.det === "none" && !c.o.pl && STUDIE.test(c.o.n)) c = Object.assign({}, c, { o: Object.assign({}, c.o, { det: "def" }) });
     var out = genFr.apply(this, [c].concat([].slice.call(arguments, 1)));
+    // "Combien de temps dure-t-il ?" over "het": in gewoon Frans "Combien de temps ça dure ?"
+    if (typeof out === "string" && c && c.v === "durar" && c.s && !c.s.np && c.s.g === "n")
+      out = out.replace(/^Combien de temps dure-t-il \?/, "Combien de temps ça dure ?").replace(/^Combien de temps va-t-il durer \?/, "Combien de temps ça va durer ?").replace(/^Combien de temps a-t-il duré \?/, "Combien de temps ça a duré ?");
     // Taal als lijdend voorwerp krijgt een lidwoord, behalve na "parler": "j'apprends l'espagnol"
     if (typeof out === "string") out = out.replace(/\b(apprends|apprend|apprenons|apprenez|apprennent|appris|apprendre|étudie|étudies|étudions|étudiez|étudient|étudié|étudier|aime|aimes|aimons|aimez|aiment|adore|adores|préfère|préfères|comprends|comprend|comprenons|comprenez|comprennent|compris|comprendre)( pas| plus| jamais)? (espagnol|anglais|français|allemand|néerlandais|italien|portugais|chinois|japonais|arabe|russe)\b/gi, "$1$2 l'$3");
     return out;
   }
-  return { npUit: npUit, en: genEnW, de: genDeW, fr: genFrQ, es: genEs, imp: imp, impOf: { es: esImpOf, esNeg: esNegOf, de: deImpOf, fr: frImpOf }, nounEntry: nounEntry, GEN: GEN };
+  // Weer: c = { soort: frio|calor|sol|viento|buen|mal|lluvia|nieve, t: pres|past|fut, neg, deg, tijd: hoy|manana|ayer|noche|null }
+  var WEER_TIJD = {
+    hoy: { es: "hoy", en: "today", de: "heute", fr: "aujourd'hui", nl: "vandaag" }, manana: { es: "mañana", en: "tomorrow", de: "morgen", fr: "demain", nl: "morgen" },
+    ayer: { es: "ayer", en: "yesterday", de: "gestern", fr: "hier", nl: "gisteren" }, noche: { es: "esta noche", en: "tonight", de: "heute Abend", fr: "ce soir", nl: "vanavond" },
+    dia: { es: "todo el día", en: "all day", de: "den ganzen Tag", fr: "toute la journée", nl: "de hele dag" }
+  };
+  var WEER_ADJ = { frio: ["frío", "cold", "kalt", "froid", "koud"], calor: ["calor", "hot", "heiß", "chaud", "warm"], sol: ["sol", "sunny", null, null, null], viento: ["viento", "windy", "windig", null, null],
+    buen: ["buen", "nice", "schön", "beau", "mooi"], mal: ["mal", "bad", "schlecht", "mauvais", "slecht"] };
+  function weerUit(c, lang) {
+    var k = c.soort, t = c.t, neg = !!c.neg, deg = !!c.deg, tw = c.tijd ? WEER_TIJD[c.tijd][lang] : null, A = WEER_ADJ[k];
+    var zin = function (x) { return x.charAt(0).toUpperCase() + x.slice(1) + "."; };
+    var regen = k === "lluvia" || k === "nieve";
+    // "de hele dag" staat achteraan, met de voltooide tijd: "Ha llovido todo el día", "Es hat den ganzen Tag geregnet", "Het heeft de hele dag geregend"
+    if (c.tijd === "dia" && k !== "vraag") {
+      var zd = weerUit(Object.assign({}, c, { tijd: null }), lang); if (!zd) return null;
+      if (lang === "de" && regen && t === "past") return zd.replace(/^Es hat( nicht)?( viel)? /, "Es hat$1 den ganzen Tag$2 ");
+      if (lang === "nl" && regen && t === "past") return zin("het heeft" + (neg ? " niet" : "") + " de hele dag" + (deg ? " veel" : "") + " " + (k === "lluvia" ? "geregend" : "gesneeuwd"));
+      if (lang === "es" && regen && t === "past") zd = zd.replace(/^(No )?(llovió|nevó)/i, function (m, n, v) { return (n || "") + (/llov/i.test(v) ? "ha llovido" : "ha nevado"); }).replace(/^([a-z])/, function (x) { return x.toUpperCase(); });
+      return zd.replace(/\s*([.!?])\s*$/, " " + tw + "$1");
+    }
+    if (k === "vraag") {
+      var tq = tw ? " " + tw : "";
+      if (lang === "es") return "¿" + cap({ pres: "qué tiempo hace", fut: "qué tiempo va a hacer", past: "qué tiempo hizo" }[t] + tq) + "?";
+      if (lang === "en") return { pres: "What's the weather like", fut: "What will the weather be like", past: "What was the weather like" }[t] + tq + "?";
+      if (lang === "de") return { pres: "Wie ist das Wetter", fut: "Wie wird das Wetter", past: "Wie war das Wetter" }[t] + tq + "?";
+      if (lang === "fr") return { pres: "Quel temps fait-il", fut: "Quel temps va-t-il faire", past: "Quel temps a-t-il fait" }[t] + tq + " ?";
+      if (lang === "nl") return { pres: "Hoe is het weer", fut: "Hoe wordt het weer", past: "Hoe was het weer" }[t] + tq + "?";
+      return null;
+    }
+    if (lang === "es") {
+      var core;
+      if (regen) {
+        var rv = k === "lluvia" ? { pres: "llueve", past: "llovió", fut: "va a llover" } : { pres: "nieva", past: "nevó", fut: "va a nevar" };
+        core = (neg ? "no " : "") + rv[t] + (deg ? " mucho" : "");
+        if (t === "pres" && tw) return zin(core + " " + tw);   // "Llueve hoy"
+      } else {
+        var hv = { pres: "hace", past: t === "past" && c.tijd === "ayer" ? "hizo" : "hacía", fut: "va a hacer" }[t];
+        var obj = k === "buen" || k === "mal" ? (deg ? "muy " : "") + A[0] + " tiempo" : (deg ? "mucho " : "") + A[0];
+        core = (neg ? "no " : "") + hv + " " + obj;
+      }
+      return zin(tw ? tw + " " + core : core);
+    }
+    if (lang === "en") {
+      var ec;
+      if (regen) {
+        var ev = k === "lluvia" ? "rain" : "snow";
+        ec = t === "pres" ? "it is " + (neg ? "not " : "") + ev + "ing" + (deg ? " a lot" : "") : t === "past" ? (neg ? "it didn't " + ev : "it " + ev + "ed") + (deg ? " a lot" : "") : "it is " + (neg ? "not " : "") + "going to " + ev + (deg ? " a lot" : "");
+      } else {
+        var subj = k === "buen" || k === "mal" ? "the weather" : "it";
+        var be = t === "pres" ? "is" : t === "past" ? "was" : "is going to be";
+        if (neg) be = t === "fut" ? "is not going to be" : be + " not";
+        ec = subj + " " + be + " " + (deg ? "very " : "") + A[1];
+      }
+      return zin(tw ? ec + " " + tw : ec);
+    }
+    if (lang === "de") {
+      var TW = tw ? tw.charAt(0).toUpperCase() + tw.slice(1) : null;
+      if (regen) {
+        var dv = k === "lluvia" ? ["regnet", "geregnet", "regnen"] : ["schneit", "geschneit", "schneien"], dd = deg ? " viel" : "", dn = neg ? " nicht" : "";
+        if (t === "pres") return zin("es " + dv[0] + (tw ? " " + tw : "") + dn + dd);
+        if (t === "past") return zin(TW ? TW + " hat es" + dn + dd + " " + dv[1] : "es hat" + dn + dd + " " + dv[1]);
+        return zin(TW ? TW + " wird es" + dn + dd + " " + dv[2] : "es wird" + dn + dd + " " + dv[2]);
+      }
+      if (k === "sol") {
+        var sv = { pres: "scheint", past: "schien", fut: TW ? "scheint" : "wird" }[t];
+        if (TW) return zin(TW + " " + sv + " die Sonne" + (neg ? " nicht" : ""));
+        return zin("die Sonne " + sv + (neg ? " nicht" : "") + (t === "fut" ? " scheinen" : ""));
+      }
+      var ds = k === "buen" || k === "mal" ? "das Wetter" : "es", dw = { pres: "ist", past: "war", fut: "wird" }[t];
+      return zin(ds + " " + dw + (tw ? " " + tw : "") + (neg ? " nicht" : "") + " " + (deg ? "sehr " : "") + A[2]);
+    }
+    if (lang === "fr") {
+      var fc;
+      if (regen) {
+        var fv = k === "lluvia" ? ["pleut", "plu", "pleuvoir"] : ["neige", "neigé", "neiger"], fb = deg ? " beaucoup" : "";
+        fc = t === "pres" ? (neg ? "il ne " + fv[0] + " pas" : "il " + fv[0]) + fb : t === "past" ? (neg ? "il n'a pas " + fv[1] : "il a" + fb + " " + fv[1]) : (neg ? "il ne va pas " + fv[2] : "il va " + fv[2]) + fb;
+      } else if (k === "viento") {
+        fc = t === "pres" ? (neg ? "il n'y a pas de vent" : "il y a " + (deg ? "beaucoup de" : "du") + " vent") : t === "past" ? (neg ? "il n'y avait pas de vent" : "il y avait " + (deg ? "beaucoup de" : "du") + " vent") : (neg ? "il ne va pas y avoir de vent" : "il va y avoir " + (deg ? "beaucoup de" : "du") + " vent");
+      } else {
+        var fw = k === "sol" ? (t === "fut" ? "soleil" : "beau") : A[3];
+        var fa = { pres: ["fait", "ne fait pas"], past: ["faisait", "ne faisait pas"], fut: ["va faire", "ne va pas faire"] }[t][neg ? 1 : 0];
+        fc = "il " + fa + " " + (deg && k !== "sol" ? "très " : "") + fw;
+      }
+      if (tw && t === "fut") return zin(tw.charAt(0).toUpperCase() + tw.slice(1) + ", " + fc).replace(/^(\S+), I/, "$1, i");
+      return zin(tw ? fc + " " + tw : fc);
+    }
+    if (lang === "nl") {
+      // tijd vooraan met inversie: "Vandaag is het erg koud", "Morgen gaat het regenen", "Gisteren regende het"
+      var nd = deg ? " erg" : "", nn = neg ? " niet" : "";
+      var zinNl = function (vf, onderw, rest) { return zin(tw ? tw + " " + vf + " " + onderw + rest : onderw + " " + vf + rest); };
+      if (regen) {
+        var nv = k === "lluvia" ? ["regent", "regende", "regenen"] : ["sneeuwt", "sneeuwde", "sneeuwen"], nveel = deg ? " veel" : "";
+        if (t === "fut") return zinNl("gaat", "het", nn + nveel + " " + nv[2]);
+        if (t === "pres") return zin("het " + nv[0] + (tw ? " " + tw : "") + nn + nveel);   // "Het regent vandaag"
+        return zinNl(nv[1], "het", nn + nveel);
+      }
+      if (k === "sol") return zinNl({ pres: "schijnt", past: "scheen", fut: "gaat" }[t], "de zon", nn + (t === "fut" ? " schijnen" : ""));
+      if (k === "viento") return zinNl({ pres: "waait", past: "waaide", fut: "gaat" }[t], "het", nn + (deg ? " hard" : "") + (t === "fut" ? " waaien" : ""));
+      var nw = { pres: "is", past: "was", fut: "wordt" }[t];
+      if (k === "buen" || k === "mal") return zinNl(nw, "het", nn + (deg ? " heel" : "") + " " + A[4] + " weer");
+      return zinNl(nw, "het", nn + nd + " " + A[4]);
+    }
+    return null;
+  }
+  // aantal personen: p 3 = wij, 4 = jullie, 5 = zij, 6 = u (beleefd)
+  function aantalUit(c, lang) {
+    var p = c.p;
+    if (lang === "es") return { 3: "¿Cuántos somos?", 4: "¿Cuántos sois?", 5: "¿Cuántos son?", 6: "¿Cuántos son ustedes?" }[p] || null;
+    if (lang === "en") return { 3: "How many of us are there?", 4: "How many of you are there?", 5: "How many of them are there?", 6: "How many of you are there?" }[p] || null;
+    if (lang === "de") return { 3: "Wie viele sind wir?", 4: "Wie viele seid ihr?", 5: "Wie viele sind sie?", 6: "Wie viele sind Sie?" }[p] || null;
+    if (lang === "fr") return { 3: "Nous sommes combien ?", 4: "Vous êtes combien ?", 5: "Ils sont combien ?", 6: "Vous êtes combien ?" }[p] || null;
+    if (lang === "nl") return { 3: "Met hoeveel zijn we?", 4: "Met hoeveel zijn jullie?", 5: "Met hoeveel zijn ze?", 6: "Met hoeveel bent u?" }[p] || null;
+    return null;
+  }
+  return { aantalUit: aantalUit, weerUit: weerUit, npUit: npUit, en: genEnW, de: genDeW, fr: genFrQ, es: genEs, nl: genNl, imp: imp, impOf: { es: esImpOf, esNeg: esNegOf, de: deImpOf, fr: frImpOf }, nounEntry: nounEntry, GEN: GEN };
 })();

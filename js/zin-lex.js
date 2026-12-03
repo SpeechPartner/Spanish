@@ -205,6 +205,13 @@ var ZIN_LEX = (function () {
     "camino|way|Weg m Wege|chemin m",
     "árbol|tree|Baum m Bäume|arbre m",
     "flor|flower|Blume f Blumen|fleur f",
+    "cita|appointment|Termin m Termine|rendez-vous m rendez-vous",
+    "chaqueta|jacket|Jacke f Jacken|veste f",
+    "billete de tren|train ticket/train tickets|Zugticket n Zugtickets|billet_de_train m billets_de_train", "billete de avión|plane ticket/plane tickets|Flugticket n Flugtickets|billet_d'avion m billets_d'avion",
+    "billete de autobús|bus ticket/bus tickets|Busticket n Bustickets|ticket_de_bus m tickets_de_bus",
+    "panadero|baker|Bäcker m Bäcker|boulanger m", "carnicero|butcher|Metzger m Metzger|boucher m", "peluquero|hairdresser|Friseur m Friseure|coiffeur m",
+    "kilo|kilo|Kilo n Kilo|kilo m", "litro|litre|Liter m Liter|litre m", "trozo|piece|Stück n Stücke|morceau m morceaux", "lata|can|Dose f Dosen|canette f",
+    "medicina|medicine~|Medizin f -|médecine f", "impermeable|raincoat|Regenjacke f Regenjacken|imperméable m",
     "pueblo|village|Dorf n Dörfer|village m",
     "barrio|neighbourhood|Viertel n =|quartier m",
     "piscina|swimming pool|Schwimmbad n Schwimmbäder|piscine f",
@@ -249,7 +256,7 @@ var ZIN_LEX = (function () {
   // vlaggen: e = toestand (estar), b = Frans vóór het zelfstandig naamwoord
   // Andere woorden voor een bestaand bijvoeglijk naamwoord, alleen voor het herkennen (de vertaling gebruikt het hoofdwoord)
   // Andere woorden voor een bestaand zelfstandig naamwoord, alleen voor het herkennen: taal:woord=es:meervoud
-  var NOUN_ALIAS = ["de:Team=equipo:Teams", "en:mum=madre:mums", "en:mom=madre:moms", "en:dad=padre:dads", "en:grandma=abuela:grandmas", "en:grandpa=abuelo:grandpas"];
+  var NOUN_ALIAS = ["fr:foot=fútbol:-", "de:Stelle=trabajo:Stellen", "de:Job=trabajo:Jobs", "de:Regenmantel=impermeable:Regenmäntel", "en:job=trabajo:jobs", "de:Team=equipo:Teams", "en:mum=madre:mums", "en:mom=madre:moms", "en:dad=padre:dads", "en:grandma=abuela:grandmas", "en:grandpa=abuelo:grandpas"];
   var ADJ_ALIAS = ["en:sick=enfermo", "en:awesome=genial", "en:amazing=genial", "de:super=genial", "de:klasse=genial", "fr:super=genial"];
   var ADJS = [
     "cansado|tired|müde|fatigué|fatiguée|e",
@@ -293,6 +300,7 @@ var ZIN_LEX = (function () {
     "genial|great|toll|génial|géniale|",
     "fresco|fresh|frisch|frais|fraîche|",
     "incluido|included|inbegriffen|compris|comprise|e",
+    "averiado|broken down|kaputt|en panne|en panne|e",
     "amable|kind|freundlich|gentil|gentille|",
     "alto|tall|groß|grand|grande|",
     "bajo|short|klein|petit|petite|",
@@ -542,8 +550,16 @@ var ZIN_LEX = (function () {
       fr: { inf: "devoir", pres: "dois dois doit devons devez doivent", pp: "dû", modal: true } },
     necesitar: { en: { b: "need", modalTo: true }, de: { inf: "brauchen" }, fr: { inf: "avoir", pres: "ai as a avons avez ont", pp: "eu", besoin: true } },
     trabajar: { en: { b: "work" }, de: { inf: "arbeiten" }, fr: { inf: "travailler" } },
+    // vaste werkwoordgroepen (zie vgroep in zin-out.js): alleen voor de talen waar het een eigen werkwoord is
+    "hacer la compra": { en: { b: "do", past: "did", ing: "doing", pp: "done", tail: "the shopping" }, de: { inf: "kaufen", sep: "ein", pres: "kaufe kaufst kauft kaufen kauft kaufen", pp: "eingekauft", aux: "haben" }, fr: { inf: "faire", pp: "fait", aux: "a" } },
+    "pasear al perro": { en: { b: "walk", past: "walked", ing: "walking" }, de: { inf: "führen", sep: "aus", pres: "führe führst führt führen führt führen", pp: "ausgeführt", aux: "haben" }, fr: { inf: "promener", pres: "promène promènes promène promenons promenez promènent", pp: "promené", aux: "a" } },
+    cenar: { en: { b: "have", past: "had", ing: "having", pp: "had", tail: "dinner" }, de: { inf: "essen", tail: "zu Abend", pres: "esse isst isst essen esst essen", pp: "gegessen", prt: "aß aßest aß aßen aßt aßen" }, fr: { inf: "dîner", pp: "dîné" } },
+    durar: { en: { b: "take", past: "took", ing: "taking", pp: "taken" }, de: { inf: "dauern", pp: "gedauert", aux: "haben" }, fr: { inf: "durer", pp: "duré", aux: "a" } },
     vivir: { en: { b: "live", ing: "living" }, de: { inf: "wohnen" }, fr: { inf: "habiter" } },
     estudiar: { en: { b: "study", past: "studied" }, de: { inf: "lernen" }, fr: { inf: "étudier" } },
+    // alleen Duits: "studieren" (een studie, aan een universiteit); na het ontleden weer "estudiar" (zie vastNorm)
+    "estudiar (carrera)": { de: { inf: "studieren", pp: "studiert" } },
+    plantar: { en: { b: "plant" }, de: { inf: "pflanzen", pres: "pflanze pflanzt pflanzt pflanzen pflanzt pflanzen", pp: "gepflanzt" }, fr: { inf: "planter" } },
     aprender: { en: { b: "learn" }, de: { inf: "lernen" }, fr: { inf: "apprendre", pres: "apprends apprends apprend apprenons apprenez apprennent", pp: "appris" } },
     entender: { es: { pres: "entiendo entiendes entiende entendemos entendéis entienden" },
       en: { b: "understand", past: "understood" }, de: { inf: "verstehen", pp: "verstanden" },
@@ -568,7 +584,7 @@ var ZIN_LEX = (function () {
     empezar: { es: { pres: "empiezo empiezas empieza empezamos empezáis empiezan" }, en: { b: "start" },
       de: { inf: "fangen", sep: "an", pres: "fange fängst fängt fangen fangt fangen", pp: "angefangen" },
       fr: { inf: "commencer", pres: "commence commences commence commençons commencez commencent" } },
-    reservar: { en: { b: "book" }, de: { inf: "buchen", pp: "gebucht" }, fr: { inf: "réserver", pp: "réservé" } },
+    reservar: { en: { b: "book" }, de: { inf: "reservieren", pp: "reserviert" }, fr: { inf: "réserver", pp: "réservé" } },
     pintar: { en: { b: "paint" }, de: { inf: "streichen", pres: "streiche streichst streicht streichen streicht streichen", pp: "gestrichen" }, fr: { inf: "peindre", pres: "peins peins peint peignons peignez peignent", pp: "peint" } },
     pasear: { en: { b: "go", past: "went", ing: "going", tail: "for a walk" }, de: { inf: "gehen", pres: "gehe gehst geht gehen geht gehen", pp: "gegangen", aux: "s", tail: "spazieren" }, fr: { inf: "promener", pres: "promène promènes promène promenons promenez promènent", refl: true, aux: "e" } },
     llevar: { en: { b: "take", past: "took", ing: "taking" }, de: { inf: "nehmen", sep: "mit", pres: "nehme nimmst nimmt nehmen nehmt nehmen", pp: "mitgenommen" }, fr: { inf: "emporter", pp: "emporté" } },
@@ -594,7 +610,7 @@ var ZIN_LEX = (function () {
     agarrar: { en: { b: "grab", past: "grabbed", ing: "grabbing" }, de: { inf: "greifen", pres: "greife greifst greift greifen greift greifen", pp: "gegriffen", prt: "griff griffst griff griffen grifft griffen" }, fr: { inf: "saisir", pres: "saisis saisis saisit saisissons saisissez saisissent", pp: "saisi" } },
     sostener: { es: { pres: "sostengo sostienes sostiene sostenemos sostenéis sostienen", pret: "sostuve sostuviste sostuvo sostuvimos sostuvisteis sostuvieron" }, en: { b: "hold", past: "held", ing: "holding" }, de: { inf: "halten", pres: "halte hältst hält halten haltet halten", pp: "gehalten", prt: "hielt hielt(e)st hielt hielten hieltet hielten" }, fr: { inf: "tenir", pres: "tiens tiens tient tenons tenez tiennent", pp: "tenu" } },
     actuar: { es: { pres: "actúo actúas actúa actuamos actuáis actúan" }, en: { b: "act" }, de: { inf: "handeln", pres: "handle handelst handelt handeln handelt handeln", pp: "gehandelt", prt: "handelte handeltest handelte handelten handeltet handelten" }, fr: { inf: "agir", pres: "agis agis agit agissons agissez agissent", pp: "agi" } },
-    colgar: { es: { pres: "cuelgo cuelgas cuelga colgamos colgáis cuelgan", pret: "colgué colgaste colgó colgamos colgasteis colgaron" }, en: { b: "hang", past: "hung", ing: "hanging" }, de: { inf: "hängen", pres: "hänge hängst hängt hängen hängt hängen", pp: "gehangen", prt: "hing hingst hing hingen hingt hingen" }, fr: { inf: "pendre", pres: "pends pends pend pendons pendez pendent", pp: "pendu" } },
+    colgar: { es: { pres: "cuelgo cuelgas cuelga colgamos colgáis cuelgan", pret: "colgué colgaste colgó colgamos colgasteis colgaron" }, en: { b: "hang", past: "hung", ing: "hanging" }, de: { inf: "hängen", sep: "auf", pres: "hänge hängst hängt hängen hängt hängen", pp: "aufgehängt", prt: "hängte hängtest hängte hängten hängtet hängten" }, fr: { inf: "accrocher", pp: "accroché" } },
     levantar: { en: { b: "lift" }, de: { inf: "heben", pres: "hebe hebst hebt heben hebt heben", pp: "gehoben", prt: "hob hobst hob hoben hobt hoben" }, fr: { inf: "lever", pres: "lève lèves lève levons levez lèvent", pp: "levé" } },
     cargar: { es: { pret: "cargué cargaste cargó cargamos cargasteis cargaron" }, en: { b: "load" }, de: { inf: "laden", pres: "lade lädst lädt laden ladet laden", pp: "geladen", prt: "lud lud(e)st lud luden ludet luden" }, fr: { inf: "charger", pres: "charge charges charge chargeons chargez chargent", pp: "chargé" } },
     dejar: { es: { pret: "dejé dejaste dejó dejamos dejasteis dejaron" }, en: { b: "let", past: "let", ing: "letting" }, de: { inf: "lassen", pres: "lasse lässt lässt lassen lasst lassen", pp: "gelassen", prt: "ließ ließest ließ ließen ließ(e)t ließen" }, fr: { inf: "laisser", pres: "laisse laisses laisse laissons laissez laissent", pp: "laissé" } },
@@ -803,7 +819,7 @@ var ZIN_LEX = (function () {
     "mañana por la mañana|tomorrow morning|morgen früh|demain matin|t", "pasado mañana|the day after tomorrow|übermorgen|après-demain|t",
     "anteayer|the day before yesterday|vorgestern|avant-hier|t",
     "todos los días|every day|jeden Tag|tous les jours|t", "anoche|last night|gestern Abend|hier soir|t",
-    "temprano|early|früh|tôt|t", "tarde|late|spät|tard|t",
+    "temprano|early|früh|tôt|t", "tarde|late|spät|tard|t", "hasta tarde|late|bis spät|tard|t", "mucho tiempo|a long time|lange|longtemps|d",
     "siempre|always|immer|toujours|f", "a menudo|often|oft|souvent|f", "a veces|sometimes|manchmal|parfois|f",
     "nunca|never|nie|jamais|f", "también|too|auch|aussi|a", "todavía|still|noch|encore|f", "ya|already|schon|déjà|f",
     "mucho|a lot|viel|beaucoup|d", "de aquí|from here|von hier|d'ici|p", "desde casa|from home|von zu Hause aus|à domicile|p", "por teléfono|by phone|per Telefon|par téléphone|p", "con cuidado|carefully|vorsichtig|avec précaution|p", "con prudencia|carefully|vorsichtig|prudemment|p", "más|more|mehr|plus|d", "un poco|a bit|ein bisschen|un peu|d", "poco|not much|wenig|peu|d",
@@ -818,7 +834,7 @@ var ZIN_LEX = (function () {
   // de: "n:Hunger" = haben + zelfst. nw.; "d:kalt" = mir ist kalt
   var TENER = [
     "hambre|hungry|n:Hunger|faim", "sed|thirsty|n:Durst|soif", "frío|cold|d:kalt|froid", "calor|hot|d:warm|chaud",
-    "sueño|sleepy|a:müde|sommeil", "miedo|afraid|n:Angst|peur", "razón|right|n:Recht|raison", "prisa|in a hurry|n:es eilig|hâte"
+    "sueño|sleepy|a:müde|sommeil", "miedo|afraid|n:Angst|peur", "razón|right|n:Recht|raison", "prisa|in a hurry|n:es eilig|hâte", "retraso|delayed|n:Verspätung|du retard"
   ];
 
   // Weer: es | en | de | fr
@@ -985,6 +1001,9 @@ var ZIN_LEX = (function () {
     add("está rico", "Het is lekker.", "It's delicious.", "Es ist lecker.", "C'est bon.", { nl: ["Ik vind het lekker.", "Dat is lekker.", "Het smaakt lekker.", "Ik vind dat lekker."], en: ["It's tasty.", "It tastes good.", "It tastes great.", "It is delicious."], de: ["Es schmeckt gut.", "Das ist lecker.", "Das schmeckt gut.", "Ich finde es lecker."], fr: ["C'est délicieux.", "C'est très bon.", "Ça a bon goût.", "Je trouve ça bon."] });
     add("no está rico", "Het is niet lekker.", "It's not tasty.", "Es ist nicht lecker.", "Ce n'est pas bon.", { nl: ["Ik vind het niet lekker.", "Dat is niet lekker.", "Het smaakt niet lekker."], en: ["It doesn't taste good.", "It is not delicious.", "It's not delicious."], de: ["Es schmeckt nicht gut.", "Das schmeckt nicht gut.", "Ich finde es nicht lecker."], fr: ["Ce n'est pas délicieux.", "Je ne trouve pas ça bon.", "Ça n'a pas bon goût."] });
     add("está muy rico", "Het is erg lekker.", "It's very tasty.", "Es ist sehr lecker.", "C'est très bon.", { nl: ["Ik vind het erg lekker.", "Het is heel lekker.", "Ik vind het heel lekker.", "Het smaakt erg lekker."], en: ["It tastes very good.", "It is very tasty.", "It's really delicious."], de: ["Es schmeckt sehr gut.", "Das ist sehr lecker."], fr: ["C'est délicieux.", "C'est vraiment bon."] });
+    add("vuelvo enseguida", "Ik ben zo terug.", "I'll be right back.", "Ich bin gleich zurück.", "Je reviens tout de suite.", { nl: ["Ik ben zometeen terug.", "Ik kom zo terug.", "Ik kom direct terug.", "Ik ben direct terug."], en: ["I will be right back.", "I'll be back soon.", "I'll be back in a moment.", "Be right back."], de: ["Ich komme gleich zurück.", "Bin gleich zurück."], fr: ["Je reviens vite.", "Je reviens dans un instant."] });
+    add("ahora vuelvo", "Ik ben zo terug.", "I'll be right back.", "Ich bin gleich zurück.", "Je reviens tout de suite.");
+    add("vuelvo en seguida", "Ik ben zo terug.", "I'll be right back.", "Ich bin gleich zurück.", "Je reviens tout de suite.");
     add("qué te parece", "Wat vind je ervan?", "What do you think of it?", "Was hältst du davon?", "Qu'en penses-tu ?", { nl: ["Wat vind je daarvan?", "Wat vind je ervan"], en: ["What do you think about it?", "What do you think of that?", "What do you think?"], de: ["Was denkst du darüber?", "Was meinst du dazu?"], fr: ["Qu'est-ce que tu en penses ?", "Que penses-tu de ça ?", "Qu'en dis-tu ?"] });
   })();
 

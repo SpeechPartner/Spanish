@@ -72,6 +72,8 @@ var ZINI = (function () {
   Object.keys(C.SER_ESTAR).forEach(function (k) {
     [[false, false], [true, false], [false, true], [true, true]].forEach(function (fp) { var f = fold(C.esAdj(k, fp[0], fp[1])); ESA[f] = { a: k, fem: fp[0], pl: fp[1], se: true }; });
   });
+  // Spaanse synoniemen van een bijvoeglijk naamwoord (alleen herkennen): enojado = enfadado
+  [["enojad", "enfadad"]].forEach(function (x) { ["o", "a", "os", "as"].forEach(function (e) { if (!has(ESA, x[0] + e) && has(ESA, x[1] + e)) ESA[x[0] + e] = ESA[x[1] + e]; }); });
   var ESNAT = {};
   Object.keys(C.NAT).forEach(function (k) {
     var n = C.NAT[k];
@@ -81,6 +83,11 @@ var ZINI = (function () {
   var ESPLACE = {}; Object.keys(C.PLACE).forEach(function (k) { ESPLACE[fold(k)] = k; });
   var ESLANG = {}; Object.keys(C.LANG).forEach(function (k) { ESLANG[fold(k)] = k; });
   var ESADV = {}; Object.keys(C.ADV).forEach(function (k) { ESADV[fold(k)] = k; });
+  // andere woorden voor dezelfde tijdsbepaling (alleen herkennen): todas las mañanas = cada mañana, tous les matins, ...
+  [["es", "todas las mañanas", "cada mañana"], ["es", "todas las tardes", "cada tarde"], ["es", "todas las semanas", "cada semana"], ["es", "cada noche", "todas las noches"],
+   ["fr", "tous les matins", "cada mañana"], ["fr", "tous les soirs", "todas las noches"], ["fr", "chaque soir", "todas las noches"], ["fr", "chaque jour", "todos los días"],
+   ["fr", "toutes les semaines", "cada semana"], ["en", "every evening", "todas las noches"], ["de", "jeden abend", "todas las noches"], ["de", "jede woche", "cada semana"]
+  ].forEach(function (x) { if (!C.ADV[x[2]]) return; if (x[0] === "es") { if (!has(ESADV, fold(x[1]))) ESADV[fold(x[1])] = x[2]; } else if (!has(C.ADVIDX[x[0]], x[1])) C.ADVIDX[x[0]][x[1]] = x[2]; });
   var ESPRON = { yo: [0], tu: [1], el: [2, "m"], ella: [2, "f"], usted: [2, null, true], nosotros: [3, "m"], nosotras: [3, "f"],
     vosotros: [4, "m"], vosotras: [4, "f"], ellos: [5, "m"], ellas: [5, "f"], ustedes: [5, null, true] };
   var ESCLIT = { me: { p: 0 }, te: { p: 1 }, lo: { p: 2, g: "m" }, la: { p: 2, g: "f" }, nos: { p: 3 }, os: { p: 4 }, los: { p: 5, g: "m" }, las: { p: 5, g: "f" }, le: { p: 2, dat: true }, les: { p: 5, dat: true }, se: { p: 2, refl: true } };
@@ -123,8 +130,9 @@ var ZINI = (function () {
     else if (has(ESNUM, t) && t !== "un" && t !== "una") { np.num = ESNUM[t]; np.pl = np.num > 1; j++; }
     else if (/^\d+$/.test(t)) { np.num = +t; np.pl = np.num > 1; j++; }
     else if (!opts.bare) return null;
-    // "fin de semana"
-    if (T[j] === "fin" && T[j + 1] === "de" && T[j + 2] === "semana") { np.n = "fin de semana"; np.pl = np.pl || false; j += 3; }
+    // samengestelde naamwoorden van meer woorden: "fin de semana", "billete de tren", "billetes de avión"
+    var esMw = esMeerwoord(T, j);
+    if (esMw) { np.n = esMw.n; np.pl = esMw.pl; j += esMw.len; }
     else {
       var nd = np.det !== "none" || np.num !== undefined;
       var nn = T[j] !== undefined ? esNoun(O[j], nd) || esNoun(T[j], nd) : null;
@@ -195,7 +203,7 @@ var ZINI = (function () {
         else if (T[0] === "a" && T[1] === "donde" || T[0] === "adonde") { c.type = "wh"; c.wh = "adonde"; i = T[0] === "adonde" ? 1 : 2; }
         else if (/^(que|donde|cuando|como|quien|quienes|cual|cuales)$/.test(T[0])) { c.type = "wh"; c.wh = { quienes: "quien", cuales: "cual" }[T[0]] || T[0]; i = 1; }
         else if (/^(cuanto|cuanta|cuantos|cuantas)$/.test(T[0])) { c.type = "wh"; c.wh = "cuanto"; i = 1; }
-        if (c.type === "wh" && (c.wh === "que" || c.wh === "cuanto" || c.wh === "cual") && T[i] !== undefined) {
+        if (c.type === "wh" && (c.wh === "que" || c.wh === "cuanto" || c.wh === "cual") && T[i] !== undefined && !/^(no|nunca|tambien|ya|te|me|le|se|nos|les|lo|la)$/.test(T[i])) {
           var wn = esNoun(O[i]);
           if (wn && !esVerbAt(O, T, i).length) { c.whNP = { k: "n", n: wn.n, pl: wn.pl || /s$/.test(T[0]), det: "none" }; i++; }
         }
@@ -308,12 +316,16 @@ var ZINI = (function () {
     }
     if (clits.length > 1) return null;
     if (clits.length === 1) {
-      var cc = ESCLIT[clits[0]];
+      var cc = ESCLIT[clits[0]], clits0 = clits[0];
       // "le pregunto a mi madre": de persoon staat er met "a" bij; dan is het voornaamwoord geen apart meewerkend voorwerp
       var aPersoon = c.v === "preguntar" && T.slice(i).indexOf("a") >= 0;
       // preguntar/contar: alleen meewerkend voorwerp als er ook iets gevraagd/verteld wordt ("me pregunta algo"); "te pregunto" blijft gewoon
       if ((c.v === "preguntar" || c.v === "contar") && i >= T.length) aPersoon = true;
       if (cc && !cc.refl && DITRANS[c.v] && !aPersoon && /^(me|te|nos|os|le|les)$/.test(clits[0])) { c.io = { p: cc.dat ? (clits[0] === "les" ? 5 : 2) : cc.p, g: cc.g || null }; clits = []; cc = null; }
+      // leísmo: "¿Le conoces?" = lo conoces (hem), bij werkwoorden met een persoon als lijdend voorwerp
+      else if (cc && cc.dat && /^(le|les)$/.test(clits[0]) && /^(conocer|ver|llamar|ayudar|visitar|esperar|buscar|invitar|encontrar|oír|escuchar|entender|saludar)$/.test(c.v) && !(T[i] !== undefined && (esNoun(O[i]) || /^(el|la|los|las|un|una|mi|tu|su)$/.test(T[i])) && !esAdvAt(T, i))) {
+        clits = []; c.o = { k: "pron", p: clits0 === "les" ? 5 : 2, g: "m" }; cc = null;
+      }
       else if (!cc || cc.dat || cc.refl) return null;
       if (cc && cc.p === p && p !== 2 && p !== 5) {
         if (has(VERB, C.esBase(c.v) + "se")) { c.v = C.esBase(c.v) + "se"; clits = []; }
@@ -340,6 +352,10 @@ var ZINI = (function () {
         if (c2.refl) { if (has(VERB, C.esBase(c.v) + "se")) c.v = C.esBase(c.v) + "se"; }
         else c.o = { k: "pron", p: c2.p, g: c2.g || null };
       } else if (C.esIsRefl(c.v)) { c.v = C.esBase(c.v); if (!has(VERB, c.v)) return null; }
+    } else if (c.v === "aprender" && T[i] === "a" && splitEnclitic(O[i + 1] || "") && !esNoun(O[i + 1]) && has(VERB, splitEnclitic(O[i + 1]).inf)) {
+      // "aprendo a cocinar": leren + infinitief (als hulpwerkwoord)
+      var fa = splitEnclitic(O[i + 1]); if (fa.cl) return null;
+      c.mod = "aprender"; c.v = fa.inf; i += 2;
     } else if (c.v === "tener" && T[i] === "permiso" && T[i + 1] === "para" && splitEnclitic(O[i + 2] || "")) {
       var f4 = splitEnclitic(O[i + 2]);
       c.mod = "tener permiso"; c.v = f4.inf; i += 3;
@@ -352,6 +368,8 @@ var ZINI = (function () {
       else if (C.esIsRefl(c.v)) { c.v = C.esBase(c.v); if (!has(VERB, c.v)) return null; }
     } else if (c.v === "estar" && has(C.GERIDX, T[i] || "")) {
       c.v = C.GERIDX[T[i]]; c.t = c.t === "pres" ? "prog" : null; if (!c.t) return null; i++;
+      // "estoy aprendiendo a cocinar"
+      if (c.v === "aprender" && T[i] === "a" && splitEnclitic(O[i + 1] || "") && !splitEnclitic(O[i + 1]).cl && !esNoun(O[i + 1]) && has(VERB, splitEnclitic(O[i + 1]).inf)) { c.mod = "aprender"; c.v = splitEnclitic(O[i + 1]).inf; i += 2; }
     }
     if (c.mod && C.esIsRefl(c.v) && !has(VERB, c.v)) return null;
     // tener-uitdrukkingen en leeftijd
@@ -409,13 +427,27 @@ var ZINI = (function () {
     return best;
   }
   // predicaat na ser/estar
+  // overtreffende trap op -ísimo: buenísimo = muy bueno, riquísimo = muy rico, facilísimo = muy fácil
+  function esIsimo(w) {
+    var m = /^(.+)isim(o|a|os|as)$/.exec(w || ""); if (!m) return null;
+    var st = m[1], e = m[2], kand = [st + e, st.replace(/qu$/, "c") + e, st.replace(/gu$/, "g") + e, st, st + "e", st.replace(/c$/, "z"), st.replace(/bil$/, "ble")];
+    if (/s$/.test(e)) kand.push(st + "es", st.replace(/bil$/, "ble") + "s", st + "s");
+    for (var k = 0; k < kand.length; k++) if (has(ESA, kand[k])) return kand[k];
+    return null;
+  }
   function esPredicate(T, O, i, c) {
     var deg = null;
     if (/^(muy|bastante|demasiado)$/.test(T[i] || "")) { deg = T[i]; i++; }
+    if (!deg && esIsimo(T[i])) { T = T.slice(); T[i] = esIsimo(T[i]); deg = "muy"; }
+    // "El gato está tumbado debajo de la mesa": houding + plaats = gewoon "estar" + plaats
+    if (!deg && /^(tumbad|echad|acostad)(o|a|os|as)$/.test(T[i] || "") && /^(debajo|encima|sobre|en|detras|delante|al|entre|junto)$/.test(T[i + 1] || "")) i++;
     var t = T[i];
     // geen predicaat: "¿Dónde está la estación?" / "¿Cómo estás?"
     if (c.type === "wh" && (c.wh === "donde" || c.wh === "como" || c.wh === "dedonde" || c.wh === "cuando")) {
       if (t === undefined) { c.pred = null; return c; }
+      // "¿Dónde estás ahora?": alleen tijdsbepalingen
+      var av = (c.wh === "donde" || c.wh === "cuando") ? esAdvAt(T, i) : null;
+      if (av && !deg && C.ADV[av.k] && C.ADV[av.k].k === "t") { var rav = esRest(T, O, i, c, false); if (rav && !rav.o && !(c.obl || []).length) { c.pred = null; return c; } return null; }
       var sn = esNP(T, O, i);
       if (sn && !deg) {
         if (c.s.pron || c.s.np) return null;
@@ -436,6 +468,13 @@ var ZINI = (function () {
       var a = ESA[t];
       if (a.se) c.pred = { t: "adj", a: a.a + "#" + (c.v === "estar" ? 1 : 0), deg: deg };
       else c.pred = { t: "adj", a: a.a, deg: deg };
+      // "¿Está incluido el desayuno?": onderwerp achter het gezegde (ja/nee-vraag)
+      if (c.type === "yn" && !c.s.np && !c.s.pron && (c.s.p === 2 || c.s.p === 5) && T[i + 1] !== undefined) {
+        var ns = esNP(T, O, i + 1);
+        if (ns && ns.np.k === "n" && (ns.np.pl ? 5 : 2) === c.s.p && ns.np.det !== "none") {
+          c.s = { p: c.s.p, np: ns.np }; var rs = esRest(T, O, ns.end, c, false); return rs && !rs.o ? c : null;
+        }
+      }
       // geslacht/getal van het onderwerp afleiden uit het bijvoeglijk naamwoord
       if (!c.s.np && c.s.p === 2 && !c.s.formal && !c.s.g) c.s.g = a.fem ? "f" : (c.s.pron ? null : null);
       if (!c.s.np && !c.s.g && a.fem) c.s.g = "f";
@@ -486,6 +525,12 @@ var ZINI = (function () {
       if (t === "a") { var ck = esClock(T, i); if (ck && ck.min) { c.hour = ck.hour; c.min = ck.min; i += ck.n; continue; } }
       if (t === "a" && T[i + 1] === "las" && (has(ESNUM, T[i + 2]) || /^\d+$/.test(T[i + 2] || ""))) { c.hour = has(ESNUM, T[i + 2]) ? ESNUM[T[i + 2]] : +T[i + 2]; i += 3; continue; }
       if (t === "a" && T[i + 1] === "la" && T[i + 2] === "una") { c.hour = 1; i += 3; continue; }
+      // "todos los sábados" / "cada sábado" = elke zaterdag
+      if (((t === "todos" && T[i + 1] === "los") || t === "cada") && /^(lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)$/.test(T[i + (t === "cada" ? 1 : 2)] || "")) {
+        var dw = T[i + (t === "cada" ? 1 : 2)];
+        var dk2 = Object.keys(NOUN).filter(function (k) { return fold(k) === dw.replace(/^(sabado|domingo)s$/, "$1"); })[0];
+        c.day = { key: dk2, pl: true, every: true }; i += t === "cada" ? 2 : 3; continue;
+      }
       if ((t === "el" || t === "los") && /^(lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)$/.test(T[i + 1] || "")) {
         var dk = Object.keys(NOUN).filter(function (k) { return fold(k) === T[i + 1].replace(/^(sabado|domingo)s$/, "$1"); })[0];
         c.day = { key: dk, pl: t === "los" }; i += 2; continue;
@@ -643,9 +688,23 @@ var ZINI = (function () {
   }
   var ENWH = { what: "que", where: "donde", when: "cuando", how: "como", who: "quien", why: "porque", which: "cual" };
   var ENDAYS = { monday: "lunes", tuesday: "martes", wednesday: "miércoles", thursday: "jueves", friday: "viernes", saturday: "sábado", sunday: "domingo" };
+  // partikels en bijwoorden zijn geen zelfstandig naamwoord ("broken down" is geen "kapotte depressie")
+  var EN_GEEN_ZN = { down: 1, up: 1, out: 1, off: 1, over: 1, away: 1, back: 1, around: 1, along: 1, through: 1, together: 1, apart: 1 };
+  var ES_MW = null;
+  function esMeerwoord(T, j) {
+    if (!ES_MW) { ES_MW = []; Object.keys(C.NOUN).forEach(function (k) { if (/ /.test(k)) { var w = k.split(" "); ES_MW.push({ w: w, n: k }); var pw = w.slice(); pw[0] = C.esPlural ? C.esPlural(w[0]) : w[0] + "s"; ES_MW.push({ w: pw, n: k, pl: true }); } }); }
+    for (var q = 0; q < ES_MW.length; q++) { var x = ES_MW[q], ok = true; for (var r = 0; r < x.w.length; r++) if (fold(T[j + r] || "") !== fold(x.w[r])) { ok = false; break; } if (ok) return { n: x.n, pl: !!x.pl, len: x.w.length }; }
+    return null;
+  }
+  function enMeerwoord(T, j) {
+    var w2 = T[j] !== undefined && T[j + 1] !== undefined ? T[j] + " " + T[j + 1] : null;
+    if (w2 && has(C.NIDX.en, w2)) return { n: C.NIDX.en[w2][0].es, pl: !!C.NIDX.en[w2][0].pl, len: 2 };
+    return null;
+  }
   function enNoun(w) {
     var k = low(w);
     if (has(C.NIDX.en, k)) return C.NIDX.en[k][0];
+    if (EN_GEEN_ZN[k]) return null;
     var d = DICT("en");
     var cand = [[k, false]];
     if (/ies$/.test(k)) cand.push([k.slice(0, -3) + "y", true]);
@@ -657,6 +716,7 @@ var ZINI = (function () {
     }
     return null;
   }
+  var EN_MAAL = { breakfast: "desayuno", lunch: "almuerzo", dinner: "cena" };
   function enNP(T, O, i, opts) {
     opts = opts || {};
     var t = T[i]; if (t === undefined) return null;
@@ -677,13 +737,17 @@ var ZINI = (function () {
     else if (t === "another") { np.qty = "otro"; j++; }
     else if (has(ENNUM, t)) { np.num = ENNUM[t]; j++; }
     else if (/^\d+$/.test(t)) { np.num = +t; j++; }
+    // maaltijden zonder lidwoord: "breakfast is included" = el desayuno
+    else if (has(EN_MAAL, t) && !opts.bare) { var mn = enNoun(t); if (mn && mn.es === EN_MAAL[t]) return { np: { k: "n", det: "def", adjs: [], n: mn.es }, end: i + 1 }; return null; }
     else if (!opts.bare) return null;
     while (T[j] !== undefined && has(C.AIDX.en, T[j]) && T[j + 1] !== undefined && (enNoun(T[j + 1]) || has(C.AIDX.en, T[j + 1]))) { np.adjs.push(C.AIDX.en[T[j]]); j++; }
-    var nn = T[j] !== undefined ? enNoun(T[j]) : null;
+    var enMw = enMeerwoord(T, j);
+    var nn = enMw ? { es: enMw.n, pl: enMw.pl } : (T[j] !== undefined ? enNoun(T[j]) : null);
     if (!nn) return null;
     np.n = nn.es; if (nn.pl) np.pl = true;
     if (np.num && np.num > 1) np.pl = true;
-    j++;
+    j += enMw ? enMw.len : 1;
+    if (T[j] === "of" && T[j + 1] !== undefined && C.HOUDER[np.n] && np.det !== "none") { var inh = enNP(T, O, j + 1, { bare: true }); if (inh && inh.np.k === "n" && inh.np.det === "none") { np.inhoud = inh.np; j = inh.end; } }
     if (T[j] === "of" && T[j + 1] !== undefined && np.det !== "none") { var of = enNP(T, O, j + 1); if (of && of.np.k === "n") { np.of = of.np; j = of.end; } }
     return { np: np, end: j };
   }
@@ -697,6 +761,17 @@ var ZINI = (function () {
     [/\b(i|you|he|she|we|they)'d like\b/g, "$1 would like"], [/\b(i|you|he|she|it|we|they)'ll\b/g, "$1 will"]];
   function parseEn(text) {
     var raw = String(text || "").trim();
+    // "to my grandma's" = a casa de mi abuela
+    raw = raw.replace(/\b(to|at) ((?:my|your|his|her|our|their|the)\s+)?([a-z]+)['’]s\b(?=\s*(?:[.,!?]|$|\s+(?:tomorrow|today|tonight|now|later|on|every|this|next)\b))/gi, "$1 the house of $2$3");
+    // "talk/speak to someone" = hablar con; "cycle to" = go by bike (ir en bici)
+    raw = raw.replace(/\b(speak|speaks|spoke|spoken|speaking|talk|talks|talked|talking) to\b/gi, "$1 with");
+    raw = raw.replace(/\b(cycle|cycles|cycled|cycling)\b(.*?)\s*([.!?]?)\s*$/i, function (m, v, r, e) { return { cycle: "go", cycles: "goes", cycled: "went", cycling: "going" }[v.toLowerCase()] + r + " by bike" + e; });
+    // "for tonight" = para esta noche
+    raw = raw.replace(/\bfor tonight\b/gi, "for this night");
+    // "May I ...?" = Can I ...? (toestemming vragen); "reserve" = book (reservar)
+    raw = raw.replace(/^(\s*)may (i|we)\b/i, "$1can $2").replace(/\breserv(e|es|ed|ing)\b/gi, function (m, e) { return { e: "book", es: "books", ed: "booked", ing: "booking" }[e.toLowerCase()]; });
+    // "go shopping" = do the shopping (hacer la compra)
+    raw = raw.replace(/\b(go|goes|went|going|gone) shopping\b/gi, function (m, v) { return { go: "do", goes: "does", went: "did", going: "doing", gone: "done" }[v.toLowerCase()] + " the shopping"; });
     var q = /\?\s*$/.test(raw);
     var key = C.enKey(raw);
     if (has(C.FIDX.en, key)) return { fixedEs: C.FIDX.en[key] };
@@ -710,9 +785,11 @@ var ZINI = (function () {
     if ((T[0] === "yes" || T[0] === "no") && T.length > 1 && /^(yes|no)\s*,/i.test(raw)) { c.intj = INTJ[T[0] === "yes" ? "si" : "no"]; T = T.slice(1); O = O.slice(1); }
     var i = 0;
     // vraagwoord
-    if (has(ENWH, T[0]) || (T[0] === "how" && /^(much|many|old)$/.test(T[1] || ""))) {
+    if (has(ENWH, T[0]) || (T[0] === "how" && /^(much|many|old|long)$/.test(T[1] || ""))) {
       c.type = "wh";
-      if (T[0] === "how" && (T[1] === "much" || T[1] === "many")) {
+      // "how long" = cuánto tiempo
+      if (T[0] === "how" && T[1] === "long") { c.wh = "cuanto"; c.whNP = { k: "n", n: "tiempo", pl: false, det: "none" }; i = 2; }
+      else if (T[0] === "how" && (T[1] === "much" || T[1] === "many")) {
         c.wh = "cuanto"; i = 2;
         var wn = T[i] && enNoun(T[i]);
         if (wn && !(T[i] === "is" || T[i] === "does")) { c.whNP = { k: "n", n: wn.es, pl: T[1] === "many" || wn.pl, det: "none" }; i++; }
@@ -740,6 +817,19 @@ var ZINI = (function () {
       c.sp = "llamarse"; c.v = "llamarse"; c.t = "pres"; c.s = subjOf(own, { his: "m", her: "f" }[T[i]] || null);
       c.name = O.slice(i + 3).map(cap).join(" "); if (!c.name || O.length - i - 3 > 3) return null;
       return c;
+    }
+    // "my dog's name is Max" = mi perro se llama Max
+    if (c.type === "stmt") {
+      var ni = T.indexOf("name", i);
+      if (ni > i && T[ni + 1] === "is" && /'s?$/.test(T[ni - 1]) && O.length - ni - 2 >= 1 && O.length - ni - 2 <= 3) {
+        var T2 = T.slice(i, ni).concat(), O2 = O.slice(i, ni).concat();
+        T2[T2.length - 1] = T2[T2.length - 1].replace(/'s?$/, ""); O2[O2.length - 1] = O2[O2.length - 1].replace(/'s?$/i, "");
+        var dn = enNP(T2, O2, 0);
+        if (dn && dn.end === T2.length && dn.np.k === "n") {
+          c.sp = "llamarse"; c.v = "llamarse"; c.t = "pres"; c.s = { p: dn.np.pl ? 5 : 2, np: dn.np };
+          c.name = O.slice(ni + 2).map(cap).join(" "); return c;
+        }
+      }
     }
     // vraag met hulpwerkwoord vooraan (ja/nee of na een vraagwoord)
     var aux = null;
@@ -845,7 +935,12 @@ var ZINI = (function () {
       if (h.tail) {
         var tw = h.tail.split(" ");
         var ok = tw.every(function (x, k) { return T[i + 1 + k] === x; });
-        if (ok) { sc = 10; end = i + 1 + tw.length; } else sc = -10;
+        if (ok) { sc = 10; end = i + 1 + tw.length; }
+        // deeltje na het voorwerp ("tidy my room up"): enRest neemt het daar mee
+        else if (tw.length === 1 && /^(up|out|off|on|down|back)$/.test(tw[0]) && T.indexOf(tw[0], i + 2) > i + 1 && T.indexOf(tw[0], i + 2) <= i + 5 && T.indexOf(tw[0], i + 2) === T.length - 1) sc = 8;
+        // zonder deeltje, als het werkwoord geen andere betekenis heeft ("I tidied my room")
+        else if (hits.every(function (x) { return x.v === h.v; }) && tw.length === 1 && /^(up)$/.test(tw[0])) sc = -1;
+        else sc = -10;
       }
       if (h.obj) { if (T[end] === h.obj) { sc += 5; end++; } else sc -= 1; }
       if (EN_PREF[w] === h.v || EN_PREF[(VERB[h.v] && VERB[h.v].en && VERB[h.v].en.b) || ""] === h.v) sc += 1;
@@ -856,6 +951,8 @@ var ZINI = (function () {
     return best;
   }
   function enAfterVerb(T, O, i, c, l) {
+    // "I am learning to cook": leren + infinitief
+    if (c.v === "aprender" && !c.mod && T[i] === "to") { var la = enLexAt(T, i + 1, "b"); if (!la) return null; c.mod = "aprender"; c.v = la.v; if (c.t === "prog") c.t = "pres"; i = la.end; }
     var r = enRest(T, O, i, c, true);
     if (!r) return null;
     if (r.o) c.o = r.o;
@@ -888,6 +985,19 @@ var ZINI = (function () {
     c.v = "estar";
     var deg = null;
     if (/^(very|really|so)$/.test(T[i] || "") && T[i + 1] !== undefined) { deg = "muy"; i++; } else if (T[i] === "quite") { deg = "bastante"; i++; } else if (T[i] === "too" && T[i + 1] !== undefined) { deg = "demasiado"; i++; }
+    // "My dog is called Max" = se llama Max
+    if (!deg && T[i] === "called" && c.type === "stmt" && T[i + 1] !== undefined && T.length - i - 1 <= 3 && !has(C.AIDX.en, T[i + 1])) {
+      c.sp = "llamarse"; c.v = "llamarse"; c.name = O.slice(i + 1).map(cap).join(" "); return c;
+    }
+    // "a lot of fun" = muy divertido
+    if (!deg && T[i] === "a" && T[i + 1] === "lot" && T[i + 2] === "of" && T[i + 3] === "fun") { deg = "muy"; i += 3; }
+    var t = T[i];
+    // "Where are you now?": alleen tijdsbepalingen na "be" in een waar/hoe-vraag
+    if (t !== undefined && !deg && c.type === "wh" && (c.wh === "donde" || c.wh === "cuando") && enAdvAt(T, i) && C.ADV[enAdvAt(T, i).k].k === "t") {
+      var ra = enRest(T, O, i, c, false);
+      if (ra && !ra.o && !(c.obl || []).length) { c.v = c.wh === "cuando" ? "ser" : "estar"; c.pred = null; return c; }
+      return null;
+    }
     var t = T[i];
     if (t === undefined) {
       if (c.type === "wh" && (c.wh === "donde" || c.wh === "como" || c.wh === "dedonde" || c.wh === "cuando")) { c.v = c.wh === "dedonde" ? "ser" : (c.wh === "cuando" ? "ser" : "estar"); if (c.wh === "dedonde") { c.sp = null; } return c; }
@@ -903,7 +1013,7 @@ var ZINI = (function () {
     // tener-uitdrukkingen (alleen met een persoon als onderwerp)
     var tw = T.slice(i, i + 3).join(" ");
     var tk = has(C.TIDX.en, t) ? C.TIDX.en[t] : (has(C.TIDX.en, tw) ? C.TIDX.en[tw] : null);
-    if (tk && !c.s.np && c.s.g !== "n" && !deg) {
+    if (tk && (!c.s.np || tk === "retraso") && c.s.g !== "n" && !deg) {
       c.sp = "tener"; c.v = "tener"; c.tn = tk; i += C.TENER[tk].en.split(" ").length;
       var r1 = enRest(T, O, i, c, false); return r1 && !r1.o ? c : null;
     }
@@ -947,6 +1057,7 @@ var ZINI = (function () {
       if (t === "too" || t === "either") { c.advs.push("también"); i++; continue; }
       if (t === "at" || t === "until" || t === "till") { var ek = enClock(T, i + 1); if (ek) { c.hour = ek.hour; c.min = ek.min; if (t !== "at") c.until = true; i += 1 + ek.n; continue; } }
       if (t === "at" && (has(ENNUM, T[i + 1]) || /^\d+$/.test(T[i + 1] || ""))) { c.hour = has(ENNUM, T[i + 1]) ? ENNUM[T[i + 1]] : +T[i + 1]; i += 2; if (T[i] === "o'clock") i++; continue; }
+      if (t === "every" && has(ENDAYS, T[i + 1] || "")) { c.day = { key: ENDAYS[T[i + 1]], pl: true, every: true }; i += 2; continue; }
       if (t === "on" && has(ENDAYS, (T[i + 1] || "").replace(/s$/, ""))) { c.day = { key: ENDAYS[T[i + 1].replace(/s$/, "")], pl: /s$/.test(T[i + 1]) }; i += 2; continue; }
       if (t === "home" && MOTION[c.v]) { c.obl.push({ prep: "a", np: { k: "n", n: "casa", det: "none" } }); i++; continue; }
       if (t === "at" && T[i + 1] === "home") { c.obl.push({ prep: "en", np: { k: "n", n: "casa", det: "none" } }); i += 2; continue; }
@@ -1031,6 +1142,7 @@ var ZINI = (function () {
    ["treffen", "encontrar", "treffe triffst trifft treffen trefft treffen", "traf traf traf trafen traft trafen", "getroffen"],
    ["liegen", "estar", "liege liegst liegt liegen liegt liegen", "lag lagst lag lagen lagt lagen", "gelegen"],
    ["sollen", "deber cond", "soll sollst soll sollen sollt sollen", "sollte solltest sollte sollten solltet sollten", "gesollt"],
+   ["buchen", "reservar", "buche buchst bucht buchen bucht buchen", "buchte buchtest buchte buchten buchtet buchten", "gebucht"],
    ["dürfen", "tener permiso", "darf darfst darf dürfen dürft dürfen", "durfte durftest durfte durften durftet durften", "gedurft"]].forEach(function (al) {
     DEINF[al[0]] = (DEINF[al[0]] || []).concat([{ v: al[1], tail: null }]);
     al[2].split(" ").forEach(function (f, p) { addDV(f, al[1], [p], "pres", {}); });
@@ -1038,6 +1150,17 @@ var ZINI = (function () {
     (DEPP[al[4]] = DEPP[al[4]] || []).push({ v: al[1], aux: "h", tail: null });
   });
   ["lebe", "lebst", "lebt", "leben", "lebt", "leben"].forEach(function (f, p) { addDV(f, "vivir", [p], "pres", {}); });
+  // scheidbare spreektaalwerkwoorden op een bestaand Spaans lemma: aufmachen = abrir, zumachen = cerrar, aufhängen = colgar
+  var MACHEN = ["mache machst macht machen macht machen", "machte machtest machte machten machtet machten"];
+  [["aufmachen", "abrir", "auf", MACHEN[0], MACHEN[1], "aufgemacht"], ["zumachen", "cerrar", "zu", MACHEN[0], MACHEN[1], "zugemacht"],
+   ["anmachen", "encender", "an", MACHEN[0], MACHEN[1], "angemacht"], ["ausmachen", "apagar", "aus", MACHEN[0], MACHEN[1], "ausgemacht"],
+   ["aufhängen", "colgar", "auf", "hänge hängst hängt hängen hängt hängen", "hängte hängtest hängte hängten hängtet hängten", "aufgehängt"]].forEach(function (al) {
+    if (!VERB[al[1]] || !VERB[al[1]].de) return;
+    DEINF[al[0]] = (DEINF[al[0]] || []).concat([{ v: al[1], tail: null }]);
+    al[3].split(" ").forEach(function (f, p) { addDV(f, al[1], [p], "pres", { sep: al[2] }); });
+    al[4].split(" ").forEach(function (f, p) { addDV(f, al[1], [p], "past", { sep: al[2] }); });
+    (DEPP[al[5]] = DEPP[al[5]] || []).push({ v: al[1], aux: "h", tail: null });
+  });
   var DEPRON = { ich: [0], du: [1], er: [2, "m"], sie: [2, "f"], es: [2, "n"], wir: [3], ihr: [4] };
   var DEOBJ = { mich: [0], dich: [1], ihn: [2, "m"], es: [2, "n"], uns: [3], euch: [4], mir: [0, null, "d"], dir: [1, null, "d"], ihm: [2, "m", "d"], ihnen: [5, null, "d"] };
   var DENUM = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, "fünf": 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, "zwölf": 12, zwanzig: 20, dreißig: 30, hundert: 100 };
@@ -1089,17 +1212,35 @@ var ZINI = (function () {
     if (!/^[A-ZÄÖÜ]/.test(O[j] || "") && !has(C.NIDX.de, low(O[j] || ""))) { /* kleine letter: accepteren, gebruikers typen vaak zonder hoofdletter */ }
     np.n = nn.es; if (nn.pl) np.pl = true;
     if (np.num && np.num > 1) np.pl = true;
+    // "meine Schlüssel", "die Lehrer": een -e-lidwoord voor een mannelijk/onzijdig woord is meervoud (enkelvoud = meervoud)
+    // zwakke mannelijke zelfst.nw. (Name, Herr, Junge, Kunde, Kollege …): "seinen Namen", "dem Kunden", "einen Kollegen" is enkelvoud
+    if (np.pl && !(np.num > 1) && C.NOUN[nn.es] && C.NOUN[nn.es].dg === "m" && C.NOUN[nn.es].dePl && low(C.NOUN[nn.es].dePl) === low(T[j] || "") &&
+        /^(einen|einem|eines|keinen|keinem|keines|den|dem|des|(mein|dein|sein|ihr|unser|eur|euer)(en|em|es)|diesen|diesem|dieses)$/.test(t) &&
+        (C.NOUN[nn.es].dePl === C.NOUN[nn.es].de + "n" || C.NOUN[nn.es].dePl === C.NOUN[nn.es].de + "en")) np.pl = false;
+    if (!np.pl && C.NOUN[nn.es] && C.NOUN[nn.es].dg && C.NOUN[nn.es].dg !== "f" && C.NOUN[nn.es].dePl === C.NOUN[nn.es].de &&
+        ((np.det === "poss" && /e$/.test(t)) || (np.det === "def" && t === "die") || (np.det === "dem" && t === "diese") || (np.det === "neg" && t === "keine"))) np.pl = true;
     delete np.plCand;
     j++;
+    // "ein Glas Wasser": maat + inhoud zonder voorzetsel
+    if (C.HOUDER[np.n] && np.det !== "none" && T[j] !== undefined && /^[A-ZÄÖÜ]/.test(O[j] || "")) { var dn2 = deNoun(T[j]); if (dn2 && !C.HOUDER[dn2.es]) { np.inhoud = { k: "n", n: dn2.es, det: "none", adjs: [], pl: !!dn2.pl }; j++; } }
     if (T[j] === "von" && np.det !== "none") { var of = deNP(T, O, j + 1); if (of && of.np.k === "n") { np.of = of.np; j = of.end; } }
     return { np: np, end: j };
   }
   function deAdvAt(T, i) {
-    for (var n = 3; n >= 1; n--) { var ph = T.slice(i, i + n).join(" "); if (has(C.ADVIDX.de, ph)) return { k: C.ADVIDX.de[ph], end: i + n }; }
+    for (var n = 3; n >= 1; n--) {
+      var ph = T.slice(i, i + n).join(" ");
+      // "lange" is alleen een bijwoord (lange gewartet), niet voor een zelfstandig naamwoord (lange Haare)
+      if (ph === "lange" && T[i + 1] !== undefined && !/^ge\w+(t|en)$/.test(T[i + 1]) && !/^(warten|dauern|schlafen|bleiben|arbeiten|brauchen)$/.test(T[i + 1])) continue;
+      if (has(C.ADVIDX.de, ph)) return { k: C.ADVIDX.de[ph], end: i + n };
+    }
     return null;
   }
   function parseDe(text) {
     var raw = String(text || "").trim();
+    // "Ich hätte gern eine Pizza" = ich möchte eine Pizza (beleefd willen)
+    raw = raw.replace(/\b(hätte|hätten|hättest|hättet) gerne?\b/gi, function (m, v) { return { "hätte": "möchte", "hätten": "möchten", "hättest": "möchtest", "hättet": "möchtet" }[v.toLowerCase()]; });
+    // "für heute Abend" = para esta noche (alleen na een voorzetsel; "heute Abend" los blijft een bijwoord)
+    raw = raw.replace(/\b(für|bis) heute abend\b/gi, "$1 diese Nacht");
     var q = /\?\s*$/.test(raw);
     var key = C.normKey(raw);
     if (has(C.FIDX.de, key)) return { fixedEs: C.FIDX.de[key] };
@@ -1130,9 +1271,11 @@ var ZINI = (function () {
     }
     var i = 0;
     // vraagwoord
-    if (has(DEWH, T[0]) || (T[0] === "wie" && /^(viel|viele|alt)$/.test(T[1] || ""))) {
+    if (has(DEWH, T[0]) || (T[0] === "wie" && /^(viel|viele|alt|lange)$/.test(T[1] || ""))) {
       c.type = "wh";
-      if (T[0] === "wie" && (T[1] === "viel" || T[1] === "viele")) {
+      // "wie lange" = cuánto tiempo
+      if (T[0] === "wie" && T[1] === "lange") { c.wh = "cuanto"; c.whNP = { k: "n", n: "tiempo", pl: false, det: "none" }; i = 2; }
+      else if (T[0] === "wie" && (T[1] === "viel" || T[1] === "viele")) {
         c.wh = "cuanto"; i = 2;
         var wn = T[i] && deNoun(T[i]); if (wn && !DEV[T[i]]) { c.whNP = { k: "n", n: wn.es, pl: T[1] === "viele" || wn.pl, det: "none" }; i++; }
       } else { c.wh = DEWH[T[0]]; i = 1; }
@@ -1197,6 +1340,10 @@ var ZINI = (function () {
       }
     }
     if (!mainV && isWerden) return null;
+    // "Ich lerne kochen": lernen + infinitief (kleine letter, geen zelfstandig naamwoord)
+    if (!mainV && finLemmas.indexOf("aprender") >= 0 && has(DEINF, last) && /^[a-zäöü]/.test(O[O.length - 1] || "") && tense !== "past") {
+      mainV = pickTail(DEINF[last], T, T.length - 1); if (!mainV) return null; endTake = mainV.tailLen + 1; c.mod = "aprender";
+    }
     if (!mainV) {
       // scheidbaar deel aan het eind
       var sepHit = cand.filter(function (h) { return h.sep && last === h.sep; });
@@ -1274,6 +1421,7 @@ var ZINI = (function () {
       if (adv && !(T[i] === "viel" && T[i + 1] !== undefined && deNoun(T[i + 1]) && !DEV[T[i + 1]])) { c.advs.push(adv.k); i = adv.end; continue; }
       if (t === "um" || t === "bis") { var dk = deClock(T, i + 1); if (dk) { c.hour = dk.hour; c.min = dk.min; if (t === "bis") c.until = true; i += 1 + dk.n; continue; } }
       if (t === "um" && (has(DENUM, T[i + 1]) || /^\d+$/.test(T[i + 1] || "")) && T[i + 2] === "uhr") { c.hour = has(DENUM, T[i + 1]) ? DENUM[T[i + 1]] : +T[i + 1]; i += 3; continue; }
+      if (t === "jeden" && has(DEDAYS, T[i + 1] || "")) { c.day = { key: DEDAYS[T[i + 1]], pl: true, every: true }; i += 2; continue; }
       if (t === "am" && has(DEDAYS, T[i + 1] || "")) { c.day = { key: DEDAYS[T[i + 1]] }; i += 2; continue; }
       if (/^(montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonntags)$/.test(t)) { c.day = { key: DEDAYS[t.slice(0, -1)], pl: true }; i++; continue; }
       if (t === "zu" && T[i + 1] === "hause") { c.obl.push({ prep: "en", np: { k: "n", n: "casa", det: "none" } }); i += 2; continue; }
@@ -1290,6 +1438,8 @@ var ZINI = (function () {
       if (has(DEOBJ, t) && DEOBJ[t][2] === "d" && DITRANS[c.v] && !c.io && !opts.hay) { var pi = DEOBJ[t]; c.io = { p: pi[0], g: pi[1] || null }; i++; continue; }
       // fragen: de persoon in de vierde naamval is het meewerkend voorwerp als er nog iets volgt ("er fragt mich etwas")
       if (has(DEOBJ, t) && c.v === "preguntar" && DEOBJ[t][2] !== "d" && !c.io && i + 1 < T.length && !opts.hay) { var pq = DEOBJ[t]; c.io = { p: pq[0], g: pq[1] || null }; i++; continue; }
+      // "sie" in het middenveld na het onderwerp: lijdend voorwerp (haar; enkelvoud als standaard)
+      if (t === "sie" && !c.o && !opts.hay && !(VERB[c.v] && VERB[c.v].de && VERB[c.v].de.obj === "d")) { c.o = { k: "pron", p: 2, g: "f" }; i++; continue; }
       if (has(DEOBJ, t) && !c.o && !opts.hay) { var po = DEOBJ[t]; c.o = { k: "pron", p: po[0], g: po[1] || null }; if (po[2] === "d" && !(VERB[c.v] && VERB[c.v].de && VERB[c.v].de.obj === "d")) return null; i++; continue; }
       if (has(C.LANGIDX.de, t) && !c.o && !c.lng && /^(hablar|aprender|estudiar|entender)$/.test(c.v)) { c.lng = C.LANGIDX.de[t]; i++; continue; }
       if (C.PV[c.v] && C.PV[c.v].de && C.PV[c.v].de[0] === "" && C.PV[c.v].de[1] === "gen" && !opts.hay) {
@@ -1350,6 +1500,7 @@ var ZINI = (function () {
     if (t === "aus" && np.np.k === "place") { if (c.v === "venir") { c.from = np.np; return { end: end }; } prep = "de"; }
     if (t === "zu" || t === "zum" || t === "zur") { if (!MOTION[c.v]) return false; }
     if (prep === "a" && !MOTION[c.v]) return false;
+    if ((t === "bei" || t === "beim") && np.np.k === "n" && C.BIJ[np.np.n] && !MOTION[c.v]) { c.obl.push({ prep: "bij", np: np.np }); return { end: end }; }
     if (t === "bei" || t === "beim") return false;
     if (t === "auf" && c.v === "esperar") { if (c.o) return false; c.o = np.np; return { end: end }; }
     if (t === "an" && /^(den|dem)$/.test(T[i + 1] || "") && !np.np.n) return false;
@@ -1357,6 +1508,11 @@ var ZINI = (function () {
     return { end: end };
   }
   function deBe(T, O, c) {
+    // "Der Laden ist zu / auf" = está cerrada / abierta (alleen als laatste woord)
+    if (T.length && /^(zu|auf)$/.test(T[T.length - 1]) && (T.length === 1 || (T.length === 2 && T[0] === "nicht"))) {
+      var za = T[T.length - 1] === "zu" ? "cerrado" : "abierto";
+      if (has(ADJ, za)) { if (T[0] === "nicht") c.neg = true; c.v = "estar"; c.pred = { t: "adj", a: za, deg: null }; return c; }
+    }
     var i = 0, neg = false, deg = null;
     var rest = [];
     // bijwoorden en nicht eruit
@@ -1446,7 +1602,7 @@ var ZINI = (function () {
   (FRINF.rater = FRINF.rater || []).push({ v: "perder", refl: false });
   ["raté", "ratée", "ratés", "ratées"].forEach(function (f) { (FRPP[f] = FRPP[f] || []).push({ v: "perder", refl: false, aux: "a" }); });
   var FR_PREF = { "être": "estar", aller: "ir", avoir: "tener", comprendre: "entender", devoir: "tener que", aimer: "gustar", adorer: "encantar", sentir: "sentirse", appeler: "llamar", arriver: "llegar" };   // "ça arrive" (het gebeurt) is een vaste zin
-  var FRPRON = { je: [0], tu: [1], il: [2, "m"], elle: [2, "f"], on: [3], nous: [3], vous: [1, null, true], ils: [5, "m"], elles: [5, "f"] };
+  var FRPRON = { je: [0], tu: [1], il: [2, "m"], elle: [2, "f"], on: [3], nous: [3], vous: [1, null, true], ils: [5, "m"], elles: [5, "f"], "ça": [2, "n"] };
   var FRCLIT = { me: [0], te: [1], le: [2, "m"], la: [2, "f"], les: [5], nous: [3], vous: [4], se: ["refl"], lui: ["dat"], leur: ["dat"], y: ["y"], en: ["en"] };
   var FRNUM = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, vingt: 20, trente: 30, cent: 100 };
   var FRDAYS = { lundi: "lunes", mardi: "martes", mercredi: "miércoles", jeudi: "jueves", vendredi: "viernes", samedi: "sábado", dimanche: "domingo" };
@@ -1504,6 +1660,8 @@ var ZINI = (function () {
       if (opts.noAdj) break;
       np.adjs.push(frAdj(T[j])); j++;
     }
+    // "un verre d'eau": maat + de + inhoud zonder lidwoord
+    if ((T[j] === "de" || T[j] === "d'") && C.HOUDER[np.n] && np.det !== "none" && T[j + 1] !== undefined && !/^(la|le|les|l')$/.test(T[j + 1])) { var fi2 = frNoun(T[j + 1]); if (fi2) { np.inhoud = { k: "n", n: fi2.es, det: "none", adjs: [], pl: !!fi2.pl }; j += 2; } }
     if ((T[j] === "de" || T[j] === "du" || T[j] === "des") && np.det !== "none" && !opts.noOf) {
       var tt = T[j] === "du" ? ["le"].concat(T.slice(j + 1)) : (T[j] === "des" ? ["les"].concat(T.slice(j + 1)) : T.slice(j + 1));
       var of = frNP(tt, 0, { noOf: true });
@@ -1518,11 +1676,11 @@ var ZINI = (function () {
   function frTokens(raw) {
     var s = low(raw).replace(/[’]/g, "'").replace(/[?!.,;:]/g, " ");
     s = s.replace(/qu'est-ce que|qu'est-ce qu'/g, " _qecq_ ").replace(/est-ce que|est-ce qu'/g, " _ecq_ ");
-    s = s.replace(/aujourd'hui/g, "aujourd_hui");
+    s = s.replace(/aujourd'hui/g, "aujourd_hui").replace(/\brendez-vous\b/g, "rendez_vous");
     s = s.replace(/\b(j|m|t|s|n|c|qu)'/g, function (m, w) { return { j: "je", m: "me", t: "te", s: "se", n: "ne", c: "ce", qu: "que" }[w] + " "; });
     s = s.replace(/\bd'/g, "d' ").replace(/\bl'/g, "l' ");
     s = s.replace(/-t-/g, " ").replace(/\b(\w+)-(je|tu|il|elle|on|nous|vous|ils|elles|ce)\b/g, "$1 #$2");
-    s = s.replace(/aujourd_hui/g, "aujourd'hui").replace(/\s+/g, " ").trim();
+    s = s.replace(/aujourd_hui/g, "aujourd'hui").replace(/rendez_vous/g, "rendez-vous").replace(/\s+/g, " ").trim();
     return s.split(" ").filter(Boolean);
   }
   function parseFr(text) {
@@ -1576,6 +1734,8 @@ var ZINI = (function () {
     var fin = T[i]; i++;
     // inversie: "habites #tu"
     if (!subj && /^#/.test(T[i] || "")) { var ip = T[i].slice(1); if (!has(FRPRON, ip)) return null; var sp2 = FRPRON[ip]; subj = subjOf(sp2[0], sp2[1], sp2[2], true); inverted = true; i++; if (c.type === "stmt") c.type = "yn"; }
+    // complexe inversie: "Le petit-déjeuner est-il compris ?" (naamwoordgroep + werkwoord + il/elle/ils/elles)
+    if (subj && subj.np && /^#(il|elle|ils|elles)$/.test(T[i] || "")) { if ((/s$/.test(T[i]) ? 5 : 2) !== subj.p) return null; i++; if (c.type === "stmt") c.type = "yn"; }
     if (!subj && c.type === "wh") {
       var sn2 = frNP(T, i);
       if (sn2) { subj = { p: sn2.np.pl ? 5 : 2, np: sn2.np }; i = sn2.end; }
@@ -1614,6 +1774,11 @@ var ZINI = (function () {
       var fm = FRINF[T[i]].filter(function (x) { return reflBeforeInf ? x.refl : !x.refl; }); if (!fm.length) return null;
       c.mod = lemmas.indexOf("poder") >= 0 ? "poder" : (lemmas.indexOf("querer") >= 0 ? "querer" : (lemmas.indexOf("deber cond") >= 0 ? "deber cond" : (lemmas.indexOf("tener permiso") >= 0 ? "tener permiso" : "tener que")));
       main = fm[0].v; i++;
+    }
+    // "j'apprends à cuisiner": leren + infinitief
+    if (!main && lemmas.indexOf("aprender") >= 0 && T[i] === "à" && has(FRINF, T[i + 1] || "")) {
+      var fa2 = FRINF[T[i + 1]].filter(function (x) { return !x.refl; }); if (!fa2.length) return null;
+      c.mod = "aprender"; main = fa2[0].v; i += 2;
     }
     if (!main && (lemmas.indexOf("gustar") >= 0 || lemmas.indexOf("encantar") >= 0)) {
       c.sp = lemmas.indexOf("gustar") >= 0 ? "gustar" : "encantar"; c.v = c.sp; c.t = "pres";
@@ -1678,6 +1843,10 @@ var ZINI = (function () {
   }
   function frBe(T, i, c) {
     var deg = null;
+    // "Ma voiture est en panne" = está averiado
+    if (T[i] === "en" && T[i + 1] === "panne" && has(ADJ, "averiado")) { c.v = "estar"; c.pred = { t: "adj", a: "averiado", deg: null }; var rp = frRest(T, i + 2, c); return rp && !rp.o ? c : null; }
+    // "Le chat est couché sous la table" = está debajo de la mesa: houding + plaats
+    if (/^(couché|couchée|couchés|couchées|allongé|allongée|allongés|allongées)$/.test(T[i] || "") && /^(sous|sur|derrière|devant|dans|entre|à|chez)$/.test(T[i + 1] || "")) i++;
     if (/^(très|assez|trop|vraiment|super)$/.test(T[i] || "") && T[i + 1] !== undefined) { deg = { "très": "muy", assez: "bastante", trop: "demasiado", vraiment: "muy", "super": "muy" }[T[i]]; i++; }
     var t = T[i];
     if (t === undefined) {
@@ -1719,6 +1888,8 @@ var ZINI = (function () {
       if (adv && !(t === "beaucoup" && /^(de|d')$/.test(T[i + 1] || "")) && !(t === "à" && T[i + 1] !== "la")) { if (adv.k === "nunca") c.never = true; else c.advs.push(adv.k); i = adv.end; continue; }
       if (t === "à" || t === "jusqu'à") { var fk = frClock(T, i + 1); if (fk) { c.hour = fk.hour; c.min = fk.min; if (t !== "à") c.until = true; i += 1 + fk.n; continue; } }
       if (t === "à" && (has(FRNUM, T[i + 1]) || /^\d+$/.test(T[i + 1] || "")) && /^heures?$/.test(T[i + 2] || "")) { c.hour = has(FRNUM, T[i + 1]) ? FRNUM[T[i + 1]] : +T[i + 1]; i += 3; continue; }
+      if (t === "tous" && T[i + 1] === "les" && has(FRDAYS, (T[i + 2] || "").replace(/s$/, ""))) { c.day = { key: FRDAYS[T[i + 2].replace(/s$/, "")], pl: true, every: true }; i += 3; continue; }
+      if (t === "chaque" && has(FRDAYS, T[i + 1] || "")) { c.day = { key: FRDAYS[T[i + 1]], pl: true, every: true }; i += 2; continue; }
       if (has(FRDAYS, t)) { c.day = { key: FRDAYS[t] }; i++; continue; }
       if (t === "le" && has(FRDAYS, T[i + 1] || "")) { c.day = { key: FRDAYS[T[i + 1]], pl: true }; i += 2; continue; }
       if (t === "à" && T[i + 1] === "la" && T[i + 2] === "maison") { c.obl.push({ prep: MOTION[c.v] ? "a" : "en", np: { k: "n", n: "casa", det: "none" } }); i += 3; continue; }
@@ -1733,6 +1904,7 @@ var ZINI = (function () {
         var partit = (t === "du" || t === "des" || (t === "de" && (T[i + 1] === "la" || T[i + 1] === "l'"))) || ((t === "de" || t === "d'") && (c.neg || c.never));
         if (partit) {
           var pn = frNP(T, i, { bare: true, afterNeg: (c.neg || c.never) && (t === "de" || t === "d'") });
+          if (pn && pn.np.k === "n" && t === "des" && pn.np.det === "ind" && pn.np.pl && !(c.neg || c.never)) pn.np.det = "none";   // "des fleurs" = flores (geen "unas")
           if (pn && pn.np.k === "n") { if ((c.neg || c.never) && (t === "de" || t === "d'")) pn.np.det = pn.np.pl ? "none" : (NOUN[pn.np.n] && NOUN[pn.np.n].enMass ? "none" : "ind"); out.o = pn.np; i = pn.end; continue; }
         }
       }
@@ -1780,7 +1952,8 @@ var ZINI = (function () {
           else prep = PREPS[t];
           if (prep === "de" && c.v === "venir" && np.np.k === "place") { c.from = np.np; i = end; continue; }
           if (prep === "de" && !c.from && c.v !== "venir" && allowObj) { if (!/^(hablar)$/.test(c.v)) return null; }
-          if (t === "chez") { if (!MOTION[c.v]) return null; prep = "a"; }
+          if (t === "chez" && !MOTION[c.v] && np.np.k === "n" && C.BIJ[np.np.n]) prep = "bij";
+          else if (t === "chez") { if (!MOTION[c.v]) return null; prep = "a"; }
           if (c.v === "jugar" && (t === "au" || t === "à") && !out.o) { out.o = np.np; i = end; continue; }
           c.obl.push({ prep: prep, np: np.np }); i = end; continue;
         }
@@ -1952,6 +2125,18 @@ var ZINI = (function () {
     if (md) t0 = md[2].charAt(0).toUpperCase() + md[2].slice(1) + " " + md[1].toLowerCase() + (md[3] || ".");
     // "cada día" = todos los días
     t0 = t0.replace(/\bcada día\b/gi, "todos los días");
+    // "Quisiera una pizza" = quiero una pizza (beleefd)
+    t0 = t0.replace(/\bquisiera\b/gi, function (m) { return m.charAt(0) === "Q" ? "Quiero" : "quiero"; }).replace(/\bquisiéramos\b/gi, "queremos");
+    // "dar un paseo" = pasear
+    t0 = t0.replace(/\b(doy|das|da|damos|dais|dan|dar|di|diste|dio|dimos|dieron|dando) un paseo\b/gi, function (m, v) {
+      return { doy: "paseo", das: "paseas", da: "pasea", damos: "paseamos", dais: "paseáis", dan: "pasean", dar: "pasear", di: "paseé", diste: "paseaste", dio: "paseó", dimos: "paseamos", dieron: "pasearon", dando: "paseando" }[v.toLowerCase()];
+    });
+    // "me quedan grandes" (kleding) = zijn te groot
+    t0 = t0.replace(/\b(?:me|te|le|nos|os|les) (queda|quedan|quedaba|quedaban) (grandes?|pequeñ[oa]s?|larg[oa]s?|cort[oa]s?|anch[oa]s?|estrech[oa]s?|apretad[oa]s?)\b/gi, function (m, v, a) {
+      return { queda: "es", quedan: "son", quedaba: "era", quedaban: "eran" }[v.toLowerCase()] + " demasiado " + a;
+    });
+    // "saca/pasea al perro": persoonlijke a bij een huisdier
+    t0 = t0.replace(/\b(saco|sacas|saca|sacamos|sacan|saqué|sacaste|sacó|sacaron|paseo|paseas|pasea|paseamos|pasean|paseé|paseó|pasearon|sacar|pasear) (al|a mi|a tu|a su|a nuestro) (perro|perra)\b/gi, function (m, v, a, n) { return v + " " + (a.toLowerCase() === "al" ? "el" : a.slice(2)) + " " + n; });
     // wandelen "por el parque": door/in het park
     t0 = t0.replace(/\b(paseo|paseas|pasea|paseamos|pasean|camino|caminas|camina|caminamos|caminan|corro|corres|corre|corremos|corren) por (el|la|los|las)\b/gi, "$1 en $2");
     // eerst de zin zoals hij is (vaste zinnen, gewone ontleding); de herschreven vorm alleen als dat niets geeft
@@ -1983,7 +2168,216 @@ var ZINI = (function () {
     if (!please && r.np.det === "none" && !r.np.num) return null;
     return { np: r.np, please: please };
   }
-  return { es: parseEsLo, en: parseEn, de: parseDe, fr: parseFrRichting, enImp: parseEnImp, impIn: impIn, npFragment: npFragment };
+  // Duur tot nu toe ("desde hace un año", "for a year" bij have been, "seit einem Jahr", "depuis un an"):
+  // de woorden eruit halen, de rest gewoon ontleden en de duur erbij zetten. Lukt dat niet, dan geen zin (niet weglaten).
+  var LLEVAR = { llevo: 0, llevas: 1, lleva: 2, llevamos: 3, "lleváis": 4, llevais: 4, llevan: 5 };
+  // ---- Pijn ("me duele la garganta", "I have a sore throat", "Ich habe Halsschmerzen", "J'ai mal à la gorge") ----
+  var PIJN_EN = {}, PIJN_DE = {}, PIJN_FR = {}, PIJN_EN_DEEL = {}, PIJN_DE_DEEL = {};
+  Object.keys(C.PIJN).forEach(function (k) {
+    var e = C.PIJN[k];
+    if (e.en[1]) { PIJN_EN[e.en[1]] = k; PIJN_EN[e.en[1].replace(/^(a|an) /, "")] = k; }
+    PIJN_EN_DEEL[e.en[0]] = k;
+    if (e.de[2]) PIJN_DE[low(e.de[2])] = k;
+    PIJN_DE_DEEL[low(e.de[0])] = k;
+    PIJN_FR[e.fr] = k;
+  });
+  PIJN_EN["stomach ache"] = PIJN_EN["a stomach ache"] = PIJN_EN["tummy ache"] = PIJN_EN["a tummy ache"] = PIJN_EN["back pain"] = PIJN_EN["a sore back"] = "espalda";
+  PIJN_EN["stomach ache"] = PIJN_EN["a stomach ache"] = PIJN_EN["tummy ache"] = PIJN_EN["a tummy ache"] = "estómago"; PIJN_EN["a toothache"] = "muelas";
+  PIJN_DE.magenschmerzen = "estómago"; PIJN_FR["à l'estomac"] = "estómago"; PIJN_FR["aux oreilles"] = "oído"; PIJN_FR["à la dent"] = "muelas";
+  var POSS_EN = { my: 0, your: 1, his: [2, "m"], her: [2, "f"], our: 3, their: 5 };
+  var POSS_DE = { mein: 0, meine: 0, dein: 1, deine: 1, sein: [2, "m"], seine: [2, "m"], ihr: [2, "f"], ihre: [2, "f"], unser: 3, unsere: 3, euer: 4, eure: 4 };
+  var POSS_FR = { mon: 0, ma: 0, mes: 0, ton: 1, ta: 1, tes: 1, son: 2, sa: 2, ses: 2, notre: 3, nos: 3, votre: 4, vos: 4, leur: 5, leurs: 5 };
+  function possNP(own, nEs, pl) { var o = Array.isArray(own) ? own : [own]; return { k: "n", det: "poss", adjs: [], own: o[0], ownG: o[1] || null, pl: !!pl, n: nEs }; }
+  // lichaamsdeel breken/snijden (zie C.LIJF): alleen bevestigend, met een persoonlijk voornaamwoord als onderwerp
+  var LIJF_IDX = null;
+  function lijfDeel(lang, w) {
+    if (!LIJF_IDX) {
+      LIJF_IDX = { es: {}, en: {}, de: {}, fr: {}, nl: {} };
+      Object.keys(C.LIJF).forEach(function (k) { var e = C.LIJF[k];
+        LIJF_IDX.es[fold(e.es[0])] = k; LIJF_IDX.en[e.en] = k; LIJF_IDX.de[low(e.de[0])] = k; LIJF_IDX.fr[fold(e.fr[0])] = k; LIJF_IDX.nl[e.nl] = k; });
+    }
+    return LIJF_IDX[lang][lang === "es" || lang === "fr" ? fold(w) : low(w)] || null;
+  }
+  function lijfC(type, p, g, formal, v, deel, t) { return { type: type, s: subjOf(p, g, formal, true), advs: [], obl: [], sp: "lijf", v: v, deel: deel, t: t }; }
+  function lijfIn(tx, lang) {
+    var q = /\?\s*$/.test(tx), raw = tx.replace(/[¿?¡!.]+/g, " ").replace(/\s+/g, " ").trim(), r = low(raw), m, type = q ? "yn" : "stmt";
+    if (lang === "es") {
+      var f = fold(r);
+      var SP = { yo: [0], tu: [1], el: [2, "m"], ella: [2, "f"], usted: [2, null, true], nosotros: [3], nosotras: [3], vosotros: [4], ellos: [5, "m"], ellas: [5, "f"] };
+      m = /^(?:(yo|tu|el|ella|usted|nosotros|nosotras|vosotros|ellos|ellas) )?(me|te|se|nos|os) (?:(he|has|ha|hemos|habeis|han) (roto|cortado)|(rompi|rompiste|rompio|rompimos|rompisteis|rompieron|corte|cortaste|corto|cortamos|cortasteis|cortaron)) (?:el|la) (\S+)$/.exec(f);
+      if (!m) return undefined;
+      var deel = lijfDeel("es", m[6]); if (!deel) return undefined;
+      var aux = m[3], vv = m[4] || m[5], v = /^romp|^roto/.test(vv) ? "romper" : "cortar";
+      var p = aux ? { he: 0, has: 1, ha: 2, hemos: 3, habeis: 4, han: 5 }[aux] : { i: 0, iste: 1, io: 2, o: 2, imos: 3, amos: 3, isteis: 4, asteis: 4, ieron: 5, aron: 5, e: 0, aste: 1 }[vv.replace(/^(romp|cort)/, "")];
+      if (p === undefined) return null;
+      var refl = { me: 0, te: 1, se: 2, nos: 3, os: 4 }[m[2]]; if (refl !== (p === 5 ? 2 : p)) return null;
+      var sj = m[1] ? SP[m[1]] : [p]; if (sj[0] !== p) return null;
+      return lijfC(type, p, sj[1] || null, !!sj[2], v, deel, aux ? "perf" : "past");
+    }
+    if (lang === "en") {
+      var EPn = { i: [0], you: [1], he: [2, "m"], she: [2, "f"], we: [3], they: [5] }, EPo = { i: "my", you: "your", he: "his", she: "her", we: "our", they: "their" };
+      r = r.replace(/^(i|you|we|they)'ve /, "$1 have ").replace(/^(he|she)'s (broken|cut) /, "$1 has $2 ");
+      var sw, hv, vw, po, dw;
+      if ((m = /^(i|you|he|she|we|they) (?:(have|has) )?(broken|broke|cut) (my|your|his|her|our|their) (\w+)$/.exec(r)) && !q) { sw = m[1]; hv = m[2]; vw = m[3]; po = m[4]; dw = m[5]; }
+      else if ((m = /^(have|has|did) (i|you|he|she|we|they) (broken|break|cut) (my|your|his|her|our|their) (\w+)$/.exec(r)) && q) { sw = m[2]; hv = m[1] === "did" ? null : m[1]; vw = m[3]; po = m[4]; dw = m[5]; if (m[1] === "did" && vw === "broken") return null; if (m[1] !== "did" && vw === "break") return null; }
+      else return undefined;
+      var dl = lijfDeel("en", dw); if (!dl) return undefined;
+      if (EPo[sw] !== po) return null;
+      if (hv && (hv === "has") !== (sw === "he" || sw === "she")) return null;
+      if (!hv && vw === "broken") return null;
+      return lijfC(type, EPn[sw][0], EPn[sw][1] || null, false, vw === "cut" ? "cortar" : "romper", dl, hv ? "perf" : "past");
+    }
+    if (lang === "de") {
+      var DPn = { ich: [0], du: [1], er: [2, "m"], sie: [2, "f"], wir: [3], ihr: [4] }, DH = { habe: 0, hast: 1, hat: 2, haben: 3, habt: 4 }, DR = { ich: "mir", du: "dir", er: "sich", sie: "sich", wir: "uns", ihr: "euch" };
+      var dsw, dha, drf, dart, ddw, dvw, din;
+      if ((m = /^(ich|du|er|sie|wir|ihr) (habe|hast|hat|haben|habt) (mir|dir|sich|uns|euch) (in )?(den|die|das) (\S+) (gebrochen|geschnitten)$/.exec(r)) && !q) { dsw = m[1]; dha = m[2]; drf = m[3]; din = m[4]; dart = m[5]; ddw = m[6]; dvw = m[7]; }
+      else if ((m = /^(habe|hast|hat|haben|habt) (ich|du|er|sie|wir|ihr) (mir|dir|sich|uns|euch) (in )?(den|die|das) (\S+) (gebrochen|geschnitten)$/.exec(r)) && q) { dsw = m[2]; dha = m[1]; drf = m[3]; din = m[4]; dart = m[5]; ddw = m[6]; dvw = m[7]; }
+      else return undefined;
+      var dd = lijfDeel("de", ddw); if (!dd) return undefined;
+      var pD = DH[dha]; if (dsw === "sie" && dha === "haben") { pD = 5; } else if (DPn[dsw][0] !== pD) return null;
+      if (DR[dsw] !== drf) return null;
+      var vD = dvw === "gebrochen" ? "romper" : "cortar";
+      if (!!din !== !!C.LIJF_V[vD].inDe) return null;
+      var gD = C.LIJF[dd].de[1]; if ({ m: "den", f: "die", n: "das" }[gD] !== dart) return null;
+      return lijfC(type, pD, pD === 5 ? null : (DPn[dsw][1] || null), false, vD, dd, "perf");
+    }
+    if (lang === "fr") {
+      var f2 = fold(r).replace(/^est-ce qu'?(e?) ?/, "").replace(/^est ce qu'?(e?) ?/, "");
+      var FP = { je: [0], tu: [1], il: [2, "m"], elle: [2, "f"], nous: [3], vous: [4], ils: [5, "m"], elles: [5, "f"] }, FE = { suis: 0, es: 1, est: 2, sommes: 3, etes: 4, sont: 5 }, FR = { 0: "m", 1: "t", 2: "s", 3: "nous", 4: "vous", 5: "s" };
+      m = /^(je|tu|il|elle|nous|vous|ils|elles) (?:(m|t|s)'|(nous|vous) )(suis|es|est|sommes|etes|sont) (casse|cassee|casses|cassees|coupe|coupee|coupes|coupees) (le|la|l')\s?(\S+)$/.exec(f2);
+      if (!m) return undefined;
+      var dF = lijfDeel("fr", m[7]); if (!dF) return undefined;
+      var pF = FE[m[4]]; if (FP[m[1]][0] !== pF) return null;
+      if ((m[2] || m[3]) !== FR[pF]) return null;
+      return lijfC(type, pF, FP[m[1]][1] || null, false, /^casse/.test(m[5]) ? "romper" : "cortar", dF, "perf");
+    }
+    return undefined;
+  }
+  function pijnC(type, s, deel, neg, t) { return { type: type, s: s, advs: [], obl: [], sp: "pijn", v: "doler", deel: deel, neg: !!neg, t: t || "pres" }; }
+  function pijnIn(tx, lang) {
+    var q = /\?\s*$/.test(tx), raw = tx.replace(/[¿?¡!.]+/g, " ").replace(/\s+/g, " ").trim(), r = low(raw), m;
+    var type = q ? "yn" : "stmt";
+    if (lang === "es") {
+      var f = fold(r);
+      m = /^(?:a (.+?) )?(no )?(me|te|le|nos|os|les) (duele|duelen|dolia|dolian) (?:el|la|los|las|mi|mis|tu|tus|su|sus) (\S+)$/.exec(f);
+      if (m && C.PIJN_ES[m[5]]) {
+        var P = { me: 0, te: 1, le: 2, nos: 3, os: 4, les: 5 }[m[3]], sj = subjOf(P, null, false, false);
+        if (m[1]) { var Om = m[1].split(" "), nm = esNP(Om.map(function (w) { return fold(w); }), Om, 0); if (!nm || nm.end !== Om.length || nm.np.k !== "n") return null; sj = { p: nm.np.pl ? 5 : 2, np: nm.np }; }
+        return pijnC(type, sj, C.PIJN_ES[m[5]], !!m[2], /^dolia/.test(m[4]) ? "impf" : "pres");
+      }
+      m = /^(?:(.+?) )?(no )?(tengo|tienes|tiene|tenemos|teneis|tienen) dolor de (?:la |las |los |el )?(\S+)$/.exec(f);
+      if (m && C.PIJN_ES[m[4]]) {
+        var sT = subjOf({ tengo: 0, tienes: 1, tiene: 2, tenemos: 3, teneis: 4, tienen: 5 }[m[3]], null, false, false);
+        if (m[1]) { var Ot = m[1].split(" "), nt = esNP(Ot.map(function (w) { return fold(w); }), Ot, 0); if (!nt || nt.end !== Ot.length || nt.np.k !== "n") return null; sT = { p: nt.np.pl ? 5 : 2, np: nt.np }; }
+        return pijnC(type, sT, C.PIJN_ES[m[4]], !!m[2]);
+      }
+      return undefined;
+    }
+    if (lang === "en") {
+      var EP = { i: 0, you: 1, he: [2, "m"], she: [2, "f"], we: 3, they: 5 };
+      var subjEn = function (w1, w2) {
+        if (has(EP, w1) && !w2) { var e = Array.isArray(EP[w1]) ? EP[w1] : [EP[w1]]; return subjOf(e[0], e[1] || null, false, true); }
+        if (has(POSS_EN, w1) && w2) { var nn = enNoun(w2); if (!nn) return null; return { p: 2, np: possNP(POSS_EN[w1], nn.es || nn.n) }; }
+        return null;
+      };
+      r = r.replace(/^(i|you|we|they)'ve got /, "$1 have ").replace(/^(he|she)'s got /, "$1 has ");
+      m = /^(?:(?:do|does|did) )?(i|you|he|she|we|they|(my|your|his|her|our|their) (\w+))( don't| doesn't| didn't| do not| does not)? (?:have|has|had|got|have got|has got) (.+)$/.exec(r);
+      if (m && PIJN_EN[m[5]]) { var sE = m[2] ? subjEn(m[2], m[3]) : subjEn(m[1]); if (!sE) return null; return pijnC(type, sE, PIJN_EN[m[5]], !!m[4], /^(had|didn't|did)/.test(m[5]) || / didn't/.test(m[4] || "") ? "impf" : "pres"); }
+      m = /^(?:does |do )?(my|your|his|her|our|their) (\w+)( doesn't| don't| does not| do not)? (hurts|hurt)$/.exec(r);
+      if (m && PIJN_EN_DEEL[m[2]]) { var o2 = Array.isArray(POSS_EN[m[1]]) ? POSS_EN[m[1]] : [POSS_EN[m[1]]]; return pijnC(type, subjOf(o2[0], o2[1] || null, false, false), PIJN_EN_DEEL[m[2]], !!m[3]); }
+      return undefined;
+    }
+    if (lang === "de") {
+      var DP = { ich: 0, du: 1, er: [2, "m"], sie: [2, "f"], wir: 3, ihr: 4 }, HA = { habe: 0, hast: 1, hat: 2, haben: 3, habt: 4, hatte: 0, hattest: 1, hatten: 3 };
+      m = /^(?:(ich|du|er|sie|wir|ihr) (habe|hast|hat|haben|habt|hatte|hattest|hatten)|(habe|hast|hat|haben|habt|hatte|hattest|hatten) (ich|du|er|sie|wir|ihr)|(mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere) (\S+) (hat|hatte)) (keine )?(\S+)$/.exec(r);
+      if (m && PIJN_DE[m[9]]) {
+        var sD;
+        if (m[5]) { var nd = deNoun(m[6]); if (!nd) return null; sD = { p: 2, np: possNP(POSS_DE[m[5]], nd.es) }; }
+        else { var pw = m[1] || m[4], dd = Array.isArray(DP[pw]) ? DP[pw] : [DP[pw]]; sD = subjOf(dd[0], dd[1] || null, false, true); }
+        return pijnC(type, sD, PIJN_DE[m[9]], !!m[8], /hatt/.test(m[2] || m[3] || m[7]) ? "impf" : "pres");
+      }
+      m = /^(?:(tut|tun) )?(mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere) (\S+) (?:(tut|tun) )?(nicht )?weh$/.exec(r);
+      if (m && PIJN_DE_DEEL[m[3]]) { var od = Array.isArray(POSS_DE[m[2]]) ? POSS_DE[m[2]] : [POSS_DE[m[2]]]; return pijnC(type, subjOf(od[0], od[1] || null, false, false), PIJN_DE_DEEL[m[3]], !!m[5]); }
+      return undefined;
+    }
+    if (lang === "fr") {
+      var FP = { "j'": 0, je: 0, tu: 1, il: [2, "m"], elle: [2, "f"], on: 3, nous: 3, vous: [1, null, true], ils: 5, elles: 5 };
+      m = /^(?:est-ce qu(?:e |'))?(j'|je |tu |il |elle |on |nous |vous |ils |elles |(mon|ma|ton|ta|son|sa|notre|votre|leur) (\S+) )(n'|ne )?(ai|as|a|avons|avez|ont|avais|avait)( pas)? mal (.+)$/.exec(r);
+      if (m && PIJN_FR[m[7]]) {
+        var sF;
+        if (m[2]) { var nf2 = frNoun(m[3]); if (!nf2) return null; sF = { p: 2, np: possNP(POSS_FR[m[2]], nf2.es) }; }
+        else { var fw = m[1].trim(), ff = Array.isArray(FP[fw]) ? FP[fw] : [FP[fw]]; sF = subjOf(ff[0], ff[1] || null, !!ff[2], true); }
+        return pijnC(type, sF, PIJN_FR[m[7]], !!m[6] || !!m[4], /^avai/.test(m[5]) ? "impf" : "pres");
+      }
+      return undefined;
+    }
+    return undefined;
+  }
+  // "Wie ist dein Name?" / "¿Cuál es tu nombre?" / "Quel est ton nom ?" / "What's his name?" = vraag naar hoe iemand heet
+  function naamVraag(tx, lang) {
+    var m;
+    if (lang === "de" && (m = /^\s*wie\s+(ist|war)\s+(dein|Ihr|sein|ihr|euer)\s+name\s*(\?)?\s*$/i.exec(tx))) {
+      var dp = { dein: "du", Ihr: "Sie", sein: "er", ihr: "sie", euer: "ihr" }[m[2]] || { dein: "du", sein: "er", euer: "ihr" }[m[2].toLowerCase()];
+      if (m[2].toLowerCase() === "ihr" && m[2] !== "Ihr") dp = "sie";
+      var dv = { du: "heißt", Sie: "heißen", er: "heißt", sie: "heißt", ihr: "heißt" }[dp];
+      return dp ? "Wie " + dv + " " + dp + "?" : tx;
+    }
+    if (lang === "es" && (m = /^\s*¿?\s*cu[aá]l\s+es\s+(tu|su)\s+nombre\s*\??\s*$/i.exec(tx))) return m[1].toLowerCase() === "tu" ? "¿Cómo te llamas?" : "¿Cómo se llama usted?";
+    if (lang === "fr" && (m = /^\s*quel\s+est\s+(ton|votre)\s+nom\s*\??\s*$/i.exec(tx))) return m[1].toLowerCase() === "ton" ? "Comment tu t'appelles ?" : "Comment vous appelez-vous ?";
+    if (lang === "en" && (m = /^\s*what(?:'s|\s+is)\s+(his|her)\s+name\s*\??\s*$/i.exec(tx))) return { type: "wh", wh: "como", v: "llamarse", t: "pres", sp: "llamarse", advs: [], obl: [], s: { p: 2, g: m[1].toLowerCase() === "his" ? "m" : "f", formal: false, pron: true, np: null } };
+    return tx;
+  }
+  function metDuur(lang, fn) {
+    return function (t) {
+      var tx = String(t || "");
+      var pj = pijnIn(tx, lang); if (pj !== undefined) return pj;
+      var lj = lijfIn(tx, lang); if (lj !== undefined) return lj;
+      tx = naamVraag(tx, lang); if (typeof tx !== "string") return tx;
+
+      // "La fiesta estuvo muy bien" = de feest was erg leuk (divertido)
+      if (lang === "es") tx = tx.replace(/\b(la fiesta|la cena|la noche|el viaje|el concierto|la película|la boda|el día)\s+(estuvo|fue|ha estado)\s+(muy |muy muy )?bien\b/gi, function (m, n, v, d) { return n + " fue " + (d || "") + (/^la /i.test(n) ? "divertida" : "divertido"); });
+      // "My car has broken down" = Mi coche está averiado (toestand nu)
+      if (lang === "en") tx = tx.replace(/\b(has|have|'s|'ve) broken down\b/i, function (m0, h) { return /have|'ve/i.test(h) ? "are broken" : "is broken"; });
+      if (lang === "es") {
+        // "Llevo un año aprendiendo alemán" = "Aprendo alemán desde hace un año"
+        var ml = /^(\s*)(\S+)\s+(\S+\s+\S+?)\s+(\S+(?:ando|iendo|yendo))\b(.*)$/i.exec(tx);
+        if (ml && has(LLEVAR, ml[2].toLowerCase())) {
+          var lem = C.GERIDX[fold(ml[4])], dd = C.durIn("desde hace " + ml[3], "es");
+          if (lem && dd) tx = ml[1] + C.esForm(lem, "pres", LLEVAR[ml[2].toLowerCase()]) + ml[5].replace(/\s*([.!?]?)\s*$/, "") + " desde hace " + ml[3] + (/[.!?]\s*$/.test(ml[5]) ? ml[5].trim().slice(-1) : "");
+        }
+      }
+      // voorstel: "Shall we go for a walk?" = ¿Damos un paseo? (gewone vraag met "we" + teken prop)
+      if (lang === "en" && /^\s*shall we\b/i.test(tx)) {
+        var cs = fn(tx.replace(/^(\s*)shall we\b/i, "$1do we"));
+        if (!cs || !cs.s || cs.s.p !== 3) return null;
+        cs.prop = true; return cs;
+      }
+      if (lang === "es" && /^\s*¿/.test(tx)) { var ce = fn(tx); if (ce && !ce.fixed && !ce.fixedEs && !ce.dur) ce.bronEs = true; if (ce) return ce; }
+      if (lang === "de" && /^\s*wollen wir\b/i.test(tx) && /\?\s*$/.test(tx)) { var cw = fn(tx); if (cw && !cw.fixed && !cw.fixedEs) cw.bronDe = true; return cw; }
+      var d = null; try { d = C.durIn(tx, lang); } catch (e) { d = null; }
+      if (!d || (lang === "en" && !/\b(have|has|'ve|'s)\s+been\b/i.test(tx))) {
+        // periode: "durante un año", "for a year", "ein Jahr lang", "pendant un an"
+        var pr = null; try { pr = C.durIn(tx, lang, "per"); } catch (e) { pr = null; }
+        if (!pr) return fn(tx);
+        var cp = fn(pr.text);
+        if (!cp || cp.fixed || cp.fixedEs || !cp.s) return null;
+        cp.per = pr.dur; return cp;
+      }
+      var rest = d.text;
+      if (lang === "en") {
+        // alleen "have/has been": "I've been learning" -> "I am learning", "I've been ill" -> "I am ill"
+        var BE = { i: "am", you: "are", we: "are", they: "are", he: "is", she: "is", it: "is" };
+        var me = /^(\s*)(i|you|we|they|he|she|it)\s*(?:'ve|'s|\s+have|\s+has)\s+been\s+(.*)$/i.exec(rest);
+        if (!me) return fn(t);
+        rest = me[1] + me[2] + " " + BE[me[2].toLowerCase()] + " " + me[3];
+      }
+      var c = fn(rest);
+      if (!c || c.fixed || c.fixedEs || !c.s || (c.t && c.t !== "pres" && c.t !== "prog")) return null;
+      c.dur = d.dur;
+      return c;
+    };
+  }
+  return { es: metDuur("es", parseEsLo), en: metDuur("en", parseEn), de: metDuur("de", parseDe), fr: metDuur("fr", parseFrRichting), enImp: parseEnImp, impIn: impIn, npFragment: npFragment };
 })();
 
 // Publieke ingang voor de app
@@ -2071,12 +2465,57 @@ var ZIN = (function () {
     var rest = m[2]; if (/^(est-ce|qu|que|quand|où|pourquoi|comment|what|when|where|why|how|who)\b/i.test(rest)) return t;
     return rest.charAt(0).toUpperCase() + rest.slice(1) + " " + m[1].toLowerCase() + m[3];
   }
+  // andere woordvolgorde om het nog eens te proberen (alleen als de zin anders mislukt)
+  function herkans(lg, t) {
+    var uit = [], m, q = /\?\s*$/.test(t);
+    if (lg === "es") {
+      // bijwoord vóór het werkwoord: "Tú también vienes", "Mi hija todavía duerme" -> na het werkwoord
+      m = /^(\s*¿?)(.*?)\b(también|todavía|aún|ya|siempre)\s+(\S+?)([\s?.!,].*)?$/i.exec(t);
+      if (m && m[4] && !/^(no|me|te|se|nos|os|lo|la|le|los|las|les)$/i.test(m[4])) uit.push(m[1] + m[2] + m[4] + " " + m[3] + (m[5] || ""));
+    }
+    if (lg === "en") {
+      // "Are you also coming ...?" -> "Are you coming ... too?"
+      if (/\balso\b/i.test(t)) uit.push(t.replace(/\s+also\b/i, "").replace(/\s*([?.!]?)\s*$/, " too$1"));
+    }
+    if (lg === "fr") {
+      var core = t.replace(/\s*\?\s*$/, "");
+      // "Où habite-t-il ?" -> "Où est-ce qu'il habite ?"
+      m = /^(où|quand|comment|pourquoi|combien)\s+(\S+?)-t-(il|elle|on)$/i.exec(core);
+      if (m) uit.push(cap(m[1]) + " est-ce qu'" + m[3] + " " + m[2] + " ?");
+      // "Ça dure combien de temps ?" = Combien de temps ça dure ?
+      m = /^(ça|cela|il|elle|tu|vous|on)\s+(.+?)\s+(combien de temps)$/i.exec(core);
+      if (m && q) uit.push("Combien de temps " + m[1].toLowerCase() + " " + m[2] + " ?");
+      // vraagwoord achteraan: "Tu lis quoi ?", "Il habite où ?", "Tu es où ?"
+      m = /^(je|j'|tu|il|elle|on|nous|vous|ils|elles)\s*(.+?)\s+(où|quoi|quand|comment|combien)$/i.exec(core);
+      if (m && q) {
+        var sj = m[1].toLowerCase(), wh = m[3].toLowerCase(), rest = m[2];
+        var ec = wh === "quoi" ? "Qu'est-ce qu" : cap(wh) + " est-ce qu";
+        uit.push(ec + (/^[aeiouéèêh]/.test(sj) ? "'" + sj : "e " + sj) + " " + rest + " ?");
+        if (wh !== "quoi") uit.push(cap(wh) + " " + sj + " " + rest + " ?");
+      }
+    }
+    return uit;
+  }
   function laatTekst(lg, t) {
     if (typeof t !== "string") return t;
     if (lg === "fr") t = t.replace(/\ben ce moment\b/gi, "maintenant");
+    // "sympa" = sympathique; voor een feest of avond: leuk (divertido)
+    if (lg === "fr") t = t.replace(/\b(la fête|la soirée|le repas|le dîner|le voyage|le concert|le film|la journée)\s+(est|était|a été)\s+(très |vraiment |super )?sympa\b/gi, function (m, n, v, d) { var f = /^la /i.test(n); return n + " " + v + " " + (d || "") + (f ? "amusante" : "amusant"); }).replace(/\bsympa\b/gi, "sympathique");
+    // "How much is the bread?" = How much does the bread cost?
+    if (lg === "en") t = t.replace(/^\s*how much (is|are) ((?:the|this|that|these|those|my|your) [^?]+?)\s*\?\s*$/i, function (m, v, np) { return "How much " + (v.toLowerCase() === "is" ? "does " : "do ") + np + " cost?"; });
+    // "Nächstes Jahr will ich nach Mexiko": hulpwerkwoord + richting zonder werkwoord = gaan ("ich will nach Mexiko gehen")
+    if (lg === "de" && /\b(will|willst|wollen|wollt|muss|musst|müssen|müsst|möchte|möchtest|möchten|möchtet)\b/i.test(t)) t = t.replace(/(\b(?:nach|zum|zur|ins)\s+[A-ZÄÖÜ][\wäöüß-]*)\s*([.!?]?)\s*$/, "$1 gehen$2");
+    // "a bit of Spanish" = a little Spanish; "ein wenig" = ein bisschen
+    if (lg === "en") t = t.replace(/\ba bit of\b/gi, "a little");
+    if (lg === "de") t = t.replace(/\bein wenig\b/gi, "ein bisschen");
+    // "faire des études de médecine" = étudier la médecine
+    if (lg === "fr") t = t.replace(/\b(je fais|tu fais|fait|faisons|faites|font) des études d(?:e |')(\S+)/gi, function (m, v, w) {
+      return { "je fais": "j'étudie", "tu fais": "tu étudies", fait: "étudie", faisons: "étudions", faites: "étudiez", font: "étudient" }[v.toLowerCase()] + " " + (/^[aeiouéèêh]/i.test(w) ? "l'" : "la ") + w; });
+    // "J'ai rendez-vous" = j'ai un rendez-vous
+    if (lg === "fr") t = t.replace(/\b(ai|as|a|avons|avez|ont) rendez-vous\b/gi, "$1 un rendez-vous");
     if (lg === "en") t = t.replace(/\bat the moment\b/gi, "now");
     t = tijdAchter(lg, t);
-    if (lg === "fr") t = t.replace(/\b(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont)\s+(beaucoup|bien|mal|trop|peu)\s+(\S+(?:é|i|u|is|it|ert|int)e?s?)(?=[\s.!?,]|$)/i, "$1 $3 $2");
+    if (lg === "fr") t = t.replace(/\b(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont)\s+(beaucoup|bien|mal|trop|peu)\s+(?!(?:au|aux|du|lu|vu|eu|su|nu|pu)\b)(\S+(?:é|i|u|is|it|ert|int)e?s?)(?=[\s.!?,]|$)/i, "$1 $3 $2");
     if (lg === "fr") t = t.replace(/\b(arrive|arrives|arrivons|arrivez|arrivent)((?:-(?:tu|il|elle|vous|nous|ils|elles))?) en retard\b/gi, "$1$2 tard");
     if (lg === "fr" && !/^\s*(c'|ce |ça )/i.test(t))
       return t.replace(/\b(suis|es|est|sommes|êtes|sont)(-(?:tu|il|elle|vous|nous|ils|elles))?\s+en retard(\s*[.!?]?\s*)$/i, function (m0, v, inv, end) { return FR_ARR[v.toLowerCase()] + (inv || "") + " tard" + end; });
@@ -2096,7 +2535,13 @@ var ZIN = (function () {
   }
   ["es", "en", "de", "fr"].forEach(function (lg) {
     var orig = ZINI[lg];
-    ZINI[lg] = function () { if (lg !== "es") arguments[0] = laatTekst(lg, arguments[0]); var c = laatFix(orig.apply(this, arguments)); return lg === "en" ? duurToekomst(quedarCon(kennenFix(c))) : (lg === "fr" || lg === "de") ? quedarCon(c) : c; };
+    ZINI[lg] = function () {
+      var r = laatZin.apply(this, arguments);
+      // tweede kans met een gewone woordvolgorde ("Tú también vienes" -> "Tú vienes también", "Tu lis quoi ?" -> "Qu'est-ce que tu lis ?")
+      if (!r && typeof arguments[0] === "string") { var alt = herkans(lg, arguments[0]); for (var hk = 0; hk < alt.length && !r; hk++) { var a2 = Array.prototype.slice.call(arguments); a2[0] = alt[hk]; r = laatZin.apply(this, a2); } }
+      return r;
+    };
+    function laatZin() { if (lg !== "es") arguments[0] = laatTekst(lg, arguments[0]); var c = laatFix(orig.apply(this, arguments)); return lg === "en" ? duurToekomst(quedarCon(kennenFix(c))) : (lg === "fr" || lg === "de") ? quedarCon(c) : c; }
   });
   // Weerwerkwoorden hebben geen persoon als onderwerp: "llueve" = it rains / es regnet / il pleut (niet "he", "er")
   // Engels: voltooid tegenwoordige tijd met een afgesloten tijdstip ("ayer", "la semana pasada") wordt verleden tijd
@@ -2116,6 +2561,7 @@ var ZIN = (function () {
     if (special) { try { var tn = translateNothing(text, "es", lang, "m"); if (tn) return tn; } catch (e0) { /* terugval hieronder */ } }
     try { c = ZINI.es(text); } catch (e) { c = null; }
     if (!c) return null;
+    if (!vastNorm(c)) return null;
     weerOnderwerp(c); enVerleden(c, lang);
     if (c.fixed) return c.fixed[lang] || null;
     try { var ro = ZINO[lang](c) || null; if (ro && lang === "fr") ro = ro.replace(/\b(fais|fait|faisons|faites|font) la course\b/, "$1 les courses"); return ro; } catch (e) { return null; }
@@ -2134,6 +2580,7 @@ var ZIN = (function () {
       es = ZINC.cap(es).replace(/ por favor$/, ", por favor");
       return q ? "¿" + es + "?" : es + ".";
     }
+    if (!vastNorm(c)) return null;
     if (/^(llover|nevar)$/.test(c.v) && c.s && !c.s.np && c.s.p === 2) c.s = { p: 2, g: "n", formal: false, pron: false, np: null };
     enVerleden(c, "es");
     try { return ZINO.es(c, gen === "f" ? "f" : "m") || null; } catch (e) { return null; }
@@ -2175,7 +2622,10 @@ var ZIN = (function () {
       else if (from === "es" && (mm = /^\s*(me|te|le|nos|os|les)\s+hace\s+falta\s+(.+)$/i.exec(text))) text = { me: "Necesito", te: "Necesitas", le: "Necesita", nos: "Necesitamos", os: "Necesitáis", les: "Necesitan" }[mm[1].toLowerCase()] + " " + mm[2];
       else if (from === "es" && (mm = /^\s*hace\s+falta\s+(.+)$/i.exec(text))) text = /^\S+(ar|er|ir)\b/i.test(mm[1]) ? "Debemos " + mm[1] : "Necesitamos " + mm[1];
     }
+    // "Llévate el impermeable" = neem je regenjas mee (llevarse = meenemen; het lidwoord wordt "je"): ondubbelzinnig bevel
+    if (from === "es") text = llevateBevel(text);
     var text0 = String(text || ""), fromNl = from === "nl";
+    var nlZullen = fromNl && /^\s*zullen (we|wij)\b/i.test(text0);
     var nlLove = from === "nl" && /\bhou(d|dt|den)?\b.*\bvan\s+(je|jou|hem|haar|mij|me|ons|jullie|hen|ze)\s*[.!?]*$/i.test(String(text || ""));
     var nlHaar = from === "nl" && /\b(geef|geeft|stuur|stuurt|toon|toont|breng|brengt|zeg|zegt)\s+haar\s+(het|de|een|mijn|je|jouw|dit|dat)\b/i.test(String(text || ""));
     if (from === to) return null;
@@ -2229,6 +2679,7 @@ var ZIN = (function () {
         return oN ? ZINO.imp(oN, to, cN) : null;
       }
       if (to === "es") return es0;
+      if (NL_ES.metHijZij) es0 = NL_ES.metHijZij(text0, es0);
       text = es0; from = "es";
     }
     if (from === "en") text = String(text).replace(/\blook(s|ing|ed)? at\b/i, function (m, x) { return "watch" + ({ s: "es", ing: "ing", ed: "ed" }[(x || "").toLowerCase()] || ""); });
@@ -2244,6 +2695,15 @@ var ZIN = (function () {
     if (fromNl && c && c.v === "salir" && /\bvertrek/i.test(text0)) c.v = "partir";
     var imp = false;
     if (!c && to !== "nl" && from !== "nl") { try { c = from === "en" ? ZINI.enImp(text) : ZINI.impIn(text, from); } catch (e) { c = null; } imp = !!c; }
+    // gebiedende wijs naar het Nederlands: bouw de Spaanse bevelzin ("¡Cierra la puerta!") en laat es-nl die vertalen
+    if (!c && to === "nl" && from !== "nl" && from !== "es" && typeof ES_NL !== "undefined") {
+      var ciN = null;
+      try { ciN = from === "en" ? ZINI.enImp(text) : ZINI.impIn(text, from); } catch (e) { ciN = null; }
+      if (ciN && vastNorm(ciN)) {
+        var esI = null; try { esI = ZINO.es(ciN, gen); } catch (e) { esI = null; }
+        if (esI) { esI = ZINO.imp(esI, "es", ciN); var nlI = null; try { nlI = ES_NL.translate(esI, REVS.nl, function (w) { return (typeof GRAM !== "undefined") ? GRAM.gen(w, "nl") : null; }); } catch (e) { nlI = null; } if (nlI && /!$/.test(nlI)) return nlI; }
+      }
+    }
     if (!c) return null;
     if (c && ZINC.PV[c.v] && ZINC.PV[c.v].en === "" && from === "en" && c.o && c.o.k === "n" && !c.io && !(c.obl || []).some(function (x) { return x.prep === ZINC.PV[c.v].es; })) { c.obl = (c.obl || []).concat([{ prep: ZINC.PV[c.v].es, np: c.o }]); delete c.o; }
     if (c && c.v === "tomar" && c.o && c.o.k === "n" && c.o.n === "permiso" && from === "fr" && ((c.obl || []).some(function (x) { return x.prep === "de"; }) || c.o.of)) { c.v = "despedirse"; c.obl = c.obl || []; if (c.o.of) c.obl.push({ prep: "de", np: congePron !== null ? { k: "pron", p: congePron, g: "m" } : c.o.of }); delete c.o; }
@@ -2253,9 +2713,12 @@ var ZIN = (function () {
     if (/^(dar|mostrar|traer|enviar)$/.test(c.v || "") && c.o && !c.io && c.obl) {
       for (var oi = 0; oi < c.obl.length; oi++) { var ob = c.obl[oi]; if ((ob.prep === "a" || ob.prep === "en" && ob.np && ob.np.k === "n" && ZINC.PERSON[ob.np.n]) && ob.np && (ob.np.k === "n" || ob.np.k === "name")) { c.io = { np: ob.np }; c.obl = c.obl.slice(0, oi).concat(c.obl.slice(oi + 1)); break; } }
     }
+    if (!vastNorm(c)) return null;
     if (c.v === "decir" && c.o && c.o.k === "pron" && !c.io && /^[0134]$/.test(String(c.o.p))){ c.io = { p: c.o.p, g: c.o.g || null }; c.o = null; }
     if (nlLove && c.v === "querer" && c.o && c.o.k === "pron") { c.v = "amar"; c.o = Object.assign({}, c.o, { amb: false }); }
     if (from === "es" && c.v === "querer" && !c.mod && !c.sp && c.type === "stmt" && c.o && (c.o.k === "pron" && /^[0134]$/.test(String(c.o.p)) || c.o.k === "n" && ZINC.PERSON[c.o.n])) c.v = "amar";   // "no te quiero" = ik hou niet van je
+    // "jullie" is meervoud "you" (ihr, vous), niet "they": het Spaanse "vienen" zegt dat niet
+    if (fromNl && c.s && c.s.p === 5 && !c.s.np && (/^\s*jullie\b/i.test(text0) || /^\s*(?:[a-zà-ÿ]+\s+)?[a-zà-ÿ]+\s+jullie\b(?!\s+(?:huis|auto|kinderen|vader|moeder))/i.test(text0) && /\?\s*$/.test(text0))) c.s = Object.assign({}, c.s, { p: 4, formal: false, g: null });
     if (fromNl && c.s && c.s.p === 2 && !c.s.g && !c.s.np && !c.s.formal) {
       var nlS = /^\s*hij\b/i.test(text0) ? "m" : (/^\s*(zij|ze)\b/i.test(text0) ? "f" : null);
       if (nlS) c.s = Object.assign({}, c.s, { g: nlS });
@@ -2282,6 +2745,10 @@ var ZIN = (function () {
       var f0 = c.fixed || ZINC.FIXED[ZINC.fold(c.fixedEs)] || ZINC.WEATHER[ZINC.fold(c.fixedEs)];
       if (f0 && f0.nl) return f0.nl;
     }
+    // "Darf ich …?" = Mag ik …? (de Spaanse tussenzin "¿Puedo …?" maakt er "Kan ik" van)
+    if (to === "nl" && c.mod === "tener permiso" && ZINO.nl) { var gmn = null; try { gmn = ZINO.nl(c); } catch (e) { gmn = null; } if (gmn) return gmn; }
+    // "bij de tandarts / bij de bakker": de Spaanse tussenzin ("con el dentista", "en la panadería") verliest dat; zelf bouwen
+    if (to === "nl" && !c.fixed && !c.fixedEs && (c.obl || []).some(function (x) { return x.prep === "bij"; }) && ZINO.nl) { var gbn = null; try { gbn = ZINO.nl(c); } catch (e) { gbn = null; } if (gbn) return gbn; }
     var viaEs = to === "nl", out = null, target = viaEs ? "es" : to;
     if (viaEs && from === "es") out = String(text).trim();
     else if (c.fixed || c.fixedEs) {
@@ -2296,6 +2763,7 @@ var ZIN = (function () {
       try { ci = from === "en" ? ZINI.enImp(text) : ZINI.impIn(text, from); } catch (e) { ci = null; }
       if (ci) { try { out = target === "es" ? ZINO.es(ci, gen) : ZINO[target](ci); } catch (e) { out = null; } if (out) return ZINO.imp(out, target, ci); }
     }
+
     if (!out && !imp && !viaEs && (from === "es" || nlHaar !== undefined && from === "nl")) {
       // Terugvallen: onderwerp onbekend (hij/zij) -> "hij"; lo/la -> hem/haar (persoon)
       var subjOpen = c.s && c.s.p === 2 && !c.s.g && !c.s.np && !c.s.formal, objAmb = c.o && c.o.k === "pron" && c.o.amb;
@@ -2315,9 +2783,112 @@ var ZIN = (function () {
     try {
       if (c.o && c.o.k === "pron" && c.o.p === 2 && c.o.g === "m" && !c.o.amb) out = String(out).replace(/\blo\b/i, "lom");   // "hem", niet "het"
       var nlRes = ES_NL.translate(out, REVS.nl, function (w) { return (typeof GRAM !== "undefined") ? GRAM.gen(w, "nl") : null; }) || null;
+      // terugval: de Nederlandse zin rechtstreeks uit de zinsbouw (alleen als de oude route niets oplevert)
+      if (!nlRes && ZINO.nl && ZINO.nlAan !== false) {
+        try { nlRes = ZINO.nl(c) || null; } catch (e2) { nlRes = null; }
+        // onderwerp onbekend (hij/zij): zoals in de andere talen "hij"
+        if (!nlRes && c.s && c.s.p === 2 && !c.s.g && !c.s.np && !c.s.formal) { try { nlRes = ZINO.nl(Object.assign({}, c, { s: Object.assign({}, c.s, { g: "m" }) })) || null; } catch (e3) { nlRes = null; } }
+      }
       return nlRes && missSense && !fromNl ? missOut(nlRes, "nl") : nlRes;
     } catch (e) { return null; }
   }
+  // Gelijk trekken na het ontleden (alle routes): vaste werkwoordgroepen, duur, "how long"; false = geen zin
+  function vastNorm(c) {
+    if (!c || c.fixed || c.fixedEs) return true;
+    // vaste werkwoordgroepen terug naar de gewone vorm: "einkaufen" = hacer la compra; de hond uitlaten = pasear al perro (met voorwerp)
+    if (c.v === "hacer la compra") { c.v = "hacer"; if (!c.o) c.o = { k: "n", n: "compra", det: "def", adjs: [], pl: false }; }
+    if (c.v === "hacer" && c.o && c.o.k === "n" && c.o.n === "compra" && c.o.det === "def" && c.o.pl && !(c.o.adjs || []).length) c.o = Object.assign({}, c.o, { pl: false });   // les courses = la compra
+    if (c.o && c.o.k === "n" && c.o.det !== "ind" && /^(perro|perra)$/.test(c.o.n) && /^(sacar|caminar|pasear|salir)$/.test(c.v || "")) c.v = "pasear al perro";
+    if (c.v === "pasear" && !c.o && (c.obl || []).length === 1 && c.obl[0].prep === "con" && c.obl[0].np && c.obl[0].np.k === "n" && /^(perro|perra)$/.test(c.obl[0].np.n)) { c.v = "pasear al perro"; c.o = c.obl[0].np; c.obl = []; }
+    if (c.v === "pasear al perro" && !c.o) return false;
+    // bij iemand thuis: "a casa de mi abuela" = to my grandma's = zu meiner Oma = chez ma grand-mère = naar mijn oma
+    var FAM = /^(abuela|abuelo|abuelos|madre|padre|padres|hermano|hermana|hermanos|tío|tía|tíos|primo|prima|amigo|amiga|amigos|amigas|hijo|hija|novio|novia|vecino|vecina|vecinos|suegra|suegro|mamá|papá)$/;
+    // "Estoy en casa de mi amigo": "en casa" als bijwoord gevolgd door "de" + familie/vriend
+    if ((c.advs || []).indexOf("en casa") >= 0 && c.obl && c.obl[0] && c.obl[0].prep === "de" && c.obl[0].np && c.obl[0].np.k === "n" && FAM.test(c.obl[0].np.n)) {
+      var thuis = { prep: "en", np: { k: "n", n: "casa", det: "none", adjs: [], of: c.obl[0].np } };
+      c.advs = c.advs.filter(function (k) { return k !== "en casa"; });
+      if ((c.v === "estar") && !c.pred) { c.pred = { t: "loc", pp: thuis }; c.obl = c.obl.slice(1); } else c.obl = [thuis].concat(c.obl.slice(1));
+    }
+    // "Estoy en casa de mi amigo": de plaats staat in het gezegde
+    if (c.pred && c.pred.t === "loc" && c.pred.pp.np && c.pred.pp.np.k === "n" && c.pred.pp.np.n === "casa" && c.pred.pp.np.det === "none" && !c.pred.pp.np.of &&
+        c.obl && c.obl[0] && c.obl[0].prep === "de" && c.obl[0].np && c.obl[0].np.k === "n" && FAM.test(c.obl[0].np.n)) {
+      c.pred = { t: "loc", pp: { prep: c.pred.pp.prep, np: Object.assign({}, c.pred.pp.np, { of: c.obl[0].np }) } }; c.obl = c.obl.slice(1);
+    }
+    if (c.obl && c.obl.length) {
+      var ob = [];
+      for (var oi = 0; oi < c.obl.length; oi++) {
+        var p0 = c.obl[oi], p1 = c.obl[oi + 1];
+        if (p0.np && p0.np.k === "n" && p0.np.n === "casa" && p0.np.det === "none" && !p0.np.of && p1 && p1.prep === "de" && p1.np && p1.np.k === "n" && FAM.test(p1.np.n)) {
+          ob.push({ prep: p0.prep, np: Object.assign({}, p0.np, { of: p1.np }) }); oi++; continue;
+        }
+        if (p0.np && p0.np.k === "n" && p0.np.n === "casa" && p0.np.det === "def" && !(p0.np.adjs || []).length && p0.np.of && p0.np.of.k === "n" && FAM.test(p0.np.of.n)) {
+          ob.push({ prep: p0.prep, np: Object.assign({}, p0.np, { det: "none" }) }); continue;
+        }
+        if (p0.prep === "a" && /^(ir|venir|volver)$/.test(c.v || "") && p0.np && p0.np.k === "n" && FAM.test(p0.np.n) && p0.np.det !== "ind") {
+          ob.push({ prep: "a", np: { k: "n", n: "casa", det: "none", adjs: [], of: p0.np } }); continue;
+        }
+        ob.push(p0);
+      }
+      c.obl = ob;
+    }
+    // "The cat is lying under the table": liggen + plaats = estar + plaats
+    if (c.v === "estar tumbado" && !c.o && (c.obl || []).length >= 1 && /^(en|debajo de|sobre|encima de|detrás de|delante de|al lado de|entre)$/.test(c.obl[0].prep) && c.obl[0].np) {
+      c.v = "estar"; c.pred = { t: "loc", pp: c.obl[0] }; c.obl = c.obl.slice(1); if (c.t === "prog") c.t = "pres";
+    }
+    // "un vaso de agua": de inhoud hoort bij het voorwerp, niet als "de" (van/uit) los
+    if (c.o && c.o.k === "n" && ZINC.HOUDER[c.o.n] && !c.o.inhoud && c.obl && c.obl[0] && c.obl[0].prep === "de" && c.obl[0].np && c.obl[0].np.k === "n" && c.obl[0].np.det === "none") {
+      c.o = Object.assign({}, c.o, { inhoud: c.obl[0].np }); c.obl = c.obl.slice(1);
+    }
+    // "estar de pie / de viaje": "de" + kaal zelfstandig naamwoord na estar is een vaste uitdrukking, geen plaats ("aus Fuß", "van voet")
+    if (c.v === "estar" && c.pred && c.pred.t === "loc" && c.pred.pp && c.pred.pp.prep === "de" && c.pred.pp.np && c.pred.pp.np.k === "n" && c.pred.pp.np.det === "none") return false;
+    if (c.v === "estar" && !c.pred && (c.obl || []).some(function (x) { return x.prep === "de" && x.np && x.np.k === "n" && x.np.det === "none"; })) return false;
+    // "Er liebt Fußball" / "I love music": encantar als gustar-zin, met het algemene lidwoord (A él le encanta el fútbol)
+    if ((c.v === "encantar" || c.v === "gustar") && !c.sp && !c.mod && c.o && c.o.k === "n" && !c.infV) {
+      c.sp = c.v; if (c.o.det === "none") c.o = Object.assign({}, c.o, { det: "def" });
+    }
+    // "Can I sit here?": met kunnen/mogen is zitten gaan zitten (sentarse), niet "estar sentado"
+    if (c.v === "estar sentado" && (c.mod === "poder" || c.mod === "tener permiso") && c.type === "yn" && c.mod === "poder") c.v = "sentarse";
+    // kleding of paraplu "meenemen": take/prends/toma -> llevar ("Take your raincoat" = Lleva tu impermeable = Neem je regenjas mee)
+    if (c.v === "tomar" && c.o && c.o.k === "n" && /^(impermeable|paraguas|abrigo|chaqueta|bufanda|gorro|guantes|jersey)$/.test(c.o.n) && !(c.obl || []).length) c.v = "llevar";
+    // vak studeren: "étudier la médecine" = estudiar medicina = study medicine (geen lidwoord)
+    if ((c.v === "estudiar" || c.v === "aprender") && c.o && c.o.k === "n" && c.o.det === "def" && !c.o.pl && !(c.o.adjs || []).length && !c.o.of && ZINC.NOUN[c.o.n] && ZINC.NOUN[c.o.n].enMass) c.o = Object.assign({}, c.o, { det: "none" });
+    // "Der Zug hat Verspätung" / "El tren va con retraso" = tener retraso (vaste uitdrukking, zoals "The train is delayed")
+    if (c.v === "tener" && !c.tn && c.o && c.o.k === "n" && c.o.n === "retraso" && c.o.det === "none" && !(c.o.adjs || []).length) { c.sp = "tener"; c.tn = "retraso"; delete c.o; }
+    if (c.v === "ir" && !c.o && (c.obl || []).length === 1 && c.obl[0].prep === "con" && c.obl[0].np && c.obl[0].np.n === "retraso" && c.obl[0].np.det === "none") { c.v = "tener"; c.sp = "tener"; c.tn = "retraso"; c.obl = []; }
+    // afspraak bij de tandarts: "cita con el dentista" = Termin beim Zahnarzt = rendez-vous chez le dentiste = afspraak bij de tandarts
+    if (c.o && c.o.k === "n" && c.o.n === "cita") {
+      if (c.o.det === "none" && !c.o.pl) c.o = Object.assign({}, c.o, { det: "ind" });
+      (c.obl || []).forEach(function (x, ix) { if (x.prep === "con" && x.np && x.np.k === "n" && ZINC.BIJ[x.np.n]) c.obl[ix] = { prep: "bij", np: x.np }; });
+    }
+    // een voertuig "gaat weg" niet: "Le bus part" = El autobús sale (partir) = Der Bus fährt ab = De bus vertrekt
+    if (c.v === "irse" && c.s && c.s.np && c.s.np.k === "n" && /^(autobús|autobus|tren|avión|barco|ferry|metro|tranvía|vuelo)$/.test(c.s.np.n)) c.v = "partir";
+    if (c.v === "estudiar (carrera)") c.v = "estudiar";
+    if (c.mod === "estudiar (carrera)") c.mod = "estudiar";
+    // "dar un paseo" = pasear; "have dinner / tomar el desayuno" = cenar / desayunar
+    if (c.v === "dar" && c.o && c.o.k === "n" && c.o.n === "paseo" && c.o.det === "ind" && !(c.o.adjs || []).length) { c.v = "pasear"; c.o = null; }
+    if (/^(tener|tomar)$/.test(c.v || "") && c.o && c.o.k === "n" && c.o.det === "none" && !(c.o.adjs || []).length) {
+      var MAAL = { cena: "cenar", desayuno: "desayunar", almuerzo: "almorzar", comida: "comer" };
+      if (MAAL[c.o.n] && ZINC.VERB[MAAL[c.o.n]]) { c.v = MAAL[c.o.n]; c.o = null; }
+    }
+    // voorstel "Wollen wir ...?" = Shall we ...? (ja/nee-vraag, wij, willen)
+    if (c.type === "yn" && c.mod === "querer" && c.s && c.s.p === 3 && !c.s.np && c.t === "pres" && c.bronDe) { c.prop = true; c.mod = null; }
+    // Spaans "¿Comemos juntos mañana?" / "¿Damos un paseo?": wij-vraag zonder "nosotros" met een handeling = voorstel
+    if (c.bronEs && c.type === "yn" && c.s && c.s.p === 3 && !c.s.np && !c.s.pron && c.t === "pres" && !c.mod && !c.neg &&
+        !/^(ser|estar|tener|haber|poder|saber|conocer|necesitar|querer|deber|gustar|encantar|llamarse|vivir|trabajar)$/.test(c.v || "")) c.prop = true;
+    // "Could you / Podrías ...?": een beleefd verzoek, geen verleden tijd
+    if (c.type === "yn" && c.mod === "poder" && (c.t === "past" || c.t === "cond") && c.s && !c.s.np && (c.s.p === 1 || c.s.p === 0)) c.t = "pres";
+    // "How long does it take?" = ¿Cuánto tiempo dura?; "¿Cuánto dura?" vraagt ook naar de tijd; het onderwerp is "het"
+    if (c.type === "wh" && c.wh === "cuanto" && c.whNP && c.whNP.n === "tiempo" && c.v === "tomar" && !c.o) c.v = "durar";
+    if (c.v === "durar" && c.type === "wh" && c.wh === "cuanto" && !c.whNP && !c.o) c.whNP = { k: "n", n: "tiempo", pl: false, det: "none" };
+    if (c.v === "durar" && c.s && c.s.p === 2 && !c.s.np && !c.s.g) c.s = Object.assign({}, c.s, { g: "n" });
+    // "mucho tiempo / a long time" bij een werkwoord dat duurt is een bijwoord (lang, lange, longtemps), geen lijdend voorwerp
+    if (c.o && c.o.k === "n" && c.o.n === "tiempo" && !c.o.of && !c.o.num && !c.sp && !TIJD_OBJ[c.v] &&
+        ((c.o.qty === "mucho" && !(c.o.adjs || []).length) || (c.o.det === "ind" && (c.o.adjs || []).length === 1 && /^largo/.test(c.o.adjs[0])))) {
+      c.advs = (c.advs || []).concat("mucho tiempo"); c.o = null;
+    }
+    return true;
+  }
+  var TIJD_OBJ = { tener: 1, necesitar: 1, perder: 1, pasar: 1, tomar: 1, ahorrar: 1, dar: 1, buscar: 1, encontrar: 1, querer: 1, usar: 1, haber: 1 };
   // "niets / nada / nichts / rien / anything": herschrijf naar "dat" met ontkenning en zet het woord na vertaling terug
   // Nederlands "missen" (de bus missen) is in het Spaans "perder", maar in de andere talen niet "verlieren/lose/perdre"
   var MISS = {
@@ -2961,7 +3532,123 @@ var ZIN = (function () {
     }
     return null;
   }
+  // Weerzinnen in alle talen, met tijd (vandaag, morgen, gisteren, vanavond), toekomst en verleden:
+  // "Morgen gaat het regenen" = Mañana va a llover = It is going to rain tomorrow = Morgen wird es regnen = Demain, il va pleuvoir
+  var WEER_TIJD_IN = {
+    es: [[/\btodo el día\b/, "dia"], [/\besta noche\b/, "noche"], [/\bhoy\b/, "hoy"], [/\bmañana\b/, "manana"], [/\bayer\b/, "ayer"]],
+    en: [[/\ball day( long)?\b/, "dia"], [/\btonight\b/, "noche"], [/\btoday\b/, "hoy"], [/\btomorrow\b/, "manana"], [/\byesterday\b/, "ayer"]],
+    de: [[/\bden ganzen tag\b/, "dia"], [/\bheute abend\b/, "noche"], [/\bheute\b/, "hoy"], [/\bmorgen\b/, "manana"], [/\bgestern\b/, "ayer"]],
+    fr: [[/\btoute la journée\b/, "dia"], [/\bce soir\b/, "noche"], [/\baujourd'hui\b/, "hoy"], [/\bdemain\b/, "manana"], [/\bhier\b/, "ayer"]],
+    nl: [[/\bde hele dag\b/, "dia"], [/\bvanavond\b/, "noche"], [/\bvandaag\b/, "hoy"], [/\bmorgen\b/, "manana"], [/\bgisteren\b/, "ayer"]]
+  };
+  function weerIn(text, lang) {
+    var raw = String(text || "").trim();
+    if (!WEER_TIJD_IN[lang]) return null;
+    var vraag = /\?\s*$/.test(raw);
+    var r = raw.toLowerCase().replace(/[.!¡¿?]+/g, " ").replace(/,/g, " ").replace(/\s+/g, " ").trim(), tijd = null;
+    if (lang === "es" && /\besta mañana\b/.test(r)) return null;
+    WEER_TIJD_IN[lang].forEach(function (x) { if (!tijd && x[0].test(r)) { tijd = x[1]; r = r.replace(x[0], " ").replace(/\s+/g, " ").trim(); } });
+    var c = null, m;
+    if (vraag) {
+      // vraag naar het weer: "¿Qué tiempo hace?" = What's the weather like? = Wie ist das Wetter? = Quel temps fait-il ? = Hoe is het weer?
+      var VQ = {
+        es: [[/^(qué tiempo hace|cómo está el tiempo|qué tal el tiempo|qué tal tiempo hace)$/, "pres"], [/^(qué tiempo va a hacer|qué tiempo hará)$/, "fut"], [/^(qué tiempo hizo|qué tiempo hacía)$/, "past"]],
+        en: [[/^(what's the weather like|what is the weather like|how is the weather|how's the weather)$/, "pres"], [/^(what will the weather be like|what's the weather going to be like|what is the weather going to be like|how will the weather be)$/, "fut"], [/^(what was the weather like|how was the weather)$/, "past"]],
+        de: [[/^wie ist das wetter$/, "pres"], [/^wie wird das wetter$/, "fut"], [/^wie war das wetter$/, "past"]],
+        fr: [[/^(quel temps fait-il|quel temps il fait|il fait quel temps)$/, "pres"], [/^(quel temps va-t-il faire|quel temps fera-t-il|quel temps il va faire)$/, "fut"], [/^(quel temps a-t-il fait|quel temps faisait-il)$/, "past"]],
+        nl: [[/^(hoe is het weer|wat voor weer is het)$/, "pres"], [/^(hoe wordt het weer|wat voor weer wordt het)$/, "fut"], [/^(hoe was het weer|wat voor weer was het)$/, "past"]]
+      }[lang] || [];
+      for (var vq = 0; vq < VQ.length; vq++) if (VQ[vq][0].test(r)) { c = { soort: "vraag", t: VQ[vq][1], neg: false, deg: false }; break; }
+      if (!c) return null;
+      if (tijd === "manana") c.t = "fut";
+      if (tijd === "ayer" && c.t !== "past" || tijd && tijd !== "ayer" && c.t === "past") return null;
+      c.tijd = tijd; return c;
+    }
+    var mk = function (soort, t, neg, deg) { return { soort: soort, t: t, neg: !!neg, deg: !!deg }; };
+    if (lang === "es") {
+      var ES_K = { "frío": "frio", "calor": "calor", "sol": "sol", "viento": "viento" };
+      if ((m = /^(no )?(hace|hacía|hizo|va a hacer|hará) (mucho |muchísimo |bastante )?(frío|calor|sol|viento)$/.exec(r))) c = mk(ES_K[m[4]], /^(hacía|hizo)$/.test(m[2]) ? "past" : /^(va a hacer|hará)$/.test(m[2]) ? "fut" : "pres", m[1], m[3]);
+      else if ((m = /^(no )?(hace|hacía|hizo|va a hacer|hará) (muy )?(buen|mal) tiempo$/.exec(r))) c = mk(m[4], /^(hacía|hizo)$/.test(m[2]) ? "past" : /^(va a hacer|hará)$/.test(m[2]) ? "fut" : "pres", m[1], m[3]);
+      else if ((m = /^(no )?(llueve|está lloviendo|llovía|llovió|ha llovido|va a llover|lloverá|nieva|está nevando|nevaba|nevó|ha nevado|va a nevar|nevará)( mucho)?$/.exec(r)))
+        c = mk(/llov|llue/.test(m[2]) ? "lluvia" : "nieve", /^(llovía|llovió|ha llovido|nevaba|nevó|ha nevado)$/.test(m[2]) ? "past" : /^(va a|lloverá|nevará)/.test(m[2]) ? "fut" : "pres", m[1], m[3]);
+    }
+    if (lang === "en") {
+      r = r.replace(/^it's been /, "it has been ").replace(/^it has been (raining|snowing)$/, function (m, v) { return v === "raining" ? "it rained" : "it snowed"; }).replace(/^it has (rained|snowed)$/, "it $1");
+      r = r.replace(/^it's /, "it is ").replace(/^it isn't /, "it is not ").replace(/^it wasn't /, "it was not ").replace(/^it'll /, "it will ").replace(/^the weather's /, "the weather is ");
+      var EN_K = { cold: "frio", chilly: "frio", hot: "calor", warm: "calor", sunny: "sol", windy: "viento", nice: "buen", good: "buen", lovely: "buen", bad: "mal" };
+      if ((m = /^(it|the weather) (is|was|is going to be|will be)( not)? (very |really )?(cold|chilly|hot|warm|sunny|windy|nice|good|lovely|bad)$/.exec(r)) && (m[1] === "it" || /nice|good|lovely|bad/.test(m[5])))
+        c = mk(EN_K[m[5]], m[2] === "was" ? "past" : /going|will/.test(m[2]) ? "fut" : "pres", m[3], m[4]);
+      else if ((m = /^it (is raining|is snowing|rains|snows|rained|snowed|was raining|was snowing|is going to rain|is going to snow|will rain|will snow|is not raining|is not snowing|is not going to rain|is not going to snow|didn't rain|didn't snow|won't rain|won't snow)( a lot| heavily)?$/.exec(r)))
+        c = mk(/rain/.test(m[1]) ? "lluvia" : "nieve", /rained|snowed|was |didn't/.test(m[1]) ? "past" : /going|will|won't/.test(m[1]) ? "fut" : "pres", /not|n't/.test(m[1]), m[2]);
+    }
+    if (lang === "de") {
+      var DE_K = { kalt: "frio", "heiß": "calor", warm: "calor", sonnig: "sol", windig: "viento", "schön": "buen", gut: "buen", schlecht: "mal" };
+      r = r.replace(/^(ist|war|wird) es /, "es $1 ").replace(/^(regnet|schneit) es\b/, "es $1").replace(/^hat es /, "es hat ").replace(/^(ist|war|wird) das wetter /, "das wetter $1 ").replace(/^scheint die sonne\b/, "die sonne scheint").replace(/^schien die sonne\b/, "die sonne schien");
+      if ((m = /^(es|das wetter) (ist|war|wird)( nicht)? (sehr )?(kalt|heiß|warm|sonnig|windig|schön|gut|schlecht)( sein)?$/.exec(r)) && (m[1] === "es" ? !/schön|gut|schlecht/.test(m[5]) : /schön|gut|schlecht/.test(m[5])))
+        c = mk(DE_K[m[5]], m[2] === "war" ? "past" : m[2] === "wird" ? "fut" : "pres", m[3], m[4]);
+      else if ((m = /^es (regnet|schneit|hat geregnet|hat geschneit|wird regnen|wird schneien|regnete|schneite)( nicht)?( viel| stark)?$/.exec(r)) || (m = /^es (wird|hat)( nicht)?( viel| stark)? (regnen|schneien|geregnet|geschneit)$/.exec(r)) && (m = [m[0], m[1] + " " + m[4], m[2], m[3]]))
+        c = mk(/regn/.test(m[1]) ? "lluvia" : "nieve", /hat|regnete|schneite/.test(m[1]) ? "past" : /wird/.test(m[1]) ? "fut" : "pres", m[2], m[3]);
+      else if ((m = /^die sonne (scheint|schien|wird)( nicht)?( scheinen)?$/.exec(r)) && (m[1] === "wird") === !!m[3])
+        c = mk("sol", m[1] === "schien" ? "past" : m[1] === "wird" ? "fut" : "pres", m[2], false);
+    }
+    if (lang === "fr") {
+      r = r.replace(/^il n'y /, "il ne y ");
+      var FR_K = { froid: "frio", chaud: "calor", beau: "buen", mauvais: "mal", soleil: "sol" };
+      if ((m = /^il (ne )?(fait|faisait|va faire|fera)( pas)? (très )?(froid|chaud|beau|mauvais|soleil)$/.exec(r)) && !!m[1] === !!m[3])
+        c = mk(FR_K[m[5]], m[2] === "faisait" ? "past" : /va|fera/.test(m[2]) ? "fut" : "pres", m[1], m[4]);
+      else if ((m = /^il (y a|y aura|va y avoir|y avait) (du|beaucoup de) (soleil|vent)$/.exec(r)))
+        c = mk(m[3] === "vent" ? "viento" : "sol", m[1] === "y avait" ? "past" : /aura|va/.test(m[1]) ? "fut" : "pres", false, m[2] === "beaucoup de");
+      else if ((m = /^il (pleut|neige|a plu|a neigé|va pleuvoir|va neiger|pleuvra|neigera|pleuvait|neigeait)( beaucoup)?$/.exec(r)))
+        c = mk(/pl|pleu/.test(m[1]) ? "lluvia" : "nieve", /^(a |pleuvait|neigeait)/.test(m[1]) ? "past" : /va |vra|gera/.test(m[1]) ? "fut" : "pres", false, m[2]);
+      else if ((m = /^il ne (pleut|neige|va pas pleuvoir|va pas neiger) ?(pas)?$/.exec(r)) || (m = /^il n'a pas (plu|neigé)$/.exec(r)) && (m = [m[0], "a " + m[1]]))
+        c = mk(/pl|pleu/.test(m[1]) ? "lluvia" : "nieve", /^a /.test(m[1]) ? "past" : /va /.test(m[1]) ? "fut" : "pres", true, false);
+    }
+    if (lang === "nl") {
+      r = r.replace(/^(is|was|wordt) het /, "het $1 ").replace(/^(regent|sneeuwt|waait) het\b/, "het $1").replace(/^(gaat|heeft) het /, "het $1 ").replace(/^(schijnt|scheen|gaat) de zon\b/, "de zon $1");
+      var NL_K = { koud: "frio", fris: "frio", warm: "calor", heet: "calor", zonnig: "sol", winderig: "viento", mooi: "buen", slecht: "mal", lekker: "buen" };
+      if ((m = /^het (is|was|wordt)( niet)? (erg |heel |zo |echt )?(koud|fris|warm|heet|zonnig|winderig)$/.exec(r)))
+        c = mk(NL_K[m[4]], m[1] === "was" ? "past" : m[1] === "wordt" ? "fut" : "pres", m[2], m[3]);
+      else if ((m = /^het (is|was|wordt)( niet)? (erg |heel )?(mooi|slecht|lekker) weer$/.exec(r)))
+        c = mk(NL_K[m[4]], m[1] === "was" ? "past" : m[1] === "wordt" ? "fut" : "pres", m[2], m[3]);
+      else if ((m = /^het (regent|sneeuwt|regende|sneeuwde|heeft geregend|heeft gesneeuwd|gaat regenen|gaat sneeuwen)( niet)?( veel| hard)?$/.exec(r)) || (m = /^het (gaat|heeft)( niet)?( veel| hard)? (regenen|sneeuwen|geregend|gesneeuwd)$/.exec(r)) && (m = [m[0], m[1] + " " + m[4], m[2], m[3]]))
+        c = mk(/regen/.test(m[1]) ? "lluvia" : "nieve", /regende|sneeuwde|heeft/.test(m[1]) ? "past" : /gaat/.test(m[1]) ? "fut" : "pres", m[2], m[3]);
+      else if ((m = /^de zon (schijnt|scheen|gaat)( niet)?( schijnen)?$/.exec(r)) && (m[1] === "gaat") === !!m[3])
+        c = mk("sol", m[1] === "scheen" ? "past" : m[1] === "gaat" ? "fut" : "pres", m[2], false);
+      else if ((m = /^het (waait|waaide|gaat)( niet)?( hard)?( waaien)?$/.exec(r)) && (m[1] === "gaat") === !!m[4])
+        c = mk("viento", m[1] === "waaide" ? "past" : m[1] === "gaat" ? "fut" : "pres", m[2], m[3]);
+    }
+    if (!c) return null;
+    c.tijd = tijd;
+    // tijd en werkwoordstijd moeten bij elkaar passen ("morgen regent het" = toekomst; "gisteren regent het" = fout)
+    if (tijd === "manana" && c.t === "pres") c.t = "fut";
+    if (tijd === "ayer" && c.t !== "past") return null;
+    if (tijd && tijd !== "ayer" && tijd !== "dia" && c.t === "past") return null;
+    return c;
+  }
+  // "Met hoeveel zijn jullie?" = ¿Cuántos sois? = How many of you are there? = Wie viele seid ihr? = Vous êtes combien ?
+  function aantalIn(text, lang) {
+    var r = String(text || "").toLowerCase().replace(/[¿?.!]+/g, " ").replace(/\s+/g, " ").trim(), m, p = null;
+    if (!/\?\s*$/.test(String(text || ""))) return null;
+    if (lang === "es" && (m = /^cuánt[oa]s (sois|son|somos|son ustedes)$/.exec(r))) p = { sois: 4, son: 5, somos: 3, "son ustedes": 6 }[m[1]];
+    if (lang === "en" && (m = /^how many (of you|of us|of them) are (there|you|we|they)$/.exec(r))) p = { "of you": 4, "of us": 3, "of them": 5 }[m[1]];
+    if (lang === "en" && (m = /^how many are (you|we|they)$/.exec(r))) p = { you: 4, we: 3, they: 5 }[m[1]];
+    if (lang === "de" && (m = /^wie viele (seid ihr|sind wir|sind sie)$/.exec(r))) p = { "seid ihr": 4, "sind wir": 3, "sind sie": /Sie/.test(text) ? 6 : 5 }[m[1]];
+    if (lang === "fr" && (m = /^(vous êtes|nous sommes|on est|ils sont|elles sont) combien$/.exec(r) || /^combien (êtes-vous|sommes-nous|sont-ils|sont-elles)$/.exec(r))) p = { "vous êtes": 4, "êtes-vous": 4, "nous sommes": 3, "sommes-nous": 3, "on est": 3, "ils sont": 5, "elles sont": 5, "sont-ils": 5, "sont-elles": 5 }[m[1]];
+    if (lang === "nl" && (m = /^met hoeveel(?: mensen| personen)? (zijn jullie|zijn we|zijn wij|zijn ze|zijn zij|bent u|zijn u)$/.exec(r))) p = { "zijn jullie": 4, "zijn we": 3, "zijn wij": 3, "zijn ze": 5, "zijn zij": 5, "bent u": 6, "zijn u": 6 }[m[1]];
+    return p === null || p === undefined ? null : { aantal: true, p: p };
+  }
+  function llevateBevel(text) {
+    if (!/^\s*¡?\s*llévate\b/i.test(String(text || ""))) return text;
+    return "¡" + String(text).replace(/^\s*¡?\s*llévate\s+(el|la|los|las)\s+/i, function (m, d) { return "Lleva " + (/s$/i.test(d) ? "tus " : "tu "); }).replace(/^\s*¡?\s*llévate\b/i, "Lleva").replace(/[.!]*\s*$/, "") + "!";
+  }
+  function weerVertaal(text, from, to) {
+    if (typeof ZINO === "undefined" || !ZINO.weerUit) return null;
+    var a = aantalIn(text, from); if (a && ZINO.aantalUit) { try { return ZINO.aantalUit(a, to); } catch (e) { return null; } }
+    var c = weerIn(text, from); if (!c) return null;
+    try { return ZINO.weerUit(c, to); } catch (e) { return null; }
+  }
   function translateZonen(text, from, to, gen) {
+    var wz = weerVertaal(text, from, to); if (wz) return wz;
     var wv = weerVandaag(text, from, to, gen); if (wv) return wv;
     // Nederlands "bang voor honden": Spaans en Frans willen een lidwoord (de los perros, des chiens), Engels en Duits niet
     var zetAlg = from === "nl" && typeof NL_ES !== "undefined" && NL_ES.zetAlgLidwoord;
@@ -3026,6 +3713,8 @@ var ZIN = (function () {
   function fromEsVol(text, lang) {
     if (lang !== "en" && lang !== "de" && lang !== "fr") return null;
     try {
+      text = llevateBevel(text);
+      var wz = weerVertaal(text, "es", lang); if (wz) return wz;
       var vz = voertuigZin(text, lang, "m");
       if (vz) return vz;
       if (vz === false) return null;
@@ -3040,6 +3729,7 @@ var ZIN = (function () {
     try {
       var ve = voertuigNaarEs(text, lang, gen);
       if (ve !== undefined) return ve;
+      var wz = weerVertaal(text, lang, "es"); if (wz) return wz;
       var wv = weerVandaag(text, lang, "es", gen); if (wv) return wv;
       var b = nazorg(toEs(text, lang, gen), "es");
       if (b && !(lang === "en" && /qu[ée] tiempo/i.test(b))) return b;
@@ -3048,10 +3738,13 @@ var ZIN = (function () {
       var hv = hoeLaatVia(text, lang, "es", gen); if (hv) return hv;
       var nf = npFragmentVertaal(text, lang, "es"); if (nf) return nf;
       if (b) return b;
+      // gebiedende wijs ("Take your raincoat.", "Nimm deine Regenjacke mit."): zoals in de andere apps
+      var ci = null; try { ci = lang === "en" ? ZINI.enImp(text) : ZINI.impIn(text, lang); } catch (e) { ci = null; }
+      if (ci && vastNorm(ci)) { var ei = null; try { ei = ZINO.es(ci, gen === "f" ? "f" : "m"); } catch (e) { ei = null; } if (ei) return ZINO.imp(ei, "es", ci); }
     } catch (e) { return null; }
     return null;
   }
-  return { fromEs: fromEsVol, toEs: toEsVol, translate: translateZonen };
+  return { fromEs: fromEsVol, toEs: toEsVol, translate: translateZonen, weer: weerVertaal };
 })();
 
 // ---------- Samengestelde zinnen ----------

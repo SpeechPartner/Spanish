@@ -25,7 +25,7 @@ var ES_NL = (function () {
     partir:    { es: ["parto", "partes", "parte", "partimos", "parten"], d: ["vertrek", "vertrekt", "vertrekt", "vertrekken"], inf: "vertrekken" },
     preguntar: { es: ["pregunto", "preguntas", "pregunta", "preguntamos", "preguntan"], d: ["vraag", "vraagt", "vraagt", "vragen"], inf: "vragen" },
     aprender:  { es: ["aprendo", "aprendes", "aprende", "aprendemos", "aprenden"], d: ["leer", "leert", "leert", "leren"], inf: "leren" },
-    reservar:  { es: ["reservo", "reservas", "reserva", "reservamos", "reservan"], d: ["boek", "boekt", "boekt", "boeken"], inf: "boeken" },
+    reservar:  { es: ["reservo", "reservas", "reserva", "reservamos", "reservan"], d: ["reserveer", "reserveert", "reserveert", "reserveren"], inf: "reserveren" },
     pintar:    { es: ["pinto", "pintas", "pinta", "pintamos", "pintan"], d: ["schilder", "schildert", "schildert", "schilderen"], inf: "schilderen" },
     pasear:    { es: ["paseo", "paseas", "pasea", "paseamos", "pasean"], d: ["wandel", "wandelt", "wandelt", "wandelen"], inf: "wandelen" },
     arreglar:  { es: ["arreglo", "arreglas", "arregla", "arreglamos", "arreglan"], d: ["repareer", "repareert", "repareert", "repareren"], inf: "repareren" },
@@ -150,12 +150,22 @@ var ES_NL = (function () {
   var PRON = { yo: 0, tu: 1, el: 2, ella: 2, usted: 2, nosotros: 3, nosotras: 3, ustedes: 4, vosotros: 4, ellos: 4, ellas: 4 };
   var SUBJ_NL = { 0: "ik", 1: "je", 3: "we", 4: "zij" };
 
-  var PREP = { en: "in", a: "naar", con: "met", de: "van", para: "voor", sin: "zonder", sobre: "over", por: "door", desde: "vanaf", hasta: "tot" };
+  var PREP = { en: "in", a: "naar", con: "met", de: "van", para: "voor", sin: "zonder", sobre: "over", por: "door", desde: "vanaf", hasta: "tot", encasade: "bij" };
   var ADV = { tardelaat: "laat", hastatarde: "tot laat", dhunano: "al een jaar", dhdosano: "al twee jaar", dhtresano: "al drie jaar", dhunmes: "al een maand", dhdosmes: "al twee maanden", dhunasemana: "al een week", dhdossemana: "al twee weken", dhmuchotiempo: "al lang", estanoche: "vanavond", estamanana: "vanochtend", estatarde: "vanmiddag", enestemomento: "nu", todoeldia: "de hele dag", semanapasada: "vorige week", anopasado: "vorig jaar", semanaqueviene: "volgende week", anoqueviene: "volgend jaar",
     mespasado: "vorige maand", mesqueviene: "volgende maand", estasemana: "deze week", esteano: "dit jaar", pasadomanana: "overmorgen", anteayer: "eergisteren",
     hoy: "vandaag", manana: "morgen", ayer: "gisteren", ahora: "nu", siempre: "altijd", nunca: "nooit",
     tambien: "ook", todavia: "nog", bien: "goed", mal: "slecht", despacio: "langzaam", aqui: "hier", alli: "daar",
     allí: "daar", afuera: "buiten", solo: "alleen", ya: "al", poco: "weinig", mas: "meer", cerca: "dichtbij", lejos: "ver", casi: "bijna", tarde: "laat" };
+  // duur: "al twee weken" (desde hace) en "twee uur lang" (durante) voor alle getallen tot tien
+  (function () {
+    var N = { un: "een", una: "een", dos: "twee", tres: "drie", cuatro: "vier", cinco: "vijf", seis: "zes", siete: "zeven", ocho: "acht", nueve: "negen", diez: "tien" };
+    var U = { ano: ["jaar", "jaar"], mes: ["maand", "maanden"], semana: ["week", "weken"], dia: ["dag", "dagen"], hora: ["uur", "uur"], minuto: ["minuut", "minuten"] };
+    Object.keys(N).forEach(function (n) { Object.keys(U).forEach(function (u) {
+      var w = N[n] + " " + U[u][n === "un" || n === "una" ? 0 : 1];
+      if (!ADV["dh" + n + u]) ADV["dh" + n + u] = "al " + w;
+      ADV["du" + n + u] = w + " lang";
+    }); });
+  })();
   var WH = { que: "wat", donde: "waar", cuando: "wanneer", como: "hoe", cuanto: "hoeveel", quien: "wie", cual: "welke", por_que: "waarom" };
 
   var PROPER = { madrid: "Madrid", barcelona: "Barcelona", amsterdam: "Amsterdam", londres: "Londen", paris: "Parijs",
@@ -502,6 +512,8 @@ var ES_NL = (function () {
   }
 
   function translate(text, rev, gen) {
+    // pijn ("me duele", "tengo dolor de"): die zinnen maakt de gedeelde zinsbouw (keelpijn, hoofdpijn, mijn been doet pijn)
+    if (/\b(duele|duelen|dolía|dolían|dolor de)\b/i.test(String(text || ""))) return null;
     if (!text || !rev || !gen) return null;
     rev = normRev(rev);
     var raw = String(text).trim();
@@ -821,6 +833,8 @@ var ES_NL = (function () {
       }
       // infinitief: laatste woord dat een werkwoord is
       var ii = findInfinitive(target);
+      // een onbekende infinitief na een hulpwerkwoord ("puedes esperar ..."): niet als zelfstandig naamwoord vertalen
+      if (!ii && spec.modal && target.some(function (w) { return /^[a-záéíóúñ]{3,}(ar|er|ir)$/.test(nf(w)) && !/^(mar|bar|lugar|hogar|mujer|taller|alquiler|placer|dólar|azúcar|collar|altar|militar|familiar|particular|popular|regular|similar|par|ir)$/.test(nf(w)); })) return null;
       if (ii) {
         var objToks = target.slice(0, ii.idx);
         var rest2 = target.slice(ii.idx + 1);
@@ -834,6 +848,9 @@ var ES_NL = (function () {
           } else objPart = op.s;
         }
         var infNL = ii.nl;
+        // woordgroep uit het woordenboek ("cerrar la puerta" = sluiten de deur): het werkwoord hoort achteraan
+        var wgm = /^(\S+en) ((?:de|het|een|mijn|je|jouw|zijn|haar|ons|onze|hun|uw) .+)$/.exec(infNL || "");
+        if (wgm) infNL = wgm[2] + " " + wgm[1];
         // "ir a" + infinitief met bijwoord of persoonlijke a: de Nederlandse woordvolgorde is hier nog niet betrouwbaar.
         if (v === "ir" && (rest2.length || (toksR[1] === "a" && ii.idx === 0 && target.length > 1 && !objToks.length && target.length > ii.idx + 1))) return null;
         if (v === "ir") {
@@ -998,10 +1015,17 @@ var ES_NL = (function () {
   var INF_MAP = { hablar: 1, trabajar: 1, estudiar: 1, comer: 1, beber: 1, cocinar: 1, leer: 1, ver: 1, venir: 1, hacer: 1,
     decir: 1, ayudar: 1, escuchar: 1, saber: 1, entender: 1, aprender: 1, mirar: 1, jugar: 1, vivir: 1, ir: 1, tener: 1,
     ser: 1, estar: 1, costar: 1, comprar: 1, buscar: 1, escribir: 1, dormir: 1, pagar: 1, tomar: 1, abrir: 1 };
+  // alle werkwoorden met een Nederlandse infinitief (cerrar = sluiten, esperar = wachten): ook na een hulpwerkwoord
+  Object.keys(VERBS).forEach(function (k) { if (VERBS[k].inf && !VERBS[k].modal && !/\s/.test(k)) INF_MAP[k] = 1; });
   function findInfinitive(toks) {
     for (var i = toks.length - 1; i >= 0; i--) {
       var k = nf(toks[i]);
       if (INF_MAP[k]) return { idx: i, nl: VERBS[k] ? VERBS[k].inf : null, v: k };
+    }
+    // ook werkwoorden uit de Nederlandse woordkolom (descansar = rusten, viajar = reizen), als het Spaanse woord daar staat
+    if (typeof ZIN_LEX_NL !== "undefined") for (var j = toks.length - 1; j >= 0; j--) {
+      var kk = String(toks[j] || "").toLowerCase(), e = ZIN_LEX_NL.VERBS[kk];
+      if (e && e.inf && !e.sep && !e.refl && !/\s/.test(e.inf) && /(ar|er|ir)$/.test(kk)) return { idx: j, nl: e.inf, v: kk };
     }
     return null;
   }
@@ -1113,6 +1137,8 @@ var ES_NL = (function () {
     var raw = String(text || "").trim();
     // "llega tarde" / "llego tarde": tarde na een werkwoord is "laat" (niet "de middag")
     raw = raw.replace(/\b(llego|llegas|llega|llegamos|llegan|llegó|llegué|llegaste|llegaron|voy|vas|va|vamos|van) tarde\b/gi, "$1 tardelaat");
+    // ook na andere werkwoorden ("trabajé tarde"); niet na een lidwoord of voorzetsel ("la tarde", "por la tarde", "esta tarde")
+    raw = raw.replace(/(\S+) tarde\b/gi, function (m, w) { return /^(la|las|una|esta|cada|toda|buenas|de|por|esa|aquella|el|y|hasta|en|mañana|manana|ayer|hoy|domingo|lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado)$/i.test(w) ? m : w + " tardelaat"; });
     // Tijdsbepalingen van meer woorden worden één woord (zie ADV)
     raw = raw.replace(/\btodo el d[ií]a\b/gi, "todoeldia").replace(/\bla semana pasada\b/gi, "semanapasada").replace(/\bel a[ñn]o pasado\b/gi, "anopasado")
       .replace(/\bla semana que viene\b/gi, "semanaqueviene").replace(/\bel a[ñn]o que viene\b/gi, "anoqueviene").replace(/\bel mes pasado\b/gi, "mespasado")
@@ -1125,8 +1151,19 @@ var ES_NL = (function () {
     raw = raw.replace(/\b(quiero|quieres|quiere|queremos|quieren|puedo|puedes|puede|podemos|pueden|debo|debes|debe|necesito|necesitas|necesita)\s+([a-záéíóúñ]+?(?:ar|er|ir))(me|te|lo|la|nos|los|las)\b/gi, function (m0, mv, inf, cl) { return cl + " " + mv + " " + inf; });
     // "me voy de vacaciones" = ik ga op vakantie (niet "weg")
     raw = raw.replace(/\b(?:me|te|se|nos)\s+(voy|vas|va|vamos|van)\s+de vacaciones\b/gi, "$1 de vacaciones");
+    // bij iemand thuis: "a casa de mi abuela" = naar mijn oma, "en casa de mi amigo" = bij mijn vriend
+    raw = raw.replace(/\ba casa (de|del) /gi, function (m, d) { return d.toLowerCase() === "del" ? "al " : "a "; })
+      .replace(/\ben casa (de|del) /gi, function (m, d) { return d.toLowerCase() === "del" ? "encasade el " : "encasade "; });
+    // "aprendo a cocinar" = ik leer koken: geen "naar"
+    raw = raw.replace(/\b(aprendo|aprendes|aprende|aprendemos|aprenden|aprendéis|aprender|aprendiendo) a (?=[a-záéíóúñ]+(?:ar|er|ir)\b)/gi, "$1 ");
+    // "hacer las compras" = "hacer la compra" (boodschappen doen)
+    raw = raw.replace(/\b(hago|haces|hace|hacemos|hacen|hice|hiciste|hizo|hicimos|hicieron|hacer|haciendo) las compras\b/gi, "$1 la compra");
     // "hasta tarde" = tot laat; "desde hace un año" = al een jaar
-    raw = raw.replace(/\bhasta tarde\b/gi, "hastatarde").replace(/\bdesde hace (un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|mucho) (a[ñn]os?|mes|meses|semanas?|d[ií]as?|tiempo)\b/gi, function (m0, n, u) {
+    // "durante dos horas" = twee uur lang
+    raw = raw.replace(/\bdurante (un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) (a[ñn]os?|mes|meses|semanas?|d[ií]as?|horas?|minutos?)\b/gi, function (m0, n, u) {
+      return "du" + nf(n) + nf(u).replace(/(es|s)$/, "");
+    });
+    raw = raw.replace(/\bhasta tarde\b/gi, "hastatarde").replace(/\bdesde hace (un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|mucho) (a[ñn]os?|mes|meses|semanas?|d[ií]as?|horas?|minutos?|tiempo)\b/gi, function (m0, n, u) {
       return "dh" + nf(n) + nf(u).replace(/(es|s)$/, "").replace(/^ano$/, "ano");
     });
     // Tijd achteraan ("Voy de vacaciones la semana que viene"): ook direct na het werkwoord, want in het Nederlands
@@ -1205,10 +1242,12 @@ var ES_NL = (function () {
       if (!/^no\s/i.test(raw)) return null;      // "Ik heb geen tijd vandaag." mag; anders hoort de tijd vooraan
     }
     // talen als lijdend voorwerp: "hablo español", "aprendo un poco de inglés"
-    var lang = /\b(hablo|hablas|habla|hablamos|hablan|aprendo|aprendes|aprende|aprendemos|aprenden|estudio|estudias|estudia|estudiamos|estudian|entiendo|entiendes|entiende)\s+(un poco de\s+)?(español|inglés|alemán|francés|holandés|neerlandés|italiano)\b/i.exec(raw);
+    var lang = /\b(hablo|hablas|habla|hablamos|hablan|aprendo|aprendes|aprende|aprendemos|aprenden|estudio|estudias|estudia|estudiamos|estudian|entiendo|entiendes|entiende)\s+((?:también|todavía|ya|aún|bien|muy bien)\s+)?(un poco de\s+)?(español|inglés|alemán|francés|holandés|neerlandés|italiano)\b/i.exec(raw);
     var out;
     if (lang) {
-      var stripped = raw.replace(lang[0], lang[1]);
+      var tusAdv = lang[2] ? lang[2].trim() : "";
+      lang = [lang[0], lang[1], lang[3], lang[4]];   // zelfde indeling als zonder bijwoord
+      var stripped = raw.replace(lang[0], lang[1] + (tusAdv ? " " + tusAdv : ""));
       out = translate(stripped, rev, gen);
       if (!out) return null;
       var nm = TAAL_NL[nf(lang[3])], add = (geenTaal ? "geen " : "") + (lang[2] ? "een beetje " : "") + nm;
@@ -1218,6 +1257,7 @@ var ES_NL = (function () {
       if (pos < 0) return null;
       // tijd direct na het onderwerp blijft voor de taal: "Ik leer nu Spaans"
       if (/^(nu|vandaag|morgen|gisteren)$/i.test(w[pos] || "")) pos++;
+      else if (tusAdv && /^(ook|nog|al)$/i.test(w[pos] || "")) pos++;
       else if (/^al$/i.test(w[pos] || "") && /^(lang)$/i.test(w[pos + 1] || "")) pos += 2;
       else if (/^al$/i.test(w[pos] || "") && /^(jaar|maand|maanden|week|weken)$/i.test(w[pos + 2] || "")) pos += 3;
       if (geenTaal && w.slice(pos).some(function (x) { return /^niet$/i.test(x); })) return null;
@@ -1324,6 +1364,21 @@ var ES_NL = (function () {
   function nlNazorg(r) {
     if (typeof r !== "string") return r;
     return r.replace(/\bboodschappen haar\b/g, "boodschappen").replace(/\b(doe|doet|doen) (de )?boodschappen\b/g, "$1 boodschappen")
+      // "billete de tren" = treinkaartje, "billete de avión" = vliegticket (samengesteld, niet "kaartje van trein")
+      .replace(/\b(kaartje|kaartjes|ticket|tickets) van (de )?(trein|bus)\b/g, function (m, k, d, v) { return v + (/s$/.test(k) ? "kaartjes" : "kaartje"); })
+      .replace(/\b(kaartje|kaartjes|ticket|tickets) van (het )?vliegtuig\b/g, function (m, k) { return /s$/.test(k) ? "vliegtickets" : "vliegticket"; })
+      // "va con retraso" = heeft vertraging
+      .replace(/\b(gaat|gaan|ging|gingen) met (veel )?vertraging\b/g, function (m, v, veel) { return ({ gaat: "heeft", gaan: "hebben", ging: "had", gingen: "hadden" })[v] + " " + (veel || "") + "vertraging"; })
+      // "un vaso de agua" = een glas water (geen "van")
+      .replace(/\b(glas|glazen|kopje|kopjes|kop|fles|flessen|kilo|liter|stuk|stukje|blik|blikje|doos|bord|pak|pakje) van ([a-zà-ÿ]+)\b/g, "$1 $2")
+      // "en tren" = met de trein (niet "in trein")
+      .replace(/\bin (trein|bus|auto|vliegtuig|fiets|metro|taxi|boot|tram)\b/g, function (m, v) { return v === "fiets" ? "op de fiets" : (v === "vliegtuig" ? "met het vliegtuig" : "met de " + v); })
+      // vervoermiddel vóór de bestemming: "we gaan op de fiets naar het strand"
+      .replace(/\b(naar (?:het |de |mijn |je |zijn |haar |ons |onze )?[A-Za-zÀ-ÿ]+) (op de fiets|met de fiets|met de (?:trein|bus|auto|tram|metro|boot)|met het vliegtuig)\b/g, "$2 $1")
+      // "un trabajo (nuevo)" = een (nieuwe) baan, niet "een nieuw werk"
+      .replace(/\been (?:(nieuw|ander|goed|leuk|beter|vast|tijdelijk|eerste) )?werk\b/g, function (m, a) { return "een " + (a ? { nieuw: "nieuwe", ander: "andere", goed: "goede", leuk: "leuke", beter: "betere", vast: "vaste", tijdelijk: "tijdelijke", eerste: "eerste" }[a] + " " : "") + "baan"; })
+      // tijd vóór het kale voorwerp: "we doen elke zaterdag boodschappen"
+      .replace(/\b(doe|doet|doen|deed|deden) boodschappen (elke \w+|vandaag|morgen|gisteren|vanavond|vanmiddag|vanochtend|vaak|altijd|soms|nooit)\b/g, "$1 $2 boodschappen")
       .replace(/\b(doe|doet|doen) (het )?avondeten\b/g, function (m0, v) { return { doe: "maak", doet: "maakt", doen: "maken" }[v] + " het avondeten"; })
       .replace(/\b(niet |geen )?sinds huis\b/g, function (m0, n) { return (n ? "niet " : "") + "vanuit huis"; })
       .replace(/\b(niet |geen )?van vakanties?\b/g, function (m0, n) { return (n ? "niet " : "") + "op vakantie"; })
@@ -1336,6 +1391,7 @@ var ES_NL = (function () {
       // tijdsbepalingen: "todos los días" = elke dag, "cada semana" = elke week, "los domingos" = op zondag
       .replace(/\balles?en de (dagen|weken|maanden|ochtenden|middagen|avonden)\b/gi, function (m0, w) { return "elke " + { dagen: "dag", weken: "week", maanden: "maand", ochtenden: "ochtend", middagen: "middag", avonden: "avond" }[w.toLowerCase()]; })
       .replace(/\belk (dag|week|maand|ochtend|middag|avond|keer)\b/g, "elke $1")
+      .replace(/\balles?en de (maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)en\b/gi, "elke $1")
       .replace(/\bde (maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)en\b/g, "op $1")
       .replace(/\bin fiets\b/g, "op de fiets").replace(/\been post\b/g, "een mail")
       .replace(/\bgeen (?=(met|naar|in|op|bij|thuis|vanuit|van|voor|om|wil|wilt|willen|kan|kunt|kunnen|moet|moeten|mag|mogen|ga|gaat|gaan|ging|gingen)\b)/g, "niet ");
@@ -1361,12 +1417,37 @@ var ES_NL = (function () {
     if (esToks && /^(los|las)$/.test(esToks[0] || "") && /^de \S+$/.test(np0)) return np0.replace(/^de /, "");
     return STOF_NL.test(np0) ? np0.replace(/^(de|het) /, "") : np0;
   }
+  // vergrotende trap: "más grande" = groter, "más despacio" = langzamer (niet "meer groot", "plus langzaam")
+  var NL_BN = null;
+  function nlVergr(w) {
+    var u = { goed: "beter", veel: "meer", weinig: "minder", graag: "liever", dichtbij: "dichterbij" }[w]; if (u) return u;
+    if (/r$/.test(w)) return w + "der";
+    var m = /^(.*?)([^aeiou]?)(aa|ee|oo|uu)([^aeiou])$/.exec(w); if (m) return m[1] + m[2] + m[3].charAt(0) + (m[4] === "s" ? "z" : m[4] === "f" ? "v" : m[4]) + "er";
+    m = /^(.*[^aeiou])([aeiou])([bdfgklmnprst])$/.exec(w); if (m && !/(ig|lijk|isch)$/.test(w)) return w + m[3] + "er";
+    if (/ie[sf]$/.test(w)) return w.slice(0, -1) + (/s$/.test(w) ? "z" : "v") + "er";
+    return w + "er";
+  }
+  function vergrotend(r) {
+    if (typeof r !== "string") return r;
+    if (!NL_BN) { NL_BN = { langzaam: 1, snel: 1, hard: 1, zacht: 1, vroeg: 1, laat: 1, goed: 1, veel: 1, weinig: 1 }; if (typeof ZIN_LEX_NL !== "undefined") Object.keys(ZIN_LEX_NL.ADJS).forEach(function (k) { var w = String(ZIN_LEX_NL.ADJS[k]).split(" ")[0]; if (w && !/\s/.test(w)) NL_BN[w] = 1; }); }
+    return r.replace(/\b(meer|plus) ([a-zà-ÿ]+)\b/gi, function (m, me, w) { return NL_BN[w.toLowerCase()] && !/^(brood|water|tijd|geld)$/.test(w) ? nlVergr(w.toLowerCase()) : (/^plus$/i.test(me) ? m : m); });
+  }
   function translateNLTerugBasis(text, rev, gen) {
     var vp = metVoornaamwoord(text, rev, gen);
-    if (typeof vp === "string") return vp;
-    var kr = translateNLTerugBasisKern.apply(null, arguments);
+    var kr = vergrotend(typeof vp === "string" ? vp : translateNLTerugBasisKern.apply(null, arguments));
+    if (typeof kr === "string" && /\bplus\b/i.test(kr)) return null;   // "plus" is geen Nederlands woord voor "más"
+    // "het" vlak voor een aanwijzend voornaamwoord ("Wat is het dit?")
+    if (typeof kr === "string" && /\bhet (dit|dat|deze|die)\b/i.test(kr)) return null;
     // nooit een onderwerpsvorm na een voorzetsel ("met zij", "voor hun")
     if (vp === null && typeof kr === "string" && /\b(met|voor|zonder|van|over|op|bij) (zij|hun|ik|jij|hij|wij)\b/i.test(kr)) return null;
+    // "hij/zij" vlak voor een eigen onderwerp ("Hoe is hij/zij het eten?"): het onderwerp staat er al, de zin is mis
+    if (typeof kr === "string" && /\bhij\/zij (de|het|een|mijn|je|jouw|zijn|haar|onze|ons|hun|uw|deze|dit|dat|die)\b/i.test(kr)) return null;
+    // aanwijzend voornaamwoord ("este pan", "estos zapatos") moet "deze/dit/die/dat" worden, niet "oost" of "ditten"
+    if (typeof kr === "string" && (/\b(ditten|datten|oost|oosten)\b/i.test(kr) || /(^|[^a-záéíóúñ])(este|esta|estos|estas|ese|esa|esos|esas)\s+[a-záéíóúñ]/i.test(String(text)) && !/\b(deze|dit|die|dat)\b/i.test(kr))) return null;
+    // "zij" als onderwerp vóór een eigen onderwerp ("Hoeveel kosten zij de schoenen?")
+    if (typeof kr === "string" && /\b(kost|kosten|is|zijn|was|waren)\s+(zij|ze)\s+(de|het|een|deze|dit|die|dat|mijn|je|jouw|zijn|haar|onze|ons|hun|uw)\b/i.test(kr)) return null;
+    // een bestemming mag niet wegvallen ("Tengo que ir al médico" werd "Ik moet gaan")
+    if (typeof kr === "string" && /(^|\s)(ir|voy|vas|va|vamos|vais|van|fui|fue|fuimos|fueron)\s+(al\s+|a\s+(?![a-záéíóúñ]+(ar|er|ir|arme|arte|arse|erse|irse)(?![a-záéíóúñ])))/i.test(String(text)) && !/\b(naar|heen)\b/i.test(kr)) return null;
     return kr;
   }
   function translateNLTerugBasisKern(text, rev, gen) {
@@ -1433,6 +1514,14 @@ var ES_NL = (function () {
     return uit.charAt(0).toUpperCase() + uit.slice(1) + (m ? ", alsjeblieft." : ".");
   }
   function translateNLTerug(text, rev, gen, diepte) {
+    if (typeof ZIN !== "undefined" && ZIN.weer) { var wz = null; try { wz = ZIN.weer(text, "es", "nl"); } catch (e) { wz = null; } if (wz) return wz; }
+    // "se" zonder accent is wederkerend of onpersoonlijk ("se llama", "se dice", "no se puede"), nooit "sé" (ik weet);
+    // die zinnen kent deze module niet: laat ze aan de zinsbouwer (genNl) over in plaats van "weet ik" te maken
+    if (/(^|[^a-záéíóúñü])se(?![a-záéíóúñü])/i.test(String(text || ""))) return null;
+    // "estar de pie / de viaje": vaste uitdrukking, geen "van voet"
+    if (/(^|[^a-záéíóúñü])(estoy|estás|está|estamos|estáis|están|estaba|estabas|estaban|estuve|estuvo)\s+de\s+(?!(vacaciones|acuerdo|la|el|los|las|un|una|mi|tu|su|nuestro|nuestra)(?![a-záéíóúñü]))[a-záéíóúñü]+/i.test(String(text || ""))) return null;
+    // ingebedde vraag ("no sé dónde está", "¿sabes qué hora es?") kent deze module niet
+    if (/[a-záéíóúñü]+ (dónde|donde|qué|cuándo|cómo|quién|cuál|cuánto|cuánta|cuántos|cuántas)(?![a-záéíóúñü])/i.test(String(text || "").replace(/^[¿¡]/, "")) && !/^[¿¡]?\s*(dónde|donde|qué|cuándo|cómo|quién|cuál|cuánto|cuánta|cuántos|cuántas|de|a|en|con|para|por|desde|hasta)(?![a-záéíóúñü])/i.test(String(text || ""))) return null;
     var v = vastEs(text); if (v) return v;
     var r = nlNazorg(translateNLTerugBasis(text, rev, gen, diepte) || esFragment(text, rev, gen));
     // "llegar tarde" = te laat komen: "Mijn broer komt te laat", "Waarom kom je te laat?"

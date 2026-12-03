@@ -490,7 +490,8 @@
     if (nood()) return;
     wolkWeg(); kijkReset();
     // Slaapt hij ('s nachts), dan maakt een tik hem eerst wakker
-    if (owl.hasAttribute("data-slaapt")) { wakker(); if (!rekken()) setMood("happy", 1400); return; }
+    // en schrikt hij eerst (sprongetje, een of twee veertjes), daarna rekt hij zich uit of kijkt blij
+    if (owl.hasAttribute("data-slaapt")) { wakker(); schrik(); setTimeout(function () { if (!rekken()) setMood("happy", 1400); }, UIL.SCHRIKWAKKER); return; }
     if (isNacht()) wakker();
     setMood("happy", 1400);
     if (UIL.bezig || !kan()) return;
@@ -633,13 +634,26 @@
           { transform: "translate(0,0) rotate(0)", offset: 1 }
         ], { duration: AAN, easing: "ease-out", fill: "both" });
         setTimeout(function () { ara.removeAttribute("data-vliegt"); if (k3) { k3.flap(false); k3.yaw(0); } }, AAN * 0.93);   // geland: kijkt je aan
+        // Als het logo schudt, beweegt de ara mee (hij zit erop), maar iets minder: de helft van de uitslag van de bovenrand
+        // van het logo en de helft van de draaiing, met dezelfde timing
+        var lw = logo.getBoundingClientRect().width || 260, bov = function (deg, dx) { return 0.5 * (dx + (lw / 2) * Math.sin(deg * Math.PI / 180)); };
+        ara.animate([{ transform: "translate(0,0) rotate(0)" },
+          { transform: "translate(" + bov(-7, -6).toFixed(1) + "px,0) rotate(-3.5deg)", offset: 0.2 },
+          { transform: "translate(" + bov(6, 6).toFixed(1) + "px,0) rotate(3deg)", offset: 0.45 },
+          { transform: "translate(" + bov(-3, 0).toFixed(1) + "px,0) rotate(-1.5deg)", offset: 0.7 },
+          { transform: "translate(0,0) rotate(0)" }], { duration: S, delay: tSchud, easing: "ease-in-out" });
         // Opvliegen: schrikken, dan klapperend op gang komen. Bij elke vleugelslag gaat het lijf van links naar rechts,
         // stijgt hij en zakt hij daarna iets minder terug; zo komt hij steeds sneller hoger, en verdwijnt dan met een
         // flauwe bocht rechtsboven uit beeld.
         // Schrikken: klein sprongetje met de vleugels half open, even stil, dan weer neer
         ara.animate([{ transform: "translate(0,0)" }, { transform: "translate(0,-9px) rotate(-3deg)", offset: 0.25 },
           { transform: "translate(0,-7px) rotate(-2deg)", offset: 0.6 }, { transform: "translate(0,0)" }], { duration: SCHRIK, delay: tSchrik, easing: "ease-out" });
-        setTimeout(function () { if (k3 && k3.vleugels) { k3.vleugels(0.85); setTimeout(function () { k3.vleugels(0.35); }, SCHRIK * 0.6); } UIL.splashSchrik = true; }, tSchrik);
+        setTimeout(function () {
+          if (k3 && k3.vleugels) { k3.vleugels(0.85); setTimeout(function () { k3.vleugels(0.35); }, SCHRIK * 0.6); } UIL.splashSchrik = true;
+          // bij het schrikken vallen er een of twee veertjes (boven het openingsbeeld)
+          var ar = ara.getBoundingClientRect(), nv = Math.random() < 0.5 ? 1 : 2;
+          for (var vi = 0; vi < nv; vi++) setTimeout(function () { var v = veer(ar.left + ar.width * (0.35 + Math.random() * 0.3), ar.top + ar.height * 0.55); if (v) v.style.zIndex = "10001"; UIL.splashVeren = (UIL.splashVeren || 0) + 1; }, 80 + vi * 200);
+        }, tSchrik);
         var fr = [], t = 0, x = 0, y = 0, kant = 1, per = 300, op = 16;
         function zet(tt, xx, yy, rot) { fr.push({ t: tt, transform: "translate(" + xx.toFixed(1) + "px," + yy.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg)" }); }
         zet(0, 0, 0, 0);
@@ -783,6 +797,16 @@
     if (isNacht()) { if (UIL.nu() >= wakkerTot) slaap(); }
     else owl.removeAttribute("data-slaapt");
     slaapTimer = setTimeout(dagritme, 60000);
+  }
+  // Schrikken (wakker getikt): klein sprongetje omhoog en terug, en er vallen een of twee veertjes
+  UIL.SCHRIKWAKKER = 600;
+  function schrik() {
+    UIL.geschrokken = (UIL.geschrokken || 0) + 1;
+    if (!kan()) return;
+    try { owl.animate([{ transform: "translate(0,0)" }, { transform: "translate(0,-12px) rotate(-4deg)", offset: 0.25 }, { transform: "translate(0,-9px) rotate(-2deg)", offset: 0.6 }, { transform: "translate(0,0)" }],
+      { duration: 550, easing: "ease-out", composite: "add" }); } catch (e) {}
+    var nv = Math.random() < 0.5 ? 1 : 2;
+    for (var i = 0; i < nv; i++) setTimeout(function () { veer(); UIL.schrikVeren = (UIL.schrikVeren || 0) + 1; }, 120 + i * 220);
   }
   function rekken() {
     if (!kan() || UIL.bezig || UIL.stand !== "thuis" || nood()) return false;
