@@ -319,3 +319,20 @@ body { overflow-x: clip; }
 /* Andere manieren om een zin uit het boek te zeggen */
 .sit-of { margin-top: 8px; padding-top: 8px; border-top: 2px dashed rgba(0,0,0,0.15); }
 .sit-of .es { font-weight: 600; font-size: 0.92em; }
+
+/* Leren > Opdrachten: uitleg en opdrachten per gespreksonderwerp */
+.opd .chat-b { display: block; margin: 10px 0; cursor: default; }
+.opd .chat-b.partner { margin-right: auto; }
+.opd .chat-b.me { margin-left: auto; }
+.opd .chat-b .speak { flex-shrink: 0; width: 34px; height: 34px; min-width: 34px; padding: 0; font-size: 15px; }
+.opd .chat-b.me .speak { background: var(--card, #fff); color: var(--ink-k, #161616); }
+.opd-wie { font-size: 13px; font-weight: 700; opacity: .75; margin-bottom: 2px; }
+.opd-tr { font-size: 14px; font-weight: 500; margin-top: 4px; opacity: .85; }
+.opd-tip { margin-top: 10px; font-weight: 600; }
+.opd-knoppen { margin-top: 12px; }
+.opd-balk { display: flex; gap: 5px; margin: 4px 4px 12px; }
+.opd-balk span { flex: 1; height: 7px; border-radius: 4px; background: rgba(128, 128, 128, .3); }
+.opd-balk span.af { background: #2e7d32; }
+.opd-balk span.nu { background: var(--s, #b22234); }
+.opd-gelegd { min-height: 44px; margin-top: 10px; padding: 6px; border: 2px dashed rgba(128, 128, 128, .6); border-radius: 12px; }
+.opd-woorden { margin-top: 10px; }

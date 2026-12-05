@@ -1687,7 +1687,7 @@
   function viewLeren() {
     var w = el("div");
     var row = el("div", "chips");
-    [["kaarten", "Kaarten"], ["quiz", "Quiz"], ["grammatica", "Grammatica"], ["patronen", "Patronen"], ["voortgang", "Voortgang"], ["notities", "Notities"]].forEach(function (k) {
+    [["kaarten", "Kaarten"], ["quiz", "Quiz"], ["grammatica", "Grammatica"], ["patronen", "Patronen"], ["voortgang", "Voortgang"], ["notities", "Notities"], ["opdrachten", "Opdrachten"]].forEach(function (k) {
       row.appendChild(btn(T(k[1]), S.lMode === k[0] ? "primary small" : "small", function () {
         S.lMode = k[0]; S.lShow = false; render();
       }));
@@ -1698,6 +1698,7 @@
     else if (S.lMode === "patronen") w.appendChild(viewPatronen());
     else if (S.lMode === "voortgang") w.appendChild(viewLeerVoortgang());
     else if (S.lMode === "notities") w.appendChild(viewNotities());
+    else if (S.lMode === "opdrachten") w.appendChild(viewOpdrachten());
     else w.appendChild(viewGrammatica());
     return w;
   }
@@ -2640,7 +2641,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "3.20";
+  var APP_VERSION = "3.21";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -3164,7 +3165,7 @@
       k: [m("Kaarten: markeer wat je al kent als 'gekend'.", "Flashcards: mark what you already know with 'Known'.", "Karten: markiere, was du schon kannst, mit 'Gekonnt'.", "Cartes : marque ce que tu connais déjà avec « Acquis »."),
           m("Quiz: je krijgt de betekenis en kiest uit drie zinnen: één is goed, één bevat een grammaticafout en één betekent iets anders. Bij elk fout antwoord krijg je uitleg.", "Quiz: you see the meaning and choose from three sentences: one is correct, one contains a grammar mistake and one means something else. Every wrong answer comes with an explanation.", "Quiz: Du siehst die Bedeutung und wählst aus drei Sätzen: einer ist richtig, einer enthält einen Grammatikfehler und einer bedeutet etwas anderes. Zu jeder falschen Antwort gibt es eine Erklärung.", "Quiz : tu vois le sens et tu choisis parmi trois phrases : une est correcte, une contient une faute de grammaire et une veut dire autre chose. Chaque mauvaise réponse est expliquée."),
           m("Grammatica: korte regels met voorbeelden en het waarom.", "Grammar: short rules with examples and the reason.", "Grammatik: kurze Regeln mit Beispielen und dem Warum.", "Grammaire : courtes règles avec exemples et explication."),
-          m("Patronen: kies een patroon, vul het in met woorden die je al kent en lees je zin hardop voor.", "Patterns: pick a pattern, fill it in with words you already know and read your sentence aloud.", "Muster: wähle ein Muster, fülle es mit Wörtern, die du schon kennst, und lies deinen Satz laut vor.", "Modèles : choisis un modèle, complète-le avec des mots que tu connais déjà et lis ta phrase à voix haute."), m("Notities: schrijf woorden en zinnen op met je eigen vertaling en een korte notitie. Je kunt ze beluisteren, bewerken, zoeken en verwijderen (tik twee keer). Ze blijven alleen op dit toestel.", "Notes: write down words and sentences with your own translation and a short note. You can listen to them, edit, search and delete them (tap twice). They stay on this device only.", "Notizen: Schreib Wörter und Sätze mit deiner eigenen Übersetzung und einer kurzen Notiz auf. Du kannst sie anhören, bearbeiten, durchsuchen und löschen (zweimal tippen). Sie bleiben nur auf diesem Gerät.", "Notes : note des mots et des phrases avec ta propre traduction et une petite note. Tu peux les écouter, les modifier, les chercher et les supprimer (touche deux fois). Elles restent uniquement sur cet appareil."), m("Voortgang: hier zie je hoe ver je bent met de oefengesprekken van Gesprek > Oefenen: per gesprek je niveau, je beste score en hoe vaak je hebt geoefend. Je kunt een gesprek hier ook resetten.", "Progress: here you see how far you are with the practice conversations from Talk > Practise: for each conversation your level, your best score and how often you practised. You can also reset a conversation here.", "Fortschritt: Hier siehst du, wie weit du mit den Übungsgesprächen unter Gespräch > Üben bist: pro Gespräch deine Stufe, dein bestes Ergebnis und wie oft du geübt hast. Du kannst ein Gespräch hier auch zurücksetzen.", "Progression : ici, tu vois où tu en es avec les conversations d'entraînement de Conversation > S'entraîner : pour chaque conversation ton niveau, ton meilleur score et combien de fois tu t'es entraîné. Tu peux aussi réinitialiser une conversation ici.")] },
+          m("Patronen: kies een patroon, vul het in met woorden die je al kent en lees je zin hardop voor.", "Patterns: pick a pattern, fill it in with words you already know and read your sentence aloud.", "Muster: wähle ein Muster, fülle es mit Wörtern, die du schon kennst, und lies deinen Satz laut vor.", "Modèles : choisis un modèle, complète-le avec des mots que tu connais déjà et lis ta phrase à voix haute."), m("Notities: schrijf woorden en zinnen op met je eigen vertaling en een korte notitie. Je kunt ze beluisteren, bewerken, zoeken en verwijderen (tik twee keer). Ze blijven alleen op dit toestel.", "Notes: write down words and sentences with your own translation and a short note. You can listen to them, edit, search and delete them (tap twice). They stay on this device only.", "Notizen: Schreib Wörter und Sätze mit deiner eigenen Übersetzung und einer kurzen Notiz auf. Du kannst sie anhören, bearbeiten, durchsuchen und löschen (zweimal tippen). Sie bleiben nur auf diesem Gerät.", "Notes : note des mots et des phrases avec ta propre traduction et une petite note. Tu peux les écouter, les modifier, les chercher et les supprimer (touche deux fois). Elles restent uniquement sur cet appareil."), m("Voortgang: hier zie je hoe ver je bent met de oefengesprekken van Gesprek > Oefenen: per gesprek je niveau, je beste score en hoe vaak je hebt geoefend. Je kunt een gesprek hier ook resetten.", "Progress: here you see how far you are with the practice conversations from Talk > Practise: for each conversation your level, your best score and how often you practised. You can also reset a conversation here.", "Fortschritt: Hier siehst du, wie weit du mit den Übungsgesprächen unter Gespräch > Üben bist: pro Gespräch deine Stufe, dein bestes Ergebnis und wie oft du geübt hast. Du kannst ein Gespräch hier auch zurücksetzen.", "Progression : ici, tu vois où tu en es avec les conversations d'entraînement de Conversation > S'entraîner : pour chaque conversation ton niveau, ton meilleur score et combien de fois tu t'es entraîné. Tu peux aussi réinitialiser une conversation ici."), m("Opdrachten: per gespreksonderwerp uit Gesprek > Oefenen krijg je uitleg en vijf opdrachten, van makkelijk naar moeilijk: wat betekent een zin, wat zeg je terug, en de woorden in de goede volgorde zetten. Na elke stap kies je zelf: verder, of nog eens met een ander voorbeeld.", "Tasks: for each conversation topic from Talk > Practise you get explanations and five tasks, from easy to hard: what a sentence means, what you say back, and putting the words in the right order. After each step you choose: move on, or try again with another example.", "Aufgaben: Zu jedem Gesprächsthema aus Gespräch > Üben bekommst du Erklärungen und fünf Aufgaben, von leicht bis schwer: was ein Satz bedeutet, was du antwortest, und die Wörter in die richtige Reihenfolge bringen. Nach jedem Schritt entscheidest du selbst: weiter oder noch einmal mit einem anderen Beispiel.", "Exercices : pour chaque thème de conversation de Conversation > S'entraîner, tu as des explications et cinq exercices, du plus facile au plus difficile : ce que veut dire une phrase, ce que tu réponds, et remettre les mots dans le bon ordre. Après chaque étape, tu choisis : continuer, ou recommencer avec un autre exemple.")] },
     { n: m("Regels", "Rules", "Regeln", "Règles"),
       w: m("Grammatica in het kort, met voorbeelden en een korte test.", "Grammar in brief, with examples and a short test.", "Grammatik kurz gefasst, mit Beispielen und einem kurzen Test.", "La grammaire en bref, avec exemples et un court test."),
       k: [m("Tik op het luidsprekertje om een voorbeeld te horen.", "Tap the speaker icon to hear an example.", "Tippe auf das Lautsprechersymbol, um ein Beispiel zu hören.", "Touche le haut-parleur pour entendre un exemple."),
@@ -3523,10 +3524,11 @@
     } else { voor = willekeurig(G.voornamen); achter = willekeurig(G.achternamen); }
     return { voor: voor, achter: achter, mailVoor: oefMailDeel(voor) || G.mailVoor, mailAchter: oefMailDeel(achter) || G.mailAchter, eigen: !!naam };
   }
-  function oefNaam(t) {
-    var st = S.oefen, G = OEFEN.GEBRUIKER;
-    if (!st || !st.ik || t == null) return t;
-    var ik = st.ik, s = String(t);
+  function oefNaam(t) { return oefNaamIk(S.oefen && S.oefen.ik, t); }
+  function oefNaamIk(ik, t) {
+    var G = OEFEN.GEBRUIKER;
+    if (!ik || t == null) return t;
+    var s = String(t);
     function vv(van, naar) { s = s.replace(new RegExp("(?<!\\p{L})" + van + "(?!\\p{L})", "gu"), function () { return naar; }); }
     vv(G.voor + " " + G.achter, ik.voor + " " + ik.achter);
     vv(G.achter, ik.achter); vv(G.voor, ik.voor);
@@ -3682,6 +3684,289 @@
     });
     return w;
   }
+
+  // ---------- Leren > Opdrachten: uitleg en opdrachten per gespreksonderwerp, van makkelijk naar moeilijk ----------
+  // Gemaakt uit de gesprekken van Gesprek > Oefenen (dezelfde zinnen en dezelfde, met de hand geschreven vertalingen).
+  // Per onderwerp 7 stappen: 2 keer uitleg en 5 opdrachten. Na elke stap kies je zelf: begrepen (verder) of nog eens
+  // (een ander voorbeeld). Opslag "opdr": { sceneId: { stap: verste stap (0..7), klaar: true/false } }.
+  var OPD_STAPPEN = ["uitleg1", "betekenis", "antwoord1", "uitleg2", "antwoord2", "antwoord3", "volgorde"];
+  var OPD_VORM = { es: ["usted", "tú"], de: ["Sie", "du"], fr: ["vous", "tu"], nl: ["u", "je / jij"], en: [null, null] };
+  function opdStore() { var o = store.get("opdr", {}); return o && typeof o === "object" ? o : {}; }
+  function opdDoel() { var isEs = (typeof IS_ES !== "undefined") ? IS_ES : true; return isEs ? "es" : DOELC; }
+  function opdNaam(t) { return oefNaamIk(S.opd && S.opd.ik, t); }
+  function opdNaamL(o) { return opdNaam(L(o)); }
+  function opdKies(lijst) { return lijst.length ? lijst[(S.opd.o + S.opd.n) % lijst.length] : null; }
+  function opdBeurten(sc, v) { return (sc.versies[Math.min(Math.max(v, 1), OEFEN.aantal(sc))] || []).filter(function (b) { return b && b.opts && b.opts.length === 3; }); }
+  function opdGoed(b) { for (var i = 0; i < b.opts.length; i++) if (b.opts[i].k === "goed") return b.opts[i]; return b.opts[0]; }
+  // Zinnen voor de volgorde-opdracht: goede antwoorden van 4 tot 10 woorden, liefst van een hoger niveau
+  function opdVolgordeZinnen(sc) {
+    var uit = [];
+    for (var v = OEFEN.aantal(sc); v >= 1 && uit.length < 3; v--) opdBeurten(sc, v).forEach(function (b) {
+      var z = opdGoed(b), n = String(z.es).trim().split(/\s+/).length;
+      if (n >= 4 && n <= 10) uit.push({ b: b, z: z });
+    });
+    return uit;
+  }
+  function opdStart(id, stap) {
+    var st = opdStore()[id] || {};
+    S.opd = { scene: id, stap: stap != null ? stap : (st.klaar ? 0 : Math.min(st.stap || 0, OPD_STAPPEN.length - 1)), n: 0, o: Math.floor(Math.random() * 97), ik: oefKiesIk() };
+    opdNieuw();
+  }
+  function opdNieuw() { var o = S.opd; o.keuze = null; o.opts = null; o.open = false; o.gelegd = []; o.chips = null; render(); }
+  function opdBewaar(id, stap, klaar) {
+    var a = opdStore(), nw = {}; Object.keys(a).forEach(function (k) { nw[k] = a[k]; });
+    var oud = nw[id] || { stap: 0, klaar: false };
+    nw[id] = { stap: Math.max(oud.stap || 0, stap), klaar: !!(oud.klaar || klaar) };
+    store.set("opdr", nw);
+  }
+  function opdVerder() {
+    var o = S.opd, volgende = o.stap + 1;
+    if (volgende >= OPD_STAPPEN.length) { opdBewaar(o.scene, OPD_STAPPEN.length, true); o.klaar = true; render(); return; }
+    opdBewaar(o.scene, volgende, false);
+    o.stap = volgende; o.n = 0; opdNieuw();
+  }
+  function opdNogEens() { S.opd.n++; opdNieuw(); }
+  // Begrepen of nog eens: na het lezen van de uitleg of na het beantwoorden van een opdracht
+  function opdKeuzeKnoppen() {
+    var r = el("div", "row opd-knoppen");
+    r.appendChild(btn(T("Nog eens"), "", opdNogEens));
+    r.appendChild(btn(T("Begrepen, verder →"), "primary", opdVerder));
+    return r;
+  }
+  function opdRegel(cls, tekst, vertaling, luister) {
+    var b = el("div", "chat-b " + cls);
+    var line = el("div", "chat-line");
+    line.appendChild(el("div", "chat-es", tekst));
+    if (luister) line.appendChild(speakBtn(tekst));
+    b.appendChild(line);
+    if (vertaling) b.appendChild(el("div", "chat-tr", vertaling));
+    return b;
+  }
+  function opdPartner(sc, b, metVertaling) {
+    var vt = OEFEN.vertaling(b.p);
+    var w = opdRegel("partner", opdNaam(b.p), metVertaling && vt ? opdNaamL(vt) : null, true);
+    w.insertBefore(el("div", "opd-wie", sc.partner.naam), w.firstChild);
+    return w;
+  }
+  function opdRol(k) { return k === "goed" ? T("Goed antwoord") : (k === "matig" ? T("Te kort") : T("Past niet")); }
+  function opdWaarom(k) {
+    return k === "goed" ? T("Dit antwoord past bij de vraag en houdt het gesprek gaande.")
+      : (k === "matig" ? T("Te kort: de ander denkt dat je geen zin hebt om te praten.") : T("Dit past niet bij wat de ander zegt."));
+  }
+  function opdVormTip(sc) {
+    var v = OPD_VORM[opdDoel()] || [null, null], vorm = sc.u ? v[0] : v[1];
+    return (sc.u ? T("Formeel gesprek: antwoord beleefd, net als de ander.") : T("Informeel gesprek: jullie spreken elkaar vrij aan.")) + (vorm ? " (" + vorm + ")" : "");
+  }
+  // Opdracht: kies het beste antwoord op wat de ander zegt. vt: "altijd" (vertaling erbij), "tik" (na een tik), "geen"
+  function opdAntwoord(sc, niveau, vt, titel) {
+    var o = S.opd, b = opdKies(opdBeurten(sc, niveau)), w = el("div");
+    if (!b) return w;
+    if (!o.opts) o.opts = OEFEN.schud(b.opts);
+    w.appendChild(el("div", "note", titel));
+    var p = opdPartner(sc, b, vt === "altijd" || (vt === "tik" && o.open) || o.keuze !== null);
+    if (vt === "tik" && !o.open && o.keuze === null && OEFEN.vertaling(b.p)) p.appendChild(btn(T("Toon vertaling"), "small oef-vt", function () { o.open = true; render(); }));
+    w.appendChild(p);
+    var lijst = el("div", "quiz-list");
+    o.opts.forEach(function (opt, i) {
+      var cls = o.keuze === null ? "" : (opt.k === "goed" ? "primary" : "");
+      var knop = btn(opdNaam(opt.es), cls, function () {
+        if (o.keuze !== null) return;
+        o.keuze = i; mascotte(opt.k === "goed"); render();
+      });
+      if (vt === "altijd" && o.keuze === null) { knop.appendChild(el("div", "opd-tr", opdNaamL(opt.gl))); }
+      knop.disabled = o.keuze !== null;
+      lijst.appendChild(knop);
+    });
+    w.appendChild(lijst);
+    if (o.keuze !== null) {
+      var gek = o.opts[o.keuze], fb = el("div", "card");
+      fb.appendChild(el("div", gek.k === "goed" ? "ok" : "bad", gek.k === "goed" ? T("Goed!") : T("Niet helemaal. Kijk naar de uitleg.")));
+      o.opts.forEach(function (opt, i) {
+        var rij = el("div", "quiz-expl"), kop = el("div", "line-row"), tx = el("div", "txt");
+        tx.appendChild(el("div", "es", opdNaam(opt.es)));
+        tx.appendChild(el("div", "nl", opdNaamL(opt.gl)));
+        tx.appendChild(el("div", "nl", opdRol(opt.k) + (i === o.keuze ? "  ←" : "") + ": " + opdWaarom(opt.k)));
+        kop.appendChild(tx);
+        if (opt.k === "goed") kop.appendChild(speakBtn(opdNaam(opt.es)));
+        rij.appendChild(kop); fb.appendChild(rij);
+      });
+      w.appendChild(fb);
+      w.appendChild(opdKeuzeKnoppen());
+    }
+    return w;
+  }
+  function opdStapView(sc) {
+    var o = S.opd, soort = OPD_STAPPEN[o.stap], w = el("div"), max = OEFEN.aantal(sc);
+    if (soort === "uitleg1") {
+      // Zo begint het gesprek: de eerste beurten met het goede antwoord (nog eens = het gesprek op niveau 2)
+      var v = 1 + (o.n % Math.min(2, max)), kaart = el("div", "card");
+      kaart.appendChild(el("div", "sec-title", T("Zo begint het gesprek")));
+      kaart.appendChild(el("div", "note", T("Lees en luister: wat zegt de ander, en wat zeg jij terug?")));
+      opdBeurten(sc, v).slice(0, 3).forEach(function (b) {
+        kaart.appendChild(opdPartner(sc, b, true));
+        var g = opdGoed(b);
+        kaart.appendChild(opdRegel("me", opdNaam(g.es), opdNaamL(g.gl), true));
+      });
+      kaart.appendChild(el("div", "nl opd-tip", opdVormTip(sc)));
+      w.appendChild(kaart);
+      w.appendChild(opdKeuzeKnoppen());
+    } else if (soort === "betekenis") {
+      // Wat betekent deze zin? Eén goede vertaling en twee vertalingen van zinnen uit andere gesprekken
+      var beurten = opdBeurten(sc, 1).filter(function (b) { return OEFEN.vertaling(b.p); }), b = opdKies(beurten);
+      if (!b) { w.appendChild(opdKeuzeKnoppen()); return w; }
+      if (!o.opts) {
+        var goed = opdNaamL(OEFEN.vertaling(b.p)), andere = [];
+        OEFEN.SCENES.forEach(function (x) { if (x.id !== sc.id) opdBeurten(x, 1).forEach(function (y) { var t = OEFEN.vertaling(y.p); if (t) andere.push(opdNaamL(t)); }); });
+        andere = andere.filter(function (t, i) { return t !== goed && andere.indexOf(t) === i; });
+        var a = (o.o * 7 + o.n * 13) % Math.max(andere.length, 1), c = (a + 1 + Math.floor(andere.length / 2)) % Math.max(andere.length, 1);
+        if (c === a) c = (a + 1) % Math.max(andere.length, 1);
+        o.opts = OEFEN.schud([{ t: goed, k: "goed" }, { t: andere[a], k: "fout" }, { t: andere[c], k: "fout" }].filter(function (x) { return x.t; }));
+      }
+      w.appendChild(el("div", "note", T("Wat betekent deze zin?")));
+      w.appendChild(opdPartner(sc, b, false));
+      var lijst = el("div", "quiz-list");
+      o.opts.forEach(function (opt, i) {
+        var knop = btn(opt.t, o.keuze === null ? "" : (opt.k === "goed" ? "primary" : ""), function () {
+          if (o.keuze !== null) return; o.keuze = i; mascotte(opt.k === "goed"); render();
+        });
+        knop.disabled = o.keuze !== null;
+        lijst.appendChild(knop);
+      });
+      w.appendChild(lijst);
+      if (o.keuze !== null) {
+        var ok = o.opts[o.keuze].k === "goed", fb = el("div", "card");
+        fb.appendChild(el("div", ok ? "ok" : "bad", ok ? T("Goed!") : T("Niet helemaal. Kijk naar de uitleg.")));
+        fb.appendChild(el("div", "es", opdNaam(b.p)));
+        fb.appendChild(el("div", "nl", opdNaamL(OEFEN.vertaling(b.p))));
+        w.appendChild(fb);
+        w.appendChild(opdKeuzeKnoppen());
+      }
+    } else if (soort === "antwoord1") {
+      w.appendChild(opdAntwoord(sc, 1, "altijd", T("Wat zeg je terug? Kies het beste antwoord.")));
+    } else if (soort === "uitleg2") {
+      // Goed, te kort of past niet: één beurt van niveau 2 met alle drie de antwoorden en de uitleg
+      var b2 = opdKies(opdBeurten(sc, Math.min(2, max))), k2 = el("div", "card");
+      k2.appendChild(el("div", "sec-title", T("Goed, te kort of past niet?")));
+      k2.appendChild(el("div", "", T("Een goed antwoord past bij de vraag en vertelt iets meer. Een te kort antwoord (één of twee woorden) klinkt alsof je geen zin hebt om te praten. Een antwoord dat niet past, begrijpt de ander niet.")));
+      if (b2) {
+        k2.appendChild(opdPartner(sc, b2, true));
+        ["goed", "matig", "fout"].forEach(function (k) {
+          b2.opts.forEach(function (opt) {
+            if (opt.k !== k) return;
+            var rij = el("div", "quiz-expl"), kop = el("div", "line-row"), tx = el("div", "txt");
+            tx.appendChild(el("div", "es", opdNaam(opt.es)));
+            tx.appendChild(el("div", "nl", opdNaamL(opt.gl)));
+            tx.appendChild(el("div", "nl " + (k === "goed" ? "ok" : "bad"), opdRol(k) + ": " + opdWaarom(k)));
+            kop.appendChild(tx);
+            if (k === "goed") kop.appendChild(speakBtn(opdNaam(opt.es)));
+            rij.appendChild(kop); k2.appendChild(rij);
+          });
+        });
+      }
+      k2.appendChild(el("div", "nl opd-tip", opdVormTip(sc)));
+      w.appendChild(k2);
+      w.appendChild(opdKeuzeKnoppen());
+    } else if (soort === "antwoord2") {
+      w.appendChild(opdAntwoord(sc, Math.min(2, max), "tik", T("Wat zeg je terug? Kies het beste antwoord.")));
+    } else if (soort === "antwoord3") {
+      w.appendChild(opdAntwoord(sc, max, "geen", T("Nu zonder vertaling. Kies het beste antwoord.")));
+    } else {
+      // Zet de woorden van het goede antwoord in de goede volgorde (van een hoger niveau)
+      var item = opdKies(opdVolgordeZinnen(sc));
+      if (!item) { w.appendChild(opdKeuzeKnoppen()); return w; }
+      var zin = opdNaam(item.z.es), woorden = zin.trim().split(/\s+/);
+      if (!o.chips) {
+        var idx = woorden.map(function (x, i) { return i; }), pog = 0;
+        do { idx = OEFEN.schud(idx); pog++; } while (pog < 6 && idx.every(function (x, i) { return x === i; }));
+        o.chips = idx;
+      }
+      w.appendChild(el("div", "note", T("Zet de woorden in de goede volgorde.")));
+      w.appendChild(opdPartner(sc, item.b, false));
+      var doel = el("div", "card big opd-zin");
+      doel.appendChild(el("div", "nl", T("Betekenis:") + " " + opdNaamL(item.z.gl)));
+      var gelegd = el("div", "chips opd-gelegd");
+      o.gelegd.forEach(function (ci, pos) {
+        gelegd.appendChild(btn(woorden[ci], "small primary", function () {
+          if (o.keuze !== null) return; o.gelegd.splice(pos, 1); render();
+        }));
+      });
+      doel.appendChild(gelegd);
+      w.appendChild(doel);
+      var over = el("div", "chips opd-woorden");
+      o.chips.forEach(function (ci) {
+        if (o.gelegd.indexOf(ci) >= 0) return;
+        over.appendChild(btn(woorden[ci], "small", function () {
+          if (o.keuze !== null) return;
+          o.gelegd.push(ci);
+          if (o.gelegd.length === woorden.length) {
+            var goedGelegd = o.gelegd.map(function (x) { return woorden[x]; }).join(" ") === woorden.join(" ");
+            o.keuze = goedGelegd ? 1 : 0; mascotte(goedGelegd);
+          }
+          render();
+        }));
+      });
+      w.appendChild(over);
+      if (o.keuze === null && o.gelegd.length) w.appendChild(btn(T("Wis"), "small", function () { o.gelegd = []; render(); }));
+      if (o.keuze !== null) {
+        var fb2 = el("div", "card");
+        fb2.appendChild(el("div", o.keuze ? "ok" : "bad", o.keuze ? T("Goed!") : T("Niet helemaal. Kijk naar de uitleg.")));
+        var rij2 = el("div", "line-row"), tx2 = el("div", "txt");
+        tx2.appendChild(el("div", "nl", T("Het goede antwoord:")));
+        tx2.appendChild(el("div", "es", zin));
+        tx2.appendChild(el("div", "nl", opdNaamL(item.z.gl)));
+        rij2.appendChild(tx2); rij2.appendChild(speakBtn(zin));
+        fb2.appendChild(rij2);
+        w.appendChild(fb2);
+        w.appendChild(opdKeuzeKnoppen());
+      }
+    }
+    return w;
+  }
+  function viewOpdrachten() {
+    var w = el("div", "opd" + (S.opd && S.opd.scene ? "" : " oef-lijst"));
+    if (S.opd && S.opd.scene) {
+      var o = S.opd, sc = OEFEN.scene(o.scene), top = el("div", "chips chat-top");
+      top.appendChild(btn(T("Terug naar de lijst"), "small", function () { S.opd = null; render(); }));
+      if (o.stap > 0 && !o.klaar) top.appendChild(btn(T("← Vorige stap"), "small", function () { o.stap--; o.n = 0; opdNieuw(); }));
+      w.appendChild(top);
+      w.appendChild(el("div", "oef-kop", L(sc.naam)));
+      if (o.klaar) {
+        var k = el("div", "card");
+        k.appendChild(el("div", "ok", T("Klaar met dit onderwerp! Oefen het nu in een echt gesprek bij Gesprek > Oefenen.")));
+        w.appendChild(k);
+        var r = el("div", "row");
+        r.appendChild(btn(T("Terug naar de lijst"), "", function () { S.opd = null; render(); }));
+        r.appendChild(btn(T("Volgend onderwerp"), "primary", function () { opdStart(OEFEN.volgendeScene(sc.id).id, 0); }));
+        w.appendChild(r);
+        return w;
+      }
+      var soort = OPD_STAPPEN[o.stap], nr = OPD_STAPPEN.slice(0, o.stap + 1).filter(function (x) { return x.indexOf("uitleg") !== 0; }).length;
+      w.appendChild(el("div", "oef-niv", T("Stap") + " " + (o.stap + 1) + " " + T("van") + " " + OPD_STAPPEN.length + " · " + (soort.indexOf("uitleg") === 0 ? T("Uitleg") : T("Opdracht") + " " + nr)));
+      var balk = el("div", "opd-balk");
+      OPD_STAPPEN.forEach(function (x, i) { balk.appendChild(el("span", i < o.stap ? "af" : (i === o.stap ? "nu" : ""))); });
+      w.appendChild(balk);
+      w.appendChild(opdStapView(sc));
+      return w;
+    }
+    w.appendChild(el("div", "note", T("Per gespreksonderwerp: uitleg en opdrachten, van makkelijk naar moeilijk. Na elke stap kies je zelf: verder, of nog eens met een ander voorbeeld.")));
+    var opsl = opdStore();
+    OEFEN.SCENES.forEach(function (sc) {
+      var st = opsl[sc.id] || { stap: 0, klaar: false };
+      var rij = el("div", "oef-rij" + (st.klaar ? " voltooid" : ""));
+      var open = el("button", "oef-open"); open.type = "button";
+      open.appendChild(el("div", "oef-av", sc.partner.naam.charAt(0)));
+      var tx = el("div", "oef-tekst");
+      tx.appendChild(el("div", "oef-naam", L(sc.naam)));
+      tx.appendChild(el("div", "oef-niv", st.klaar ? T("Voltooid") + " ✓" : (st.stap ? T("Stap") + " " + (Math.min(st.stap, OPD_STAPPEN.length - 1) + 1) + " " + T("van") + " " + OPD_STAPPEN.length : T("Nieuw"))));
+      open.appendChild(tx);
+      open.addEventListener("click", function () { opdStart(sc.id); });
+      rij.appendChild(open);
+      w.appendChild(rij);
+    });
+    return w;
+  }
+  window.OPD_TEST = { stappen: OPD_STAPPEN, volgorde: opdVolgordeZinnen, beurten: opdBeurten, st: function () { return S.opd; },
+    open: function () { S.opd = null; S.tab = "leren"; S.lMode = "opdrachten"; render(); } };   // voor de test
 
   // Leren > Voortgang: totaal en per gesprek, met per niveau de beste score
   function viewLeerVoortgang() {
