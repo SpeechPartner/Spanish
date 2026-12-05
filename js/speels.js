@@ -399,7 +399,11 @@
     if (x < 0 || x > window.innerWidth || y < -40 || y > window.innerHeight) return null;
     var v = document.createElement("div"), kl = VEERKLEUR[Math.floor(Math.random() * 3)];
     v.className = "pap-veer"; v.setAttribute("aria-hidden", "true");
-    v.innerHTML = '<svg viewBox="0 0 20 40" width="12" height="24"><path d="M10 2 Q18 14 12 30 L10 38 L8 30 Q2 14 10 2 Z" fill="' + kl + '" stroke="#1d1414" stroke-width="1.5"/><path d="M10 6 L10 38" stroke="#1d1414" stroke-width="1"/></svg>';
+    // zachte veer in de stijl van de 3D-ara: licht verloop, lichte schacht, geen zwarte rand
+    var gid = "vg" + (UIL.veren || 0) + "_" + Math.floor(Math.random() * 1e6);
+    v.innerHTML = '<svg viewBox="0 0 20 40" width="12" height="24"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>'
+      + '<path d="M10 2 Q19 12 13 29 Q11 34 10 38 Q9 34 7 29 Q1 12 10 2 Z" fill="' + kl + '"/><path d="M10 2 Q19 12 13 29 Q11 34 10 38 Q9 34 7 29 Q1 12 10 2 Z" fill="url(#' + gid + ')"/>'
+      + '<path d="M10 5 Q10.6 20 10 38" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></svg>';
     v.style.left = x + "px"; v.style.top = y + "px";
     document.body.appendChild(v);
     var val = 170 + Math.random() * 80, zw = 18 + Math.random() * 14, fr = [];
@@ -805,6 +809,8 @@
     if (!kan()) return;
     try { owl.animate([{ transform: "translate(0,0)" }, { transform: "translate(0,-12px) rotate(-4deg)", offset: 0.25 }, { transform: "translate(0,-9px) rotate(-2deg)", offset: 0.6 }, { transform: "translate(0,0)" }],
       { duration: 550, easing: "ease-out", composite: "add" }); } catch (e) {}
+    // 3D-ara: veren zetten op en de vleugels gaan even half open
+    owl.setAttribute("data-schrik", "1"); setTimeout(function () { owl.removeAttribute("data-schrik"); }, 650);
     var nv = Math.random() < 0.5 ? 1 : 2;
     for (var i = 0; i < nv; i++) setTimeout(function () { veer(); UIL.schrikVeren = (UIL.schrikVeren || 0) + 1; }, 120 + i * 220);
   }
