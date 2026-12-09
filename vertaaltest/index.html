@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vertaaltest Spaans ↔ Nederlands</title>
+<style>
+:root { --navy:#10204e; --rood:#c60b1e; --geel:#ffc400; --bg:#f4f6fb; --kaart:#fff; --grijs:#5b6478; }
+* { box-sizing: border-box; }
+body { margin:0; font:17px/1.45 -apple-system, system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--navy);
+  padding: max(14px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)); }
+h1 { font-size:22px; margin:4px 0 2px; }
+.sub { color:var(--grijs); font-size:14px; margin:0 0 14px; }
+.kaart { background:var(--kaart); border-radius:16px; padding:14px; margin:0 0 12px; box-shadow:0 1px 3px rgba(16,32,78,.1); }
+.vlag { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--rood) 0 25%,var(--geel) 25% 75%,var(--rood) 75%); margin-bottom:12px; }
+button { font:inherit; font-weight:700; border:0; border-radius:12px; padding:12px 14px; min-height:44px; background:#e7ebf4; color:var(--navy); }
+button.hoofd { background:var(--navy); color:#fff; width:100%; }
+button:disabled { opacity:.5; }
+.balk { height:10px; background:#e7ebf4; border-radius:5px; overflow:hidden; margin:10px 0 4px; }
+.balk > div { height:100%; width:0; background:var(--rood); transition:width .2s; }
+.klein { font-size:13px; color:var(--grijs); }
+.richting { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+.richting button.aan { background:var(--navy); color:#fff; }
+textarea { width:100%; min-height:88px; font:inherit; font-size:17px; border:2px solid #d5dbe8; border-radius:12px; padding:10px; resize:vertical; }
+.uit { margin-top:10px; }
+.regel { padding:10px 0; border-top:1px solid #eef1f7; }
+.regel:first-child { border-top:0; }
+.label { font-size:12px; font-weight:700; color:var(--grijs); text-transform:none; }
+.tekst { font-size:19px; font-weight:600; }
+.tussen { color:var(--grijs); font-size:15px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chips button { font-size:14px; font-weight:600; padding:8px 10px; min-height:36px; }
+.fout { color:var(--rood); font-weight:700; }
+.ok { color:#1f7a3a; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="vlag"></div>
+<h1>Vertaaltest Spaans ↔ Nederlands</h1>
+<p class="sub">Een vertaalmodel dat op je telefoon zelf draait (Firefox-vertaalmotor). Na één download werkt het ook zonder internet. Gratis, en je tekst verlaat je telefoon niet.</p>
+
+<div class="kaart" id="stap1">
+  <div style="margin-bottom:8px"><b>1. Modellen downloaden</b> <span class="klein">(eenmalig, liefst via wifi)</span></div>
+  <div class="richting"><button id="s-licht" class="aan">Licht · ± 84 MB</button><button id="s-groot">Groot · ± 141 MB</button></div>
+  <div class="klein">Licht is sneller en kleiner. Groot is de nieuwere versie van Firefox: meestal net iets beter, soms juist niet. Probeer gerust allebei.</div>
+  <div class="balk"><div id="voortgang"></div></div>
+  <div class="klein" id="status">Nog niet gedownload.</div>
+  <div style="margin-top:10px"><button class="hoofd" id="laad">Modellen downloaden</button></div>
+</div>
+
+<div class="kaart">
+  <div style="margin-bottom:8px"><b>2. Vertalen</b> <span class="klein">Typ, of tik op het microfoontje van je toetsenbord om te dicteren.</span></div>
+  <div class="richting"><button id="r-esnl" class="aan">Spaans → Nederlands</button><button id="r-nles">Nederlands → Spaans</button></div>
+  <textarea id="invoer" placeholder="Typ of dicteer een zin…"></textarea>
+  <div style="margin-top:8px"><button class="hoofd" id="vertaal" disabled>Vertaal</button></div>
+  <div class="uit" id="uit"></div>
+</div>
+
+<div class="kaart">
+  <div style="margin-bottom:8px"><b>Snel testen</b> <span class="klein">Zinnen waar de offline vertaler van de app nu op vastloopt of die vaak voorkomen.</span></div>
+  <div class="klein" style="margin:4px 0">Nederlands → Spaans</div>
+  <div class="chips" id="voorb-nl"></div>
+  <div class="klein" style="margin:10px 0 4px">Spaans → Nederlands</div>
+  <div class="chips" id="voorb-es"></div>
+</div>
+
+<div class="kaart klein" id="info">
+  Motor: bergamot-translator 0.4.9 (MPL-2.0). Modellen: Firefox Translations (licht: versie 1.0, groot: versie 2.0/2.1), Spaans↔Engels en Nederlands↔Engels.
+  Spaans ↔ Nederlands gaat via het Engels; die tussenstap zie je bij elke vertaling.
+  <div id="omgeving" style="margin-top:6px"></div>
+</div>
+
+<script type="module">
+import { BatchTranslator, TranslatorBacking } from "./translator.js";
+
+const CACHE = "sp-vertaaltest-v1";
+const $ = (id) => document.getElementById(id);
+const VOORB_NL = ["Houd jij ook van koffie?", "Fijne avond!", "Waar is het station?", "Ik heb hoofdpijn sinds gisteren.", "Kunt u dat nog een keer zeggen, langzamer alstublieft?", "Mijn telefoon is leeg, mag ik hier opladen?"];
+const VOORB_ES = ["¿Te gusta el café?", "Que tengas una buena noche.", "¿Me puede decir dónde está la parada del autobús?", "Lo siento, no le entiendo bien.", "¿Cuánto cuesta un billete de ida y vuelta?", "Estoy buscando una farmacia de guardia."];
+
+let SET = "modellen"; try { SET = localStorage.getItem("vt-set") || "modellen"; } catch (e) {}
+let registry = null, translator = null, richting = ["es", "nl"];
+
+// --- service worker: de test werkt na de eerste keer ook offline
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+// --- modellen: zelf downloaden met voortgang en in de cache zetten
+async function alleBestanden() {
+  if (!registry) registry = await (await fetch(SET + "/registry.json")).json();
+  const lijst = [];
+  for (const [paar, files] of Object.entries(registry)) for (const [deel, f] of Object.entries(files)) lijst.push(f);
+  return lijst;
+}
+async function alInCache() {
+  const c = await caches.open(CACHE), lijst = await alleBestanden();
+  for (const f of lijst) if (!(await c.match(new URL(f.name, location.href).href))) return false;
+  return true;
+}
+// wacht tot de eigen service worker van deze map de pagina beheert, zodat de modellen niet ook in de cache van de app belanden
+async function eigenSW() {
+  if (!("serviceWorker" in navigator)) return;
+  for (let i = 0; i < 30; i++) {
+    const c = navigator.serviceWorker.controller;
+    if (c && /\/vertaaltest\/sw\.js$/.test(c.scriptURL)) return;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+async function download() {
+  $("laad").disabled = true;
+  await eigenSW();
+  const c = await caches.open(CACHE), lijst = await alleBestanden();
+  const totaal = lijst.reduce((s, f) => s + f.size, 0); let klaar = 0; const t0 = performance.now();
+  for (const f of lijst) {
+    const url = new URL(f.name, location.href).href;
+    if (await c.match(url)) { klaar += f.size; continue; }
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error("Download mislukt: " + f.name + " (" + r.status + ")");
+    const lezer = r.body.getReader(), stukken = [];
+    for (;;) {
+      const { done, value } = await lezer.read(); if (done) break;
+      stukken.push(value); klaar += value.length;
+      $("voortgang").style.width = (100 * klaar / totaal).toFixed(1) + "%";
+      $("status").textContent = "Bezig: " + (klaar / 1048576).toFixed(1) + " van " + (totaal / 1048576).toFixed(1) + " MB";
+    }
+    await c.put(url, new Response(new Blob(stukken), { headers: { "Content-Type": "application/octet-stream" } }));
+  }
+  $("status").textContent = "Gedownload (" + (totaal / 1048576).toFixed(0) + " MB) in " + ((performance.now() - t0) / 1000).toFixed(0) + " s. Werkt nu ook offline.";
+  return totaal;
+}
+
+// --- vertaler: leest de modellen uit de cache, geen externe register-URL
+class CacheBacking extends TranslatorBacking {
+  async loadModelRegistery() {
+    const reg = registry || await (await fetch(SET + "/registry.json")).json();
+    return Object.entries(reg).map(([k, files]) => ({ from: k.slice(0, 2), to: k.slice(2, 4), files }));
+  }
+  async fetch(url) {
+    const c = await caches.open(CACHE), abs = new URL(url, location.href).href;
+    const hit = await c.match(abs);
+    return await (hit || await fetch(abs)).arrayBuffer();
+  }
+}
+async function vertaler() {
+  if (!translator) translator = new BatchTranslator({ pivotLanguage: null }, new CacheBacking({ pivotLanguage: null }));
+  return translator;
+}
+async function stap(from, to, text) {
+  const t0 = performance.now();
+  const r = await (await vertaler()).translate({ from, to, text, html: false });
+  return { text: r.target.text, ms: performance.now() - t0 };
+}
+async function vertaal(text) {
+  text = text.trim(); if (!text) return;
+  const [van, naar] = richting, uit = $("uit");
+  uit.innerHTML = '<div class="klein">Bezig met vertalen… (de eerste keer laadt het model, dat duurt langer)</div>';
+  try {
+    const a = await stap(van, "en", text);
+    const b = await stap("en", naar, a.text);
+    uit.innerHTML = "";
+    const regel = (label, tekst, cls) => { const d = document.createElement("div"); d.className = "regel"; d.innerHTML = '<div class="label"></div><div></div>'; d.firstChild.textContent = label; d.lastChild.textContent = tekst; d.lastChild.className = cls; uit.appendChild(d); };
+    regel(naar === "nl" ? "Nederlands" : "Spaans", b.text, "tekst");
+    regel("Tussenstap Engels", a.text, "tussen");
+    regel("Tijd", Math.round(a.ms) + " ms + " + Math.round(b.ms) + " ms = " + Math.round(a.ms + b.ms) + " ms", "klein");
+  } catch (e) {
+    uit.innerHTML = '<div class="fout"></div>'; uit.firstChild.textContent = "Fout: " + (e && e.message ? e.message : e);
+  }
+}
+
+// --- knoppen
+function zetRichting(r) { richting = r; $("r-esnl").classList.toggle("aan", r[0] === "es"); $("r-nles").classList.toggle("aan", r[0] === "nl"); }
+$("r-esnl").onclick = () => zetRichting(["es", "nl"]);
+$("r-nles").onclick = () => zetRichting(["nl", "es"]);
+$("vertaal").onclick = () => vertaal($("invoer").value);
+function chips(id, lijst, r) { lijst.forEach((z) => { const b = document.createElement("button"); b.textContent = z; b.onclick = () => { zetRichting(r); $("invoer").value = z; if (!$("vertaal").disabled) vertaal(z); }; $(id).appendChild(b); }); }
+chips("voorb-nl", VOORB_NL, ["nl", "es"]); chips("voorb-es", VOORB_ES, ["es", "nl"]);
+function zetSet(n) {
+  SET = n; try { localStorage.setItem("vt-set", n); } catch (e) {}
+  registry = null; if (translator) { try { translator.delete(); } catch (e) {} } translator = null;
+  $("s-licht").classList.toggle("aan", n === "modellen"); $("s-groot").classList.toggle("aan", n === "modellen2");
+  $("uit").innerHTML = ""; $("voortgang").style.width = "0"; $("laad").disabled = false; $("laad").textContent = "Modellen downloaden";
+  $("vertaal").disabled = true; $("status").textContent = "Nog niet gedownload."; controleer();
+}
+$("s-licht").onclick = () => zetSet("modellen");
+$("s-groot").onclick = () => zetSet("modellen2");
+$("laad").onclick = async () => {
+  try { await download(); $("vertaal").disabled = false; $("laad").textContent = "Klaar"; }
+  catch (e) { $("status").innerHTML = '<span class="fout"></span>'; $("status").firstChild.textContent = String(e.message || e) + " Probeer opnieuw."; $("laad").disabled = false; }
+};
+$("omgeving").textContent = "WebAssembly: " + (typeof WebAssembly === "object" ? "ja" : "nee") + " · Thuisscherm-app: " + (matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "ja" : "nee");
+window.VT = { vertaal: (z, r) => { zetRichting(r); return vertaal(z); } };   // voor de test
+async function controleer() { try { if (await alInCache()) { $("vertaal").disabled = false; $("laad").textContent = "Al gedownload"; $("laad").disabled = true; $("voortgang").style.width = "100%"; $("status").textContent = "Modellen staan op je telefoon. Werkt ook offline."; } } catch (e) {} }
+zetSet(SET);
+</script>
+</body>
+</html>

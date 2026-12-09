@@ -1,0 +1,70 @@
+{
+ "esen": {
+  "model": {
+   "name": "modellen/esen/model.bin",
+   "size": 17140755,
+   "expectedSha256Hash": "4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0"
+  },
+  "lex": {
+   "name": "modellen/esen/lex.bin",
+   "size": 3860888,
+   "expectedSha256Hash": "f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969"
+  },
+  "vocab": {
+   "name": "modellen/esen/vocab.spm",
+   "size": 825463,
+   "expectedSha256Hash": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845"
+  }
+ },
+ "enes": {
+  "model": {
+   "name": "modellen/enes/model.bin",
+   "size": 17140755,
+   "expectedSha256Hash": "fa7460037a3163e03fe1d23602f964bff2331da6ee813637e092ddf37156ef53"
+  },
+  "lex": {
+   "name": "modellen/enes/lex.bin",
+   "size": 3347104,
+   "expectedSha256Hash": "3a113d713dec3cf1d12bba5b138ae616e28bba4bbc7fe7fd39ba145e26b86d7f"
+  },
+  "vocab": {
+   "name": "modellen/enes/vocab.spm",
+   "size": 825463,
+   "expectedSha256Hash": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845"
+  }
+ },
+ "nlen": {
+  "model": {
+   "name": "modellen/nlen/model.bin",
+   "size": 17140899,
+   "expectedSha256Hash": "187f9c8f1ffbcc8ecf0724b608ffed9f15bde262b9de5c4754f8d763b585969d"
+  },
+  "lex": {
+   "name": "modellen/nlen/lex.bin",
+   "size": 4940304,
+   "expectedSha256Hash": "15c473e6e5aef1fa3fe5cc804844e19a2c671d2e39169dcbc06f456ca4f9b2c0"
+  },
+  "vocab": {
+   "name": "modellen/nlen/vocab.spm",
+   "size": 807730,
+   "expectedSha256Hash": "48a6331cb8a69d21dd24c6c2a15de44a07bcfd4a4470eaf4616849d77945f6b9"
+  }
+ },
+ "ennl": {
+  "model": {
+   "name": "modellen/ennl/model.bin",
+   "size": 17140899,
+   "expectedSha256Hash": "906690a58a0d72aff28bd4b941cbd0984d1e0a62958c0b21aebae378a656d822"
+  },
+  "lex": {
+   "name": "modellen/ennl/lex.bin",
+   "size": 4494892,
+   "expectedSha256Hash": "f780a6d74af4b141f551dcc0da56bab44a05a90ef53d63381269710f35eaa41b"
+  },
+  "vocab": {
+   "name": "modellen/ennl/vocab.spm",
+   "size": 807541,
+   "expectedSha256Hash": "43ba3922c3bba2b76ca2e2124837c96518b0e31300b7d6d5ccce55ee10d86393"
+  }
+ }
+}
