@@ -1,0 +1,33 @@
+// Eenheidstest van js/berg.js: opmaakherstel, aanspreekvorm en welke modellen nodig zijn. Gebruik: node tests/test-berg-eenheid.js
+global.localStorage = { getItem() { return null; }, setItem() {} };
+global.location = { href: "http://a/Spanish/index.html", pathname: "/Spanish/index.html" };
+require(require("path").join(__dirname, "..", "js", "berg.js"));
+const B = globalThis.BERG; let fout = 0;
+function is(a, b, wat) { const ok = JSON.stringify(a) === JSON.stringify(b); if (!ok) fout++; console.log((ok ? "ok   " : "FOUT ") + wat + (ok ? "" : " -> " + JSON.stringify(a) + " verwacht " + JSON.stringify(b))); }
+is(B.herstel("- Estoy bien. - Estoy bien.", "Met mij gaat het goed.", "es"), "Estoy bien.", "streepjes en dubbele zin weg");
+is(B.herstel("Está lloviendo. Llueve.", "Het regent.", "es"), "Está lloviendo.", "meer zinnen dan de bron: ingekort");
+is(B.herstel("Me gusta hablar inglés?", "Spreek ik graag Engels?", "es"), "¿Me gusta hablar inglés?", "¿ erbij");
+is(B.herstel("Hola amigo!", "Hallo vriend!", "es"), "¡Hola amigo!", "¡ erbij");
+is(B.herstel("? kunnen jullie altijd zwemmen?", "¿Vosotros siempre podéis nadar?", "nl"), "Kunnen jullie altijd zwemmen?", "losse ? vooraan weg, hoofdletter");
+is(B.herstel("Ich bin müde", "Ik ben moe.", "de"), "Ich bin müde.", "punt van de bron erbij");
+is(B.herstel("Twee zinnen. Hier.", "Eén. Twee.", "nl"), "Twee zinnen. Hier.", "twee zinnen blijven twee");
+is(B.aanspreek("Werken jullie graag?", "¿Te gusta trabajar?", "nl", "es"), "jullie", "jullie -> tú: melding");
+is(B.aanspreek("Werken jullie graag?", "¿Os gusta trabajar?", "nl", "es"), null, "jullie -> os: geen melding");
+is(B.aanspreek("Kunt u mij helpen?", "¿Puedes ayudarme?", "nl", "es"), "u", "u -> tú: melding");
+is(B.aanspreek("Kunt u mij helpen?", "¿Puede usted ayudarme?", "nl", "es"), null, "u -> usted: geen melding");
+is(B.aanspreek("Ben jij moe?", "¿Está usted cansado?", "nl", "es"), "jij", "jij -> usted: melding");
+is(B.aanspreek("¿Le gusta el té?", "Houdt hij van thee?", "es", "nl"), null, "té is geen te");
+is(B.aanspreek("¿Cuántos sois?", "Hoeveel zijn jullie?", "es", "nl"), null, "sois -> jullie: geen melding");
+is(B.aanspreek("Könnt ihr kommen?", "Kun je komen?", "de", "nl"), "ihr", "ihr -> je: melding");
+is(B.aanspreek("Können Sie mir helfen?", "Kun je me helpen?", "de", "nl"), "Sie", "Sie -> je: melding");
+is(B.aanspreek("Sie kommen morgen.", "Ze komen morgen.", "de", "nl"), null, "Sie aan het begin (zij) telt niet");
+is(B.aanspreek("Jij spreekt graag Spaans.", "Sie sprechen gerne Spanisch.", "nl", "de"), "jij", "jij -> Sie vooraan: melding");
+is(B.aanspreek("Spreekt u Duits?", "Sie sprechen Deutsch?", "nl", "de"), null, "u -> Sie vooraan: geen melding");
+is(B.aanspreek("Ze vinden het mooi.", "Sie mögen es.", "nl", "de"), null, "zij -> Sie vooraan: geen melding");
+is(B.aanspreek("Pouvez-vous m'aider ?", "Kunt u mij helpen?", "fr", "nl"), null, "vous -> u: geen melding");
+is(B.aanspreek("Peux-tu venir ?", "Kunt u komen?", "fr", "nl"), "tu", "tu -> u: melding");
+is(B.paren("nl", "es"), ["nlen", "ennl", "esen", "enes"], "nl en es: vier modellen");
+is(B.paren("en", "de"), ["deen", "ende"], "en en de: twee modellen");
+is(B.aan("nl", "nl"), false, "zelfde taal: uit");
+console.log(fout ? fout + " fout(en)." : "Alles geslaagd.");
+process.exit(fout ? 1 : 0);

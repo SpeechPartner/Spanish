@@ -2061,6 +2061,84 @@
     if (z.score < ZEKER_GRENS) box.appendChild(el("div", "note onzeker", z.terug ? T("Let op: deze vertaling is misschien niet goed. Terugvertaald staat er: {t}").replace("{t}", "“" + z.terug + "”") : T("Let op: deze vertaling is misschien niet goed.")));
     return z.score;
   }
+  // ---- Automatische vertaling op het toestel (js/berg.js) ----
+  // Valt alleen in als de eigen vertaler geen vertaling heeft. Resultaten komen in beeld zonder de pagina opnieuw
+  // te tekenen, zodat een half getypte zin in een tekstvak blijft staan.
+  // Keuze bij Instellingen (bergOk): null = nog niet gekozen (de app biedt de download aan bij zo'n zin),
+  // true = aan, false = uitgezet (dan biedt de app hem ook niet meer aan).
+  var BERG_DOEL = "es";
+  function bergKeuze() { return store.get("bergOk", null); }
+  function bergAan() { return typeof BERG !== "undefined" && BERG.aan(lang, BERG_DOEL) && bergKeuze() !== false; }
+  var bergWacht = [];
+  function bergStatusTekst() {
+    var st = BERG.staat();
+    if (st.status === "bezig") return T("Downloaden… {a} van {b} MB").replace("{a}", BERG.mb(st.klaar)).replace("{b}", BERG.mb(st.totaal));
+    if (st.status === "klaar") return T("Vertaalmodel staat op je telefoon. Werkt ook offline.");
+    if (st.status === "fout") return T("Download mislukt. Controleer je internet en probeer opnieuw.");
+    return "";
+  }
+  function bergKnopTekst() {
+    var st = BERG.staat();
+    if (st.status === "bezig" || st.status === "klaar") return bergStatusTekst();
+    return T("Download vertaalmodel ({mb} MB, eenmalig)").replace("{mb}", st.totaal ? BERG.mb(st.totaal) : "50–100");
+  }
+  function bergDownload() {
+    store.set("bergOk", true);
+    var c = document.getElementById("bergOk"); if (c) c.checked = true;
+    BERG.download().catch(function () {});
+  }
+  function bergNoot(res) {
+    return res && res.vorm ? T("Let op: in de oorspronkelijke zin staat „{v}”. De automatische vertaling gebruikt misschien een andere aanspreekvorm (jij, u of jullie).").replace("{v}", res.vorm) : null;
+  }
+  function bergLabel(res) { return el("div", "note berg-label", T(res && res.viaEn === false ? "Automatische vertaling. Kan fouten bevatten." : "Automatische vertaling (via het Engels). Kan fouten bevatten.")); }
+  // Wacht op het model of de vertaling en vult dan het blok; is het blok intussen weg, dan gebeurt er niets.
+  function bergVraag(d, tekst, van, naar, vul, wacht) {
+    var k = BERG.bekend(tekst, van, naar);
+    if (k) { vul(k); return; }
+    if (BERG.staat().status !== "klaar") { if (wacht) wacht(); bergWacht.push(function () { if (d.isConnected) bergVraag(d, tekst, van, naar, vul, wacht); }); return; }
+    d.innerHTML = "";
+    d.appendChild(el("div", "note", T("Automatische vertaling wordt gemaakt…")));
+    BERG.vertaal(tekst, van, naar).then(function (res) { if (d.isConnected) vul(res); }, function () {
+      if (!d.isConnected) return;
+      d.innerHTML = ""; d.appendChild(el("div", "bad", T("Automatische vertaling mislukt.")));
+    });
+  }
+  // Blok in Vertalen en in de uitleg van een bericht
+  function bergBlok(tekst, van, naar) {
+    var d = el("div", "berg");
+    bergVraag(d, tekst, van, naar, function (res) {
+      d.innerHTML = "";
+      d.appendChild(el("div", naar === BERG_DOEL ? "es" : "sentence-tr", res.text));
+      d.appendChild(bergLabel(res));
+      var n = bergNoot(res); if (n) d.appendChild(el("div", "note onzeker", n));
+      var row = el("div", "row"); row.appendChild(naar === BERG_DOEL ? speakBtn(res.text) : speakEigenBtn(res.text)); d.appendChild(row);
+    }, function () {
+      d.innerHTML = "";
+      d.appendChild(el("div", "note", T("De app heeft hier zelf geen vertaling voor. Een vertaalmodel op je telefoon kan dat wel.")));
+      var b = btn(bergKnopTekst(), "small berg-dl", bergDownload);
+      b.disabled = BERG.staat().status === "bezig";
+      d.appendChild(b);
+    });
+    return d;
+  }
+  // Instellingen: vinkje en status
+  function bergInst() {
+    var c = document.getElementById("bergOk"), p = document.getElementById("bergStatus");
+    if (!c) return;
+    var rij = c.closest(".setrow");
+    if (rij) rij.hidden = typeof BERG === "undefined" || !BERG.aan(lang, BERG_DOEL);
+    c.checked = bergKeuze() === true;
+    if (p) { var t = c.checked ? bergStatusTekst() : ""; p.textContent = t; p.hidden = !t; }
+  }
+  if (typeof BERG !== "undefined") BERG.opWijziging(function (st) {
+    bergInst();
+    var t = bergKnopTekst();
+    Array.prototype.forEach.call(document.querySelectorAll(".berg-dl"), function (b) { b.textContent = t; b.disabled = st.status === "bezig"; });
+    if (st.status === "klaar") { var w = bergWacht; bergWacht = []; w.forEach(function (f) { f(); }); }
+    // Aangezet, maar voor deze taal nog niet gedownload (bijv. na een taalwissel): meteen ophalen
+    if (st.status === "geen" && bergKeuze() === true) BERG.download().catch(function () {});
+  });
+
   function showTranslation() {
     if (S.tab === "gesprek") { startChatFromTop(); return; }
     var box = document.getElementById("transOut");
@@ -2081,6 +2159,7 @@
       r.sentences.forEach(function (x) {
         if (x.text) { box.appendChild(el("div", "es", x.text)); if (!x.vast) zekerNoot(box, x.src, x.text); valseHint(box, x.src); return; }
         box.appendChild(el("div", "nl", "“" + x.src + "”: " + T("Deze zin kan ik nog niet grammaticaal vertalen. Woord voor woord:")));
+        if (bergAan()) box.appendChild(bergBlok(x.src, lang, BERG_DOEL));
         if (x.parts.length) box.appendChild(el("div", "nl", x.parts.join(" · ")));
         if (x.missing.length) box.appendChild(el("div", "bad", T("Niet in de lijst:") + " " + x.missing.join(", ")));
       });
@@ -2100,6 +2179,7 @@
     } else {
       // Geen grammaticaal correcte zin: alleen de woorden, met de betekenis per woord
       box.appendChild(el("div", "nl", T("Deze zin kan ik nog niet grammaticaal vertalen. Woord voor woord:")));
+      if (bergAan()) box.appendChild(bergBlok(invoerT, lang, BERG_DOEL));
       if (r.parts.length) box.appendChild(el("div", "nl", r.parts.join(" · ")));
       if (r.missing.length) box.appendChild(el("div", "bad", T("Niet in de lijst:") + " " + r.missing.join(", ")));
     }
@@ -2641,7 +2721,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "3.21";
+  var APP_VERSION = "3.22";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -3179,6 +3259,7 @@
           m("Tik op een bericht voor de uitleg per woord, andere manieren om het te zeggen, Verbeter vertaling en Eigen antwoord toevoegen.", "Tap a message for the word-by-word explanation, other ways to say it, Improve translation and Add your own answer.", "Tippe auf eine Nachricht für die Erklärung Wort für Wort, andere Möglichkeiten, es zu sagen, Übersetzung verbessern und Eigene Antwort hinzufügen.", "Touche un message pour l'explication mot à mot, d'autres façons de le dire, Améliorer la traduction et Ajouter ta propre réponse."),
           m("Tolkmodus: jij en je gesprekspartner hebben elk een eigen microfoonknop. Ieder spreekt in de eigen taal; de app vertaalt en leest de vertaling voor.", "Interpreter mode: you and your partner each have your own microphone button. Each speaks in their own language; the app translates and reads the translation aloud.", "Dolmetschmodus: Du und dein Gesprächspartner habt jeweils einen eigenen Mikrofonknopf. Jeder spricht in seiner eigenen Sprache; die App übersetzt und liest die Übersetzung vor.", "Mode interprète : toi et ton interlocuteur avez chacun votre bouton micro. Chacun parle dans sa langue ; l'application traduit et lit la traduction."),
           m("Ligt de telefoon tussen jullie in? Draai in de tolkmodus de bovenkant om, dan kan je gesprekspartner zijn deel van de andere kant lezen. De tolkmodus vind je alleen op de pagina Gesprek.", "Is the phone lying between you? In interpreter mode, turn the top upside down so your partner can read their part from the other side. Interpreter mode is only on the Conversation page.", "Liegt das Telefon zwischen euch? Dreh im Dolmetschmodus den oberen Teil um, dann kann dein Gesprächspartner seinen Teil von der anderen Seite lesen. Den Dolmetschmodus gibt es nur auf der Seite Gespräch.", "Le téléphone est posé entre vous ? En mode interprète, retourne le haut pour que ton interlocuteur lise sa partie de l'autre côté. Le mode interprète se trouve uniquement sur la page Conversation."),
+          m("Heeft de app zelf geen vertaling, dan kan een vertaalmodel op je telefoon er een maken (aanzetten bij Instellingen). Je ziet dan 'automatisch' bij de vertaling.", "If the app has no translation of its own, a translation model on your phone can make one (turn it on in Settings). You then see 'automatic' with the translation.", "Hat die App selbst keine Übersetzung, kann ein Übersetzungsmodell auf deinem Telefon eine erstellen (in den Einstellungen einschalten). Bei der Übersetzung steht dann 'automatisch'.", "Si l'application n'a pas de traduction, un modèle de traduction sur ton téléphone peut en faire une (à activer dans les Réglages). Tu vois alors « automatique » à côté de la traduction."),
           m("Oefenen: kies een gesprek uit de lijst en antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vloeiend. In de lijst zie je je niveau en kun je een gesprek resetten; je voortgang staat bij Leren > Voortgang.", "Practise: choose a conversation from the list and answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Fluent. The list shows your level and lets you reset a conversation; your progress is under Learn > Progress.", "Üben: Wähle ein Gespräch aus der Liste und antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Fließend. In der Liste siehst du deine Stufe und kannst ein Gespräch zurücksetzen; deinen Fortschritt findest du unter Lernen > Fortschritt.", "S'entraîner : choisis une conversation dans la liste et réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à Courant. La liste montre ton niveau et permet de réinitialiser une conversation ; ta progression est dans Apprendre > Progression."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
@@ -3197,7 +3278,8 @@
       { h: m("Taal en weergave", "Language and display", "Sprache und Anzeige", "Langue et affichage"),
         k: [m("Taal: via het logo of het tandwiel (Nederlands, Engels, Duits, Frans).", "Language: via the logo or the gear icon (Dutch, English, German, French).", "Sprache: über das Logo oder das Zahnrad (Niederländisch, Englisch, Deutsch, Französisch).", "Langue : via le logo ou la roue crantée (néerlandais, anglais, allemand, français)."),
             m("Thema: Standaard, Systeem (donker als je telefoon dat is), Café, IJs, Jungle of Ruimte.", "Theme: Standard, System (dark when your phone is), Café, Ice, Jungle or Outer space.", "Design: Standard, System (dunkel, wenn dein Telefon es ist), Café, Eis, Dschungel oder Weltraum.", "Thème : Standard, Système (sombre si ton téléphone l'est), Café, Glace, Jungle ou Espace."),
-            m("Vertaalbalk bovenaan: typ Nederlands en tik op Vertaal.", "Translation bar at the top: type English and tap Translate.", "Übersetzungsleiste oben: Gib einen deutschen Satz ein und tippe auf Übersetzen.", "Barre de traduction en haut : écris en français et touche Traduire.")] },
+            m("Vertaalbalk bovenaan: typ Nederlands en tik op Vertaal.", "Translation bar at the top: type English and tap Translate.", "Übersetzungsleiste oben: Gib einen deutschen Satz ein und tippe auf Übersetzen.", "Barre de traduction en haut : écris en français et touche Traduire."),
+            m("Automatische vertaling: een vertaalmodel op je telefoon vertaalt zinnen waar de app zelf geen vertaling voor heeft. Eenmalig 50 tot 100 MB van de eigen site, daarna ook offline. De andere Speech Partner-apps gebruiken hetzelfde model.", "Automatic translation: a translation model on your phone translates sentences the app has no translation for. Once 50 to 100 MB from our own site, then also offline. The other Speech Partner apps use the same model.", "Automatische Übersetzung: Ein Übersetzungsmodell auf deinem Telefon übersetzt Sätze, für die die App selbst keine Übersetzung hat. Einmalig 50 bis 100 MB von der eigenen Website, danach auch offline. Die anderen Speech-Partner-Apps nutzen dasselbe Modell.", "Traduction automatique : un modèle de traduction sur ton téléphone traduit les phrases que l'application ne sait pas traduire. Une fois 50 à 100 Mo depuis notre propre site, ensuite aussi hors ligne. Les autres applications Speech Partner utilisent le même modèle.")] },
       { h: m("Voorlezen en spreken", "Reading aloud and speaking", "Vorlesen und Sprechen", "Lecture et parole"),
         k: [m("Gesprekspartner: automatisch, neutraal (o/a), man (hij) of vrouw (zij). Automatisch leidt het alleen af uit een zin die de partner over zichzelf zegt.", "Conversation partner: automatic, neutral (o/a), man (he) or woman (she). Automatic only uses a sentence in which the partner describes themselves.", "Gesprächspartner: automatisch, neutral (o/a), Mann (er) oder Frau (sie). Automatisch leitet nur aus einem Satz ab, in dem der Partner sich selbst beschreibt.", "Partenaire : automatique, neutre (o/a), homme (il) ou femme (elle). Automatique ne se base que sur une phrase où le partenaire se décrit lui-même."),
             m("Mijn geslacht: man (Estoy cansado) of vrouw (Estoy cansada). Zo krijgen zinnen over jezelf de juiste Spaanse vorm.", "My gender: male (Estoy cansado) or female (Estoy cansada). This gives sentences about yourself the right Spanish form.", "Mein Geschlecht: männlich (Estoy cansado) oder weiblich (Estoy cansada). So bekommen Sätze über dich die richtige spanische Form.", "Mon genre : masculin (Estoy cansado) ou féminin (Estoy cansada). Ainsi, les phrases sur toi ont la bonne forme en espagnol."),
@@ -3301,10 +3383,10 @@
     // Inklapbaar, net als de andere bladen, zodat alles op één blad past
     function klap(titel, tekst) { var d = el("details", "help-sec"); d.appendChild(el("summary", "", titel)); d.appendChild(el("p", "", tekst)); return d; }
     var priv = klap(L(m("Privacy", "Privacy", "Datenschutz", "Confidentialité")), L(m(
-      "De app heeft geen account, geen advertenties en geen gebruiksstatistieken. Je voortgang blijft op je eigen toestel. Alleen bij een download (spraakmodel, natuurlijke stem) of als je zelf op Controleer online tikt, is er contact met een andere dienst.",
-      "The app has no account, no ads and no analytics. Your progress stays on your own device. Only a download (speech model, natural voice) or tapping Check online yourself contacts another service.",
-      "Die App hat kein Konto, keine Werbung und keine Nutzungsanalyse. Dein Fortschritt bleibt auf deinem Gerät. Nur bei einem Download (Sprachmodell, natürliche Stimme) oder wenn du selbst auf Online prüfen tippst, gibt es Kontakt mit einem anderen Dienst.",
-      "L'application n'a ni compte, ni publicité, ni statistiques d'utilisation. Ta progression reste sur ton appareil. Seul un téléchargement (modèle vocal, voix naturelle) ou un appui sur Vérifier en ligne contacte un autre service.")));
+      "De app heeft geen account, geen advertenties en geen gebruiksstatistieken. Je voortgang blijft op je eigen toestel. Alleen bij een download (spraakmodel, natuurlijke stem, vertaalmodel) of als je zelf op Controleer online tikt, is er contact met een andere dienst.",
+      "The app has no account, no ads and no analytics. Your progress stays on your own device. Only a download (speech model, natural voice, translation model) or tapping Check online yourself contacts another service.",
+      "Die App hat kein Konto, keine Werbung und keine Nutzungsanalyse. Dein Fortschritt bleibt auf deinem Gerät. Nur bei einem Download (Sprachmodell, natürliche Stimme, Übersetzungsmodell) oder wenn du selbst auf Online prüfen tippst, gibt es Kontakt mit einem anderen Dienst.",
+      "L'application n'a ni compte, ni publicité, ni statistiques d'utilisation. Ta progression reste sur ton appareil. Seul un téléchargement (modèle vocal, voix naturelle, modèle de traduction) ou un appui sur Vérifier en ligne contacte un autre service.")));
     priv.appendChild(privA);
     page(L(m("Spraak, offline en privacy", "Speech, offline and privacy", "Sprache, offline und Datenschutz", "Parole, hors ligne et confidentialité")), [
       klap(L(INFO_SECTIONS[2].t), L(INFO_SECTIONS[2].b)),
@@ -4019,6 +4101,18 @@
       b.appendChild(head);
       var tr = gVertaling(t);
       if (tr) b.appendChild(el("div", "chat-tr", tr));
+      else if (!mine && bergAan()) {
+        // Geen eigen vertaling: de automatische vertaling vult in zodra die klaar is
+        var bt = el("div", "chat-tr geen", T("Nog geen volledige zinsvertaling. Tik op Verbeter vertaling om er een toe te voegen."));
+        b.appendChild(bt);
+        (function (bt, zin) {
+          bergVraag(bt, zin, BERG_DOEL, lang, function (res) {
+            bt.className = "chat-tr berg"; bt.innerHTML = "";
+            bt.appendChild(document.createTextNode(res.text));
+            bt.appendChild(el("span", "berg-mini", " · " + T("automatisch")));
+          });
+        })(bt, t.es);
+      }
       else if (!mine) b.appendChild(el("div", "chat-tr geen", T("Nog geen volledige zinsvertaling. Tik op Verbeter vertaling om er een toe te voegen.")));
       b.appendChild(el("div", "chat-meer", T("Tik voor uitleg")));
       var open = function () { S.gDetail = ti; S.teach = null; render(); };
@@ -4143,6 +4237,7 @@
     sh.appendChild(el("div", "nl", T("Vertaling")));
     var trr = t.me ? { text: gVertaling(t) } : (t.fixedM ? { text: L(t.fixedM) } : ((t.tr && t.tr.sit) ? t.tr : (esToLang(t.es) || t.tr || {})));
     if (trr.text) sh.appendChild(el("div", "sentence-tr", trr.text));
+    else if (!t.me && bergAan()) sh.appendChild(bergBlok(t.es, BERG_DOEL, lang));
     else sh.appendChild(el("div", "note", T("Nog geen volledige zinsvertaling. Tik op Verbeter vertaling om er een toe te voegen.")));
     var pgl = glossBlock(t.es); if (pgl) sh.appendChild(pgl);
     if (altsFor(t.es).length) sh.appendChild(altBlock(altsFor(t.es)));
@@ -4217,9 +4312,42 @@
       tr = r2 && r2.text ? r2.text : null;
     }
     S.tolk = S.tolk || [];
-    S.tolk.push({ who: who, src: text, tr: tr });
+    var e = { who: who, src: text, tr: tr };
+    S.tolk.push(e);
+    if (!tr && bergAan() && BERG.staat().status === "klaar") {
+      // De eigen vertaler heeft niets: het vertaalmodel op het toestel vult in en leest voor
+      e.bezig = true; S.note = "";
+      BERG.vertaal(text, who === "partner" ? BERG_DOEL : lang, who === "partner" ? lang : BERG_DOEL).then(function (res) {
+        e.bezig = false; e.tr = res.text; e.berg = res;
+        if (who === "partner") speakEigen(res.text); else speak(res.text);
+        bergTolkVul(e);
+      }, function () { e.bezig = false; bergTolkVul(e); });
+      return;
+    }
     S.note = tr ? "" : T("Deze zin kan ik nog niet grammaticaal vertalen. Probeer een eenvoudiger zin.");
     if (tr) { if (who === "partner") speakEigen(tr); else speak(tr); }
+  }
+  // Vult de vertaling in de lijst van de tolkmodus in, zonder de hele pagina opnieuw te tekenen
+  function bergTolkVul(e) {
+    var i = (S.tolk || []).indexOf(e);
+    var d = document.querySelector('[data-tolk-i="' + i + '"]');
+    if (!d) return;
+    var bb = d.parentNode.parentNode;
+    bb.parentNode.replaceChild(tolkVertaalRij(e, i), bb);
+  }
+  function tolkVertaalRij(e, i) {
+    var bb = el("div", "line-row");
+    var bt2 = el("div", "txt");
+    var tt = el("div", "tolk-tr " + (e.who === "partner" ? "tolk-eigen" : "es"), e.tr || (e.bezig ? T("Automatische vertaling wordt gemaakt…") : T("Geen vertaling")));
+    tt.setAttribute("data-tolk-i", String(i));
+    bt2.appendChild(tt);
+    if (e.berg) {
+      bt2.appendChild(bergLabel(e.berg));
+      var n = bergNoot(e.berg); if (n) bt2.appendChild(el("div", "note onzeker", n));
+    }
+    bb.appendChild(bt2);
+    if (e.tr) bb.appendChild(e.who === "partner" ? speakEigenBtn(e.tr) : speakBtn(e.tr));
+    return bb;
   }
   function viewTolk() {
     var w = el("div", "tolk" + (S.tolkFlip ? " flip" : ""));
@@ -4254,7 +4382,7 @@
     }
     var lijst = el("div", "tolk-lijst");
     if (!log.length) lijst.appendChild(el("div", "note", T("Tik op jouw knop en spreek, of laat je gesprekspartner op de andere knop tikken.")));
-    log.forEach(function (e) {
+    log.forEach(function (e, li) {
       var r = el("div", "tolk-r " + e.who);
       r.appendChild(el("div", "nl", e.who === "partner" ? T("Gesprekspartner") : T("Ik")));
       var a = el("div", "line-row");
@@ -4263,12 +4391,7 @@
       a.appendChild(at);
       a.appendChild(e.who === "partner" ? speakBtn(e.src) : speakEigenBtn(e.src));
       r.appendChild(a);
-      var bb = el("div", "line-row");
-      var bt2 = el("div", "txt");
-      bt2.appendChild(el("div", "tolk-tr " + (e.who === "partner" ? "tolk-eigen" : "es"), e.tr || T("Geen vertaling")));
-      bb.appendChild(bt2);
-      if (e.tr) bb.appendChild(e.who === "partner" ? speakEigenBtn(e.tr) : speakBtn(e.tr));
-      r.appendChild(bb);
+      r.appendChild(tolkVertaalRij(e, li));
       lijst.appendChild(r);
     });
     w.appendChild(lijst);
@@ -4869,6 +4992,7 @@
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
     paginaVraagteken(view);
     updateMic();
+    if (typeof BERG !== "undefined") { BERG.zet(lang, BERG_DOEL); bergInst(); }
   }
 
   // ---------- Uitleg per pagina: "?" rechtsboven op de pagina ----------
@@ -5123,6 +5247,13 @@
       });
     }
     if (store.get("piperOk", false)) piperDownload();
+    // Automatische vertaling (vertaalmodel op het toestel): alleen na toestemming
+    var bOk = document.getElementById("bergOk");
+    if (bOk) bOk.onchange = function () {
+      store.set("bergOk", bOk.checked);
+      if (bOk.checked) bergDownload();
+      bergInst();
+    };
     // Eigen gegevens exporteren (JSON-bestand) of allemaal wissen. Alleen de gegevens van deze app:
     // de vijf apps delen één website, maar elk heeft een eigen voorvoegsel in de opslag.
     var MYPFX = typeof PFX !== "undefined" ? PFX : "gg_";

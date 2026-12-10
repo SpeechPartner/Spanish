@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "gespreksgids-v3.21";
+const CACHE_VERSION = "gespreksgids-v3.22";
 const ASSETS = [
   "./",
   "./index.html",
@@ -55,6 +55,7 @@ const ASSETS = [
   "./js/vendor/piper/piper-bundle.js",
   "./js/valse-vrienden.js",
   "./js/dubbelzinnig.js",
+  "./js/berg.js",
   "./js/app.js",
   "./js/whisper-worker.js",
   "./manifest.webmanifest",
@@ -87,6 +88,9 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   // Verzoeken naar andere sites (zoals het spraakmodel) gaan rechtstreeks, buiten deze cache om.
   if (new URL(event.request.url).origin !== self.location.origin) return;
+  // Motor en modellen van de automatische vertaling (map vertaaltest/ van de Spanish-repo) staan in hun eigen cache
+  // (sp-vertaaltest-v1), die alle apps delen: niet nog eens in de cache van deze app
+  if (new URL(event.request.url).pathname.indexOf("/vertaaltest/") >= 0) { event.respondWith(caches.match(event.request).then((c) => c || fetch(event.request))); return; }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

@@ -88,7 +88,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").ca
 async function alleBestanden() {
   if (!registry) registry = await (await fetch(SET + "/registry.json")).json();
   const lijst = [];
-  for (const [paar, files] of Object.entries(registry)) for (const [deel, f] of Object.entries(files)) lijst.push(f);
+  // alleen Spaans en Nederlands (het register bevat ook de modellen voor Duits en Frans van de apps)
+  for (const [paar, files] of Object.entries(registry)) if (["esen", "enes", "nlen", "ennl"].includes(paar)) for (const [deel, f] of Object.entries(files)) lijst.push(f);
   return lijst;
 }
 async function alInCache() {

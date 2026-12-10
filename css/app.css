@@ -336,3 +336,8 @@ body { overflow-x: clip; }
 .opd-balk span.nu { background: var(--s, #b22234); }
 .opd-gelegd { min-height: 44px; margin-top: 10px; padding: 6px; border: 2px dashed rgba(128, 128, 128, .6); border-radius: 12px; }
 .opd-woorden { margin-top: 10px; }
+
+/* Automatische vertaling op het toestel (js/berg.js) */
+.berg { margin: 6px 0 10px; }
+.berg .berg-label { font-size: 13px; margin: 4px 0 6px; }
+.chat-tr.berg .berg-mini { font-size: 12px; opacity: .7; font-weight: 400; }
