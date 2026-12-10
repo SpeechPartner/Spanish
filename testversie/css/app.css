@@ -396,3 +396,10 @@ body.speels:not(.cafe)[data-lang] nav.bottomnav .btn.deel-btn.active, body.speel
 .intro-ara3d { overflow: visible; }
 .intro-ara3d canvas { transform: scale(1.8); transform-origin: 50% 62%; }
 .intro-ara3d, .intro-ara3d canvas { pointer-events: none; }
+
+/* Introductie: Terug-knop en microfoontest */
+.intro-top { gap: 8px; }
+.intro-top .intro-stap { flex: 1; text-align: center; }
+.intro-mic { display: block; margin: 12px auto 4px; min-width: 60%; font-size: 17px; }
+.intro-mic.rec { background: #c62828; border-color: #c62828; }
+.intro-uit .heard { font-weight: 600; margin-bottom: 6px; }

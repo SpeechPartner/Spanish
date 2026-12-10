@@ -2568,10 +2568,14 @@
     ["gesprek", "💬", m("Gesprekken voeren", "Having conversations", "Gespräche führen", "Avoir des conversations"), m("Chat, tolkmodus en oefengesprekken", "Chat, interpreter mode and practice conversations", "Chat, Dolmetschmodus und Übungsgespräche", "Chat, mode interprète et conversations d'entraînement"), "gesprek"],
     ["leren", "🎓", m("De taal leren", "Learning the language", "Die Sprache lernen", "Apprendre la langue"), m("Elke dag een beetje: herhalen, kaarten en opdrachten", "A little every day: review, cards and tasks", "Jeden Tag ein bisschen: Wiederholen, Karten und Aufgaben", "Un peu chaque jour : révisions, cartes et exercices"), "vandaag"]
   ];
-  function introStart() {
+  // Vanuit de hoofdpagina (alle talen) zijn taal en doel al gekozen: de introductie gaat dan verder bij "Probeer het meteen",
+  // en Terug op die eerste stap gaat terug naar de hoofdpagina.
+  var HUB_URL = "../hubtest/";
+  function introStart(opts) {
     if (document.getElementById("intro")) return;
-    var introAra = null;
-    var stap = 0, o = el("div", "intro"); o.id = "intro"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    opts = opts || {};
+    var introAra = null, vanHub = !!opts.hub, eerste = vanHub ? 2 : 0, AANTAL = vanHub ? 6 : 5;
+    var stap = eerste, o = el("div", "intro"); o.id = "intro"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
     document.body.appendChild(o);
     document.body.classList.add("intro-open");
     function sluit(doelTab) {
@@ -2587,13 +2591,19 @@
       o.innerHTML = "";
       var k = el("div", "intro-kaart");
       var bovenaan = el("div", "intro-top");
-      bovenaan.appendChild(el("div", "intro-stap", (stap + 1) + " / 4"));
+      var terug = btn("← " + L(m("Terug", "Back", "Zurück", "Retour")), "small intro-terug", function () {
+        if (stap > eerste) { stap--; teken(); }
+        else if (vanHub) { try { introAra && introAra.stop(); } catch (e) {} location.href = HUB_URL + "#doel"; }
+      });
+      if (stap === eerste && !vanHub) terug.style.visibility = "hidden";
+      bovenaan.appendChild(terug);
+      bovenaan.appendChild(el("div", "intro-stap", (stap + 1 + (vanHub ? 1 : 0)) + " / " + AANTAL));
       var over = btn(L(m("Overslaan", "Skip", "Überspringen", "Passer")), "small intro-over", function () { sluit(); });
       bovenaan.appendChild(over);
       k.appendChild(bovenaan);
       var dots = el("div", "intro-dots");
-      for (var i = 0; i < 4; i++) dots.appendChild(el("span", "dot" + (i === stap ? " on" : "")));
-      [stap0, stap1, stap2, stap3][stap](k);
+      for (var i = 0; i < AANTAL; i++) dots.appendChild(el("span", "dot" + (i === stap + (vanHub ? 1 : 0) ? " on" : "")));
+      [stap0, stap1, stap2, stap3, stap4][stap](k);
       k.appendChild(dots);
       o.appendChild(k);
       var f = k.querySelector("h2"); if (f) { f.setAttribute("tabindex", "-1"); f.focus(); }
@@ -2687,10 +2697,94 @@
       }
       k.appendChild(el("h2", "", L(m("Klaar voor offline", "Ready for offline", "Bereit für offline", "Prêt pour le hors-ligne"))));
       k.appendChild(el("div", "", L(m("Download alles in één keer, dan werkt de app ook zonder internet: op reis, in het vliegtuig of in de bergen.", "Download everything at once and the app also works without internet: travelling, on a plane or in the mountains.", "Lade alles auf einmal herunter, dann funktioniert die App auch ohne Internet: auf Reisen, im Flugzeug oder in den Bergen.", "Télécharge tout en une fois et l'appli fonctionne aussi sans internet : en voyage, en avion ou à la montagne."))));
-      k.appendChild(offlineBlok(function () { sluit(); }));
+      // Na het downloaden (of als alles al klaarstaat) volgt de microfoontest
+      k.appendChild(offlineBlok(function () { verder(); }));
       k.appendChild(btn(L(m("Later (bij Instellingen)", "Later (in Settings)", "Später (in den Einstellungen)", "Plus tard (dans les Réglages)")), "small intro-later", function () { sluit(); }));
     }
+    // 5. Microfoon testen: iets zeggen in je eigen taal, zien wat de app verstond en het meteen in het Spaans horen
+    function stap4(k) {
+      k.appendChild(el("h2", "", L(m("Test de microfoon", "Test the microphone", "Teste das Mikrofon", "Teste le micro"))));
+      k.appendChild(el("div", "", L(m("Tik op de microfoon en zeg een korte zin in het Nederlands. Je ziet wat de app verstond en hoort het in het Spaans.", "Tap the microphone and say a short sentence in English. You see what the app understood and hear it in Spanish.", "Tippe auf das Mikrofon und sag einen kurzen Satz auf Deutsch. Du siehst, was die App verstanden hat, und hörst es auf Spanisch.", "Touche le micro et dis une phrase courte en français. Tu vois ce que l'appli a compris et tu l'entends en espagnol."))));
+      var uit = el("div", "intro-uit"), stop = null;
+      var mk = btn("🎤 " + L(m("Spreek in", "Speak", "Sprechen", "Parler")), "primary intro-mic", function () {
+        if (stop) { stop(); return; }
+        uit.innerHTML = "";
+        stop = introLuister(function (status) {
+          if (status === "luistert") { mk.textContent = "■ " + L(m("Stop", "Stop", "Stopp", "Stop")); mk.classList.add("rec"); uit.innerHTML = ""; uit.appendChild(el("div", "bad listen-msg", "● " + T("Luistert…"))); }
+          else if (status === "verwerkt") { mk.textContent = "⏳"; uit.innerHTML = ""; uit.appendChild(el("div", "note", L(m("Even verwerken…", "Processing…", "Wird verarbeitet…", "Traitement…")))); }
+          else if (status === "laadt") { uit.innerHTML = ""; uit.appendChild(el("div", "note", L(m("Het spraakmodel wordt nog geladen. Even geduld…", "The speech model is still loading. One moment…", "Das Sprachmodell wird noch geladen. Einen Moment…", "Le modèle vocal se charge encore. Un instant…")))); }
+        }, function (tekst, fout) {
+          stop = null; mk.classList.remove("rec");
+          mk.textContent = "🎤 " + L(m("Nog een keer", "Again", "Noch einmal", "Encore"));
+          uit.innerHTML = "";
+          if (!tekst) {
+            uit.appendChild(el("div", "note", fout === "geen-model"
+              ? L(m("Het spraakmodel is nog niet gedownload. Ga terug en kies Download, of probeer het later via de microfoon bovenin.", "The speech model hasn't been downloaded yet. Go back and choose Download, or try later with the microphone at the top.", "Das Sprachmodell ist noch nicht heruntergeladen. Geh zurück und wähle Herunterladen, oder versuch es später mit dem Mikrofon oben.", "Le modèle vocal n'est pas encore téléchargé. Reviens en arrière et choisis Télécharger, ou essaie plus tard avec le micro en haut."))
+              : fout === "geen-toegang"
+              ? L(m("De app mag de microfoon niet gebruiken. Geef toestemming in de instellingen van je telefoon of browser.", "The app isn't allowed to use the microphone. Allow it in your phone or browser settings.", "Die App darf das Mikrofon nicht benutzen. Erlaube es in den Einstellungen deines Telefons oder Browsers.", "L'appli n'a pas accès au micro. Autorise-le dans les réglages de ton téléphone ou de ton navigateur."))
+              : L(m("Geen spraak gehoord. Probeer het opnieuw, iets dichter bij de telefoon.", "No speech heard. Try again, a bit closer to the phone.", "Keine Sprache gehört. Versuch es noch einmal, etwas näher am Telefon.", "Aucune parole entendue. Réessaie, un peu plus près du téléphone."))));
+            return;
+          }
+          uit.appendChild(el("div", "heard", T("Herkend") + ": " + tekst));
+          var r = null; try { r = translateText(tekst); } catch (e) { r = null; }
+          if (r && r.text) {
+            var line = el("div", "line-row"), tx = el("div", "txt");
+            tx.appendChild(el("div", "es", r.text)); line.appendChild(tx); line.appendChild(speakBtn(r.text)); line.appendChild(sterKnop(r.text, tekst));
+            uit.appendChild(line); speak(r.text);
+          } else if (bergAan()) {
+            uit.appendChild(bergBlok(tekst, lang, BERG_DOEL));
+          } else {
+            uit.appendChild(el("div", "note", L(m("De microfoon werkt. Deze zin kent de app nog niet; met de automatische vertaling (Instellingen) lukt dat wel.", "The microphone works. The app doesn't know this sentence yet; automatic translation (Settings) can handle it.", "Das Mikrofon funktioniert. Diesen Satz kennt die App noch nicht; mit der automatischen Übersetzung (Einstellungen) klappt es.", "Le micro fonctionne. L'appli ne connaît pas encore cette phrase ; la traduction automatique (Réglages) peut s'en charger."))));
+          }
+        });
+      });
+      k.appendChild(mk);
+      k.appendChild(uit);
+      k.appendChild(btn(L(m("Klaar, naar de app", "Done, open the app", "Fertig, zur App", "Terminé, vers l'appli")) + " →", "primary intro-verder intro-klaar", function () { if (stop) stop(); sluit(); }));
+    }
     teken();
+  }
+  // Eén opname in de eigen taal voor de microfoontest. melding("luistert" | "verwerkt" | "laadt"), klaar(tekst, fout).
+  // Geeft een stopfunctie terug. Chrome/Edge: spraakherkenning van de browser; iPhone of zonder herkenning: Whisper op het toestel.
+  function introLuister(melding, klaar) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, gedaan = false;
+    function eind(t, f) { if (gedaan) return; gedaan = true; klaar(t, f); }
+    stilVoorOpname();
+    if (SR && !isIOS()) {
+      var rec = null, gehoord = [];
+      try { rec = new SR(); } catch (e) { rec = null; }
+      if (!rec) { setTimeout(function () { eind(null, "fout"); }, 0); return function () {}; }
+      rec.lang = G_BCP[lang] || "nl-NL"; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = function (ev) { for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) { var t = (ev.results[i][0].transcript || "").trim(); if (t) gehoord.push(t); } };
+      rec.onerror = function (ev) { var c = ev && ev.error; if (c === "not-allowed" || c === "service-not-allowed") eind(null, "geen-toegang"); };
+      rec.onend = function () { eind(gehoord.join(" ") || null, "stil"); };
+      try { rec.start(); melding("luistert"); } catch (e) { setTimeout(function () { eind(null, "fout"); }, 0); }
+      return function () { try { rec.stop(); } catch (e) {} };
+    }
+    if (!store.get("whModel", null)) { setTimeout(function () { eind(null, "geen-model"); }, 0); return function () {}; }
+    var gestopt = false, opnemen = false;
+    if (!WH.ready) melding("laadt");
+    whLoad().then(function () {
+      if (gestopt) { eind(null, "stil"); return; }
+      return prStartRecording(function (url, blob) {
+        melding("verwerkt");
+        whDecode(blob).then(function (pcm) {
+          var peak = 0, i;
+          for (i = 0; i < pcm.length; i++) { var a = Math.abs(pcm[i]); if (a > peak) peak = a; }
+          if (peak > 0 && peak < 0.9) { var f = 0.9 / peak; for (i = 0; i < pcm.length; i++) pcm[i] *= f; }
+          var oud = micDoel; micDoel = { wh: G_WH[lang] || "dutch" };
+          var p = whRun(pcm); micDoel = oud; return p;
+        }).then(function (t) {
+          t = String(t || "").trim();
+          eind(!t || /^[\[(*]|^m[uú]si[ck]a?\W*$|musique|subt[ií]tulo/i.test(t) ? null : t, "stil");
+        }).catch(function () { eind(null, "fout"); });
+      }).then(function (ok) {
+        if (!ok) { eind(null, "geen-toegang"); return; }
+        opnemen = true; melding("luistert");
+        if (gestopt) prStopRecording();
+      });
+    }).catch(function () { eind(null, "geen-model"); });
+    return function () { gestopt = true; if (opnemen) prStopRecording(); };
   }
   window.SP_INTRO = { start: introStart };
 
@@ -4020,6 +4114,7 @@
     // Introductie opnieuw en de webshop
     var ex = el("div", "card");
     ex.appendChild(btn(L(m("Introductie opnieuw bekijken", "Watch the introduction again", "Einführung noch einmal ansehen", "Revoir l'introduction")), "small", function () { introStart(); }));
+    ex.appendChild(btn("🌍 " + L(m("Alle talen", "All languages", "Alle Sprachen", "Toutes les langues")), "small hub-terug", function () { location.href = HUB_URL; }));
     ex.appendChild(btn("🛍 " + T("Webshop"), "small", function () { go("shop"); }));
     w.appendChild(ex);
     // Noodgegevens: het formulier en de overdrachtskaart (alleen op dit toestel bewaard), ingeklapt
@@ -5863,10 +5958,13 @@
       kvo.parentNode.insertBefore(kk, kvo.nextSibling);
     };
     // Introductie bij de eerste opening (na het openingsbeeld)
+    // ?hub=1: geopend vanuit de hoofdpagina; de introductie gaat daar verder, ook als hij eerder al gedaan is
+    var vanHub = /[?&]hub=1\b/.test(location.search);
+    if (vanHub) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
     (function wachtIntro() {
-      if (store.get("introKlaar", false) || !firstVisit) return;
+      if (!vanHub && (store.get("introKlaar", false) || !firstVisit)) return;
       if (document.getElementById("spSplash")) { setTimeout(wachtIntro, 250); return; }
-      introStart();
+      introStart(vanHub ? { hub: true } : null);
     })();
     // Foutmeldingen: versturen en wissen bij Instellingen, herinnering om 18:50
     var mV = document.getElementById("meldVerstuur"), mW = document.getElementById("meldWis"), mWArm = 0;

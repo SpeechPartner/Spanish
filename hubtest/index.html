@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpeechPartner</title>
+<meta name="theme-color" content="#123a8c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SpeechPartner">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<main id="hub" hidden>
+  <div class="hub-balk">
+    <span class="hub-test">TEST</span>
+    <label class="hub-taal"><span aria-hidden="true">🌐</span> <select id="eigenTaal" aria-label="Taal"></select></label>
+  </div>
+  <section class="hero">
+    <img class="hero-ara" src="img/ara.webp" alt="" width="300" height="747">
+    <div class="logos" id="logos"></div>
+    <h1 class="merk">SpeechPartner</h1>
+  </section>
+  <p class="hub-uitleg" id="hubUitleg"></p>
+  <div class="hub-knoppen">
+    <button type="button" id="introOpnieuw" class="knop"></button>
+  </div>
+  <p class="hub-noot" id="hubNoot"></p>
+</main>
+<div id="intro" class="intro" role="dialog" aria-modal="true" hidden></div>
+<script src="hub.js"></script>
+</body>
+</html>
