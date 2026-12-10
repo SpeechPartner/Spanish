@@ -387,7 +387,32 @@ var UI = {
   "Download mislukt. Controleer je internet en probeer opnieuw.": m("Download mislukt. Controleer je internet en probeer opnieuw.", "Download failed. Check your internet connection and try again.", "Download fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.", "Échec du téléchargement. Vérifie ta connexion internet et réessaie."),
   "Let op: in de oorspronkelijke zin staat „{v}”. De automatische vertaling gebruikt misschien een andere aanspreekvorm (jij, u of jullie).": m("Let op: in de oorspronkelijke zin staat „{v}”. De automatische vertaling gebruikt misschien een andere aanspreekvorm (jij, u of jullie).", "Note: the original sentence says “{v}”. The automatic translation may use a different form of address (informal, formal or plural you).", "Achtung: Im ursprünglichen Satz steht „{v}“. Die automatische Übersetzung verwendet vielleicht eine andere Anrede (du, Sie oder ihr).", "Attention : la phrase d'origine dit « {v} ». La traduction automatique utilise peut-être une autre forme d'adresse (tu ou vous)."),
   "automatisch": m("automatisch", "automatic", "automatisch", "automatique"),
-  "Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)": m("Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)", "Automatic translation when the app has no translation of its own (one-time download of 50 to 100 MB)", "Automatische Übersetzung, wenn die App selbst keine Übersetzung hat (einmaliger Download von 50 bis 100 MB)", "Traduction automatique quand l'application n'a pas de traduction (téléchargement unique de 50 à 100 Mo)")
+  "Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)": m("Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)", "Automatic translation when the app has no translation of its own (one-time download of 50 to 100 MB)", "Automatische Übersetzung, wenn die App selbst keine Übersetzung hat (einmaliger Download von 50 bis 100 MB)", "Traduction automatique quand l'application n'a pas de traduction (téléchargement unique de 50 à 100 Mo)"),
+  "Meld fout": m("Meld fout", "Report mistake", "Fehler melden", "Signaler une erreur"),
+  "Wat klopt er niet?": m("Wat klopt er niet?", "What is wrong?", "Was stimmt nicht?", "Qu'est-ce qui ne va pas ?"),
+  "De betekenis": m("De betekenis", "The meaning", "Die Bedeutung", "Le sens"),
+  "Jij, u of jullie": m("Jij, u of jullie", "Informal, formal or plural you", "Du, Sie oder ihr", "Tu ou vous"),
+  "Grammatica of spelling": m("Grammatica of spelling", "Grammar or spelling", "Grammatik oder Rechtschreibung", "Grammaire ou orthographe"),
+  "Iets anders": m("Iets anders", "Something else", "Etwas anderes", "Autre chose"),
+  "Goede vertaling (als je die weet)": m("Goede vertaling (als je die weet)", "Correct translation (if you know it)", "Richtige Übersetzung (wenn du sie kennst)", "Bonne traduction (si tu la connais)"),
+  "Bewaar melding": m("Bewaar melding", "Save report", "Meldung speichern", "Enregistrer le signalement"),
+  "Melding bewaard. Om 18:50 krijg je een herinnering om je meldingen te versturen.": m("Melding bewaard. Om 18:50 krijg je een herinnering om je meldingen te versturen.", "Report saved. At 18:50 you get a reminder to send your reports.", "Meldung gespeichert. Um 18:50 bekommst du eine Erinnerung, deine Meldungen zu verschicken.", "Signalement enregistré. À 18 h 50, tu reçois un rappel pour envoyer tes signalements."),
+  "Je hebt 1 foutmelding klaarstaan. Wil je die nu versturen?": m("Je hebt 1 foutmelding klaarstaan. Wil je die nu versturen?", "You have 1 error report ready. Do you want to send it now?", "Du hast 1 Fehlermeldung bereit. Möchtest du sie jetzt verschicken?", "Tu as 1 signalement d'erreur prêt. Veux-tu l'envoyer maintenant ?"),
+  "Je hebt {n} foutmeldingen klaarstaan. Wil je ze nu versturen?": m("Je hebt {n} foutmeldingen klaarstaan. Wil je ze nu versturen?", "You have {n} error reports ready. Do you want to send them now?", "Du hast {n} Fehlermeldungen bereit. Möchtest du sie jetzt verschicken?", "Tu as {n} signalements d'erreur prêts. Veux-tu les envoyer maintenant ?"),
+  "Verstuur": m("Verstuur", "Send", "Verschicken", "Envoyer"),
+  "Later": m("Later", "Later", "Später", "Plus tard"),
+  "Je mailapp opent met je meldingen. Is de mail verstuurd?": m("Je mailapp opent met je meldingen. Is de mail verstuurd?", "Your mail app opens with your reports. Has the email been sent?", "Deine Mail-App öffnet sich mit deinen Meldungen. Ist die Mail verschickt?", "Ton application de messagerie s'ouvre avec tes signalements. L'e-mail est-il envoyé ?"),
+  "Ja, verstuurd": m("Ja, verstuurd", "Yes, sent", "Ja, verschickt", "Oui, envoyé"),
+  "Nog niet": m("Nog niet", "Not yet", "Noch nicht", "Pas encore"),
+  "Er staan er nog {n} klaar voor een volgende mail.": m("Er staan er nog {n} klaar voor een volgende mail.", "{n} more are ready for another email.", "{n} weitere sind für eine nächste Mail bereit.", "{n} autres sont prêts pour un prochain e-mail."),
+  "Foutmeldingen klaar om te versturen: {n}": m("Foutmeldingen klaar om te versturen: {n}", "Error reports ready to send: {n}", "Fehlermeldungen bereit zum Verschicken: {n}", "Signalements d'erreur prêts à envoyer : {n}"),
+  "Verstuur foutmeldingen": m("Verstuur foutmeldingen", "Send error reports", "Fehlermeldungen verschicken", "Envoyer les signalements"),
+  "Wis foutmeldingen": m("Wis foutmeldingen", "Delete error reports", "Fehlermeldungen löschen", "Effacer les signalements"),
+  "Tik nogmaals om de foutmeldingen te wissen": m("Tik nogmaals om de foutmeldingen te wissen", "Tap again to delete the error reports", "Tippe noch einmal, um die Fehlermeldungen zu löschen", "Touche encore pour effacer les signalements"),
+  "Foutmeldingen": m("Foutmeldingen", "Error reports", "Fehlermeldungen", "Signalements d'erreur"),
+  "Zin": m("Zin", "Sentence", "Satz", "Phrase"),
+  "Goede vertaling": m("Goede vertaling", "Correct translation", "Richtige Übersetzung", "Bonne traduction"),
+  "Jouw verbetering ook als fout melden?": m("Jouw verbetering ook als fout melden?", "Also report your improvement as a mistake?", "Deine Verbesserung auch als Fehler melden?", "Signaler aussi ton amélioration comme erreur ?")
 };
 
 // Labels voor reacties (Ik vraag / Vriend vertelt)

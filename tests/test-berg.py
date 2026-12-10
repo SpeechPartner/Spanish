@@ -76,6 +76,7 @@ with sync_playwright() as p:
     t = berg_tekst(pg)
     check(t.startswith("¿") and t.endswith("?"), "vertaling na download: " + t)
     check("via het Engels" in pg.locator("#transOut .berg-label").inner_text(), "label met 'via het Engels'")
+    check(pg.locator("#transOut .berg .meld-knop").count() == 1, "knop Meld fout bij de automatische vertaling")
     check(pg.evaluate("document.getElementById('bergOk').checked && localStorage.getItem('gg_bergOk') === 'true'"), "vinkje bij Instellingen staat nu aan")
     check("offline" in pg.evaluate("document.getElementById('bergStatus').textContent"), "status bij Instellingen: werkt ook offline")
     vertaal(pg, "Ik heb honger.")

@@ -9,7 +9,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, SphereGeometry, ConeGeometry, CylinderGeometry,
   MeshToonMaterial, MeshBasicMaterial, DataTexture, RedFormat, NearestFilter, BackSide, AmbientLight,
   DirectionalLight, MathUtils, SRGBColorSpace, CanvasTexture, RepeatWrapping,
-  PlaneGeometry, InstancedMesh, Matrix4, Vector3, Color, DoubleSide
+  PlaneGeometry, InstancedMesh, Matrix4, Vector3, Color, DoubleSide, Shape, ShapeGeometry, Box3, AlwaysStencilFunc, NotEqualStencilFunc, ReplaceStencilOp, KeepStencilOp
 } from "three";
 
 // Stijl van de ara: 5 = zachte 3D met losse veren (standaard). Andere stijlen bestaan alleen nog voor testpagina's.
@@ -529,7 +529,7 @@ function maakVogel() {
 }
 
 function maakScene(canvas, pixels) {
-  var r = new WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  var r = new WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: "low-power", stencil: true });   // stencil: voor achter het logo
   r.setPixelRatio(Math.min(window.devicePixelRatio || 1, stijl() >= 5 && pixels <= 120 ? 2 : 3));
   r.setSize(pixels, pixels, false);
   r.outputColorSpace = SRGBColorSpace;
@@ -621,7 +621,7 @@ function start(owl) {
   var st = { yaw: 90, yawDoel: 90, pitch: 0, pitchDoel: 0, hang: 0, t: 0, knipper: 3 + Math.random() * 3, frames: 0, ok: true };
   var vorige = performance.now(), loopt = false;
   function stap(nu) {
-    var dt = Math.min(0.05, (nu - vorige) / 1000); vorige = nu; st.t += dt;
+    var dt = Math.min(0.25, (nu - vorige) / 1000); vorige = nu; st.t += dt;   // tot 0,25 s: ook bij weinig beeldjes per seconde op tijd
     var cl = owl.classList, a = function (n) { return owl.hasAttribute(n); };
     var vliegt = a("data-vliegt"), slaapt = a("data-slaapt"), hangt = a("data-kop"), dans = a("data-dans"), rekt = a("data-rekt"), verveelt = a("data-verveelt");
     var blij = cl.contains("mood-happy"), oeps = cl.contains("mood-oops");
@@ -711,9 +711,53 @@ function start(owl) {
       var yaw = opt.yaw == null ? 90 : opt.yaw, yawDoel = yaw, flap = !stil && opt.flap !== false, fk = flap ? 1 : 0, pitch = opt.pitch || 0, open = 0, openDoel = 0;
       doel.innerHTML = ""; doel.appendChild(c);
       var t0 = performance.now(), vorige = t0, aan = true;
+      // Zitten op iets (het logo in het openingsbeeld): een onzichtbaar vlak met de vorm van dat ding, op de diepte van
+      // de tak. Het markeert die vorm (stencil) en schrijft diepte. Binnen die vorm tekent alleen de poot (vóór het vlak);
+      // de rest van de vogel (staart, vleugels) valt weg, ook als een vleugelpunt net iets naar voren hangt.
+      // Zo zie je daar wat onder het canvas ligt (het logo); de achterste tenen vallen weg door de diepte.
+      K.v.vogel.updateMatrixWorld(true); K.cam.updateMatrixWorld();
+      var tb = new Box3().setFromObject(K.v.tak), takTop = tb.max.y, takZ = (tb.min.z + tb.max.z) / 2;
+      var occ = null, occFn = null, occSleutel = "", occMat = false, _v = new Vector3(), _r = new Vector3();
+      function opVlak(px, py) {   // pixels van het canvas (CSS) -> punt op het vlak z = takZ
+        var W = c.clientWidth || 1, H = c.clientHeight || 1;
+        _v.set(px / W * 2 - 1, -(py / H * 2 - 1), 0.5).unproject(K.cam);
+        _r.copy(_v).sub(K.cam.position).normalize();
+        return K.cam.position.clone().addScaledVector(_r, (takZ - K.cam.position.z) / _r.z);
+      }
+      function bouwOcc(m) {
+        var e = opVlak(0, 0).distanceTo(opVlak(1, 0));   // wereldmaat per pixel
+        var w = m.b * e, h = m.h * e, r = Math.min(m.r * e, w / 2, h / 2), x0 = -w / 2, y0 = -h / 2;
+        var sh = new Shape();
+        sh.moveTo(x0 + r, y0); sh.lineTo(x0 + w - r, y0); sh.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+        sh.lineTo(x0 + w, y0 + h - r); sh.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h);
+        sh.lineTo(x0 + r, y0 + h); sh.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+        sh.lineTo(x0, y0 + r); sh.quadraticCurveTo(x0, y0, x0 + r, y0);
+        if (occ) { K.sc.remove(occ); occ.geometry.dispose(); }
+        occ = new Mesh(new ShapeGeometry(sh, 10), new MeshBasicMaterial({ colorWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: AlwaysStencilFunc, stencilZPass: ReplaceStencilOp }));
+        occ.renderOrder = -1; K.sc.add(occ);
+        if (!occMat) {
+          // eigen materialen voor deze kloon (de grote ara deelt ze niet): alles behalve de pootjes tekent niet in de vorm
+          occMat = true;
+          var poot = [];
+          if (K.v.anim && K.v.anim.heup) K.v.anim.heup.traverse(function (o) { poot.push(o); });
+          K.v.vogel.traverse(function (o) {
+            if (!o.isMesh || o === occ || poot.indexOf(o) >= 0) return;
+            var zet = function (m) { m = m.clone(); m.stencilWrite = true; m.stencilWriteMask = 0; m.stencilRef = 1; m.stencilFunc = NotEqualStencilFunc;
+              m.stencilFail = m.stencilZFail = m.stencilZPass = KeepStencilOp; return m; };
+            o.material = Array.isArray(o.material) ? o.material.map(zet) : zet(o.material);
+          });
+        }
+      }
+      function zetOcc() {
+        var m = occFn ? occFn() : null;
+        if (!m) { if (occ) occ.visible = false; return; }
+        var sl = Math.round(m.b) + "x" + Math.round(m.h);
+        if (!occ || sl !== occSleutel) { bouwOcc(m); occSleutel = sl; }
+        occ.position.copy(opVlak(m.x, m.y)); occ.rotation.z = -(m.hoek || 0) * D2R; occ.visible = true;
+      }
       (function l(nu) {
         if (!aan) return;
-        var t = (nu - t0) / 1000, dt = Math.min(0.05, (nu - vorige) / 1000); vorige = nu;
+        var t = (nu - t0) / 1000, dt = Math.min(0.25, (nu - vorige) / 1000); vorige = nu;   // tot 0,25 s: ook bij weinig beeldjes op tijd
         var f = 1 - Math.exp(-dt * 7);
         yaw += (yawDoel - yaw) * f; fk += ((flap ? 1 : 0) - fk) * (1 - Math.exp(-dt * 10));
         open += (openDoel - open) * (1 - Math.exp(-dt * 22));   // vleugels snel (half) open bij schrikken
@@ -728,10 +772,16 @@ function start(owl) {
           vleugelStand(K.v, fl, u);
           if (K.v.anim.heup) { K.v.anim.heup.rotation.x = -1.1 * fk; K.v.anim.heup.scale.setScalar(1 - 0.25 * fk); }   // pootjes in tijdens het vliegen
         }
+        zetOcc();
         K.r.render(K.sc, K.cam); requestAnimationFrame(l);
       })(t0);
       return {
         stop: function () { aan = false; try { K.r.dispose(); } catch (e) {} },
+        // Waar de bovenkant van de tak (de plek van de pootjes) in het canvas staat, als deel van breedte en hoogte
+        takPunt: function () { _v.set(0, takTop, takZ).project(K.cam); return { x: (_v.x + 1) / 2, y: (1 - _v.y) / 2 }; },
+        // achter(fn): fn() geeft per beeldje het ding waar hij op zit, in CSS-pixels van dit canvas:
+        // { x, y (midden), b, h, r (hoekstraal), hoek (graden, met de klok mee) } of null (dan niets verbergen)
+        achter: function (fn) { occFn = fn || null; if (!occFn && occ) occ.visible = false; },
         yaw: function (v) { yawDoel = v; }, flap: function (b) { flap = !!b; },
         vleugels: function (hoek) { openDoel = hoek || 0; },   // stilstaand openen (radialen), bijv. bij schrikken
         toestand: function () { return { yaw: yaw, flap: flap, open: open }; }

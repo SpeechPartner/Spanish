@@ -2112,6 +2112,7 @@
       d.appendChild(bergLabel(res));
       var n = bergNoot(res); if (n) d.appendChild(el("div", "note onzeker", n));
       var row = el("div", "row"); row.appendChild(naar === BERG_DOEL ? speakBtn(res.text) : speakEigenBtn(res.text)); d.appendChild(row);
+      d.appendChild(meldBlok({ zin: tekst, vert: res.text, van: van, naar: naar, bron: "automatisch" }));
     }, function () {
       d.innerHTML = "";
       d.appendChild(el("div", "note", T("De app heeft hier zelf geen vertaling voor. Een vertaalmodel op je telefoon kan dat wel.")));
@@ -2139,6 +2140,125 @@
     if (st.status === "geen" && bergKeuze() === true) BERG.download().catch(function () {});
   });
 
+  // ---- Foutmeldingen: verkeerd vertaalde zinnen verzamelen en zelf mailen ----
+  // De app bewaart meldingen op het toestel (opslag "meldingen"). Staan er meldingen klaar, dan volgt elke dag om
+  // 18:50 (klok van het toestel) een herinnering zodra de app open is. Versturen gaat met de eigen mailapp
+  // (mailto), zodat de gebruiker ziet wat er verstuurd wordt. Geen server, geen kosten.
+  var MELD_ADRES = "speechpartner404@gmail.com", MELD_TIJD = 18 * 60 + 50;
+  var MELD_REDENEN = [["betekenis", "De betekenis"], ["aanspreek", "Jij, u of jullie"], ["grammatica", "Grammatica of spelling"], ["anders", "Iets anders"]];
+  function meldLijst() { var l = store.get("meldingen", []); return Array.isArray(l) ? l : []; }
+  function meldBewaar(m) {
+    var l = meldLijst().filter(function (x) { return !(x.zin === m.zin && x.vert === m.vert); });
+    m.d = new Date().toISOString().slice(0, 10); m.v = APP_VERSION;
+    l.push(m);
+    store.set("meldingen", l.slice(-200));
+    meldInst();
+  }
+  // Knop "Meld fout" die zich bij een tik ontvouwt tot een klein formulier. info: { zin, vert, van, naar, bron }
+  function meldBlok(info, goed) {
+    var d = el("div", "meld");
+    function knop() { d.innerHTML = ""; d.appendChild(btn(T("Meld fout"), "small meld-knop", formulier)); }
+    function formulier() {
+      d.innerHTML = "";
+      var f = el("div", "meld-form");
+      f.appendChild(el("div", "nl", T("Wat klopt er niet?")));
+      var keuze = null, ch = el("div", "chips");
+      MELD_REDENEN.forEach(function (r) {
+        var b = btn(T(r[1]), "small", function () {
+          keuze = r[0];
+          Array.prototype.forEach.call(ch.children, function (x) { x.classList.remove("primary"); });
+          b.classList.add("primary");
+        });
+        b.setAttribute("data-reden", r[0]);
+        ch.appendChild(b);
+      });
+      f.appendChild(ch);
+      var inp = el("input", "meld-goed");
+      inp.type = "text"; inp.placeholder = T("Goede vertaling (als je die weet)"); inp.value = goed || "";
+      f.appendChild(inp);
+      var rij = el("div", "chips");
+      rij.appendChild(btn(T("Bewaar melding"), "small primary meld-bewaar", function () {
+        meldBewaar({ zin: info.zin, vert: info.vert, van: info.van, naar: info.naar, bron: info.bron, reden: keuze || "anders", goed: inp.value.trim() });
+        d.innerHTML = "";
+        d.appendChild(el("div", "note", T("Melding bewaard. Om 18:50 krijg je een herinnering om je meldingen te versturen.")));
+      }));
+      rij.appendChild(btn(T("Annuleer"), "small", knop));
+      f.appendChild(rij);
+      d.appendChild(f);
+    }
+    knop();
+    return d;
+  }
+  // De mail: leesbaar voor de gebruiker, met per melding een vaste regel [van>naar · bron · reden · datum · versie]
+  function meldMail(lijst) {
+    var kop = document.title + " " + APP_VERSION, regels = [kop, ""], n = 0;
+    for (var i = 0; i < lijst.length; i++) {
+      var m = lijst[i];
+      var blok = [(i + 1) + ". [" + m.van + ">" + m.naar + " · " + m.bron + " · " + m.reden + " · " + m.d + " · " + m.v + "]",
+        T("Zin") + ": " + m.zin, T("Vertaling") + ": " + m.vert];
+      if (m.goed) blok.push(T("Goede vertaling") + ": " + m.goed);
+      var proef = regels.concat(blok, [""]);
+      if (n && encodeURIComponent(proef.join("\n")).length > 6000) break;   // lange mails: de rest in een volgende
+      regels = proef; n++;
+    }
+    var onderwerp = T("Foutmeldingen") + " – " + kop + " (" + n + ")";
+    return { n: n, href: "mailto:" + MELD_ADRES + "?subject=" + encodeURIComponent(onderwerp) + "&body=" + encodeURIComponent(regels.join("\n")) };
+  }
+  function meldKaart(tekst, knoppen) {
+    var oud = document.getElementById("meldKaart"); if (oud) oud.parentNode.removeChild(oud);
+    var k = el("div", "meld-kaart"); k.id = "meldKaart"; k.setAttribute("role", "dialog");
+    k.appendChild(el("div", "meld-tekst", tekst));
+    var r = el("div", "chips");
+    knoppen.forEach(function (x) {
+      r.appendChild(btn(x[0], "small" + (x[2] ? " primary" : ""), function () { if (k.parentNode) k.parentNode.removeChild(k); x[1](); }));
+    });
+    k.appendChild(r);
+    document.body.appendChild(k);
+  }
+  function meldVerstuur() {
+    var lijst = meldLijst(); if (!lijst.length) return;
+    var m = meldMail(lijst);
+    window.SP_MELD_LAATSTE = m.href;   // voor de test
+    var a = document.createElement("a"); a.href = m.href; a.style.display = "none";
+    document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+    store.set("meldHerinnerd", meldDag());
+    meldKaart(T("Je mailapp opent met je meldingen. Is de mail verstuurd?"), [
+      [T("Ja, verstuurd"), function () {
+        store.set("meldingen", meldLijst().slice(m.n)); meldInst();
+        var rest = meldLijst().length;
+        if (rest) meldKaart(T("Er staan er nog {n} klaar voor een volgende mail.").replace("{n}", rest), [[T("Verstuur"), meldVerstuur, true], [T("Later"), function () {}]]);
+      }, true],
+      [T("Nog niet"), function () {}]
+    ]);
+  }
+  function meldDag() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function meldNaTijd() { var d = new Date(); return d.getHours() * 60 + d.getMinutes() >= MELD_TIJD; }
+  // Herinnering: één keer per dag, na 18:50, alleen als er meldingen klaarstaan
+  function meldHerinner() {
+    var n = meldLijst().length;
+    if (!n || !meldNaTijd() || store.get("meldHerinnerd", "") === meldDag() || document.getElementById("meldKaart")) return;
+    if (document.getElementById("spSplash")) { setTimeout(meldHerinner, 1500); return; }
+    store.set("meldHerinnerd", meldDag());
+    meldKaart(n === 1 ? T("Je hebt 1 foutmelding klaarstaan. Wil je die nu versturen?") : T("Je hebt {n} foutmeldingen klaarstaan. Wil je ze nu versturen?").replace("{n}", n),
+      [[T("Verstuur"), meldVerstuur, true], [T("Later"), function () {}]]);
+  }
+  var meldTimer = null;
+  function meldPlan() {
+    clearTimeout(meldTimer);
+    var nu = new Date(), t = new Date(nu.getTime());
+    t.setHours(Math.floor(MELD_TIJD / 60), MELD_TIJD % 60, 0, 0);
+    if (t <= nu) t.setDate(t.getDate() + 1);
+    meldTimer = setTimeout(function () { meldHerinner(); meldPlan(); }, t - nu + 1000);
+  }
+  // Instellingen: aantal, versturen en wissen
+  function meldInst() {
+    var st = document.getElementById("meldStatus"); if (!st) return;
+    var n = meldLijst().length;
+    st.textContent = T("Foutmeldingen klaar om te versturen: {n}").replace("{n}", n);
+    ["meldVerstuur", "meldWis"].forEach(function (id) { var b = document.getElementById(id); if (b) b.hidden = !n; });
+  }
+  window.SP_MELD = { lijst: meldLijst, herinner: meldHerinner, mail: function () { return meldMail(meldLijst()); } };
+
   function showTranslation() {
     if (S.tab === "gesprek") { startChatFromTop(); return; }
     var box = document.getElementById("transOut");
@@ -2164,7 +2284,11 @@
         if (x.missing.length) box.appendChild(el("div", "bad", T("Niet in de lijst:") + " " + x.missing.join(", ")));
       });
       var okt = r.sentences.filter(function (x) { return x.text; }).map(function (x) { return x.text; }).join(" ");
-      if (okt) { var rw = el("div", "row"); rw.appendChild(speakBtn(okt)); box.appendChild(rw); }
+      if (okt) {
+        var rw = el("div", "row"); rw.appendChild(speakBtn(okt)); box.appendChild(rw);
+        var okz = r.sentences.filter(function (x) { return x.text; }).map(function (x) { return x.src; }).join(" ");
+        box.appendChild(meldBlok({ zin: okz, vert: okt, van: lang, naar: BERG_DOEL, bron: "app" }));
+      }
       return;
     }
     if (r.text) {
@@ -2176,6 +2300,7 @@
       var row = el("div", "row");
       row.appendChild(speakBtn(r.text));
       box.appendChild(row);
+      box.appendChild(meldBlok({ zin: invoerT, vert: r.text, van: lang, naar: BERG_DOEL, bron: "app" }));
     } else {
       // Geen grammaticaal correcte zin: alleen de woorden, met de betekenis per woord
       box.appendChild(el("div", "nl", T("Deze zin kan ik nog niet grammaticaal vertalen. Woord voor woord:")));
@@ -2721,7 +2846,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "3.22";
+  var APP_VERSION = "4.0";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -3290,6 +3415,7 @@
       { h: m("Je gegevens", "Your data", "Deine Daten", "Tes données"),
         k: [m("Exporteer mijn gegevens: bewaar alles wat de app over jou opslaat in een bestand.", "Export my data: save everything the app stores about you in a file.", "Meine Daten exportieren: speichere alles, was die App über dich speichert, in einer Datei.", "Exporter mes données : enregistre dans un fichier tout ce que l'application garde sur toi."),
             m("Wis alle gegevens: wist alles van deze app op je toestel. Tik twee keer om het te bevestigen.", "Delete all data: erases everything from this app on your device. Tap twice to confirm.", "Alle Daten löschen: löscht alles von dieser App auf deinem Gerät. Zweimal tippen zum Bestätigen.", "Effacer toutes les données : efface tout de cette application sur ton appareil. Touche deux fois pour confirmer."),
+            m("Foutmeldingen: zie hoeveel meldingen klaarstaan, verstuur ze of wis ze.", "Error reports: see how many reports are waiting, send them or delete them.", "Fehlermeldungen: sieh, wie viele Meldungen bereitliegen, verschicke oder lösche sie.", "Signalements d'erreur : vois combien sont en attente, envoie-les ou efface-les."),
             m("'Begrepen items resetten' zet de begrepen items terug. 'Voortgang resetten' wist je voortgang.", "'Reset understood items' brings back the understood items. 'Reset progress' clears your progress.", "'Verstandene zurücksetzen' holt die verstandenen Elemente zurück. 'Fortschritt zurücksetzen' löscht deinen Fortschritt.", "« Réinitialiser les éléments compris » remet les éléments compris. « Réinitialiser la progression » efface ta progression.")] },
       { h: m("Handig om te weten", "Good to know", "Gut zu wissen", "Bon à savoir"),
         k: [m("De tabbladen staan altijd op dezelfde plek. Info opent met het i-knopje in de banner.", "The tabs always stay in the same place. Info opens with the i button in the banner.", "Die Reiter bleiben immer an derselben Stelle. Info öffnest du mit dem i-Knopf im Banner.", "Les onglets restent toujours au même endroit. Info s'ouvre avec le bouton i dans la bannière."),
@@ -3383,10 +3509,10 @@
     // Inklapbaar, net als de andere bladen, zodat alles op één blad past
     function klap(titel, tekst) { var d = el("details", "help-sec"); d.appendChild(el("summary", "", titel)); d.appendChild(el("p", "", tekst)); return d; }
     var priv = klap(L(m("Privacy", "Privacy", "Datenschutz", "Confidentialité")), L(m(
-      "De app heeft geen account, geen advertenties en geen gebruiksstatistieken. Je voortgang blijft op je eigen toestel. Alleen bij een download (spraakmodel, natuurlijke stem, vertaalmodel) of als je zelf op Controleer online tikt, is er contact met een andere dienst.",
-      "The app has no account, no ads and no analytics. Your progress stays on your own device. Only a download (speech model, natural voice, translation model) or tapping Check online yourself contacts another service.",
-      "Die App hat kein Konto, keine Werbung und keine Nutzungsanalyse. Dein Fortschritt bleibt auf deinem Gerät. Nur bei einem Download (Sprachmodell, natürliche Stimme, Übersetzungsmodell) oder wenn du selbst auf Online prüfen tippst, gibt es Kontakt mit einem anderen Dienst.",
-      "L'application n'a ni compte, ni publicité, ni statistiques d'utilisation. Ta progression reste sur ton appareil. Seul un téléchargement (modèle vocal, voix naturelle, modèle de traduction) ou un appui sur Vérifier en ligne contacte un autre service.")));
+      "De app heeft geen account, geen advertenties en geen gebruiksstatistieken. Je voortgang blijft op je eigen toestel. Alleen bij een download (spraakmodel, natuurlijke stem, vertaalmodel), als je zelf op Controleer online tikt of als je foutmeldingen mailt, is er contact met een andere dienst.",
+      "The app has no account, no ads and no analytics. Your progress stays on your own device. Only a download (speech model, natural voice, translation model), tapping Check online yourself or emailing error reports contacts another service.",
+      "Die App hat kein Konto, keine Werbung und keine Nutzungsanalyse. Dein Fortschritt bleibt auf deinem Gerät. Nur bei einem Download (Sprachmodell, natürliche Stimme, Übersetzungsmodell), wenn du selbst auf Online prüfen tippst oder Fehlermeldungen mailst, gibt es Kontakt mit einem anderen Dienst.",
+      "L'application n'a ni compte, ni publicité, ni statistiques d'utilisation. Ta progression reste sur ton appareil. Seul un téléchargement (modèle vocal, voix naturelle, modèle de traduction), un appui sur Vérifier en ligne ou l'envoi de signalements par e-mail contacte un autre service.")));
     priv.appendChild(privA);
     page(L(m("Spraak, offline en privacy", "Speech, offline and privacy", "Sprache, offline und Datenschutz", "Parole, hors ligne et confidentialité")), [
       klap(L(INFO_SECTIONS[2].t), L(INFO_SECTIONS[2].b)),
@@ -4257,6 +4383,7 @@
           sh.appendChild(l);
         });
       }
+      if (trr.text) sh.appendChild(meldBlok({ zin: trr.text, vert: t.es, van: lang, naar: BERG_DOEL, bron: "app" }));
       bg.appendChild(sh);
       return bg;
     }
@@ -4291,9 +4418,19 @@
     tr2.appendChild(btn(T("Verbeter vertaling"), "small", function () { S.teach = { i: ti, kind: "zin" }; render(); }));
     tr2.appendChild(btn(T("Eigen antwoord toevoegen"), "small", function () { S.teach = { i: ti, kind: "antwoord" }; render(); }));
     sh.appendChild(tr2);
+    if (trr.text) sh.appendChild(meldBlok({ zin: t.es, vert: trr.text, van: BERG_DOEL, naar: lang, bron: "app" }));
+    // Net een betere vertaling aangeleerd: die ook als fout melden?
+    if (S.meldAanbod && S.meldAanbod.i === ti) {
+      sh.appendChild(el("div", "nl", T("Jouw verbetering ook als fout melden?")));
+      sh.appendChild(meldBlok({ zin: t.es, vert: S.meldAanbod.vert, van: BERG_DOEL, naar: lang, bron: S.meldAanbod.bron }, S.meldAanbod.goed));
+    }
     function refresh() { var nt = makeTurn(t.es); t.tr = nt.tr; t.options = nt.options; S.teach = null; render(); }
     if (teach && teach.kind === "word") gTeachForm(sh, teach.word + " = …", function (v) { learnWord(teach.word, v); refresh(); }, { kind: "word", text: teach.word });
-    if (teach && teach.kind === "zin") gTeachForm(sh, T("Wat betekent deze zin?"), function (v) { learnSentence(t.es, v); refresh(); }, { kind: "zin", text: t.es.replace(/[¿?¡!.]+/g, "").trim() });
+    if (teach && teach.kind === "zin") gTeachForm(sh, T("Wat betekent deze zin?"), function (v) {
+      var oudB = typeof BERG !== "undefined" ? BERG.bekend(t.es, BERG_DOEL, lang) : null;
+      S.meldAanbod = { i: ti, vert: trr.text || (oudB && oudB.text) || "", bron: trr.text ? "app" : "automatisch", goed: v };
+      learnSentence(t.es, v); refresh();
+    }, { kind: "zin", text: t.es.replace(/[¿?¡!.]+/g, "").trim() });
     if (teach && teach.kind === "antwoord") gTeachForm(sh, T("Jouw antwoord in het Spaans"), function (v) { learnReply(t.es, v); refresh(); }, { kind: "antwoord", text: t.es });
     bg.appendChild(sh);
     return bg;
@@ -4993,6 +5130,7 @@
     paginaVraagteken(view);
     updateMic();
     if (typeof BERG !== "undefined") { BERG.zet(lang, BERG_DOEL); bergInst(); }
+    meldInst();
   }
 
   // ---------- Uitleg per pagina: "?" rechtsboven op de pagina ----------
@@ -5254,6 +5392,15 @@
       if (bOk.checked) bergDownload();
       bergInst();
     };
+    // Foutmeldingen: versturen en wissen bij Instellingen, herinnering om 18:50
+    var mV = document.getElementById("meldVerstuur"), mW = document.getElementById("meldWis"), mWArm = 0;
+    if (mV) mV.onclick = meldVerstuur;
+    if (mW) mW.onclick = function () {
+      if (Date.now() - mWArm > 5000) { mWArm = Date.now(); mW.textContent = T("Tik nogmaals om de foutmeldingen te wissen"); return; }
+      store.set("meldingen", []); mW.textContent = T("Wis foutmeldingen"); meldInst();
+    };
+    meldInst(); meldPlan(); setTimeout(meldHerinner, 3000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { meldPlan(); meldHerinner(); } });
     // Eigen gegevens exporteren (JSON-bestand) of allemaal wissen. Alleen de gegevens van deze app:
     // de vijf apps delen één website, maar elk heeft een eigen voorvoegsel in de opslag.
     var MYPFX = typeof PFX !== "undefined" ? PFX : "gg_";

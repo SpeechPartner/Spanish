@@ -341,3 +341,11 @@ body { overflow-x: clip; }
 .berg { margin: 6px 0 10px; }
 .berg .berg-label { font-size: 13px; margin: 4px 0 6px; }
 .chat-tr.berg .berg-mini { font-size: 12px; opacity: .7; font-weight: 400; }
+
+/* Foutmeldingen */
+.meld { margin: 4px 0 8px; }
+.meld-form { margin-top: 4px; }
+.meld-form .meld-goed { width: 100%; box-sizing: border-box; margin: 6px 0; padding: 8px 10px; font: inherit; border: 1px solid var(--line); border-radius: 10px; }
+.meld-kaart { position: fixed; left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 9000; max-width: 520px; margin: 0 auto;
+  background: var(--card, #fff); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.meld-kaart .meld-tekst { margin-bottom: 8px; font-weight: 600; }

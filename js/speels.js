@@ -615,7 +615,12 @@
       var tSchud = AAN + VOOR, tSchrik = tSchud + REAG, tOp = tSchrik + SCHRIK, tZoom = tOp;
       UIL.splashZ = Z; UIL.splashTijden = { aankomst: AAN, schud: tSchud, schrik: tSchrik, op: tOp, zoom: tZoom };
       var opt = { duration: Z, delay: tZoom, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" };
-      vlag.animate([{ transform: "none" }, { transform: eind }], opt);
+      var a0 = vlag.animate([{ transform: "none" }, { transform: eind }], opt);
+      // Eén klok voor alles: de animaties beginnen pas bij het eerstvolgende beeldje, en dat kan op een trage telefoon
+      // (of bij het opbouwen van de 3D-ara) even duren. De rest (landen, kijken, schrikken, opvliegen) wacht daarom tot
+      // de animaties echt lopen en telt vanaf hetzelfde begin; anders lopen beeld en gedrag uit de pas.
+      var wacht = [], begonnen = false;
+      function na(ms, fn) { if (begonnen) setTimeout(fn, Math.max(0, ms - (performance.now() - UIL.splashStart))); else wacht.push([ms, fn]); }
       balk.animate([{ transform: "none", opacity: 0 }, { opacity: 0, offset: 0.5 }, { transform: eind, opacity: 1 }], opt);
       var T = "translate(-50%,-50%) ";
       logo.animate([{ transform: T + "rotate(0)" }, { transform: T + "rotate(-7deg) translateX(-6px)", offset: 0.2 }, { transform: T + "rotate(6deg) translateX(6px)", offset: 0.45 },
@@ -627,6 +632,29 @@
         var k3 = window.ARA3D && window.ARA3D.kloon ? window.ARA3D.kloon(ara, { yaw: -80, flap: true }) : null;
         if (!k3) ara.innerHTML = '<img src="icons/ara.png" alt="">';
         UIL.splashAra = k3;
+        // Hij zit óp het logo: de bovenkant van de tak (waar zijn pootjes zitten) komt precies op de bovenrand van het
+        // logo, en alles wat achter het logo hoort (staart, vleugelpunten) valt erachter weg; de pootjes blijven ervoor.
+        var cv = k3 && ara.querySelector("canvas");
+        // Matrix van een element (CSS-transform) en een punt in de eigen opmaak van een element terug naar dat van een ander
+        var mtx = function (el) { var t = getComputedStyle(el).transform, m = t && t.match(/matrix\(([^)]+)\)/); return m ? m[1].split(",").map(parseFloat) : [1, 0, 0, 1, 0, 0]; };
+        var oorsprong = function (el) { var o = getComputedStyle(el).transformOrigin.split(" ").map(parseFloat); return [o[0] || 0, o[1] || 0]; };
+        var terug = function (M, O, x, y) { var dx = x - O[0] - M[4], dy = y - O[1] - M[5], det = M[0] * M[3] - M[1] * M[2] || 1; return [(M[3] * dx - M[2] * dy) / det + O[0], (-M[1] * dx + M[0] * dy) / det + O[1]]; };
+        var heen = function (M, O, x, y) { var dx = x - O[0], dy = y - O[1]; return [O[0] + M[0] * dx + M[2] * dy + M[4], O[1] + M[1] * dx + M[3] * dy + M[5]]; };
+        if (cv && k3.takPunt) {
+          var tp = k3.takPunt(), C0 = mtx(cv), OC = oorsprong(cv);
+          var pt = heen(C0, OC, tp.x * cv.offsetWidth, tp.y * cv.offsetHeight);   // in de opmaak van de ara (canvas is vergroot)
+          ara.style.marginTop = ((logo.offsetTop - logo.offsetHeight / 2) - (ara.offsetTop + cv.offsetTop + pt[1])).toFixed(1) + "px";
+        }
+        // Het logo in pixels van het canvas: midden, maat, hoekstraal en draaiing (per beeldje, want alles beweegt)
+        function logoInCanvas() {
+          var L = mtx(logo), A = mtx(ara), C = mtx(cv), OA = oorsprong(ara), OC = oorsprong(cv);
+          var sx = logo.offsetLeft + logo.offsetWidth / 2 + L[4], sy = logo.offsetTop + logo.offsetHeight / 2 + L[5];
+          var pa = terug(A, OA, sx - ara.offsetLeft, sy - ara.offsetTop);
+          var pc = terug(C, OC, pa[0] - cv.offsetLeft, pa[1] - cv.offsetTop);
+          var sc = Math.hypot(L[0], L[1]) / ((Math.hypot(A[0], A[1]) || 1) * (Math.hypot(C[0], C[1]) || 1)), b = logo.offsetWidth * sc;
+          return { x: pc[0], y: pc[1], b: b, h: logo.offsetHeight * sc, r: b * 0.22, hoek: (Math.atan2(L[1], L[0]) - Math.atan2(A[1], A[0]) - Math.atan2(C[1], C[0])) * 180 / Math.PI };
+        }
+        UIL.splashLogoInCanvas = cv ? logoInCanvas : null;   // voor de test
         ara.setAttribute("data-vliegt", "1");
         // Aanvliegen van rechts buiten beeld, met een bocht omlaag naar het logo; afremmen en landen (even inveren)
         ara.animate([
@@ -637,7 +665,11 @@
           { transform: "translate(0,3px) rotate(0)", offset: 0.95 },
           { transform: "translate(0,0) rotate(0)", offset: 1 }
         ], { duration: AAN, easing: "ease-out", fill: "both" });
-        setTimeout(function () { ara.removeAttribute("data-vliegt"); if (k3) { k3.flap(false); k3.yaw(0); } }, AAN * 0.93);   // geland: kijkt je aan
+        na(AAN * 0.93, function () { ara.removeAttribute("data-vliegt"); if (k3) { k3.flap(false); k3.yaw(0); } });   // geland: kijkt je aan
+        if (cv && k3.achter) {
+          na(AAN * 0.8, function () { k3.achter(logoInCanvas); UIL.splashAchter = true; });   // bijna geland: staart achter het logo
+          na(tOp + 300, function () { k3.achter(null); UIL.splashAchter = false; });          // opgevlogen: weer helemaal vrij
+        }
         // Als het logo schudt, beweegt de ara mee (hij zit erop), maar iets minder: de helft van de uitslag van de bovenrand
         // van het logo en de helft van de draaiing, met dezelfde timing
         var lw = logo.getBoundingClientRect().width || 260, bov = function (deg, dx) { return 0.5 * (dx + (lw / 2) * Math.sin(deg * Math.PI / 180)); };
@@ -652,12 +684,12 @@
         // Schrikken: klein sprongetje met de vleugels half open, even stil, dan weer neer
         ara.animate([{ transform: "translate(0,0)" }, { transform: "translate(0,-9px) rotate(-3deg)", offset: 0.25 },
           { transform: "translate(0,-7px) rotate(-2deg)", offset: 0.6 }, { transform: "translate(0,0)" }], { duration: SCHRIK, delay: tSchrik, easing: "ease-out" });
-        setTimeout(function () {
+        na(tSchrik, function () {
           if (k3 && k3.vleugels) { k3.vleugels(0.85); setTimeout(function () { k3.vleugels(0.35); }, SCHRIK * 0.6); } UIL.splashSchrik = true;
           // bij het schrikken vallen er een of twee veertjes (boven het openingsbeeld)
           var ar = ara.getBoundingClientRect(), nv = Math.random() < 0.5 ? 1 : 2;
           for (var vi = 0; vi < nv; vi++) setTimeout(function () { var v = veer(ar.left + ar.width * (0.35 + Math.random() * 0.3), ar.top + ar.height * 0.55); if (v) v.style.zIndex = "10001"; UIL.splashVeren = (UIL.splashVeren || 0) + 1; }, 80 + vi * 200);
-        }, tSchrik);
+        });
         var fr = [], t = 0, x = 0, y = 0, kant = 1, per = 300, op = 16;
         function zet(tt, xx, yy, rot) { fr.push({ t: tt, transform: "translate(" + xx.toFixed(1) + "px," + yy.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg)" }); }
         zet(0, 0, 0, 0);
@@ -676,15 +708,22 @@
         var duur = t + 850;
         UIL.SPLASHARA = duur;
         ara.animate(fr.map(function (f) { return { transform: f.transform, offset: f.t / duur }; }), { duration: duur, delay: tOp, easing: "linear", fill: "forwards" });
-        setTimeout(function () {
+        na(tOp, function () {
           ara.setAttribute("data-vliegt", "1");
           if (k3) { k3.flap(true); k3.yaw(0); setTimeout(function () { k3.yaw(55); }, 900); setTimeout(k3.stop, duur + 100); }
-        }, tOp);
+        });
       }
-      UIL.splash = "aankomst";
-      setTimeout(function () { if (UIL.splash === "aankomst") UIL.splash = "schudt"; }, tSchud);
-      setTimeout(function () { if (UIL.splash === "schudt") UIL.splash = "loopt"; }, tZoom);
-      setTimeout(weg, tZoom + Z + 80);
+      na(tSchud, function () { if (UIL.splash === "aankomst") UIL.splash = "schudt"; });
+      na(tZoom, function () { if (UIL.splash === "schudt") UIL.splash = "loopt"; });
+      na(tZoom + Z + 80, weg);
+      var gaan = function () {
+        if (begonnen) return;
+        // starttijd van de animaties (zelfde klok als performance.now); zonder die gegevens: nu
+        UIL.splashStart = a0 && a0.startTime != null && document.timeline ? Math.min(performance.now(), a0.startTime) : performance.now();
+        begonnen = true; UIL.splash = "aankomst";
+        wacht.forEach(function (w) { na(w[0], w[1]); }); wacht = [];
+      };
+      if (a0 && a0.ready && a0.ready.then) { a0.ready.then(gaan, gaan); setTimeout(gaan, 1500); } else gaan();   // vangnet als ready uitblijft
     }
     // Starten als alles geladen is (ook de 3D-ara, of als die niet kan), en het beeld minstens even te zien was
     var t0 = (window.performance && performance.now) ? performance.now() : 0, gestart = false;
