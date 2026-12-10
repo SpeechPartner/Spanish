@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>SpeechPartner.Spanish (test)</title>
+<meta name="description" content="SpeechPartner.Spanish: zinnen, vertaling en oefening voor beginners.">
+<meta name="theme-color" content="#c2410c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SP test">
+<link rel="preload" as="image" href="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/speels.css">
+</head>
+<body class="speels" data-pfx="gg_">
+<!-- Openingsbeeld tijdens het laden: vlag van je taalinstelling (strepen verticaal, zoals de kleurenbalk) met het app-logo
+     en de ara erop; daarna krimpt de vlag tot de kleurenbalk onder de banner, wordt het logo groter tot buiten beeld en
+     vervaagt, en vliegt de ara omhoog het scherm uit (speels.js) -->
+<div id="spSplash" aria-hidden="true"><div class="spl-vlag"></div><div class="spl-balk"></div><img class="spl-logo" src="icons/icon-512.png" alt="" decoding="sync" onload="this.classList.add('geladen')"><div class="spl-ara"></div></div>
+<script>
+(function () {
+  try {
+    var b = document.body, p = b.getAttribute("data-pfx") || "gg_", doel = p === "gg_" ? "es" : p.slice(2, 4), l = null, ok = ["nl", "en", "de", "fr", "es"];
+    try { l = JSON.parse(localStorage.getItem(p + "lang")); } catch (e) {}
+    if (ok.indexOf(l) < 0 || l === doel) {
+      l = null;
+      var n = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < n.length && !l; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (ok.indexOf(c) >= 0 && c !== doel) l = c; }
+    }
+    document.getElementById("spSplash").setAttribute("data-vlag", l || (doel === "nl" ? "en" : "nl"));
+    var lg = document.querySelector("#spSplash .spl-logo"); if (lg && lg.complete && lg.naturalWidth) lg.classList.add("geladen");   // al in de cache
+  } catch (e) {}
+})();
+</script>
+<div id="bgBand" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand">
+    <button id="logo" class="logo" type="button" aria-label="Taal" aria-haspopup="true" aria-expanded="false"></button>
+    <div id="langMenu" class="langmenu" hidden></div>
+    <h1 data-i18n="SpeechPartner.Spanish">SpeechPartner.Spanish</h1>
+    <button id="infoBtn" class="iconbtn" type="button" aria-label="Info" data-i18n-aria="Info"><span class="info-i">i</span></button>
+    <button id="setBtn" class="iconbtn" type="button" aria-label="Instellingen" data-i18n-aria="Instellingen">⚙</button>
+  </div>
+  <div class="transbar">
+    <input id="vtxt" type="text" autocomplete="off" autocapitalize="sentences" data-ph="Vertaal Nederlands naar Spaans" aria-label="Vertaal">
+    <button id="vbtn" class="btn primary" type="button" data-i18n="Vertaal">Vertaal</button>
+    <button id="mbtn" class="btn mic" type="button" aria-label="Spreek een Spaanse reactie in">🎤</button>
+  </div>
+  <div id="transOut" class="transout" hidden></div>
+  <div id="settings" class="settings" aria-hidden="true">
+    <div class="setrow">
+      <label><span data-i18n="Taal">Taal</span>
+        <select id="langSel">
+          <option value="nl">Nederlands</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+        </select>
+      </label>
+      <label><span data-i18n="Thema">Thema</span>
+        <select id="themeSel">
+          <option value="standaard" data-i18n="Standaard">Standaard</option>
+          <option value="systeem" data-i18n="Systeem (donker als je telefoon dat is)">Systeem (donker als je telefoon dat is)</option>
+          <option value="cafe" data-i18n="Café">Café</option>
+          <option value="ijs" data-i18n="IJs">IJs</option>
+          <option value="jungle" data-i18n="Jungle">Jungle</option>
+          <option value="ruimte" data-i18n="Ruimte">Ruimte</option>
+        </select>
+      </label>
+    </div>
+    <div class="setrow">
+      <label class="grow"><span data-i18n="Gesprekspartner">Gesprekspartner</span>
+        <select id="genSel">
+          <option value="auto" data-i18n="Automatisch (uit de zin)">Automatisch (uit de zin)</option>
+          <option value="neutraal" data-i18n="Neutraal (o/a)">Neutraal (o/a)</option>
+          <option value="hij" data-i18n="Man (hij)">Man (hij)</option>
+          <option value="zij" data-i18n="Vrouw (zij)">Vrouw (zij)</option>
+        </select>
+      </label>
+    </div>
+    <div class="setrow">
+      <label class="grow"><span data-i18n="Mijn geslacht">Mijn geslacht</span>
+        <select id="ownGenSel">
+          <option value="m" data-i18n="Man (Estoy cansado)">Man (Estoy cansado)</option>
+          <option value="f" data-i18n="Vrouw (Estoy cansada)">Vrouw (Estoy cansada)</option>
+        </select>
+      </label>
+    </div>
+    <div class="setrow">
+      <label class="grow"><span data-i18n="Snelheid van voorlezen">Snelheid van voorlezen</span>
+        <span class="speedwrap"><input id="rate" type="range" min="0.5" max="1.2" step="0.1" value="0.9"><b id="rateVal">0.9</b>x</span>
+      </label>
+    </div>
+    <div class="setrow">
+      <label class="grow"><span data-i18n="Stem van voorlezen">Stem van voorlezen</span>
+        <select id="voiceSel"></select>
+      </label>
+    </div>
+    <div class="setrow">
+      <label class="grow chk"><input id="piperOk" type="checkbox"> <span data-i18n="Natuurlijke stem gebruiken (eenmalige download van ongeveer 60 MB bij Hugging Face)">Natuurlijke stem gebruiken (eenmalige download van ongeveer 60 MB bij Hugging Face)</span></label>
+      <p id="piperStatus" class="note" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div class="setrow">
+      <label class="grow chk"><input id="papRust" type="checkbox"> <span data-i18n="Papegaai vliegt uit zichzelf als je de app een tijdje niet gebruikt">Papegaai vliegt uit zichzelf als je de app een tijdje niet gebruikt</span></label>
+    </div>
+    <div class="setrow">
+      <label class="grow chk"><input id="papPraat" type="checkbox"> <span data-i18n="Papegaai zegt iets in een tekstwolkje als je lang weg was, lang niet hebt geoefend of op reis bent">Papegaai zegt iets in een tekstwolkje als je lang weg was, lang niet hebt geoefend of op reis bent</span></label>
+    </div>
+    <div class="setrow">
+      <button id="exportData" class="btn" type="button" data-i18n="Exporteer mijn gegevens">Exporteer mijn gegevens</button>
+      <button id="wipeAll" class="btn" type="button" data-i18n="Wis alle gegevens">Wis alle gegevens</button>
+    </div>
+    <div class="setrow">
+      <button id="resetUnd" class="btn" type="button" data-i18n="Begrepen items resetten">Begrepen items resetten</button>
+      <button id="resetProg" class="btn" type="button" data-i18n="Voortgang resetten">Voortgang resetten</button>
+      <p class="note" data-i18n="Woordenlijst: Wiktionary, CC BY-SA 4.0, via kaikki.org">Woordenlijst: Wiktionary, CC BY-SA 4.0, via kaikki.org</p>
+    </div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<nav id="nav" class="bottomnav" aria-label="Hoofdmenu"></nav>
+<div id="dock" class="dock" aria-label="Vaste tabbladen"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/content.js"></script>
+<script src="js/dict-wiki.js"></script>
+<script src="js/dict-extra.js"></script>
+<script src="js/dict-pdf.js"></script>
+<script src="js/dict-pdf-nl.js"></script>
+<script src="js/dict-pdf-en.js"></script>
+<script src="js/dict-pdf-de.js"></script>
+<script src="js/dict-pdf-fr.js"></script>
+<script src="js/basis.js"></script>
+<script src="js/grammatica.js"></script>
+<script src="js/nl-direct-pairs.js"></script>
+<script src="js/extra-pairs.js"></script>
+<script src="js/dict.js"></script>
+<script src="js/nl-es.js"></script>
+<script src="js/es-nl.js"></script>
+<script src="js/zin-lex-groot.js"></script>
+<script src="js/zin-lex.js"></script>
+<script src="js/zin-lex-nl.js"></script>
+<script src="js/zin-gender.js"></script>
+<script src="js/woorden-alledaags.js"></script>
+<script src="js/namen.js"></script>
+<script src="js/zin-core.js"></script>
+<script src="js/vormen.js"></script>
+<script src="js/zin-out.js"></script>
+<script src="js/zin-in.js"></script>
+<script src="js/situaties.js"></script>
+<script src="js/sit.js"></script>
+  <script src="js/sit-ww.js"></script>
+<script src="js/uitspraak.js"></script>
+<script src="js/klank.js"></script>
+<script src="js/betekenis.js"></script>
+<script src="js/nood.js"></script>
+<script src="js/oefenen.js"></script>
+<script src="js/woordscore.js"></script>
+<script src="js/achtergrond.js"></script>
+<script src="js/quizbank.js"></script>
+<script src="js/vendor/piper/piper-bundle.js"></script>
+<script src="js/piper-tts.js"></script>
+<script src="js/spraak-schoon.js"></script>
+<script src="js/zin-herstel.js"></script>
+<script src="js/zinnen-es.js"></script>
+<script src="js/woorduitleg.js"></script>
+<script src="js/valse-vrienden.js"></script>
+<script src="js/dubbelzinnig.js"></script>
+<script src="js/berg.js"></script>
+<script src="js/app.js"></script>
+<script src="js/speels.js"></script>
+<script src="js/ara3d.js"></script>
+</body>
+</html>
