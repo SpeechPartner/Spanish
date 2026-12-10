@@ -395,3 +395,4 @@ body.speels #navHandle { display: none !important; }
 body.speels:not(.cafe)[data-lang] nav.bottomnav .btn.deel-btn.active, body.speels nav.bottomnav .btn.deel-btn.active { background: #fff !important; color: var(--s, #b22234) !important; outline: 3px solid var(--s, #b22234); outline-offset: -3px; }
 .intro-ara3d { overflow: visible; }
 .intro-ara3d canvas { transform: scale(1.8); transform-origin: 50% 62%; }
+.intro-ara3d, .intro-ara3d canvas { pointer-events: none; }
