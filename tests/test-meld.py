@@ -108,7 +108,8 @@ with sync_playwright() as p:
     pg.evaluate("() => { const b = document.getElementById('meldWis'); b.click(); b.click(); }")
     check(len(pg.evaluate("SP_MELD.lijst()")) == 0, "Wis foutmeldingen (twee keer tikken)")
     # Chat: bericht van de gesprekspartner
-    pg.evaluate("(t) => { const b = [...document.querySelectorAll('#nav button, #dock button')].find(x => x.textContent.replace(/[^\\p{L} ]/gu, '').trim() === t); b && b.click(); }", "Gesprek")
+    # werkt met de oude balk en met de drie delen (5.0): zoekt de pagina zo nodig binnen elk deel
+    pg.evaluate("(t) => { const n = (x) => x.textContent.replace(/[^\\p{L} ]/gu, '').trim(); const zoek = () => [...document.querySelectorAll('#nav button, #dock button, .deel-tabs button')].find(x => !x.classList.contains('deel-btn') && (n(x) === t || n(x).indexOf(t) === 0)); let b = zoek(); if (!b) { for (const d of document.querySelectorAll('#nav .deel-btn')) { d.click(); b = zoek(); if (b) break; } } b && b.click(); }", "Gesprek")
     pg.wait_for_timeout(300)
     pg.evaluate("() => { const b = [...document.querySelectorAll('.gsp-tab')].find(x => /Chat/.test(x.textContent)); b && b.click(); }")
     pg.wait_for_selector("#gIn")

@@ -412,7 +412,10 @@ var UI = {
   "Foutmeldingen": m("Foutmeldingen", "Error reports", "Fehlermeldungen", "Signalements d'erreur"),
   "Zin": m("Zin", "Sentence", "Satz", "Phrase"),
   "Goede vertaling": m("Goede vertaling", "Correct translation", "Richtige Übersetzung", "Bonne traduction"),
-  "Jouw verbetering ook als fout melden?": m("Jouw verbetering ook als fout melden?", "Also report your improvement as a mistake?", "Deine Verbesserung auch als Fehler melden?", "Signaler aussi ton amélioration comme erreur ?")
+  "Jouw verbetering ook als fout melden?": m("Jouw verbetering ook als fout melden?", "Also report your improvement as a mistake?", "Deine Verbesserung auch als Fehler melden?", "Signaler aussi ton amélioration comme erreur ?"),
+  "Mijn zinnen": m("Mijn zinnen", "My sentences", "Meine Sätze", "Mes phrases"),
+  "Vandaag": m("Vandaag", "Today", "Heute", "Aujourd'hui"),
+  "Klaar voor offline: alles in één keer downloaden": m("Klaar voor offline: alles in één keer downloaden", "Ready for offline: download everything at once", "Bereit für offline: alles auf einmal herunterladen", "Prêt pour le hors-ligne : tout télécharger en une fois")
 };
 
 // Labels voor reacties (Ik vraag / Vriend vertelt)

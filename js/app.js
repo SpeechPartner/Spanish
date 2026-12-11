@@ -14,7 +14,7 @@
     ["zinnen", "Zinnen"], ["nood", "Nood"], ["vastlopen", "Vastlopen"], ["onderwerpen", "Onderwerpen"],
     ["bouwen", "Zin bouwen"], ["reageren", "Reageren"], ["leren", "Leren"],
     ["regels", "Regels"], ["gesprek", "Gesprek"], ["uitspraak", "Uitspraak"], ["info", "Info"],
-    ["shop", "Webshop"]
+    ["shop", "Webshop"], ["mijnzinnen", "Mijn zinnen"], ["vandaag", "Vandaag"]
   ];
 
   // ---------- Opslag op het toestel ----------
@@ -54,10 +54,11 @@
   // Het startscherm van de telefoon (losse app) heeft een eigen 'eerste keer', los van de browser (Safari).
   var inApp = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   var visitKey = inApp ? "bezocht_app" : "bezocht_web";
+  var INTRO_STARTTAB = { reis: "zinnen", gesprek: "gesprek", leren: "vandaag" };   // startpagina na de keuze in de introductie
   var firstVisit = !store.get(visitKey, false);
   store.set(visitKey, true);
   var S = {
-    tab: firstVisit ? "info" : "zinnen", cat: "Gesprek openen", stuck: 0, build: null,
+    tab: (INTRO_STARTTAB[store.get("doel", "")] || "zinnen"), cat: "Gesprek openen", stuck: 0, build: null,
     rKind: "vraag", rOpen: null, rSub: null, rAns: {},
     lMode: "kaarten", lIdx: 0, lShow: false, quiz: null, score: [0, 0],
     convo: [], note: "", listening: false, rec: null
@@ -246,6 +247,7 @@
     tx.appendChild(el("div", "nl", L(it.m)));
     line.appendChild(tx);
     line.appendChild(speakBtn(it.es));
+    line.appendChild(sterKnop(it.es, L(it.m)));
     card.appendChild(line);
     card.appendChild(explainBox(it.es));
     if (extra) card.appendChild(extra);
@@ -369,9 +371,10 @@
       if (j < 0 || j >= +bk.dataset.n) return null;
       return function () { S.infoLeaf = j; render(); };
     }
-    var k = SWIPE_TABS.indexOf(S.tab);
+    var dl = deelVan(S.tab), rij = dl ? dl.tabs : SWIPE_TABS;   // binnen het huidige deel
+    var k = rij.indexOf(S.tab);
     if (k < 0) return null;
-    var nt = SWIPE_TABS[k + dir];
+    var nt = rij[k + dir];
     if (!nt) return null;
     return function () { S.tab = nt; S.build = null; render(); window.scrollTo(0, 0); };
   }
@@ -453,15 +456,17 @@
     var dockOk = getComputedStyle(dock).position === "fixed";
     nav.innerHTML = "";
     dock.innerHTML = "";
-    TABS.forEach(function (t) {
-      if (t[0] === "info") return;   // Info staat niet meer onderaan: die opent u via het i-knopje in de banner
-      if (t[0] === "vastlopen") return;   // Vastlopen is een knop op de pagina Zinnen (naast Doorvragen)
-      var where = DOCK_POS[t[0]] && dockOk ? dock : nav;
-      var cls = DOCK_POS[t[0]] && dockOk ? "dock-btn " + DOCK_POS[t[0]] + (t[0] === "nood" ? " dock-nood" : "") + (S.tab === t[0] ? " active" : "") : (S.tab === t[0] ? "active small" : "small");
-      var b = btn(t[0] === "nood" ? L(NOOD.ui.tab) : T(t[1]), cls, function () { go(t[0]); });
-      b.setAttribute("data-v", String(TABS.indexOf(t) % 4));
-      if (DOCK_POS[t[0]] && dockOk) b.setAttribute("aria-current", S.tab === t[0] ? "page" : "false");
-      where.appendChild(b);
+    // Nood staat vast bovenaan; onderaan staan de drie delen (Zeggen, Oefenen, Begrijpen). De pagina's van een deel staan
+    // als tabjes bovenaan de pagina (deelTabs). Info opent met het i-knopje, de webshop staat bij Info.
+    var nb = btn(L(NOOD.ui.tab), dockOk ? "dock-btn dock-t dock-nood" + (S.tab === "nood" ? " active" : "") : (S.tab === "nood" ? "active small" : "small"), function () { go("nood"); });
+    nb.setAttribute("data-v", "1"); nb.setAttribute("aria-current", S.tab === "nood" ? "page" : "false");
+    (dockOk ? dock : nav).appendChild(nb);
+    var huidig = deelVan(S.tab);
+    DELEN.forEach(function (d, i) {
+      var b = btn(d.icoon + " " + L(d.naam), "deel-btn" + (huidig === d ? " active" : ""), function () { naarDeel(d); });
+      b.setAttribute("data-v", String(i)); b.setAttribute("data-deel", d.id);
+      b.setAttribute("aria-current", huidig === d ? "page" : "false");
+      nav.appendChild(b);
     });
     // Het belletje toont de knop van de geselecteerde pagina (zelfde ontwerp, met glans)
     // Het i-knopje (Info) is geselecteerd als je op Info bent (witte tekst op de kleur van het thema of de vlag)
@@ -898,7 +903,7 @@
     if (!NOOD.overdracht(noodG(), noodDoel(), lang, noodVrouw()).length) {
       c.appendChild(btn(NU("naarFormulier"), "primary", function () {
         noodNaarInfo();
-        setTimeout(function () { var f = document.getElementById("noodForm"); if (f) f.scrollIntoView({ block: "start" }); }, 450);
+        setTimeout(function () { var dd = document.getElementById("noodDetails"); if (dd) dd.open = true; var f = document.getElementById("noodForm"); if (f) f.scrollIntoView({ block: "start" }); }, 450);
       }));
     }
     c.appendChild(btn(NU("sluit"), "small", function () { S.noodMijn = false; render(); }));
@@ -1591,9 +1596,9 @@
       r.appendChild(btn(T("Toon Spaans"), "primary", function () { S.lShow = true; render(); }));
     } else {
       r.appendChild(speakBtn(item.es));
-      r.appendChild(btn(T("Nog oefenen"), "", function () { S.lIdx++; S.lShow = false; render(); }));
+      r.appendChild(btn(T("Nog oefenen"), "", function () { dagPunt(); S.lIdx++; S.lShow = false; render(); }));
       r.appendChild(btn(T("Gekend ✓"), "primary", function () {
-        store.set("gekend", known.concat([item.es])); mascotte(true); S.lShow = false; render();
+        dagPunt(); store.set("gekend", known.concat([item.es])); mascotte(true); S.lShow = false; render();
       }));
     }
     w.appendChild(r);
@@ -1632,7 +1637,7 @@
       var cls = A === null ? "" : (o.role === "good" ? "primary" : "");
       var b = btn(o.txt, cls, function () {
         if (S.quiz.answered !== null) return;
-        S.quiz.answered = idx; S.score[1]++;
+        S.quiz.answered = idx; S.score[1]++; dagPunt();
         if (o.role === "good") S.score[0]++;
         mascotte(o.role === "good");
         render();
@@ -2111,7 +2116,8 @@
       d.appendChild(el("div", naar === BERG_DOEL ? "es" : "sentence-tr", res.text));
       d.appendChild(bergLabel(res));
       var n = bergNoot(res); if (n) d.appendChild(el("div", "note onzeker", n));
-      var row = el("div", "row"); row.appendChild(naar === BERG_DOEL ? speakBtn(res.text) : speakEigenBtn(res.text)); d.appendChild(row);
+      var row = el("div", "row"); row.appendChild(naar === BERG_DOEL ? speakBtn(res.text) : speakEigenBtn(res.text));
+      row.appendChild(naar === BERG_DOEL ? sterKnop(res.text, tekst) : sterKnop(tekst, res.text)); d.appendChild(row);
       d.appendChild(meldBlok({ zin: tekst, vert: res.text, van: van, naar: naar, bron: "automatisch" }));
     }, function () {
       d.innerHTML = "";
@@ -2259,6 +2265,529 @@
   }
   window.SP_MELD = { lijst: meldLijst, herinner: meldHerinner, mail: function () { return meldMail(meldLijst()); } };
 
+  // ======== Indeling in drie delen, introductie, Mijn zinnen, Herhalen en Vandaag (dagdoel, reeks, reisplan) ========
+  // ---- Drie hoofddelen in plaats van een lange rij tabbladen: Zeggen, Oefenen en Begrijpen ----
+  var DELEN = [
+    { id: "zeggen", icoon: "💬", naam: m("Zeggen", "Say", "Sagen", "Dire"), tabs: ["zinnen", "onderwerpen", "reageren", "gesprek", "mijnzinnen"] },
+    { id: "oefenen", icoon: "🎯", naam: m("Oefenen", "Practise", "Üben", "S'entraîner"), tabs: ["vandaag", "leren", "uitspraak"] },
+    { id: "begrijpen", icoon: "📖", naam: m("Begrijpen", "Understand", "Verstehen", "Comprendre"), tabs: ["regels", "bouwen"] }
+  ];
+  function deelVan(tab) { for (var i = 0; i < DELEN.length; i++) if (DELEN[i].tabs.indexOf(tab) >= 0) return DELEN[i]; return null; }
+  // Een deel opent op de pagina waar je de vorige keer in dat deel was
+  function naarDeel(d) {
+    var laatst = store.get("deelLaatst", {}) || {};
+    go(laatst[d.id] && d.tabs.indexOf(laatst[d.id]) >= 0 ? laatst[d.id] : d.tabs[0]);
+  }
+  function onthoudDeel() {
+    var d = deelVan(S.tab); if (!d) return;
+    var l = store.get("deelLaatst", {}) || {};
+    if (l[d.id] !== S.tab) { l[d.id] = S.tab; store.set("deelLaatst", l); }
+  }
+  function tabNaam(t) { var x = TABS.filter(function (y) { return y[0] === t; })[0]; return x ? T(x[1]) : t; }
+  // De pagina's van het huidige deel, als tabjes bovenaan de pagina
+  function deelTabs() {
+    var d = deelVan(S.tab); if (!d) return null;
+    var seg = el("div", "sub-seg deel-tabs");
+    seg.setAttribute("role", "tablist");
+    d.tabs.forEach(function (t) {
+      var b = btn(tabNaam(t), "sub-tab" + (S.tab === t ? " active" : ""), function () { go(t); });
+      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", S.tab === t ? "true" : "false"); b.setAttribute("data-tab", t);
+      seg.appendChild(b);
+    });
+    return seg;
+  }
+
+  // ---- Dagdoel en reeks: elke oefening telt één punt; dagen waarop je het doel haalt, vormen de reeks ----
+  var DAGDOEL = 10;
+  function vandaagDag(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function dagStand() {
+    var s = store.get("dag", null) || {};
+    if (s.dag !== vandaagDag()) s = { dag: vandaagDag(), punten: 0, gehaald: false, reeks: s.reeks || 0, laatst: s.laatst || null };
+    return s;
+  }
+  // Reeks: aantal dagen achter elkaar met het doel gehaald (vandaag telt mee zodra het gehaald is)
+  function reeksNu(s) {
+    var gisteren = vandaagDag(new Date(Date.now() - 864e5));
+    if (s.laatst === vandaagDag() || s.laatst === gisteren) return s.reeks || 0;
+    return 0;
+  }
+  function dagPunt() {
+    var s = dagStand();
+    s.punten++;
+    if (!s.gehaald && s.punten >= DAGDOEL) {
+      s.gehaald = true;
+      var gisteren = vandaagDag(new Date(Date.now() - 864e5));
+      s.reeks = (s.laatst === gisteren ? (s.reeks || 0) : 0) + 1; s.laatst = vandaagDag();
+      store.set("dag", s);
+      mascotte(true);
+      dagMelding(L(m("Dagdoel gehaald! Reeks: {n} dag(en).", "Daily goal reached! Streak: {n} day(s).", "Tagesziel erreicht! Serie: {n} Tag(e).", "Objectif du jour atteint ! Série : {n} jour(s).")).replace("{n}", s.reeks));
+      return;
+    }
+    store.set("dag", s);
+  }
+  function dagMelding(tekst) {
+    var oud = document.getElementById("dagMelding"); if (oud) oud.parentNode.removeChild(oud);
+    var d = el("div", "dag-melding", "🎉 " + tekst); d.id = "dagMelding"; d.setAttribute("role", "status");
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3500);
+  }
+  function dagKaart() {
+    var s = dagStand(), r = reeksNu(s), c = el("div", "card dag-kaart");
+    c.appendChild(el("div", "sec-title", "🎯 " + L(m("Vandaag", "Today", "Heute", "Aujourd'hui"))));
+    c.appendChild(el("div", "dag-tal", Math.min(s.punten, DAGDOEL) + " / " + DAGDOEL + " " + L(m("oefeningen", "exercises", "Übungen", "exercices")) + (r ? "  ·  🔥 " + L(m("{n} dag(en) op rij", "{n} day(s) in a row", "{n} Tag(e) in Folge", "{n} jour(s) d'affilée")).replace("{n}", r) : "")));
+    var balk = el("div", "oef-balk"), vul = el("div", "oef-balk-vul");
+    vul.style.width = Math.round(Math.min(1, s.punten / DAGDOEL) * 100) + "%";
+    balk.appendChild(vul); c.appendChild(balk);
+    c.appendChild(el("div", "note", s.gehaald ? L(m("Doel gehaald. Alles wat je nu nog doet, is extra.", "Goal reached. Anything you do now is a bonus.", "Ziel erreicht. Alles, was du jetzt noch machst, ist ein Extra.", "Objectif atteint. Tout ce que tu fais maintenant est en bonus."))
+      : L(m("Elke herhaalde zin, kaart, quizvraag, opdracht of beurt in een oefengesprek telt mee.", "Every repeated sentence, card, quiz question, task or turn in a practice conversation counts.", "Jeder wiederholte Satz, jede Karte, Quizfrage, Aufgabe oder Runde im Übungsgespräch zählt.", "Chaque phrase répétée, carte, question de quiz, exercice ou tour dans une conversation d'entraînement compte."))));
+    return c;
+  }
+
+  // ---- Mijn zinnen: zinnen bewaren met een ster, offline terugvinden en herhalen ----
+  function mijnZinnen() { var l = store.get("mijnZinnen", []); return Array.isArray(l) ? l : []; }
+  function isBewaard(doelTekst) { return mijnZinnen().some(function (z) { return z.es === doelTekst; }); }
+  // es: de zin in de taal die je leert; eigen: de betekenis in je eigen taal
+  function sterKnop(es, eigen) {
+    var b = el("button", "speak ster");
+    b.type = "button";
+    function zet() {
+      var aan = isBewaard(es);
+      b.textContent = aan ? "★" : "☆";
+      b.classList.toggle("aan", aan);
+      var t = aan ? L(m("Uit Mijn zinnen halen", "Remove from My sentences", "Aus Meine Sätze entfernen", "Retirer de Mes phrases")) : L(m("Bewaar in Mijn zinnen", "Save to My sentences", "In Meine Sätze speichern", "Enregistrer dans Mes phrases"));
+      b.title = t; b.setAttribute("aria-label", t); b.setAttribute("aria-pressed", aan ? "true" : "false");
+    }
+    b.onclick = function (e) {
+      e.stopPropagation();
+      var l = mijnZinnen();
+      if (isBewaard(es)) l = l.filter(function (z) { return z.es !== es; });
+      else { l.push({ es: es, eigen: eigen || "", d: vandaagDag(), box: 0, due: vandaagDag() }); mascotte(true); }
+      store.set("mijnZinnen", l.slice(-500));
+      zet();
+    };
+    zet();
+    return b;
+  }
+  function viewMijnZinnen() {
+    var w = el("div"), l = mijnZinnen();
+    if (!l.length) {
+      var c = el("div", "card");
+      c.appendChild(el("div", "sec-title", "☆ " + T("Mijn zinnen")));
+      c.appendChild(el("div", "", L(m("Tik op het sterretje ☆ naast een zin om hem hier te bewaren: bij Zinnen, bij een vertaling of in een gesprek. Je vindt je zinnen hier altijd terug, ook zonder internet, en je kunt ze herhalen bij Oefenen > Vandaag.",
+        "Tap the star ☆ next to a sentence to keep it here: in Sentences, at a translation or in a conversation. You can always find your sentences here, even offline, and practise them in Practise > Today.",
+        "Tippe auf das Sternchen ☆ neben einem Satz, um ihn hier zu speichern: bei Sätze, bei einer Übersetzung oder im Gespräch. Du findest deine Sätze hier immer wieder, auch ohne Internet, und kannst sie bei Üben > Heute wiederholen.",
+        "Touche l'étoile ☆ à côté d'une phrase pour la garder ici : dans Phrases, à côté d'une traduction ou dans une conversation. Tu retrouves toujours tes phrases ici, même hors ligne, et tu peux les réviser dans S'entraîner > Aujourd'hui."))));
+      w.appendChild(c);
+      return w;
+    }
+    var n = herhaalTeDoen().length;
+    var kop = el("div", "card");
+    kop.appendChild(el("div", "sec-title", "★ " + T("Mijn zinnen") + " (" + l.length + ")"));
+    if (n) kop.appendChild(btn(L(m("Herhaal nu ({n})", "Practise now ({n})", "Jetzt wiederholen ({n})", "Réviser maintenant ({n})")).replace("{n}", n), "primary small", function () { S.herhaal = { i: 0, toon: false }; go("vandaag"); }));
+    w.appendChild(kop);
+    l.slice().reverse().forEach(function (z) {
+      var c = el("div", "card mz-kaart");
+      var line = el("div", "line-row"), tx = el("div", "txt");
+      tx.appendChild(el("div", "es", z.es));
+      if (z.eigen) tx.appendChild(el("div", "nl", z.eigen));
+      line.appendChild(tx); line.appendChild(speakBtn(z.es)); line.appendChild(sterKnop(z.es, z.eigen));
+      c.appendChild(line);
+      w.appendChild(c);
+    });
+    return w;
+  }
+
+  // ---- Herhalen op het juiste moment (Leitner): na 1, 2, 4, 8 en 16 dagen opnieuw ----
+  var HERHAAL_DAGEN = [0, 1, 2, 4, 8, 16];
+  function herhaalTeDoen() { var v = vandaagDag(); return mijnZinnen().filter(function (z) { return (z.due || v) <= v; }); }
+  function herhaalAntwoord(es, wist) {
+    var l = mijnZinnen();
+    l.forEach(function (z) {
+      if (z.es !== es) return;
+      z.box = wist ? Math.min(HERHAAL_DAGEN.length - 1, (z.box || 0) + 1) : 0;
+      z.due = wist ? vandaagDag(new Date(Date.now() + HERHAAL_DAGEN[z.box] * 864e5)) : vandaagDag();
+    });
+    store.set("mijnZinnen", l);
+    dagPunt();
+  }
+  function herhaalKaart() {
+    var c = el("div", "card herhaal");
+    var lijst = herhaalTeDoen();
+    c.appendChild(el("div", "sec-title", "🔁 " + L(m("Herhalen", "Review", "Wiederholen", "Réviser")) + (lijst.length ? " (" + lijst.length + ")" : "")));
+    if (!mijnZinnen().length) {
+      c.appendChild(el("div", "note", L(m("Nog niets om te herhalen. Bewaar zinnen met het sterretje ☆, dan komen ze hier op het juiste moment terug.", "Nothing to review yet. Save sentences with the star ☆ and they come back here at the right moment.", "Noch nichts zu wiederholen. Speichere Sätze mit dem Sternchen ☆, dann kommen sie hier zur richtigen Zeit wieder.", "Rien à réviser pour l'instant. Garde des phrases avec l'étoile ☆ : elles reviennent ici au bon moment."))));
+      c.appendChild(btn(L(m("Naar Zinnen", "Go to Sentences", "Zu Sätze", "Aller aux Phrases")), "small", function () { go("zinnen"); }));
+      return c;
+    }
+    if (!lijst.length) { c.appendChild(el("div", "note", L(m("Klaar voor vandaag. Morgen komen er weer zinnen terug.", "Done for today. More sentences come back tomorrow.", "Fertig für heute. Morgen kommen wieder Sätze.", "Terminé pour aujourd'hui. D'autres phrases reviennent demain.")))); return c; }
+    var h = S.herhaal || (S.herhaal = { toon: false });
+    var z = lijst[0];
+    c.appendChild(el("div", "nl", L(m("Hoe zeg je dit? Zeg het eerst hardop.", "How do you say this? Say it out loud first.", "Wie sagt man das? Sag es zuerst laut.", "Comment dit-on ? Dis-le d'abord à voix haute."))));
+    c.appendChild(el("div", "big-nl", z.eigen || "…"));
+    if (h.toon) {
+      c.appendChild(el("div", "big-es", z.es));
+      var r = el("div", "row");
+      r.appendChild(speakBtn(z.es));
+      r.appendChild(btn(L(m("Nog niet", "Not yet", "Noch nicht", "Pas encore")), "", function () { herhaalAntwoord(z.es, false); S.herhaal = { toon: false }; render(); }));
+      r.appendChild(btn(L(m("Wist ik ✓", "Knew it ✓", "Wusste ich ✓", "Je savais ✓")), "primary", function () { herhaalAntwoord(z.es, true); mascotte(true); S.herhaal = { toon: false }; render(); }));
+      c.appendChild(r);
+    } else {
+      c.appendChild(btn(L(m("Toon het antwoord", "Show the answer", "Antwort zeigen", "Voir la réponse")), "primary", function () { h.toon = true; render(); }));
+    }
+    return c;
+  }
+
+  // ---- Reisplan: "ik ga over N dagen", dan elke dag een paar situaties uit het situatieboek, de belangrijkste eerst ----
+  var REIS_VOLGORDE = ["Begroeten en afscheid nemen", "Kennismaken", "De weg vragen", "Café: iets bestellen", "Restaurant: eten bestellen en rekening vragen",
+    "Hotel: inchecken en reserveren", "Betalen: pinnen, kassa en korting", "Station: kaartje kopen en perron vinden", "Trein en bus: plaats, instappen en vertraging",
+    "Taxi: rit regelen en betalen", "Toerist in de stad", "Winkel: boodschappen en vragen naar producten", "Restaurant: allergie en dieet",
+    "Apotheek: vragen over een medicijn", "Je niet goed voelen onderweg", "Noodgeval: hulp roepen en eerste hulp", "Spullen kwijt of kapot", "Politie en verloren spullen"];
+  function reisSituaties() {
+    if (typeof SITUATIES === "undefined") return [];
+    var r = [];
+    REIS_VOLGORDE.forEach(function (t) { for (var i = 0; i < SITUATIES.length; i++) if (SITUATIES[i].t === t) { r.push(i); return; } });
+    return r;
+  }
+  // Plan per dag: alle situaties verdeeld over de dagen tot vertrek (minstens één per dag)
+  function reisPlan(vertrek) {
+    var sits = reisSituaties(), dagen = Math.round((new Date(vertrek + "T12:00") - new Date(vandaagDag() + "T12:00")) / 864e5);
+    if (!(dagen > 0) || !sits.length) return { dagen: dagen, vandaag: [] };
+    var start = store.get("reisStart", vandaagDag()), totaal = Math.max(1, Math.round((new Date(vertrek + "T12:00") - new Date(start + "T12:00")) / 864e5));
+    var per = Math.max(1, Math.ceil(sits.length / totaal)), dagNr = totaal - dagen;   // 0 = eerste dag
+    return { dagen: dagen, vandaag: sits.slice(dagNr * per, dagNr * per + per), per: per };
+  }
+  function reisKaart() {
+    var c = el("div", "card reis");
+    c.appendChild(el("div", "sec-title", "✈️ " + L(m("Op reis", "Travelling", "Auf Reisen", "En voyage"))));
+    var vertrek = store.get("reisVertrek", "");
+    var dagen = vertrek ? Math.round((new Date(vertrek + "T12:00") - new Date(vandaagDag() + "T12:00")) / 864e5) : null;
+    if (!vertrek || dagen < 0) {
+      c.appendChild(el("div", "", L(m("Ga je op reis? Vul je vertrekdatum in. Dan krijg je elke dag een paar situaties om te oefenen, de belangrijkste eerst: begroeten, de weg vragen, eten bestellen, hotel, betalen en noodgevallen.",
+        "Going on a trip? Enter your departure date. Every day you then get a few situations to practise, the most important first: greeting, asking the way, ordering food, hotel, paying and emergencies.",
+        "Gehst du auf Reisen? Gib dein Abreisedatum ein. Dann bekommst du jeden Tag ein paar Situationen zum Üben, die wichtigsten zuerst: Begrüßen, nach dem Weg fragen, Essen bestellen, Hotel, Bezahlen und Notfälle.",
+        "Tu pars en voyage ? Indique ta date de départ. Tu recevras chaque jour quelques situations à pratiquer, les plus importantes d'abord : saluer, demander son chemin, commander à manger, l'hôtel, payer et les urgences."))));
+      var inp = el("input", "reis-datum"); inp.type = "date"; inp.min = vandaagDag();
+      inp.setAttribute("aria-label", L(m("Vertrekdatum", "Departure date", "Abreisedatum", "Date de départ")));
+      c.appendChild(inp);
+      c.appendChild(btn(L(m("Maak mijn reisplan", "Make my travel plan", "Meinen Reiseplan erstellen", "Créer mon plan de voyage")), "primary small", function () {
+        if (!inp.value || inp.value <= vandaagDag()) { inp.focus(); return; }
+        store.set("reisVertrek", inp.value); store.set("reisStart", vandaagDag()); store.set("reisGedaan", {}); render();
+      }));
+      return c;
+    }
+    if (dagen === 0) {
+      c.appendChild(el("div", "", L(m("Vandaag vertrek je. Goede reis! Bij Nood en Zinnen staat alles klaar, ook zonder internet.", "You leave today. Have a good trip! Emergency and Sentences are ready, even without internet.", "Heute geht's los. Gute Reise! Notfall und Sätze sind bereit, auch ohne Internet.", "Tu pars aujourd'hui. Bon voyage ! Urgence et Phrases sont prêts, même sans internet."))));
+    } else {
+      var plan = reisPlan(vertrek), gedaan = store.get("reisGedaan", {}) || {};
+      c.appendChild(el("div", "nl", L(m("Nog {n} dag(en) tot vertrek. Vandaag oefen je:", "{n} day(s) until departure. Today you practise:", "Noch {n} Tag(e) bis zur Abreise. Heute übst du:", "Encore {n} jour(s) avant le départ. Aujourd'hui, tu pratiques :")).replace("{n}", dagen)));
+      if (!plan.vandaag.length) c.appendChild(el("div", "note", L(m("Alle situaties gehad. Herhaal je zinnen of oefen een gesprek.", "All situations done. Review your sentences or practise a conversation.", "Alle Situationen erledigt. Wiederhole deine Sätze oder übe ein Gespräch.", "Toutes les situations sont faites. Révise tes phrases ou entraîne-toi à une conversation."))));
+      plan.vandaag.forEach(function (i) {
+        var s = SITUATIES[i], klaar = !!gedaan[s.t];
+        var rij = el("div", "row reis-rij");
+        rij.appendChild(btn((klaar ? "✓ " : "") + sitTitel(s), klaar ? "small" : "primary small", function () {
+          var g = store.get("reisGedaan", {}) || {}; if (!g[s.t]) { g[s.t] = vandaagDag(); store.set("reisGedaan", g); dagPunt(); }
+          S.onTab = "situaties"; S.sitSel = i; S.wwVerb = null; S.oef = null; go("onderwerpen");
+        }));
+        c.appendChild(rij);
+      });
+    }
+    c.appendChild(btn(L(m("Andere datum", "Change date", "Anderes Datum", "Changer la date")), "small", function () { store.set("reisVertrek", ""); render(); }));
+    return c;
+  }
+  function viewVandaag() {
+    var w = el("div");
+    w.appendChild(dagKaart());
+    w.appendChild(herhaalKaart());
+    w.appendChild(reisKaart());
+    return w;
+  }
+
+  // ---- Klaar voor offline: alle downloads in één stap (spraak verstaan, vertaalmodel, natuurlijke stem) ----
+  function heeftSpraakmodelNodig() { var SR = window.SpeechRecognition || window.webkitSpeechRecognition; return !SR || isIOS(); }
+  function offlineDelen() {
+    var d = [];
+    if (heeftSpraakmodelNodig()) d.push({ id: "spraak", naam: L(m("Spraak verstaan", "Speech recognition", "Spracherkennung", "Reconnaissance vocale")), mb: 40, aan: true,
+      klaar: function () { return !!WH.ready; }, start: function () { if (!store.get("whModel", null)) store.set("whModel", "tiny"); return whLoad(); } });
+    if (typeof BERG !== "undefined" && BERG.aan(lang, BERG_DOEL)) d.push({ id: "vertaal", naam: L(m("Automatische vertaling", "Automatic translation", "Automatische Übersetzung", "Traduction automatique")), mb: BERG.staat().totaal ? BERG.mb(BERG.staat().totaal) : 90, aan: true,
+      klaar: function () { return BERG.staat().status === "klaar"; }, start: function () { store.set("bergOk", true); var c = document.getElementById("bergOk"); if (c) c.checked = true; return BERG.download(); } });
+    if (window.PiperTTS && PiperTTS.prepare) d.push({ id: "stem", naam: L(m("Natuurlijke stem", "Natural voice", "Natürliche Stimme", "Voix naturelle")), mb: 60, aan: false,
+      klaar: function () { return PiperTTS.isReady && PiperTTS.isReady("es"); },
+      start: function () {
+        store.set("piperOk", true); if (PiperTTS.setAllowed) PiperTTS.setAllowed(true); var c = document.getElementById("piperOk"); if (c) c.checked = true;
+        return new Promise(function (ok, fout) { PiperTTS.prepare("es", function () {}, function (g) { if (g) ok(); else fout(new Error("stem")); }); });
+      } });
+    return d;
+  }
+  // Blok met vinkjes per onderdeel, de totale grootte en één knop; werkt in de introductie en bij Instellingen
+  function offlineBlok(naKlaar) {
+    var w = el("div", "offline-blok"), delen = offlineDelen(), keuze = {};
+    if (!delen.length) { w.appendChild(el("div", "note", L(m("Alles staat al klaar.", "Everything is ready.", "Alles ist bereit.", "Tout est prêt.")))); return w; }
+    var lijst = el("div", "offline-lijst"), status = {};
+    function totaal() { return delen.reduce(function (s, d) { return s + (keuze[d.id] && !d.klaar() ? d.mb : 0); }, 0); }
+    var knop = btn("", "primary", function () {
+      knop.disabled = true;
+      var werk = delen.filter(function (d) { return keuze[d.id] && !d.klaar(); });
+      if (!werk.length) { if (naKlaar) naKlaar(); return; }
+      var n = werk.length;
+      werk.forEach(function (d) {
+        status[d.id].textContent = "⏳ " + L(m("bezig…", "downloading…", "lädt…", "en cours…"));
+        Promise.resolve().then(d.start).then(function () { status[d.id].textContent = "✓ " + L(m("klaar", "ready", "fertig", "prêt")); },
+          function () { status[d.id].textContent = "✗ " + L(m("mislukt, probeer het later bij Instellingen", "failed, try again later in Settings", "fehlgeschlagen, versuch es später in den Einstellungen", "échec, réessaie plus tard dans les Réglages")); })
+          .then(function () { if (--n === 0) { knop.textContent = L(m("Klaar", "Done", "Fertig", "Terminé")); knop.disabled = false; knop.onclick = function () { if (naKlaar) naKlaar(); }; } });
+      });
+      knop.textContent = L(m("Bezig met downloaden… je kunt al verder", "Downloading… you can carry on", "Lädt… du kannst schon weitermachen", "Téléchargement… tu peux déjà continuer"));
+    });
+    function zetKnop() { var t = totaal(); knop.textContent = t ? L(m("Download ({n} MB)", "Download ({n} MB)", "Herunterladen ({n} MB)", "Télécharger ({n} Mo)")).replace("{n}", t) : L(m("Klaar", "Done", "Fertig", "Terminé")); }
+    delen.forEach(function (d) {
+      keuze[d.id] = d.aan;
+      var rij = el("label", "chk offline-rij");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = d.aan || d.klaar(); cb.disabled = d.klaar(); cb.setAttribute("data-deel", d.id);
+      cb.onchange = function () { keuze[d.id] = cb.checked; zetKnop(); };
+      rij.appendChild(cb);
+      rij.appendChild(el("span", "", " " + d.naam + " · " + (d.id === "vertaal" ? "≈" : "") + d.mb + " MB "));
+      status[d.id] = el("span", "offline-st", d.klaar() ? "✓ " + L(m("klaar", "ready", "fertig", "prêt")) : "");
+      rij.appendChild(status[d.id]);
+      lijst.appendChild(rij);
+    });
+    w.appendChild(lijst);
+    w.appendChild(el("div", "note", L(m("Liefst via wifi. Het blijft daarna op je telefoon en werkt zonder internet.", "Preferably over wifi. It then stays on your phone and works without internet.", "Am besten über WLAN. Danach bleibt es auf deinem Telefon und funktioniert ohne Internet.", "De préférence en wifi. Ensuite, tout reste sur ton téléphone et fonctionne sans internet."))));
+    zetKnop();
+    w.appendChild(knop);
+    return w;
+  }
+
+  // ---- Introductie bij de eerste opening: vier korte stappen waarin je zelf iets doet ----
+  var INTRO_VOORBEELD = {
+    nl: ["Waar is het station?", "Hoeveel kost dit?", "Ik heb een dokter nodig."],
+    en: ["Where is the station?", "How much is this?", "I need a doctor."],
+    de: ["Wo ist der Bahnhof?", "Wie viel kostet das?", "Ich brauche einen Arzt."],
+    fr: ["Où est la gare ?", "Combien ça coûte ?", "J'ai besoin d'un médecin."]
+  };
+  var INTRO_DOELEN = [
+    ["reis", "✈️", m("Op reis en in nood", "Travel and emergencies", "Reisen und Notfälle", "Voyage et urgences"), m("Snel de juiste zin, ook zonder internet", "The right sentence fast, even offline", "Schnell den richtigen Satz, auch offline", "La bonne phrase vite, même hors ligne"), "zinnen"],
+    ["gesprek", "💬", m("Gesprekken voeren", "Having conversations", "Gespräche führen", "Avoir des conversations"), m("Chat, tolkmodus en oefengesprekken", "Chat, interpreter mode and practice conversations", "Chat, Dolmetschmodus und Übungsgespräche", "Chat, mode interprète et conversations d'entraînement"), "gesprek"],
+    ["leren", "🎓", m("De taal leren", "Learning the language", "Die Sprache lernen", "Apprendre la langue"), m("Elke dag een beetje: herhalen, kaarten en opdrachten", "A little every day: review, cards and tasks", "Jeden Tag ein bisschen: Wiederholen, Karten und Aufgaben", "Un peu chaque jour : révisions, cartes et exercices"), "vandaag"]
+  ];
+  // Vanuit de hoofdpagina (alle talen) zijn taal en doel al gekozen: de introductie gaat dan verder bij "Probeer het meteen",
+  // en Terug op die eerste stap gaat terug naar de hoofdpagina.
+  var HUB_URL = "/Spanish/hub/";
+  function introStart(opts) {
+    if (document.getElementById("intro")) return;
+    opts = opts || {};
+    var introAra = null, vanHub = !!opts.hub, eerste = vanHub ? 2 : 0, AANTAL = vanHub ? 6 : 5;
+    var stap = eerste, o = el("div", "intro"); o.id = "intro"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    document.body.appendChild(o);
+    document.body.classList.add("intro-open");
+    function sluit(doelTab) {
+      if (introAra) { try { introAra.stop(); } catch (e) {} introAra = null; }
+      store.set("introKlaar", true);
+      document.body.classList.remove("intro-open");
+      if (o.parentNode) o.parentNode.removeChild(o);
+      go(doelTab || (INTRO_DOELEN.filter(function (d) { return d[0] === store.get("doel", ""); })[0] || [])[4] || "zinnen");
+      mascotte(true);
+    }
+    function teken() {
+      if (introAra) { try { introAra.stop(); } catch (e) {} introAra = null; }
+      o.innerHTML = "";
+      var k = el("div", "intro-kaart");
+      var bovenaan = el("div", "intro-top");
+      var terug = btn("← " + L(m("Terug", "Back", "Zurück", "Retour")), "small intro-terug", function () {
+        if (stap > eerste) { stap--; teken(); }
+        else if (vanHub) { try { introAra && introAra.stop(); } catch (e) {} location.href = HUB_URL + "#doel"; }
+      });
+      if (stap === eerste && !vanHub) terug.style.visibility = "hidden";
+      bovenaan.appendChild(terug);
+      bovenaan.appendChild(el("div", "intro-stap", (stap + 1 + (vanHub ? 1 : 0)) + " / " + AANTAL));
+      var over = btn(L(m("Overslaan", "Skip", "Überspringen", "Passer")), "small intro-over", function () { sluit(); });
+      bovenaan.appendChild(over);
+      k.appendChild(bovenaan);
+      var dots = el("div", "intro-dots");
+      for (var i = 0; i < AANTAL; i++) dots.appendChild(el("span", "dot" + (i === stap + (vanHub ? 1 : 0) ? " on" : "")));
+      [stap0, stap1, stap2, stap3, stap4][stap](k);
+      k.appendChild(dots);
+      o.appendChild(k);
+      var f = k.querySelector("h2"); if (f) { f.setAttribute("tabindex", "-1"); f.focus(); }
+    }
+    function verder() { stap++; teken(); }
+    // 1. Welkom en taal
+    function stap0(k) {
+      // De ara zelf (3D) zwaait je welkom; lukt 3D niet, dan zijn plaatje
+      var av = el("div", "intro-ara3d");
+      k.appendChild(av);
+      setTimeout(function () {
+        var k3 = null;
+        try { k3 = window.ARA3D && window.ARA3D.kloon ? window.ARA3D.kloon(av, { yaw: 0, flap: false, tak: true, pixels: 260 }) : null; } catch (e) { k3 = null; }
+        if (!k3) av.innerHTML = '<img src="icons/ara.png" alt="">';
+        else { introAra = k3; setTimeout(function () { try { if (k3.vleugels) { k3.vleugels(0.8); setTimeout(function () { k3.vleugels(0); }, 700); } } catch (e) {} }, 500); }
+      }, 0);
+      k.appendChild(el("h2", "", L(m("Welkom bij Speech Partner!", "Welcome to Speech Partner!", "Willkommen bei Speech Partner!", "Bienvenue dans Speech Partner !"))));
+      k.appendChild(el("div", "", L(m("Spreek Spaans, ook als je het nog niet goed kent. Gratis, zonder account, en je gegevens blijven op je telefoon.", "Speak Spanish, even if you don't know it well yet. Free, no account, and your data stays on your phone.", "Sprich Spanisch, auch wenn du es noch nicht gut kannst. Kostenlos, ohne Konto, und deine Daten bleiben auf deinem Telefon.", "Parle espagnol, même si tu ne le connais pas encore bien. Gratuit, sans compte, et tes données restent sur ton téléphone."))));
+      k.appendChild(el("div", "nl intro-vraag", L(m("Welke taal spreek je zelf?", "Which language do you speak?", "Welche Sprache sprichst du?", "Quelle langue parles-tu ?"))));
+      var r = el("div", "chips");
+      [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"], ["fr", "Français"]].forEach(function (x) {
+        var b = btn(x[1], "small" + (lang === x[0] ? " primary" : ""), function () {
+          var sel = document.getElementById("langSel");
+          if (sel && lang !== x[0]) { sel.value = x[0]; sel.dispatchEvent(new Event("change")); }
+          teken();
+        });
+        b.setAttribute("data-taal", x[0]); b.setAttribute("aria-pressed", lang === x[0] ? "true" : "false");
+        r.appendChild(b);
+      });
+      k.appendChild(r);
+      k.appendChild(btn(L(m("Verder", "Next", "Weiter", "Suivant")) + " →", "primary intro-verder", verder));
+    }
+    // 2. Doel: bepaalt de startpagina
+    function stap1(k) {
+      k.appendChild(el("h2", "", L(m("Waarvoor wil je de app vooral gebruiken?", "What do you mainly want to use the app for?", "Wofür möchtest du die App vor allem nutzen?", "Pour quoi veux-tu surtout utiliser l'appli ?"))));
+      INTRO_DOELEN.forEach(function (d) {
+        var b = el("button", "intro-keuze" + (store.get("doel", "") === d[0] ? " on" : ""));
+        b.type = "button"; b.setAttribute("data-doel", d[0]);
+        b.appendChild(el("span", "intro-ico", d[1]));
+        var t = el("span", "intro-kt"); t.appendChild(el("b", "", L(d[2]))); t.appendChild(el("span", "", L(d[3]))); b.appendChild(t);
+        b.onclick = function () { store.set("doel", d[0]); verder(); };
+        k.appendChild(b);
+      });
+      k.appendChild(el("div", "note", L(m("Je kunt later alles gebruiken; dit bepaalt alleen waar de app begint.", "You can use everything later; this only decides where the app starts.", "Du kannst später alles nutzen; das bestimmt nur, wo die App startet.", "Tu pourras tout utiliser ensuite ; cela décide seulement où l'appli commence."))));
+    }
+    // 3. Meteen proberen: een zin intypen of kiezen en horen in het Spaans
+    function stap2(k) {
+      k.appendChild(el("h2", "", L(m("Probeer het meteen", "Try it right away", "Probier es gleich aus", "Essaie tout de suite"))));
+      k.appendChild(el("div", "", L(m("Typ een zin in je eigen taal of kies een voorbeeld. Je hoort hem meteen in het Spaans.", "Type a sentence in your own language or pick an example. You hear it in Spanish right away.", "Tippe einen Satz in deiner Sprache oder wähle ein Beispiel. Du hörst ihn sofort auf Spanisch.", "Tape une phrase dans ta langue ou choisis un exemple. Tu l'entends tout de suite en espagnol."))));
+      var inp = el("input", "intro-inp"); inp.type = "text"; inp.placeholder = (INTRO_VOORBEELD[lang] || INTRO_VOORBEELD.nl)[0];
+      var uit = el("div", "intro-uit");
+      function probeer(z) {
+        inp.value = z; uit.innerHTML = "";
+        var r = null; try { r = translateText(z); } catch (e) { r = null; }
+        if (r && r.text) {
+          var line = el("div", "line-row"), tx = el("div", "txt");
+          tx.appendChild(el("div", "es", r.text)); line.appendChild(tx); line.appendChild(speakBtn(r.text)); line.appendChild(sterKnop(r.text, z));
+          uit.appendChild(line);
+          uit.appendChild(el("div", "note", L(m("Tik op ☆ om de zin te bewaren in Mijn zinnen.", "Tap ☆ to keep the sentence in My sentences.", "Tippe auf ☆, um den Satz in Meine Sätze zu speichern.", "Touche ☆ pour garder la phrase dans Mes phrases."))));
+          speak(r.text);
+          volgende.hidden = false;
+        } else {
+          uit.appendChild(el("div", "note", L(m("Deze zin kent de app nog niet. Kies een voorbeeld, of zet in de volgende stap de automatische vertaling klaar.", "The app doesn't know this sentence yet. Pick an example, or set up automatic translation in the next step.", "Diesen Satz kennt die App noch nicht. Wähle ein Beispiel oder richte im nächsten Schritt die automatische Übersetzung ein.", "L'appli ne connaît pas encore cette phrase. Choisis un exemple, ou prépare la traduction automatique à l'étape suivante."))));
+          volgende.hidden = false;
+        }
+      }
+      var rij = el("div", "row");
+      rij.appendChild(inp);
+      rij.appendChild(btn(T("Vertaal"), "primary small", function () { if (inp.value.trim()) probeer(inp.value.trim()); }));
+      inp.onkeydown = function (e) { if (e.key === "Enter" && inp.value.trim()) probeer(inp.value.trim()); };
+      k.appendChild(rij);
+      var ch = el("div", "chips");
+      (INTRO_VOORBEELD[lang] || INTRO_VOORBEELD.nl).forEach(function (z) { ch.appendChild(btn(z, "small intro-vb", function () { probeer(z); })); });
+      k.appendChild(ch);
+      k.appendChild(uit);
+      var volgende = btn(L(m("Verder", "Next", "Weiter", "Suivant")) + " →", "primary intro-verder", verder);
+      volgende.hidden = true;
+      k.appendChild(volgende);
+      k.appendChild(btn(L(m("Sla over", "Skip this step", "Diesen Schritt überspringen", "Passer cette étape")), "small", verder));
+    }
+    // 4. Klaar voor offline (in de losse app) of eerst op het beginscherm zetten (in Safari op de iPhone)
+    function stap3(k) {
+      var safariIOS = isIOS() && !inApp;
+      if (safariIOS) {
+        k.appendChild(el("h2", "", L(m("Zet de app op je beginscherm", "Put the app on your home screen", "Lege die App auf deinen Home-Bildschirm", "Mets l'appli sur ton écran d'accueil"))));
+        var tm = null; try { tm = window.THUIS_MELDING ? window.THUIS_MELDING() : null; } catch (e) { tm = null; }
+        k.appendChild(el("div", "", tm && tm.tekst ? tm.tekst : L(m("Tik in Safari op Deel en kies 'Zet op beginscherm'.", "In Safari, tap Share and choose 'Add to Home Screen'.", "Tippe in Safari auf Teilen und wähle 'Zum Home-Bildschirm'.", "Dans Safari, touche Partager et choisis « Sur l'écran d'accueil »."))));
+        k.appendChild(el("div", "note", L(m("Doe dit eerst. De app op het beginscherm heeft een eigen opslag: wat je hier in Safari downloadt, moet je daar opnieuw downloaden. De downloads voor offline gebruik doe je daarom straks in de app zelf.", "Do this first. The home-screen app has its own storage: anything you download here in Safari would have to be downloaded again there. So do the offline downloads in the app itself.", "Mach das zuerst. Die App auf dem Home-Bildschirm hat einen eigenen Speicher: Was du hier in Safari herunterlädst, müsstest du dort erneut laden. Die Downloads für die Offline-Nutzung machst du deshalb gleich in der App selbst.", "Fais-le d'abord. L'appli sur l'écran d'accueil a son propre stockage : ce que tu télécharges ici dans Safari devrait être retéléchargé là-bas. Fais donc les téléchargements hors ligne dans l'appli elle-même."))));
+        k.appendChild(btn(L(m("Begrepen", "Got it", "Verstanden", "Compris")), "primary intro-verder", function () { sluit(); }));
+        return;
+      }
+      k.appendChild(el("h2", "", L(m("Klaar voor offline", "Ready for offline", "Bereit für offline", "Prêt pour le hors-ligne"))));
+      k.appendChild(el("div", "", L(m("Download alles in één keer, dan werkt de app ook zonder internet: op reis, in het vliegtuig of in de bergen.", "Download everything at once and the app also works without internet: travelling, on a plane or in the mountains.", "Lade alles auf einmal herunter, dann funktioniert die App auch ohne Internet: auf Reisen, im Flugzeug oder in den Bergen.", "Télécharge tout en une fois et l'appli fonctionne aussi sans internet : en voyage, en avion ou à la montagne."))));
+      // Na het downloaden (of als alles al klaarstaat) volgt de microfoontest
+      k.appendChild(offlineBlok(function () { verder(); }));
+      k.appendChild(btn(L(m("Later (bij Instellingen)", "Later (in Settings)", "Später (in den Einstellungen)", "Plus tard (dans les Réglages)")), "small intro-later", function () { sluit(); }));
+    }
+    // 5. Microfoon testen: iets zeggen in je eigen taal, zien wat de app verstond en het meteen in het Spaans horen
+    function stap4(k) {
+      k.appendChild(el("h2", "", L(m("Test de microfoon", "Test the microphone", "Teste das Mikrofon", "Teste le micro"))));
+      k.appendChild(el("div", "", L(m("Tik op de microfoon en zeg een korte zin in het Nederlands. Je ziet wat de app verstond en hoort het in het Spaans.", "Tap the microphone and say a short sentence in English. You see what the app understood and hear it in Spanish.", "Tippe auf das Mikrofon und sag einen kurzen Satz auf Deutsch. Du siehst, was die App verstanden hat, und hörst es auf Spanisch.", "Touche le micro et dis une phrase courte en français. Tu vois ce que l'appli a compris et tu l'entends en espagnol."))));
+      var uit = el("div", "intro-uit"), stop = null;
+      var mk = btn("🎤 " + L(m("Spreek in", "Speak", "Sprechen", "Parler")), "primary intro-mic", function () {
+        if (stop) { stop(); return; }
+        uit.innerHTML = "";
+        stop = introLuister(function (status) {
+          if (status === "luistert") { mk.textContent = "■ " + L(m("Stop", "Stop", "Stopp", "Stop")); mk.classList.add("rec"); uit.innerHTML = ""; uit.appendChild(el("div", "bad listen-msg", "● " + T("Luistert…"))); }
+          else if (status === "verwerkt") { mk.textContent = "⏳"; uit.innerHTML = ""; uit.appendChild(el("div", "note", L(m("Even verwerken…", "Processing…", "Wird verarbeitet…", "Traitement…")))); }
+          else if (status === "laadt") { uit.innerHTML = ""; uit.appendChild(el("div", "note", L(m("Het spraakmodel wordt nog geladen. Even geduld…", "The speech model is still loading. One moment…", "Das Sprachmodell wird noch geladen. Einen Moment…", "Le modèle vocal se charge encore. Un instant…")))); }
+        }, function (tekst, fout) {
+          stop = null; mk.classList.remove("rec");
+          mk.textContent = "🎤 " + L(m("Nog een keer", "Again", "Noch einmal", "Encore"));
+          uit.innerHTML = "";
+          if (!tekst) {
+            uit.appendChild(el("div", "note", fout === "geen-model"
+              ? L(m("Het spraakmodel is nog niet gedownload. Ga terug en kies Download, of probeer het later via de microfoon bovenin.", "The speech model hasn't been downloaded yet. Go back and choose Download, or try later with the microphone at the top.", "Das Sprachmodell ist noch nicht heruntergeladen. Geh zurück und wähle Herunterladen, oder versuch es später mit dem Mikrofon oben.", "Le modèle vocal n'est pas encore téléchargé. Reviens en arrière et choisis Télécharger, ou essaie plus tard avec le micro en haut."))
+              : fout === "geen-toegang"
+              ? L(m("De app mag de microfoon niet gebruiken. Geef toestemming in de instellingen van je telefoon of browser.", "The app isn't allowed to use the microphone. Allow it in your phone or browser settings.", "Die App darf das Mikrofon nicht benutzen. Erlaube es in den Einstellungen deines Telefons oder Browsers.", "L'appli n'a pas accès au micro. Autorise-le dans les réglages de ton téléphone ou de ton navigateur."))
+              : L(m("Geen spraak gehoord. Probeer het opnieuw, iets dichter bij de telefoon.", "No speech heard. Try again, a bit closer to the phone.", "Keine Sprache gehört. Versuch es noch einmal, etwas näher am Telefon.", "Aucune parole entendue. Réessaie, un peu plus près du téléphone."))));
+            return;
+          }
+          uit.appendChild(el("div", "heard", T("Herkend") + ": " + tekst));
+          var r = null; try { r = translateText(tekst); } catch (e) { r = null; }
+          if (r && r.text) {
+            var line = el("div", "line-row"), tx = el("div", "txt");
+            tx.appendChild(el("div", "es", r.text)); line.appendChild(tx); line.appendChild(speakBtn(r.text)); line.appendChild(sterKnop(r.text, tekst));
+            uit.appendChild(line); speak(r.text);
+          } else if (bergAan()) {
+            uit.appendChild(bergBlok(tekst, lang, BERG_DOEL));
+          } else {
+            uit.appendChild(el("div", "note", L(m("De microfoon werkt. Deze zin kent de app nog niet; met de automatische vertaling (Instellingen) lukt dat wel.", "The microphone works. The app doesn't know this sentence yet; automatic translation (Settings) can handle it.", "Das Mikrofon funktioniert. Diesen Satz kennt die App noch nicht; mit der automatischen Übersetzung (Einstellungen) klappt es.", "Le micro fonctionne. L'appli ne connaît pas encore cette phrase ; la traduction automatique (Réglages) peut s'en charger."))));
+          }
+        });
+      });
+      k.appendChild(mk);
+      k.appendChild(uit);
+      k.appendChild(btn(L(m("Klaar, naar de app", "Done, open the app", "Fertig, zur App", "Terminé, vers l'appli")) + " →", "primary intro-verder intro-klaar", function () { if (stop) stop(); sluit(); }));
+    }
+    teken();
+  }
+  // Eén opname in de eigen taal voor de microfoontest. melding("luistert" | "verwerkt" | "laadt"), klaar(tekst, fout).
+  // Geeft een stopfunctie terug. Chrome/Edge: spraakherkenning van de browser; iPhone of zonder herkenning: Whisper op het toestel.
+  function introLuister(melding, klaar) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, gedaan = false;
+    function eind(t, f) { if (gedaan) return; gedaan = true; klaar(t, f); }
+    stilVoorOpname();
+    if (SR && !isIOS()) {
+      var rec = null, gehoord = [];
+      try { rec = new SR(); } catch (e) { rec = null; }
+      if (!rec) { setTimeout(function () { eind(null, "fout"); }, 0); return function () {}; }
+      rec.lang = G_BCP[lang] || "nl-NL"; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = function (ev) { for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) { var t = (ev.results[i][0].transcript || "").trim(); if (t) gehoord.push(t); } };
+      rec.onerror = function (ev) { var c = ev && ev.error; if (c === "not-allowed" || c === "service-not-allowed") eind(null, "geen-toegang"); };
+      rec.onend = function () { eind(gehoord.join(" ") || null, "stil"); };
+      try { rec.start(); melding("luistert"); } catch (e) { setTimeout(function () { eind(null, "fout"); }, 0); }
+      return function () { try { rec.stop(); } catch (e) {} };
+    }
+    if (!store.get("whModel", null)) { setTimeout(function () { eind(null, "geen-model"); }, 0); return function () {}; }
+    var gestopt = false, opnemen = false;
+    if (!WH.ready) melding("laadt");
+    whLoad().then(function () {
+      if (gestopt) { eind(null, "stil"); return; }
+      return prStartRecording(function (url, blob) {
+        melding("verwerkt");
+        whDecode(blob).then(function (pcm) {
+          var peak = 0, i;
+          for (i = 0; i < pcm.length; i++) { var a = Math.abs(pcm[i]); if (a > peak) peak = a; }
+          if (peak > 0 && peak < 0.9) { var f = 0.9 / peak; for (i = 0; i < pcm.length; i++) pcm[i] *= f; }
+          var oud = micDoel; micDoel = { wh: G_WH[lang] || "dutch" };
+          var p = whRun(pcm); micDoel = oud; return p;
+        }).then(function (t) {
+          t = String(t || "").trim();
+          eind(!t || /^[\[(*]|^m[uú]si[ck]a?\W*$|musique|subt[ií]tulo/i.test(t) ? null : t, "stil");
+        }).catch(function () { eind(null, "fout"); });
+      }).then(function (ok) {
+        if (!ok) { eind(null, "geen-toegang"); return; }
+        opnemen = true; melding("luistert");
+        if (gestopt) prStopRecording();
+      });
+    }).catch(function () { eind(null, "geen-model"); });
+    return function () { gestopt = true; if (opnemen) prStopRecording(); };
+  }
+  window.SP_INTRO = { start: introStart };
+
   function showTranslation() {
     if (S.tab === "gesprek") { startChatFromTop(); return; }
     var box = document.getElementById("transOut");
@@ -2285,7 +2814,7 @@
       });
       var okt = r.sentences.filter(function (x) { return x.text; }).map(function (x) { return x.text; }).join(" ");
       if (okt) {
-        var rw = el("div", "row"); rw.appendChild(speakBtn(okt)); box.appendChild(rw);
+        var rw = el("div", "row"); rw.appendChild(speakBtn(okt)); rw.appendChild(sterKnop(okt, invoerT)); box.appendChild(rw);
         var okz = r.sentences.filter(function (x) { return x.text; }).map(function (x) { return x.src; }).join(" ");
         box.appendChild(meldBlok({ zin: okz, vert: okt, van: lang, naar: BERG_DOEL, bron: "app" }));
       }
@@ -2299,6 +2828,7 @@
       valseHint(box, invoerT);
       var row = el("div", "row");
       row.appendChild(speakBtn(r.text));
+      row.appendChild(sterKnop(r.text, invoerT));
       box.appendChild(row);
       box.appendChild(meldBlok({ zin: invoerT, vert: r.text, van: lang, naar: BERG_DOEL, bron: "app" }));
     } else {
@@ -2846,7 +3376,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "4.0";
+  var APP_VERSION = "5.0";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -3393,6 +3923,15 @@
           m("Na het opnemen zie je per woord en per klank wat afweek van het voorbeeld, met een tip.", "After recording you see, per word and per sound, what differed from the example, with a tip.", "Nach der Aufnahme siehst du pro Wort und pro Laut, was vom Beispiel abwich, mit einem Tipp.", "Après l'enregistrement, tu vois pour chaque mot et chaque son ce qui différait de l'exemple, avec un conseil."),
           m("Vergelijk jezelf met het voorbeeld en beoordeel jezelf.", "Compare yourself with the example and assess yourself.", "Vergleiche dich mit dem Beispiel und bewerte dich selbst.", "Compare-toi à l'exemple et évalue-toi."),
           m("Het tempo stel je in bij Instellingen.", "Set the speed in Settings.", "Das Tempo stellst du in den Einstellungen ein.", "Règle la vitesse dans les réglages.")] },
+    { n: m("Mijn zinnen", "My sentences", "Meine Sätze", "Mes phrases"),
+      w: m("Je eigen zinnenboek: alles wat je met het sterretje bewaart.", "Your own phrasebook: everything you keep with the star.", "Dein eigenes Satzbuch: alles, was du mit dem Sternchen speicherst.", "Ton propre carnet de phrases : tout ce que tu gardes avec l'étoile."),
+      k: [m("Tik op ☆ naast een zin om hem te bewaren; nog eens tikken haalt hem weg.", "Tap ☆ next to a sentence to keep it; tap again to remove it.", "Tippe auf ☆ neben einem Satz, um ihn zu speichern; noch einmal tippen entfernt ihn.", "Touche ☆ à côté d'une phrase pour la garder ; touche encore pour la retirer."),
+          m("Je bewaarde zinnen komen terug bij Oefenen > Vandaag > Herhalen.", "Your saved sentences come back in Practise > Today > Review.", "Deine gespeicherten Sätze kommen bei Üben > Heute > Wiederholen zurück.", "Tes phrases gardées reviennent dans S'entraîner > Aujourd'hui > Réviser.")] },
+    { n: m("Vandaag", "Today", "Heute", "Aujourd'hui"),
+      w: m("Je dagdoel, je reeks, herhalen en je reisplan.", "Your daily goal, your streak, reviewing and your travel plan.", "Dein Tagesziel, deine Serie, Wiederholen und dein Reiseplan.", "Ton objectif du jour, ta série, les révisions et ton plan de voyage."),
+      k: [m("Dagdoel: 10 oefeningen per dag. Haal je het doel, dan groeit je reeks met een dag.", "Daily goal: 10 exercises a day. Reach it and your streak grows by a day.", "Tagesziel: 10 Übungen pro Tag. Erreichst du es, wächst deine Serie um einen Tag.", "Objectif du jour : 10 exercices par jour. Atteins-le et ta série augmente d'un jour."),
+          m("Herhalen: je bewaarde zinnen komen terug na 1, 2, 4, 8 en 16 dagen. Weet je het niet, dan begint die zin opnieuw.", "Review: your saved sentences come back after 1, 2, 4, 8 and 16 days. If you don't know one, it starts again.", "Wiederholen: deine gespeicherten Sätze kommen nach 1, 2, 4, 8 und 16 Tagen wieder. Weißt du einen nicht, fängt er von vorn an.", "Réviser : tes phrases gardées reviennent après 1, 2, 4, 8 et 16 jours. Si tu ne la sais pas, la phrase recommence."),
+          m("Op reis: vul je vertrekdatum in; je krijgt elke dag een paar situaties, de belangrijkste eerst.", "Travelling: enter your departure date; you get a few situations each day, the most important first.", "Auf Reisen: Gib dein Abreisedatum ein; du bekommst jeden Tag ein paar Situationen, die wichtigsten zuerst.", "En voyage : indique ta date de départ ; tu reçois chaque jour quelques situations, les plus importantes d'abord.")] },
     { n: m("Info", "Info", "Info", "Info"),
       w: m("Deze pagina: uitleg over de app en de tabbladen.", "This page: an explanation of the app and the tabs.", "Diese Seite: Erklärung der App und der Reiter.", "Cette page : explication de l'application et des onglets."),
       k: [] }
@@ -3415,10 +3954,11 @@
       { h: m("Je gegevens", "Your data", "Deine Daten", "Tes données"),
         k: [m("Exporteer mijn gegevens: bewaar alles wat de app over jou opslaat in een bestand.", "Export my data: save everything the app stores about you in a file.", "Meine Daten exportieren: speichere alles, was die App über dich speichert, in einer Datei.", "Exporter mes données : enregistre dans un fichier tout ce que l'application garde sur toi."),
             m("Wis alle gegevens: wist alles van deze app op je toestel. Tik twee keer om het te bevestigen.", "Delete all data: erases everything from this app on your device. Tap twice to confirm.", "Alle Daten löschen: löscht alles von dieser App auf deinem Gerät. Zweimal tippen zum Bestätigen.", "Effacer toutes les données : efface tout de cette application sur ton appareil. Touche deux fois pour confirmer."),
+            m("Klaar voor offline: zet in één keer alles klaar om zonder internet te werken (spraak verstaan, automatische vertaling en eventueel de natuurlijke stem). Je ziet per onderdeel de grootte.", "Ready for offline: set up everything at once to work without internet (speech recognition, automatic translation and optionally the natural voice). You see the size of each part.", "Bereit für offline: Richte alles auf einmal ein, um ohne Internet zu arbeiten (Spracherkennung, automatische Übersetzung und auf Wunsch die natürliche Stimme). Du siehst die Größe jedes Teils.", "Prêt pour le hors-ligne : prépare tout en une fois pour travailler sans internet (reconnaissance vocale, traduction automatique et, si tu veux, la voix naturelle). Tu vois la taille de chaque partie."),
             m("Foutmeldingen: zie hoeveel meldingen klaarstaan, verstuur ze of wis ze.", "Error reports: see how many reports are waiting, send them or delete them.", "Fehlermeldungen: sieh, wie viele Meldungen bereitliegen, verschicke oder lösche sie.", "Signalements d'erreur : vois combien sont en attente, envoie-les ou efface-les."),
             m("'Begrepen items resetten' zet de begrepen items terug. 'Voortgang resetten' wist je voortgang.", "'Reset understood items' brings back the understood items. 'Reset progress' clears your progress.", "'Verstandene zurücksetzen' holt die verstandenen Elemente zurück. 'Fortschritt zurücksetzen' löscht deinen Fortschritt.", "« Réinitialiser les éléments compris » remet les éléments compris. « Réinitialiser la progression » efface ta progression.")] },
       { h: m("Handig om te weten", "Good to know", "Gut zu wissen", "Bon à savoir"),
-        k: [m("De tabbladen staan altijd op dezelfde plek. Info opent met het i-knopje in de banner.", "The tabs always stay in the same place. Info opens with the i button in the banner.", "Die Reiter bleiben immer an derselben Stelle. Info öffnest du mit dem i-Knopf im Banner.", "Les onglets restent toujours au même endroit. Info s'ouvre avec le bouton i dans la bannière."),
+        k: [m("De drie delen (Zeggen, Oefenen, Begrijpen) en Nood staan altijd op dezelfde plek. Info opent met het i-knopje in de banner.", "The three parts (Say, Practise, Understand) and Emergency always stay in the same place. Info opens with the i button in the banner.", "Die Reiter bleiben immer an derselben Stelle. Info öffnest du mit dem i-Knopf im Banner.", "Les onglets restent toujours au même endroit. Info s'ouvre avec le bouton i dans la bannière."),
         m("Het ?-knopje rechtsboven op elke pagina opent een kaart met uitleg over die pagina. Sluit hem met het kruisje.", "The ? button at the top right of each page opens a card explaining that page. Close it with the cross.", "Der ?-Knopf oben rechts auf jeder Seite öffnet eine Karte mit Erklärungen zu dieser Seite. Schließe sie mit dem Kreuz.", "Le bouton ? en haut à droite de chaque page ouvre une carte qui explique cette page. Ferme-la avec la croix."),
             m("De onderste balk verdwijnt na een paar seconden. Tik op het belletje of scroll naar het einde van de pagina om hem terug te halen.", "The bottom bar disappears after a few seconds. Tap the bell or scroll to the end of the page to bring it back.", "Die untere Leiste verschwindet nach ein paar Sekunden. Tippe auf das Glöckchen oder scrolle bis zum Ende der Seite, um sie zurückzuholen.", "La barre du bas disparaît après quelques secondes. Touche la cloche ou fais défiler jusqu'à la fin de la page pour la faire revenir."),
             m("De papegaai in de koptekst reageert op het gesprek. Tik erop: hij vliegt links, rechts of omhoog het scherm uit, maakt een rondje over het scherm, of gaat even ergens anders zitten. Daarna vliegt hij terug, soms een beetje klungelig, en soms verliest hij onderweg een veer. Open je de app, dan vliegt hij na 3 seconden van boven naar zijn stok. Bij een goed antwoord maakt hij een sprongetje, bij een fout antwoord hangt hij even ondersteboven aan zijn stok.", "The parrot in the header reacts to the conversation. Tap it: it flies off the screen to the left, right or top, does a loop across the screen, or sits somewhere else for a while. Then it flies back, sometimes a bit clumsily, and sometimes it loses a feather on the way. When you open the app, it flies down to its perch after 3 seconds. With a correct answer it does a little hop; with a wrong answer it hangs upside down from its perch for a moment.", "Der Papagei im Kopfbereich reagiert auf das Gespräch. Tippe darauf: Er fliegt nach links, rechts oder oben aus dem Bildschirm, dreht eine Runde über den Bildschirm oder setzt sich kurz woanders hin. Danach fliegt er zurück, manchmal etwas tollpatschig, und manchmal verliert er unterwegs eine Feder. Öffnest du die App, fliegt er nach 3 Sekunden von oben auf seine Stange. Bei einer richtigen Antwort macht er einen Hüpfer, bei einer falschen hängt er kurz kopfüber an seiner Stange.", "Le perroquet dans l'en-tête réagit à la conversation. Touche-le : il s'envole hors de l'écran par la gauche, la droite ou le haut, fait un tour de l'écran ou se pose un moment ailleurs. Puis il revient, parfois un peu maladroitement, et il perd parfois une plume en route. Quand tu ouvres l'application, il arrive d'en haut sur son perchoir après 3 secondes. Pour une bonne réponse il fait un petit saut ; pour une mauvaise réponse il se suspend un instant la tête en bas à son perchoir."),
@@ -3571,9 +4111,18 @@
     bk.appendChild(dots);
     w.appendChild(bk);
 
-    // Noodgegevens: het formulier en de overdrachtskaart (alleen op dit toestel bewaard)
-    w.appendChild(noodFormKaart());
-    w.appendChild(noodOverdrachtKaart());
+    // Introductie opnieuw en de webshop
+    var ex = el("div", "card");
+    ex.appendChild(btn(L(m("Introductie opnieuw bekijken", "Watch the introduction again", "Einführung noch einmal ansehen", "Revoir l'introduction")), "small", function () { introStart(); }));
+    ex.appendChild(btn("🌍 " + L(m("Alle talen", "All languages", "Alle Sprachen", "Toutes les langues")), "small hub-terug", function () { location.href = HUB_URL; }));
+    ex.appendChild(btn("🛍 " + T("Webshop"), "small", function () { go("shop"); }));
+    w.appendChild(ex);
+    // Noodgegevens: het formulier en de overdrachtskaart (alleen op dit toestel bewaard), ingeklapt
+    var nd = document.createElement("details"); nd.className = "card nood-details"; nd.id = "noodDetails";
+    nd.appendChild(el("summary", "sec-title", NU("formTitel")));
+    nd.appendChild(noodFormKaart());
+    nd.appendChild(noodOverdrachtKaart());
+    w.appendChild(nd);
 
     // Vaste kaarten onderaan: over de maker, bronnen en licenties, en de versie
     [4, 5].forEach(function (i) {
@@ -3776,6 +4325,7 @@
     st.shown.push({ me: true, es: opt.es, gl: opt.gl });
     if (opt.k === "fout") st.fouten = (st.fouten || 0) + 1;
     if (opt.k === "matig") st.matigen = (st.matigen || 0) + 1;
+    dagPunt();
     var r = OEFEN.reactie(sc, st.versie, st.beurt, opt, st.fouten, st.matigen);
     render(); oefScroll();
     oefLijnen(r.lijnen, 0, opt.k, function () {
@@ -3928,6 +4478,7 @@
     store.set("opdr", nw);
   }
   function opdVerder() {
+    dagPunt();
     var o = S.opd, volgende = o.stap + 1;
     if (volgende >= OPD_STAPPEN.length) { opdBewaar(o.scene, OPD_STAPPEN.length, true); o.klaar = true; render(); return; }
     opdBewaar(o.scene, volgende, false);
@@ -4383,6 +4934,7 @@
           sh.appendChild(l);
         });
       }
+      if (trr.text) { var sr2 = el("div", "row"); sr2.appendChild(sterKnop(t.es, trr.text)); sh.appendChild(sr2); }
       if (trr.text) sh.appendChild(meldBlok({ zin: trr.text, vert: t.es, van: lang, naar: BERG_DOEL, bron: "app" }));
       bg.appendChild(sh);
       return bg;
@@ -4418,6 +4970,7 @@
     tr2.appendChild(btn(T("Verbeter vertaling"), "small", function () { S.teach = { i: ti, kind: "zin" }; render(); }));
     tr2.appendChild(btn(T("Eigen antwoord toevoegen"), "small", function () { S.teach = { i: ti, kind: "antwoord" }; render(); }));
     sh.appendChild(tr2);
+    if (trr.text) { var sr = el("div", "row"); sr.appendChild(sterKnop(t.es, trr.text)); sh.appendChild(sr); }
     if (trr.text) sh.appendChild(meldBlok({ zin: t.es, vert: trr.text, van: BERG_DOEL, naar: lang, bron: "app" }));
     // Net een betere vertaling aangeleerd: die ook als fout melden?
     if (S.meldAanbod && S.meldAanbod.i === ti) {
@@ -5028,7 +5581,8 @@
   var VIEWS = {
     zinnen: viewZinnen, onderwerpen: viewOnderwerpen, vastlopen: viewVastlopen, nood: viewNood,
     bouwen: viewBouwen, reageren: viewReageren, leren: viewLeren,
-    regels: viewRegels, gesprek: viewGesprek, uitspraak: viewUitspraak, info: viewInfo, shop: viewShop
+    regels: viewRegels, gesprek: viewGesprek, uitspraak: viewUitspraak, info: viewInfo, shop: viewShop,
+    mijnzinnen: viewMijnZinnen, vandaag: viewVandaag
   };
 
   // Vlaggen als SVG (overal gelijk; geen emoji nodig). Spaans is altijd rood-geel-rood.
@@ -5126,6 +5680,9 @@
     var view = document.getElementById("view");
     view.innerHTML = "";
     if (S.tab === "vastlopen") { S.tab = "zinnen"; S.zinVast = true; }
+    var dt = S.build ? null : deelTabs();
+    if (dt) view.appendChild(dt);
+    onthoudDeel();
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
     paginaVraagteken(view);
     updateMic();
@@ -5392,6 +5949,23 @@
       if (bOk.checked) bergDownload();
       bergInst();
     };
+    // Klaar voor offline: alle downloads in één stap
+    var kvo = document.getElementById("offlineAlles");
+    if (kvo) kvo.onclick = function () {
+      var oud = document.getElementById("offlineKaart"); if (oud) { oud.parentNode.removeChild(oud); return; }
+      var kk = el("div", "offline-inst"); kk.id = "offlineKaart";
+      kk.appendChild(offlineBlok(function () { if (kk.parentNode) kk.parentNode.removeChild(kk); }));
+      kvo.parentNode.insertBefore(kk, kvo.nextSibling);
+    };
+    // Introductie bij de eerste opening (na het openingsbeeld)
+    // ?hub=1: geopend vanuit de hoofdpagina; de introductie gaat daar verder, ook als hij eerder al gedaan is
+    var vanHub = /[?&]hub=1\b/.test(location.search);
+    if (vanHub) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
+    (function wachtIntro() {
+      if (!vanHub && (store.get("introKlaar", false) || !firstVisit)) return;
+      if (document.getElementById("spSplash")) { setTimeout(wachtIntro, 250); return; }
+      introStart(vanHub ? { hub: true } : null);
+    })();
     // Foutmeldingen: versturen en wissen bij Instellingen, herinnering om 18:50
     var mV = document.getElementById("meldVerstuur"), mW = document.getElementById("meldWis"), mWArm = 0;
     if (mV) mV.onclick = meldVerstuur;

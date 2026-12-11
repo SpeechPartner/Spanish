@@ -50,7 +50,8 @@ def berg_tekst(pg, timeout=60000):
 
 
 def ga(pg, tab, sub=None):
-    pg.evaluate("(t) => { const b = [...document.querySelectorAll('#nav button, #dock button')].find(x => x.textContent.indexOf(t) >= 0); b && b.click(); }", tab)
+    # werkt met de oude balk en met de drie delen (5.0): zoekt de pagina zo nodig binnen elk deel
+    pg.evaluate("(t) => { const n = (x) => x.textContent.replace(/[^\\p{L} ]/gu, '').trim(); const zoek = () => [...document.querySelectorAll('#nav button, #dock button, .deel-tabs button')].find(x => !x.classList.contains('deel-btn') && (n(x) === t || n(x).indexOf(t) === 0)); let b = zoek(); if (!b) { for (const d of document.querySelectorAll('#nav .deel-btn')) { d.click(); b = zoek(); if (b) break; } } b && b.click(); }", tab)
     pg.wait_for_timeout(300)
     if sub:
         pg.evaluate("(t) => { const b = [...document.querySelectorAll('.gsp-tab')].find(x => x.textContent.indexOf(t) >= 0); b && b.click(); }", sub)

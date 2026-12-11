@@ -595,7 +595,12 @@
       var nu0 = (window.performance && performance.now) ? performance.now() : 0;
       var vw = window.innerWidth, vh = window.innerHeight, D = Math.round(Math.max(UIL.SPLASHKORT, Math.min(UIL.SPLASHDUUR, UIL.SPLASHDUUR - (nu0 - UIL.SPLASHMIN))));
       UIL.splashD = D;
-      if (!kan() || !vlag.animate) {
+      // Het hele openingsbeeld één keer per dag; daarna een korte overgang, zodat de app snel klaar is (zeker bij Nood)
+      var dag = new Date().toDateString(), kort = false;
+      try { kort = localStorage.getItem((window.SP_PFX || "gg_") + "splashDag") === dag; localStorage.setItem((window.SP_PFX || "gg_") + "splashDag", dag); } catch (e) {}
+      if (window.SP_SPLASH_VOL) kort = false;   // tests: altijd het hele openingsbeeld
+      UIL.splashKort = kort;
+      if (kort || !kan() || !vlag.animate) {
         try { sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); } catch (e) {}
         UIL.splash = "loopt"; setTimeout(weg, 320); return;
       }
@@ -986,7 +991,9 @@
   }
 
   // Drie standen: alles zichtbaar; alleen de onderste rij (aan het einde van de pagina); alles verborgen
-  function hideChrome() { document.body.classList.remove("nav-end"); document.body.classList.add("nav-away"); }
+  // Met de drie delen onderaan blijft de onderste balk altijd staan: het is de hoofdnavigatie (geen belletje meer nodig)
+  var BALK_VAST = true;
+  function hideChrome() { if (BALK_VAST) return; document.body.classList.remove("nav-end"); document.body.classList.add("nav-away"); }
   function showEnd() { document.body.classList.remove("nav-away"); document.body.classList.add("nav-end"); }
   function showChrome() { document.body.classList.remove("nav-away", "nav-end"); }
   window.speelsHideChrome = hideChrome;   // app.js roept dit aan bij paginawissel en bij een tik op de pagina
@@ -997,6 +1004,7 @@
     if (Math.abs(y - lastScrollY) < 4) return;
     lastScrollY = y;
     var atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 8;
+    if (BALK_VAST) return;
     if (atEnd) showEnd(); else hideChrome();
   }, { passive: true });
   handle.addEventListener("click", showChrome);
