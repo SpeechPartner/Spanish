@@ -740,6 +740,12 @@
   // en de noodkaart met de nummers van het land. Een nummer bellen vraagt twee keer om bevestiging;
   // daarna volgt een pagina met de volgorde van het gesprek (alleen via die weg te zien).
   function noodDoel() { return (typeof DOELC !== "undefined" && DOELC) ? DOELC : "es"; }
+  // Het land voor de pagina Nood: de reisbestemming (Vandaag > Op reis) als dat een ander land is, anders het land van de app
+  function noodLandCode() {
+    var d = noodDoel(), b = store.get("reisBestemming", "");
+    return (b && b !== d && (NOOD.reisLanden[d] || []).indexOf(b) > 0) ? b : d;
+  }
+  function noodLD() { return NOOD.landVoor(noodLandCode(), noodDoel()); }
   function noodVrouw() { return store.get("eigenGeslacht", "m") === "f"; }
   function noodTekst(z, f) { var d = noodDoel(); return (f && noodVrouw() && f[d]) ? f[d] : z[d]; }
   function NU(k) { return L(NOOD.ui[k]); }
@@ -864,9 +870,10 @@
     return r;
   }
   function noodKaart() {
-    var LD = NOOD.land[noodDoel()];
+    var LD = noodLD();
     var c = el("div", "card nood-kaart");
     c.appendChild(el("div", "sec-title", L(LD.kop)));
+    if (noodLandCode() !== noodDoel()) c.appendChild(el("p", "note nood-reisnoot", noodVul(NU("reisNoot"), { land: L(LD.naam) })));
     c.appendChild(el("p", "note", NU("kaartUitleg")));
     [["spoed", LD.spoed], ["algemeen", LD.algemeen], ["anoniem", LD.anoniem]].forEach(function (g) {
       var soort = g[0], lijst = g[1] || [];
@@ -961,7 +968,10 @@
       }
       ol.appendChild(li);
     }
-    if (spoed) {
+    if (spoed && noodLandCode() !== d) {
+      // Reisland: algemene stappen in de taal van het land (Engels: groot, met de eigen taal eronder)
+      NOOD.scriptReis.forEach(function (s) { stap(s.en, d === "en" ? L(s) : s[d], s[d]); });
+    } else if (spoed) {
       (NOOD.script[d] || []).forEach(function (s, i) {
         if (d === "en") stap(s[0], L(NOOD.scriptEnUi[i]), null);
         else stap(s[0], s[1], s[1]);
@@ -2456,6 +2466,21 @@
     var per = Math.max(1, Math.ceil(sits.length / totaal)), dagNr = totaal - dagen;   // 0 = eerste dag
     return { dagen: dagen, vandaag: sits.slice(dagNr * per, dagNr * per + per), per: per };
   }
+  // Bestemming kiezen (landen waar de taal van de app gesproken wordt); de pagina Nood toont dan de nummers van dat land
+  function reisBestemming(c) {
+    var d = noodDoel(), landen = (typeof NOOD !== "undefined" && NOOD.reisLanden[d]) || [];
+    if (landen.length < 2) return;
+    var w = el("div", "reis-bestemming");
+    var lab = el("label", "", NU("bestemming"));
+    var sel = el("select", "reis-land");
+    sel.id = "reisLand"; lab.htmlFor = "reisLand";
+    var nu = noodLandCode();
+    landen.forEach(function (code) { var o = el("option", "", L(NOOD.land[code].naam)); o.value = code; if (code === nu) o.selected = true; sel.appendChild(o); });
+    sel.addEventListener("change", function () { store.set("reisBestemming", sel.value === d ? "" : sel.value); });
+    w.appendChild(lab); w.appendChild(sel);
+    c.appendChild(w);
+    c.appendChild(el("p", "note reis-uitleg", noodVul(NU("bestemmingUitleg"), { land: L(NOOD.land[d].naam) })));
+  }
   function reisKaart() {
     var c = el("div", "card reis");
     c.appendChild(el("div", "sec-title", "✈️ " + L(m("Op reis", "Travelling", "Auf Reisen", "En voyage"))));
@@ -2473,6 +2498,7 @@
         if (!inp.value || inp.value <= vandaagDag()) { inp.focus(); return; }
         store.set("reisVertrek", inp.value); store.set("reisStart", vandaagDag()); store.set("reisGedaan", {}); render();
       }));
+      reisBestemming(c);
       return c;
     }
     if (dagen === 0) {
@@ -2492,6 +2518,7 @@
       });
     }
     c.appendChild(btn(L(m("Andere datum", "Change date", "Anderes Datum", "Changer la date")), "small", function () { store.set("reisVertrek", ""); render(); }));
+    reisBestemming(c);
     return c;
   }
   function viewVandaag() {
@@ -3376,7 +3403,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "5.0";
+  var APP_VERSION = "5.1";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -3878,7 +3905,7 @@
           m("Op de pagina Nood zie je alleen wat je in nood nodig hebt: een rustig scherm zonder thema, banner en andere knoppen. Met 'Terug naar de app (Info)' bovenaan ga je naar Info, en vandaar gebruik je de app weer gewoon.", "On the Emergency page you only see what you need in an emergency: a calm screen without theme, banner or other buttons. 'Back to the app (Info)' at the top takes you to Info, and from there you use the app as usual.", "Auf der Seite Notfall siehst du nur, was du im Notfall brauchst: einen ruhigen Bildschirm ohne Thema, Banner und andere Knöpfe. Mit 'Zurück zur App (Info)' oben kommst du zu Info, und von dort benutzt du die App wieder wie gewohnt.", "Sur la page Urgence, tu ne vois que ce dont tu as besoin en cas d'urgence : un écran calme, sans thème, bannière ni autres boutons. « Retour à l'application (Info) » en haut t'emmène à Info, et de là tu utilises l'application comme d'habitude."),
           m("Zinnen: noodzinnen per situatie. Onder elke zin staat een extra zin die je erna kunt zeggen.", "Sentences: emergency sentences per situation. Under each sentence is an extra sentence you can say next.", "Sätze: Notfallsätze pro Situation. Unter jedem Satz steht ein weiterer Satz, den du danach sagen kannst.", "Phrases : des phrases d'urgence par situation. Sous chaque phrase, il y a une phrase en plus à dire ensuite."),
           m("Toonstand: grote letters om je telefoon aan iemand te laten zien. Je wisselt bovenaan de pagina tussen Zinnen en Toonstand.", "Show mode: large letters to show your phone to someone. At the top of the page you switch between Sentences and Show mode.", "Zeigemodus: große Schrift, um dein Handy jemandem zu zeigen. Oben auf der Seite wechselst du zwischen Sätze und Zeigemodus.", "Mode affichage : de grandes lettres pour montrer ton téléphone à quelqu'un. En haut de la page, tu passes de Phrases à Mode affichage."),
-          m("Noodkaart: de nummers van het land, voor spoed, zonder spoed en om anoniem te melden. Met Kopieer kopieer je een nummer.", "Emergency card: the numbers of the country, for emergencies, for non-urgent matters and for anonymous reports. Copy copies a number.", "Notfallkarte: die Nummern des Landes, für Notfälle, für nicht dringende Fälle und für anonyme Meldungen. Mit Kopieren kopierst du eine Nummer.", "Carte d'urgence : les numéros du pays, pour les urgences, pour les cas non urgents et pour signaler anonymement. Copier copie un numéro."),
+          m("Noodkaart: de nummers van het land, voor spoed, zonder spoed en om anoniem te melden. Met Kopieer kopieer je een nummer. Heb je bij Vandaag > Op reis een ander land als bestemming gekozen, dan staan hier de nummers van dat land.", "Emergency card: the numbers of the country, for emergencies, for non-urgent matters and for anonymous reports. Copy copies a number. If you chose another country as your destination under Today > Travelling, the numbers of that country are shown here.", "Notfallkarte: die Nummern des Landes, für Notfälle, für nicht dringende Fälle und für anonyme Meldungen. Mit Kopieren kopierst du eine Nummer. Hast du unter Heute > Auf Reisen ein anderes Land als Reiseziel gewählt, stehen hier die Nummern dieses Landes.", "Carte d'urgence : les numéros du pays, pour les urgences, pour les cas non urgents et pour signaler anonymement. Copier copie un numéro. Si tu as choisi un autre pays comme destination dans Aujourd'hui > En voyage, ce sont les numéros de ce pays qui s'affichent ici."),
           m("Tik op een nummer en bevestig twee keer. Je ziet dan hoe het gesprek gaat, in het Engels en in de taal van het land. Deze versie belt nog niet zelf.", "Tap a number and confirm twice. You then see how the call goes, in English and in the language of the country. This version does not make the call yet.", "Tippe auf eine Nummer und bestätige zweimal. Dann siehst du, wie das Gespräch abläuft, auf Englisch und in der Sprache des Landes. Diese Version ruft noch nicht selbst an.", "Touche un numéro et confirme deux fois. Tu vois alors comment se passe l'appel, en anglais et dans la langue du pays. Cette version n'appelle pas encore elle-même.")] },
     { n: m("Zin bouwen", "Build a sentence", "Satz bauen", "Construire une phrase"),
       w: m("Bouw zelf zinnen vanuit een startzin, met het juiste werkwoord bij de gekozen persoon.", "Build your own sentences from a starter sentence, with the right verb form for the person you choose.", "Baue eigene Sätze aus einem Startsatz, mit der richtigen Verbform für die gewählte Person.", "Construis tes propres phrases à partir d'une phrase de départ, avec la bonne forme du verbe pour la personne choisie."),
@@ -3926,7 +3953,7 @@
       w: m("Je dagdoel, je reeks, herhalen en je reisplan.", "Your daily goal, your streak, reviewing and your travel plan.", "Dein Tagesziel, deine Serie, Wiederholen und dein Reiseplan.", "Ton objectif du jour, ta série, les révisions et ton plan de voyage."),
       k: [m("Dagdoel: 10 oefeningen per dag. Haal je het doel, dan groeit je reeks met een dag.", "Daily goal: 10 exercises a day. Reach it and your streak grows by a day.", "Tagesziel: 10 Übungen pro Tag. Erreichst du es, wächst deine Serie um einen Tag.", "Objectif du jour : 10 exercices par jour. Atteins-le et ta série augmente d'un jour."),
           m("Herhalen: je bewaarde zinnen komen terug na 1, 2, 4, 8 en 16 dagen. Weet je het niet, dan begint die zin opnieuw.", "Review: your saved sentences come back after 1, 2, 4, 8 and 16 days. If you don't know one, it starts again.", "Wiederholen: deine gespeicherten Sätze kommen nach 1, 2, 4, 8 und 16 Tagen wieder. Weißt du einen nicht, fängt er von vorn an.", "Réviser : tes phrases gardées reviennent après 1, 2, 4, 8 et 16 jours. Si tu ne la sais pas, la phrase recommence."),
-          m("Op reis: vul je vertrekdatum in; je krijgt elke dag een paar situaties, de belangrijkste eerst.", "Travelling: enter your departure date; you get a few situations each day, the most important first.", "Auf Reisen: Gib dein Abreisedatum ein; du bekommst jeden Tag ein paar Situationen, die wichtigsten zuerst.", "En voyage : indique ta date de départ ; tu reçois chaque jour quelques situations, les plus importantes d'abord.")] },
+          m("Op reis: vul je vertrekdatum in; je krijgt elke dag een paar situaties, de belangrijkste eerst. Kies ook je bestemming: dan toont Nood de noodnummers van dat land.", "Travelling: enter your departure date; you get a few situations each day, the most important first. Also choose your destination: Emergency then shows that country's numbers.", "Auf Reisen: Gib dein Abreisedatum ein; du bekommst jeden Tag ein paar Situationen, die wichtigsten zuerst. Wähle auch dein Reiseziel: Notfall zeigt dann die Nummern dieses Landes.", "En voyage : indique ta date de départ ; tu reçois chaque jour quelques situations, les plus importantes d'abord. Choisis aussi ta destination : Urgence affiche alors les numéros de ce pays.")] },
     { n: m("Info", "Info", "Info", "Info"),
       w: m("Deze pagina: uitleg over de app en de tabbladen.", "This page: an explanation of the app and the tabs.", "Diese Seite: Erklärung der App und der Reiter.", "Cette page : explication de l'application et des onglets."),
       k: [] }

@@ -1,5 +1,5 @@
 // SpeechPartner™ hoofdpagina: één beginpunt voor alle talen. Werk HUB_VERSIE (en CACHE in sw.js) bij bij elke release van de apps.
-var HUB_VERSIE = "5.0";
+var HUB_VERSIE = "5.1";
 // Eerste keer: introductie (eigen taal → taal die je wilt leren → doel), daarna opent de gekozen app,
 // die de introductie voortzet. Daarna: de ara met de logo's van alle talen; tik op een logo om die app te openen.
 (function () {

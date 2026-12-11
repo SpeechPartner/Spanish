@@ -65,7 +65,45 @@ function run() {
     else check(d + ": elke stap in het Engels en in de taal van het land", sc.every((x) => x[0] && x[1]));
     check(d + ": gespreksvolgorde eindigt met 'blijf aan de lijn / niet ophangen'", sc.some((x) => /hang up|stay on the line/i.test(x[0])));
   });
-  check("er zijn precies vijf landen", Object.keys(N.land).sort().join() === "de,en,es,fr,nl");
+  check("de vijf landen van de apps zijn er", ["de", "en", "es", "fr", "nl"].every((d) => !!N.land[d]));
+
+  // 2b. Reisbestemmingen (Vandaag > Op reis): landen waar dezelfde taal wordt gesproken, nagekeken op 11-12-2026
+  const REIS = {
+    nl: ["nl", "be"], es: ["es", "mx", "ar", "co", "cl", "pe"], de: ["de", "at", "ch"], fr: ["fr", "be", "ch", "ca"], en: ["en", "ie", "us", "ca", "au"]
+  };
+  check("bestemmingen per app", JSON.stringify(N.reisLanden) === JSON.stringify(REIS), JSON.stringify(N.reisLanden));
+  const RV = {
+    at: { spoed: ["112", "144", "133", "122"], algemeen: ["141", "1450"], anoniem: [], hulp: ["142"] },
+    ch: { spoed: ["112", "144", "117", "118"], algemeen: [], anoniem: [], hulp: ["143"] },
+    be: { spoed: ["112", "101"], algemeen: ["1733"], anoniem: [], hulp: { nl: ["1813"], fr: ["0800 32 123"] } },
+    ie: { spoed: ["112", "999"], algemeen: [], anoniem: ["1800 666 111"], hulp: ["116 123"] },
+    us: { spoed: ["911"], algemeen: [], anoniem: [], hulp: ["988"] },
+    ca: { spoed: ["911"], algemeen: ["811"], anoniem: ["1-800-222-8477"], hulp: ["988"] },
+    au: { spoed: ["000", "112"], algemeen: ["131 444", "1800 022 222"], anoniem: ["1800 333 000"], hulp: ["13 11 14"] },
+    mx: { spoed: ["911"], algemeen: ["088"], anoniem: ["089"], hulp: ["800 911 2000"] },
+    ar: { spoed: ["911", "107", "100"], algemeen: [], anoniem: [], hulp: ["135", "0800 345 1435"] },
+    co: { spoed: ["123"], algemeen: [], anoniem: [], hulp: ["106"] },
+    cl: { spoed: ["131", "133", "132"], algemeen: [], anoniem: ["*4242"], hulp: ["*4141"] },
+    pe: { spoed: ["105", "106", "116"], algemeen: ["113"], anoniem: [], hulp: ["113"] }
+  };
+  Object.keys(REIS).forEach((d) => REIS[d].forEach((c) => {
+    const L = N.landVoor(c, d), V = RV[c];
+    check(d + "/" + c + ": naam en kop in vijf talen", vijf(L.naam) && vijf(L.kop));
+    if (!V) return;
+    ["spoed", "algemeen", "anoniem"].forEach((s) => {
+      const nrs = (L[s] || []).map((x) => x.nr);
+      check(d + "/" + c + ": " + s + " = " + (V[s].join(", ") || "geen"), JSON.stringify(nrs) === JSON.stringify(V[s]), "kreeg " + nrs.join(", "));
+      check(d + "/" + c + ": " + s + " heeft namen en uitleg in vijf talen", (L[s] || []).every((x) => x.naam && vijf(x.d)));
+      if (!nrs.length) check(d + "/" + c + ": " + s + " zonder nummer heeft een uitleg in vijf talen", vijf(L[s + "Noot"]));
+    });
+    const vh = Array.isArray(V.hulp) ? V.hulp : V.hulp[d];
+    const h = [L.hulp.nr].concat(L.hulp.alt ? [L.hulp.alt] : []);
+    check(d + "/" + c + ": lijn voor nare gedachten = " + vh.join(", "), JSON.stringify(h) === JSON.stringify(vh) && !!L.hulp.naam, "kreeg " + h.join(", "));
+    const alle = ["spoed", "algemeen", "anoniem"].reduce((a, s) => a.concat((L[s] || []).map((x) => x.nr)), h);
+    check(d + "/" + c + ": nummers bevatten alleen cijfers, spaties, streepjes, * of +", alle.every((n) => /^[+*]?[\d][\d \-]*$/.test(n)));
+  }));
+  check("gespreksvolgorde voor een reisland: 5 stappen in vijf talen, eindigt met niet ophangen", N.scriptReis.length === 5 && N.scriptReis.every(vijf) && /hang up/i.test(N.scriptReis[4].en));
+  check("teksten voor de reiskeuze in vijf talen", vijf(N.ui.bestemming) && vijf(N.ui.bestemmingUitleg) && vijf(N.ui.reisNoot) && T5.every((l) => N.ui.bestemmingUitleg[l].includes("{land}") && N.ui.reisNoot[l].includes("{land}")));
   check("korte belzinnen in vijf talen", N.scriptAlgemeen.every(vijf) && vijf(N.scriptAnoniem));
 
   // 3. Teksten van de interface: alles in vijf talen, en de plaatshouders kloppen

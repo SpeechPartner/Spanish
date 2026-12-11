@@ -497,6 +497,15 @@ function maakVogel() {
         sk.push(scc.r, scc.g, scc.b);
       }
       sg.setAttribute("color", new Float32BufferAttribute(sk, 3)); sg.computeVertexNormals();
+      // Scherpe overgang rood/blauw: per driehoek één kleur (anders mengen de kleuren tot een paarse band).
+      // Eerst de normalen (glad), dan los per driehoek; de normalen gaan mee, dus het blijft glad belicht.
+      sg = sg.toNonIndexed();
+      var sp2 = sg.attributes.position, sc2 = sg.attributes.color;
+      for (var t3 = 0; t3 < sp2.count; t3 += 3) {
+        var fm = (Math.min(sp2.getY(t3), sp2.getY(t3 + 1), sp2.getY(t3 + 2)) - 0.1) / 3.45;   // onderste hoek: hele rij één kleur, rechte rand
+        scc.set(fm < 0.72 ? 0xe63946 : 0x1d6fd1);
+        for (var u3 = 0; u3 < 3; u3++) sc2.setXYZ(t3 + u3, scc.r, scc.g, scc.b);
+      }
       staart.add(new Mesh(sg, new MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0 })));
     }
     soortNu = "staart"; groep(staart, T, ST >= 5);   // zacht: vlakke staartveren (geen sprieten van opzij)
@@ -506,8 +515,8 @@ function maakVogel() {
       var th = 0.35 + r * 0.5, ph = i * 0.32;
       var nrm = V(Math.sin(ph) * Math.sin(th), Math.cos(th), -Math.cos(ph) * Math.sin(th)).normalize();
       var pos = C.clone().add(nrm.clone().multiplyScalar(1.24));
-      var dir = raak(V(Math.sin(ph) * 0.3, -0.2, -1), nrm, 0.18);
-      K.push({ pos: pos, dir: dir, nrm: nrm, L: 0.8 - r * 0.1, B: 0.5, kl: (i + r) % 2 ? "oranje" : "rood" });
+      var dir = raak(V(Math.sin(ph) * 0.3, -0.2, -1), nrm, 0.07);   // plat op de kop: van achteren geen donkere onderkant die uitsteekt
+      K.push({ pos: pos, dir: dir, nrm: nrm, L: 0.8 - r * 0.1, B: 0.5, kl: "rood" });   // geheel rood: geen oranje vlekken op de achterkant van de kop
     }
     soortNu = "kuif"; ANIM.kuif = groep(kop, K);
     // halskraag: losse veren rond de hals die over het lijf vallen
@@ -624,6 +633,7 @@ function start(owl) {
     var dt = Math.min(0.25, (nu - vorige) / 1000); vorige = nu; st.t += dt;   // tot 0,25 s: ook bij weinig beeldjes per seconde op tijd
     var cl = owl.classList, a = function (n) { return owl.hasAttribute(n); };
     var vliegt = a("data-vliegt"), slaapt = a("data-slaapt"), hangt = a("data-kop"), dans = a("data-dans"), rekt = a("data-rekt"), verveelt = a("data-verveelt");
+    var poetst = owl.getAttribute("data-poetst"), wappert = a("data-wappert");   // als hij niets doet: zich poetsen of strekken en wapperen
     var blij = cl.contains("mood-happy"), oeps = cl.contains("mood-oops");
     // Draaien en kijken (vloeiend naar het doel)
     var yawDoel = st.yawDoel, pitchDoel = st.pitchDoel;
@@ -634,6 +644,14 @@ function start(owl) {
     // Het lijf draait mee, de kop doet de rest (en kijkt omhoog/omlaag)
     v.lijf.rotation.y = st.yaw * D2R;
     v.kop.rotation.x = MathUtils.clamp(st.pitch, -40, 60) * D2R;
+    // Poetsen: de kop gaat naar de vleugel aan de kant van de kijker ("schouder") of naar de borst ("borst"),
+    // en knabbelt aan de veren
+    if (poetst) st.pborst = poetst === "borst";
+    st.pk = (st.pk || 0) + ((poetst && !vliegt && !slaapt ? 1 : 0) - (st.pk || 0)) * (1 - Math.exp(-dt * 6));
+    var pz = -1, pb = st.pborst ? 1 : 0;
+    v.kop.rotation.y = st.pk * (pb ? 0.35 : 1.35) * pz;
+    v.kop.rotation.z = st.pk * 0.22 * pz;
+    v.kop.rotation.x += st.pk * ((pb ? 0.8 : 0.5) + 0.12 * Math.sin(st.t * 21));
     // Ondersteboven hangen aan de tak (draaien om de tak)
     st.hang += ((hangt ? 1 : 0) - st.hang) * (1 - Math.exp(-dt * 12));
     v.vogel.rotation.x = st.hang * Math.PI;
@@ -644,6 +662,7 @@ function start(owl) {
     else if (blij) { y = Math.abs(Math.sin(st.t * Math.PI / 0.5)) * 0.38; flap = 0.25 + 0.3 * Math.sin(st.t * 25); }
     else if (oeps) { xs = Math.sin(st.t * 55) * 0.09; }
     else if (rekt) { flap = 1.35; sy = 1.08; }
+    else if (wappert) { flap = 1.05 + 0.45 * Math.sin(st.t * 24); sy = 1.07; }   // strekken en een paar keer met de vleugels wapperen
     else if (verveelt) {
       var tv = st.t % 4.2;
       if (tv < 1.4) rx = Math.max(0, Math.sin(tv * Math.PI / 0.45)) * 0.45; else { rx = 0.2; sy = 0.95; }
@@ -663,16 +682,17 @@ function start(owl) {
       if (schrikt && !st.schrikte) { st.schrikT = st.t; if (owl.getAttribute("data-schrik") === "veer") { vallendeVeer(S, 0xe63946); if (Math.random() < 0.6) setTimeout(function () { vallendeVeer(S, Math.random() < 0.5 ? 0xffb703 : 0x1d6fd1); }, 140); } }
       st.schrikte = schrikt;
       var sOp = st.schrikT != null && st.t - st.schrikT < 0.7 ? Math.sin(Math.PI * Math.min(1, (st.t - st.schrikT) / 0.7)) : 0;
-      var opDoel = Math.max(slaapt ? 0.55 : 0, sOp, rekt ? 0.25 : 0), wDoel = vliegt ? 1 : 0;
+      var opDoel = Math.max(slaapt ? 0.55 : 0, sOp, rekt || wappert ? 0.25 : 0, poetst ? 0.35 : 0), wDoel = vliegt ? 1 : 0;
       var g9 = 1 - Math.exp(-dt * 10);
       st.op = (st.op || 0) + (opDoel - (st.op || 0)) * g9; st.wa = (st.wa || 0) + (wDoel - (st.wa || 0)) * g9;
-      st.uit = (st.uit || 0) + ((vliegt ? 1 : rekt ? 0.75 : 0) - (st.uit || 0)) * (1 - Math.exp(-dt * 8));
+      st.uit = (st.uit || 0) + ((vliegt ? 1 : rekt ? 0.75 : wappert ? 0.8 : 0) - (st.uit || 0)) * (1 - Math.exp(-dt * 8));
       var buig = vliegt ? 0.85 * (0.5 + 0.5 * Math.cos(st.t * 40)) * st.uit : 0;   // opwaartse slag: elleboog en pols buigen
       if (st.vOp === undefined || Math.abs(st.op - st.vOp) > 0.004 || Math.abs(st.wa - st.vWa) > 0.004 || Math.abs(st.uit - st.vUit) > 0.004 || Math.abs(buig - st.vBuig) > 0.004) { zetVeren(v.anim, st.op, st.wa, st.uit, buig); st.vOp = st.op; st.vWa = st.wa; st.vUit = st.uit; st.vBuig = buig; }
       vleugelStand(v, flap, st.uit);
       // pootjes intrekken tijdens het vliegen
       st.tuck = (st.tuck || 0) + ((vliegt ? 1 : 0) - (st.tuck || 0)) * (1 - Math.exp(-dt * 6));
       if (sOp > 0) { v.vL.rotation.z += 0.55 * sOp; v.vR.rotation.z -= 0.55 * sOp; }   // vleugels schieten even half open
+      if (st.pk > 0.01 && !st.pborst) v.vR.rotation.z -= 0.3 * st.pk;   // bij het poetsen van de vleugel gaat die iets op
       if (v.anim.heup) { v.anim.heup.rotation.x = -1.1 * st.tuck; v.anim.heup.scale.setScalar(1 - 0.25 * st.tuck); }
       // licht wiegen in rust: kuif en staart (niet bij slapen of vliegen)
       var rust = !vliegt && !slaapt ? 1 : 0.25;
@@ -698,7 +718,7 @@ function start(owl) {
     schrik: function () { owl.setAttribute("data-schrik", "veer"); setTimeout(function () { owl.removeAttribute("data-schrik"); }, 650); },
     info: function () { return { tekenopdrachten: S.r.info.render.calls, driehoeken: S.r.info.render.triangles }; },
     reset: function (meteen) { st.yawDoel = 90; st.pitchDoel = 0; if (meteen) { st.yaw = 90; st.pitch = 0; } },
-    toestand: function () { return { yaw: st.yaw, yawDoel: st.yawDoel, pitch: st.pitch, hang: st.hang, frames: st.frames, oog: v.ogen[0].scale.y, vleugel: v.vL.rotation.z, tak: v.tak.visible, zichtbaar: v.lijf.visible }; },
+    toestand: function () { return { yaw: st.yaw, yawDoel: st.yawDoel, pitch: st.pitch, hang: st.hang, frames: st.frames, poets: st.pk || 0, kopDraai: v.kop.rotation.y, uit: st.uit || 0, oog: v.ogen[0].scale.y, vleugel: v.vL.rotation.z, tak: v.tak.visible, zichtbaar: v.lijf.visible }; },
     // Losse, klapperende kopie (voor het openingsbeeld)
     // Opties: stil (zittend, zonder klapperen; voor icons/ara.png), pixels, yaw, pitch, tak
     // Losse kopie (openingsbeeld en icons/ara.png). Opties: stil, pixels, yaw, pitch, tak, flap.

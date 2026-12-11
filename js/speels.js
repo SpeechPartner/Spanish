@@ -306,7 +306,7 @@
   // tik vliegt hij terug). Gebruik je de app een tijdje niet, dan vliegt hij uit zichzelf (uit te zetten bij Instellingen).
   // Het vliegen is expres wat klungelig: wiebelen, een struikeling in de lucht, inkrimpen bij opstijgen en landen, en soms
   // verliest hij een veer. Wie op de telefoon "minder beweging" heeft gekozen, krijgt alleen blije ogen.
-  var UIL = { stand: "thuis", bezig: false, plek: null, ZIT: 8000, RUST: 120000, VEERKANS: 0.6 };
+  var UIL = { stand: "thuis", bezig: false, plek: null, ZIT: 8000, RUST: 120000, RUSTGEDRAG: 20000, VEERKANS: 0.6 };
   window.UIL = UIL;   // voor de test
   var zitTimer = null, rustTimer = null;
   function minderBeweging() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
@@ -514,6 +514,36 @@
     }, UIL.RUST);
   }
   UIL.rustOpnieuw = rustOpnieuw;
+
+  // Als hij niets doet: af en toe zich poetsen (vleugel of borst), of zich strekken en even met de vleugels wapperen.
+  // Alleen thuis op zijn stok, als de app zichtbaar is en hij niet slaapt, vliegt of al iets anders doet.
+  var gedragTimer = null, gedragKeer = 0;
+  function doetIets() {
+    return ["data-vliegt", "data-dans", "data-rekt", "data-verveelt", "data-kop", "data-schrik", "data-poetst", "data-wappert", "data-slaapt"].some(function (n) { return owl.hasAttribute(n); }) ||
+      owl.classList.contains("mood-happy") || owl.classList.contains("mood-oops");
+  }
+  function rustGedrag(soort) {
+    if (document.visibilityState === "hidden" || UIL.bezig || UIL.stand !== "thuis" || !kan() || !owl.isConnected || nood() || doetIets()) return false;
+    soort = soort || (gedragKeer % 3 === 2 ? "wapper" : "poets");
+    gedragKeer++;
+    if (soort === "wapper") {
+      owl.setAttribute("data-wappert", "1"); UIL.gewapperd = (UIL.gewapperd || 0) + 1;
+      setTimeout(function () { owl.removeAttribute("data-wappert"); }, 1600);
+    } else {
+      owl.setAttribute("data-poetst", Math.random() < 0.6 ? "schouder" : "borst"); UIL.gepoetst = (UIL.gepoetst || 0) + 1;
+      setTimeout(function () { owl.removeAttribute("data-poetst"); }, 2600);
+    }
+    return true;
+  }
+  function gedragPlan() {
+    clearTimeout(gedragTimer);
+    if (document.visibilityState === "hidden") return;
+    gedragTimer = setTimeout(function () { rustGedrag(); gedragPlan(); }, UIL.RUSTGEDRAG * (1 + Math.random() * 0.6));
+  }
+  UIL.rustGedrag = rustGedrag;
+  ["pointerdown", "touchstart", "keydown", "wheel", "scroll"].forEach(function (t) { document.addEventListener(t, gedragPlan, { capture: true, passive: true }); });
+  document.addEventListener("visibilitychange", gedragPlan);
+  gedragPlan();
   ["pointerdown", "touchstart", "keydown", "wheel", "scroll"].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target && e.target.closest && e.target.closest("#owl")) return; rustOpnieuw(); }, { capture: true, passive: true }); });
   document.addEventListener("visibilitychange", rustOpnieuw);
   rustOpnieuw();

@@ -192,8 +192,205 @@ var NOOD = (function () {
   ];
   var SCRIPT_ANONIEM = t("Je hoeft je naam niet te zeggen.", "You do not have to give your name.", "Du musst deinen Namen nicht sagen.", "Tu n'es pas obligé de donner ton nom.", "No tienes que decir tu nombre.");
 
+  // ---------- Reisbestemmingen: landen waar dezelfde taal wordt gesproken (nagekeken 11-12-2026) ----------
+  // Heeft de gebruiker bij Vandaag > Op reis een bestemming gekozen, dan toont de pagina Nood de nummers van dat land.
+  // Zonder bestemming blijven de nummers van het land van de app staan.
+  LAND.nl.naam = t("Nederland", "Netherlands", "Niederlande", "Pays-Bas", "Países Bajos");
+  LAND.es.naam = t("Spanje", "Spain", "Spanien", "Espagne", "España");
+  LAND.de.naam = t("Duitsland", "Germany", "Deutschland", "Allemagne", "Alemania");
+  LAND.fr.naam = t("Frankrijk", "France", "Frankreich", "France", "Francia");
+  LAND.en.naam = t("Verenigd Koninkrijk", "United Kingdom", "Vereinigtes Königreich", "Royaume-Uni", "Reino Unido");
+  var geenAnoniem = function (land) {
+    return t(land.nl + " heeft geen landelijk telefoonnummer om anoniem te melden. Je kunt een melding doen bij de politie.",
+      land.en + " has no national phone number for anonymous reports. You can report something to the police.",
+      land.de + " hat keine landesweite Telefonnummer für anonyme Meldungen. Du kannst dich an die Polizei wenden.",
+      land.fr + " n'a pas de numéro national pour signaler anonymement. Tu peux t'adresser à la police.",
+      land.es + " no tiene un número nacional para denuncias anónimas. Puedes acudir a la policía.");
+  };
+  var nm = function (nl, en, de, fr, es) { return { nl: nl, en: en, de: de, fr: fr, es: es }; };
+  // Oostenrijk (oesterreich.gv.at, gesundheit.gv.at)
+  LAND.at = {
+    naam: t("Oostenrijk", "Austria", "Österreich", "Autriche", "Austria"),
+    kop: t("Noodnummers in Oostenrijk", "Emergency numbers in Austria", "Notrufnummern in Österreich", "Numéros d'urgence en Autriche", "Números de emergencia en Austria"),
+    spoed: [
+      { nr: "112", naam: "Euro-Notruf 112", d: t("Elk noodgeval", "Any emergency", "Jeder Notfall", "Toute urgence", "Cualquier emergencia") },
+      { nr: "144", naam: "Rettung 144", d: t("Ambulance", "Ambulance", "Rettungsdienst", "Ambulance", "Ambulancia") },
+      { nr: "133", naam: "Polizei 133", d: t("Politie", "Police", "Polizei", "Police", "Policía") },
+      { nr: "122", naam: "Feuerwehr 122", d: t("Brandweer", "Fire brigade", "Feuerwehr", "Pompiers", "Bomberos") }
+    ],
+    algemeen: [
+      { nr: "141", naam: "Ärztenotdienst 141", d: t("Dokter buiten de spreekuren, als het geen levensgevaar is", "A doctor outside office hours, when it is not life-threatening", "Ärztliche Hilfe außerhalb der Ordinationszeiten, wenn es nicht lebensbedrohlich ist", "Médecin en dehors des heures de consultation, quand la vie n'est pas en danger", "Médico fuera del horario de consulta, cuando no hay peligro para la vida") },
+      { nr: "1450", naam: "Gesundheitshotline 1450", d: t("Medisch advies per telefoon, dag en nacht", "Medical advice by phone, day and night", "Gesundheitsberatung am Telefon, rund um die Uhr", "Conseil médical par téléphone, jour et nuit", "Consejo médico por teléfono, día y noche") }
+    ],
+    anoniem: [],
+    anoniemNoot: geenAnoniem(nm("Oostenrijk", "Austria", "Österreich", "L'Autriche", "Austria")),
+    hulp: { nr: "142", naam: "Telefonseelsorge" }
+  };
+  // Zwitserland (ch.ch)
+  LAND.ch = {
+    naam: t("Zwitserland", "Switzerland", "Schweiz", "Suisse", "Suiza"),
+    kop: t("Noodnummers in Zwitserland", "Emergency numbers in Switzerland", "Notrufnummern in der Schweiz", "Numéros d'urgence en Suisse", "Números de emergencia en Suiza"),
+    spoed: [
+      { nr: "112", naam: "Notruf / Urgence 112", d: t("Elk noodgeval; je komt bij de politie", "Any emergency; you are put through to the police", "Jeder Notfall; du wirst mit der Polizei verbunden", "Toute urgence ; tu es mis en relation avec la police", "Cualquier emergencia; te pasan con la policía") },
+      { nr: "144", naam: "Sanität / Ambulance 144", d: t("Ambulance", "Ambulance", "Rettungsdienst", "Ambulance", "Ambulancia") },
+      { nr: "117", naam: "Polizei / Police 117", d: t("Politie", "Police", "Polizei", "Police", "Policía") },
+      { nr: "118", naam: "Feuerwehr / Pompiers 118", d: t("Brandweer", "Fire brigade", "Feuerwehr", "Pompiers", "Bomberos") }
+    ],
+    algemeen: [],
+    algemeenNoot: t("De dokter van dienst heeft in Zwitserland per kanton een eigen nummer. Zoek het nummer van het kanton waar je bent.", "In Switzerland, each canton has its own number for the doctor on duty. Look up the number for the canton you are in.", "In der Schweiz hat jeder Kanton eine eigene Nummer für den ärztlichen Notfalldienst. Suche die Nummer des Kantons, in dem du bist.", "En Suisse, chaque canton a son propre numéro pour le médecin de garde. Cherche le numéro du canton où tu te trouves.", "En Suiza, cada cantón tiene su propio número para el médico de guardia. Busca el número del cantón donde estás."),
+    anoniem: [],
+    anoniemNoot: geenAnoniem(nm("Zwitserland", "Switzerland", "Die Schweiz", "La Suisse", "Suiza")),
+    hulpPer: { de: { nr: "143", naam: "Die Dargebotene Hand" }, fr: { nr: "143", naam: "La Main Tendue" } }
+  };
+  // België (police.be; therapyroute: 1733, 1813)
+  LAND.be = {
+    naam: t("België", "Belgium", "Belgien", "Belgique", "Bélgica"),
+    kop: t("Noodnummers in België", "Emergency numbers in Belgium", "Notrufnummern in Belgien", "Numéros d'urgence en Belgique", "Números de emergencia en Bélgica"),
+    spoed: [
+      { nr: "112", naam: "112", d: t("Ambulance en brandweer (en elk noodgeval)", "Ambulance and fire brigade (and any emergency)", "Rettungsdienst und Feuerwehr (und jeder Notfall)", "Ambulance et pompiers (et toute urgence)", "Ambulancia y bomberos (y cualquier emergencia)") },
+      { nr: "101", naam: "Politie / Police 101", d: t("Politie bij een noodgeval: bel direct 101, dat is sneller dan via 112", "Police in an emergency: call 101 directly, it is quicker than via 112", "Polizei im Notfall: ruf direkt die 101 an, das geht schneller als über die 112", "Police en cas d'urgence : appelle directement le 101, c'est plus rapide que par le 112", "Policía en caso de emergencia: llama directamente al 101, es más rápido que por el 112") }
+    ],
+    algemeen: [{ nr: "1733", naam: "Huisarts van wacht / Médecin de garde 1733", d: t("Dokter buiten de spreekuren (tegen lokaal tarief)", "A doctor outside office hours (local call rate)", "Arzt außerhalb der Sprechstunden (zum Ortstarif)", "Médecin en dehors des heures de consultation (tarif local)", "Médico fuera del horario de consulta (tarifa local)") }],
+    anoniem: [],
+    anoniemNoot: geenAnoniem(nm("België", "Belgium", "Belgien", "La Belgique", "Bélgica")),
+    hulpPer: { nl: { nr: "1813", naam: "Zelfmoordlijn 1813" }, fr: { nr: "0800 32 123", naam: "Centre de Prévention du Suicide" } }
+  };
+  // Ierland (gov.ie, 112.ie)
+  LAND.ie = {
+    naam: t("Ierland", "Ireland", "Irland", "Irlande", "Irlanda"),
+    kop: t("Noodnummers in Ierland", "Emergency numbers in Ireland", "Notrufnummern in Irland", "Numéros d'urgence en Irlande", "Números de emergencia en Irlanda"),
+    spoed: [
+      { nr: "112", naam: "Emergency 112", d: t("Politie (Garda), ambulance, brandweer en kustwacht", "Gardaí (police), ambulance, fire brigade and coast guard", "Polizei (Garda), Rettungsdienst, Feuerwehr und Küstenwache", "Police (Garda), ambulance, pompiers et garde-côtes", "Policía (Garda), ambulancia, bomberos y guardacostas") },
+      { nr: "999", naam: "Emergency 999", d: t("Werkt hetzelfde als 112", "Works the same as 112", "Funktioniert wie die 112", "Fonctionne comme le 112", "Funciona igual que el 112") }
+    ],
+    algemeen: [],
+    algemeenNoot: t("Ierland heeft geen landelijk nummer voor de politie zonder spoed. Bel het plaatselijke Garda-bureau.", "Ireland has no national non-emergency police number. Call the local Garda station.", "Irland hat keine landesweite Nummer für die Polizei ohne Notfall. Ruf die örtliche Garda-Wache an.", "L'Irlande n'a pas de numéro national pour la police hors urgence. Appelle le poste de Garda local.", "Irlanda no tiene un número nacional de policía para casos no urgentes. Llama a la comisaría local de la Garda."),
+    anoniem: [{ nr: "1800 666 111", naam: "Garda Confidential Line", d: t("Vertrouwelijk informatie over een misdrijf doorgeven", "Give information about a crime in confidence", "Vertraulich Hinweise zu einer Straftat geben", "Donner des informations sur un crime en toute confidentialité", "Dar información sobre un delito de forma confidencial") }],
+    hulp: { nr: "116 123", naam: "Samaritans" }
+  };
+  // Verenigde Staten (fcc.gov, samhsa.gov)
+  LAND.us = {
+    naam: t("Verenigde Staten", "United States", "Vereinigte Staaten", "États-Unis", "Estados Unidos"),
+    kop: t("Noodnummers in de Verenigde Staten", "Emergency numbers in the United States", "Notrufnummern in den Vereinigten Staaten", "Numéros d'urgence aux États-Unis", "Números de emergencia en los Estados Unidos"),
+    spoed: [{ nr: "911", naam: "Emergency 911", d: t("Politie, ambulance en brandweer", "Police, ambulance and fire department", "Polizei, Rettungsdienst und Feuerwehr", "Police, ambulance et pompiers", "Policía, ambulancia y bomberos") }],
+    algemeen: [],
+    algemeenNoot: t("Voor de politie zonder spoed heeft elke stad een eigen nummer (in sommige steden 311).", "For non-emergency police, each city has its own number (311 in some cities).", "Für die Polizei ohne Notfall hat jede Stadt eine eigene Nummer (in manchen Städten 311).", "Pour la police hors urgence, chaque ville a son propre numéro (le 311 dans certaines villes).", "Para la policía en casos no urgentes, cada ciudad tiene su propio número (el 311 en algunas ciudades)."),
+    anoniem: [],
+    anoniemNoot: t("Anoniem melden gaat in de Verenigde Staten via de plaatselijke Crime Stoppers; elke regio heeft een eigen nummer.", "In the United States, anonymous reports go through the local Crime Stoppers; each area has its own number.", "In den Vereinigten Staaten meldest du anonym über die örtlichen Crime Stoppers; jede Region hat eine eigene Nummer.", "Aux États-Unis, on signale anonymement via les Crime Stoppers locaux ; chaque région a son propre numéro.", "En los Estados Unidos, las denuncias anónimas van a través de los Crime Stoppers locales; cada zona tiene su propio número."),
+    hulp: { nr: "988", naam: "988 Suicide & Crisis Lifeline" }
+  };
+  // Canada (canada.ca, 988.ca, canadiancrimestoppers.org)
+  LAND.ca = {
+    naam: t("Canada", "Canada", "Kanada", "Canada", "Canadá"),
+    kop: t("Noodnummers in Canada", "Emergency numbers in Canada", "Notrufnummern in Kanada", "Numéros d'urgence au Canada", "Números de emergencia en Canadá"),
+    spoed: [{ nr: "911", naam: "Emergency / Urgence 911", d: t("Politie, ambulance en brandweer", "Police, ambulance and fire department", "Polizei, Rettungsdienst und Feuerwehr", "Police, ambulance et pompiers", "Policía, ambulancia y bomberos") }],
+    algemeen: [{ nr: "811", naam: "811 Health Line / Info-Santé", d: t("Medisch advies van een verpleegkundige, in de meeste provincies", "Advice from a nurse, in most provinces", "Medizinischer Rat von einer Pflegekraft, in den meisten Provinzen", "Conseils d'une infirmière, dans la plupart des provinces", "Consejo de una enfermera, en la mayoría de las provincias") }],
+    anoniem: [{ nr: "1-800-222-8477", naam: "Crime Stoppers / Échec au crime", d: t("Misdaad anoniem melden", "Report crime anonymously", "Straftaten anonym melden", "Signaler un crime anonymement", "Denunciar un delito de forma anónima") }],
+    hulp: { nr: "988", naam: "9-8-8 Suicide Crisis Helpline" }
+  };
+  // Australië (studyaustralia.gov.au, aic.gov.au, betterhealth.vic.gov.au)
+  LAND.au = {
+    naam: t("Australië", "Australia", "Australien", "Australie", "Australia"),
+    kop: t("Noodnummers in Australië", "Emergency numbers in Australia", "Notrufnummern in Australien", "Numéros d'urgence en Australie", "Números de emergencia en Australia"),
+    spoed: [
+      { nr: "000", naam: "Triple Zero 000", d: t("Politie, ambulance en brandweer", "Police, ambulance and fire", "Polizei, Rettungsdienst und Feuerwehr", "Police, ambulance et pompiers", "Policía, ambulancia y bomberos") },
+      { nr: "112", naam: "Emergency 112", d: t("Alleen vanaf een mobiele telefoon; je komt bij 000", "Mobile phones only; you are put through to 000", "Nur vom Handy; du wirst mit der 000 verbunden", "Depuis un portable uniquement ; tu es mis en relation avec le 000", "Solo desde un móvil; te pasan con el 000") }
+    ],
+    algemeen: [
+      { nr: "131 444", naam: "Police Assistance Line", d: t("Politie als het geen spoed is, bijvoorbeeld om diefstal te melden", "Police when it is not urgent, for example to report a theft", "Polizei, wenn es nicht dringend ist, zum Beispiel um einen Diebstahl zu melden", "Police quand ce n'est pas urgent, par exemple pour signaler un vol", "Policía cuando no es urgente, por ejemplo para denunciar un robo") },
+      { nr: "1800 022 222", naam: "healthdirect", d: t("Medisch advies, dag en nacht", "Health advice, day and night", "Medizinischer Rat, rund um die Uhr", "Conseil médical, jour et nuit", "Consejo médico, día y noche") }
+    ],
+    anoniem: [{ nr: "1800 333 000", naam: "Crime Stoppers", d: t("Misdaad anoniem melden", "Report crime anonymously", "Straftaten anonym melden", "Signaler un crime anonymement", "Denunciar un delito de forma anónima") }],
+    hulp: { nr: "13 11 14", naam: "Lifeline" }
+  };
+  // Mexico (gob.mx: 911, 089, Línea de la Vida)
+  LAND.mx = {
+    naam: t("Mexico", "Mexico", "Mexiko", "Mexique", "México"),
+    kop: t("Noodnummers in Mexico", "Emergency numbers in Mexico", "Notrufnummern in Mexiko", "Numéros d'urgence au Mexique", "Números de emergencia en México"),
+    spoed: [{ nr: "911", naam: "Emergencias 911", d: t("Politie, ambulance, brandweer en civiele bescherming", "Police, ambulance, fire and civil protection", "Polizei, Rettungsdienst, Feuerwehr und Zivilschutz", "Police, ambulance, pompiers et protection civile", "Policía, ambulancia, bomberos y protección civil") }],
+    algemeen: [{ nr: "088", naam: "Guardia Nacional 088", d: t("Geen spoed: een misdrijf melden of hulp op de grote wegen", "Not urgent: report a crime or get help on the highways", "Kein Notfall: eine Straftat melden oder Hilfe auf den Fernstraßen", "Pas urgent : signaler un délit ou de l'aide sur les grandes routes", "Sin urgencia: denunciar un delito o pedir ayuda en carretera") }],
+    anoniem: [{ nr: "089", naam: "Denuncia Anónima 089", d: t("Misdaad anoniem melden, bijvoorbeeld afpersing", "Report crime anonymously, for example extortion", "Straftaten anonym melden, zum Beispiel Erpressung", "Signaler un crime anonymement, par exemple une extorsion", "Denunciar un delito de forma anónima, por ejemplo una extorsión") }],
+    hulp: { nr: "800 911 2000", naam: "Línea de la Vida" }
+  };
+  // Argentinië (argentina.gob.ar; gov.uk: 135 / 0800 345 1435)
+  LAND.ar = {
+    naam: t("Argentinië", "Argentina", "Argentinien", "Argentine", "Argentina"),
+    kop: t("Noodnummers in Argentinië", "Emergency numbers in Argentina", "Notrufnummern in Argentinien", "Numéros d'urgence en Argentine", "Números de emergencia en Argentina"),
+    spoed: [
+      { nr: "911", naam: "Emergencias 911", d: t("Politie en ambulance", "Police and ambulance", "Polizei und Rettungsdienst", "Police et ambulance", "Policía y ambulancia") },
+      { nr: "107", naam: "SAME 107", d: t("Ambulance (Buenos Aires en omgeving)", "Ambulance (Buenos Aires and surroundings)", "Rettungsdienst (Buenos Aires und Umgebung)", "Ambulance (Buenos Aires et ses environs)", "Ambulancia (Buenos Aires y alrededores)") },
+      { nr: "100", naam: "Bomberos 100", d: t("Brandweer", "Fire brigade", "Feuerwehr", "Pompiers", "Bomberos") }
+    ],
+    algemeen: [],
+    algemeenNoot: t("Argentinië heeft geen landelijk nummer voor hulp zonder spoed. Vraag het je hotel of de plaatselijke politie.", "Argentina has no national non-emergency number. Ask your hotel or the local police.", "Argentinien hat keine landesweite Nummer für nicht dringende Fälle. Frag dein Hotel oder die örtliche Polizei.", "L'Argentine n'a pas de numéro national pour les cas non urgents. Demande à ton hôtel ou à la police locale.", "Argentina no tiene un número nacional para casos no urgentes. Pregunta en tu hotel o a la policía local."),
+    anoniem: [],
+    anoniemNoot: geenAnoniem(nm("Argentinië", "Argentina", "Argentinien", "L'Argentine", "Argentina")),
+    hulp: { nr: "135", alt: "0800 345 1435", naam: "Centro de Asistencia al Suicida" }
+  };
+  // Colombia (minsalud.gov.co: 123, 106)
+  LAND.co = {
+    naam: t("Colombia", "Colombia", "Kolumbien", "Colombie", "Colombia"),
+    kop: t("Noodnummers in Colombia", "Emergency numbers in Colombia", "Notrufnummern in Kolumbien", "Numéros d'urgence en Colombie", "Números de emergencia en Colombia"),
+    spoed: [{ nr: "123", naam: "Línea de emergencias 123", d: t("Politie, ambulance, brandweer: elk noodgeval", "Police, ambulance, fire: any emergency", "Polizei, Rettungsdienst, Feuerwehr: jeder Notfall", "Police, ambulance, pompiers : toute urgence", "Policía, ambulancia, bomberos: cualquier emergencia") }],
+    algemeen: [],
+    algemeenNoot: t("Colombia heeft geen landelijk nummer voor hulp zonder spoed. Bel bij twijfel 123.", "Colombia has no national non-emergency number. If in doubt, call 123.", "Kolumbien hat keine landesweite Nummer für nicht dringende Fälle. Im Zweifel ruf die 123 an.", "La Colombie n'a pas de numéro national pour les cas non urgents. En cas de doute, appelle le 123.", "Colombia no tiene un número nacional para casos no urgentes. Si tienes dudas, llama al 123."),
+    anoniem: [],
+    anoniemNoot: geenAnoniem(nm("Colombia", "Colombia", "Kolumbien", "La Colombie", "Colombia")),
+    hulp: { nr: "106", naam: "Línea 106" }
+  };
+  // Chili (chileatiende.gob.cl, minsal.cl: 131, 132, 133, *4242, *4141)
+  LAND.cl = {
+    naam: t("Chili", "Chile", "Chile", "Chili", "Chile"),
+    kop: t("Noodnummers in Chili", "Emergency numbers in Chile", "Notrufnummern in Chile", "Numéros d'urgence au Chili", "Números de emergencia en Chile"),
+    spoed: [
+      { nr: "131", naam: "SAMU 131", d: t("Ambulance", "Ambulance", "Rettungsdienst", "Ambulance", "Ambulancia") },
+      { nr: "133", naam: "Carabineros 133", d: t("Politie", "Police", "Polizei", "Police", "Policía") },
+      { nr: "132", naam: "Bomberos 132", d: t("Brandweer", "Fire brigade", "Feuerwehr", "Pompiers", "Bomberos") }
+    ],
+    algemeen: [],
+    algemeenNoot: t("Chili heeft geen apart nummer voor de politie zonder spoed. Ga naar het dichtstbijzijnde politiebureau (Carabineros).", "Chile has no separate non-emergency police number. Go to the nearest police station (Carabineros).", "Chile hat keine eigene Nummer für die Polizei ohne Notfall. Geh zur nächsten Polizeiwache (Carabineros).", "Le Chili n'a pas de numéro à part pour la police hors urgence. Va au poste de police le plus proche (Carabineros).", "Chile no tiene un número aparte para la policía en casos no urgentes. Acude a la comisaría más cercana (Carabineros)."),
+    anoniem: [{ nr: "*4242", naam: "Denuncia Seguro", d: t("Misdaad anoniem melden, dag en nacht", "Report crime anonymously, day and night", "Straftaten anonym melden, rund um die Uhr", "Signaler un crime anonymement, jour et nuit", "Denunciar un delito de forma anónima, día y noche") }],
+    hulp: { nr: "*4141", naam: "Línea de Prevención del Suicidio" }
+  };
+  // Peru (gob.pe: 105, 106, 116, Línea 113)
+  LAND.pe = {
+    naam: t("Peru", "Peru", "Peru", "Pérou", "Perú"),
+    kop: t("Noodnummers in Peru", "Emergency numbers in Peru", "Notrufnummern in Peru", "Numéros d'urgence au Pérou", "Números de emergencia en Perú"),
+    spoed: [
+      { nr: "105", naam: "Policía Nacional 105", d: t("Politie", "Police", "Polizei", "Police", "Policía") },
+      { nr: "106", naam: "SAMU 106", d: t("Ambulance", "Ambulance", "Rettungsdienst", "Ambulance", "Ambulancia") },
+      { nr: "116", naam: "Bomberos 116", d: t("Brandweer", "Fire brigade", "Feuerwehr", "Pompiers", "Bomberos") }
+    ],
+    algemeen: [{ nr: "113", naam: "Línea 113 Salud", d: t("Medisch advies, dag en nacht", "Health advice, day and night", "Medizinischer Rat, rund um die Uhr", "Conseil médical, jour et nuit", "Orientación en salud, día y noche") }],
+    anoniem: [],
+    anoniemNoot: geenAnoniem(nm("Peru", "Peru", "Peru", "Le Pérou", "Perú")),
+    hulp: { nr: "113", naam: "Línea 113 (salud mental)" }
+  };
+  // Welke landen je per app als bestemming kunt kiezen (de eerste is het land van de app)
+  var REIS_LANDEN = { nl: ["nl", "be"], es: ["es", "mx", "ar", "co", "cl", "pe"], de: ["de", "at", "ch"], fr: ["fr", "be", "ch", "ca"], en: ["en", "ie", "us", "ca", "au"] };
+  // Gespreksvolgorde voor een spoednummer in een reisland: algemene stappen die overal gelden
+  var SCRIPT_REIS = [
+    t("Zeg wat er is gebeurd.", "Say what has happened.", "Sag, was passiert ist.", "Dis ce qui s'est passé.", "Di qué ha pasado."),
+    t("Zeg waar je bent: plaats, straat en huisnummer, of iets herkenbaars in de buurt.", "Say where you are: town, street and house number, or a landmark nearby.", "Sag, wo du bist: Ort, Straße und Hausnummer oder etwas Bekanntes in der Nähe.", "Dis où tu es : ville, rue et numéro, ou un repère proche.", "Di dónde estás: población, calle y número, o un punto de referencia cercano."),
+    t("Zeg hoeveel mensen gewond zijn en of ze bij bewustzijn zijn.", "Say how many people are hurt and whether they are conscious.", "Sag, wie viele Menschen verletzt sind und ob sie bei Bewusstsein sind.", "Dis combien de personnes sont blessées et si elles sont conscientes.", "Di cuántos heridos hay y si están conscientes."),
+    t("Zeg welke taal je spreekt.", "Say which language you speak.", "Sag, welche Sprache du sprichst.", "Dis quelle langue tu parles.", "Di qué idioma hablas."),
+    t("Beantwoord de vragen. Hang pas op als dat gezegd wordt.", "Answer the questions. Do not hang up until you are told to.", "Beantworte die Fragen. Leg erst auf, wenn man es dir sagt.", "Réponds aux questions. Ne raccroche pas avant qu'on te le dise.", "Responde a las preguntas. No cuelgues hasta que te lo digan.")
+  ];
+  // De gegevens van een land voor de app met doeltaal d; bij landen met meer talen de hulplijn in de taal van de app
+  function landVoor(code, d) {
+    var ld = LAND[code] || LAND[d];
+    if (!ld.hulpPer) return ld;
+    var kopie = {}; for (var k in ld) kopie[k] = ld[k];
+    kopie.hulp = ld.hulpPer[d] || ld.hulpPer[Object.keys(ld.hulpPer)[0]];
+    return kopie;
+  }
+
+
   // ---------- Teksten van de interface (taal van de gebruiker) ----------
   var UI = {
+    bestemming: t("Bestemming", "Destination", "Reiseziel", "Destination", "Destino"),
+    bestemmingUitleg: t("Kies je een ander land, dan toont de pagina Nood de noodnummers van dat land. Staat hier {land}, dan zie je daar de gewone nummers.", "If you choose another country, the Emergency page shows the emergency numbers of that country. If it says {land} here, you see the usual numbers there.", "Wählst du ein anderes Land, zeigt die Seite Notfall die Notrufnummern dieses Landes. Steht hier {land}, siehst du dort die üblichen Nummern.", "Si tu choisis un autre pays, la page Urgence affiche les numéros d'urgence de ce pays. S'il y a {land} ici, tu y vois les numéros habituels.", "Si eliges otro país, la página Emergencia muestra los números de emergencia de ese país. Si aquí pone {land}, allí ves los números habituales."),
+    reisNoot: t("✈️ Volgens je reisplan ga je naar {land}. Dit pas je aan bij Oefenen > Vandaag > Op reis.", "✈️ According to your travel plan, you are going to {land}. You can change this under Practise > Today > Travelling.", "✈️ Laut deinem Reiseplan fährst du nach: {land}. Das änderst du unter Üben > Heute > Auf Reisen.", "✈️ D'après ton plan de voyage, tu vas en : {land}. Tu peux le changer dans S'entraîner > Aujourd'hui > En voyage.", "✈️ Según tu plan de viaje, vas a: {land}. Puedes cambiarlo en Practicar > Hoy > De viaje."),
     tab: t("Nood", "Emergency", "Notfall", "Urgence", "Emergencia"),
     zinnen: t("Zinnen", "Sentences", "Sätze", "Phrases", "Frases"),
     toon: t("Toonstand", "Show mode", "Zeigemodus", "Mode affichage", "Modo mostrar"),
@@ -427,10 +624,11 @@ var NOOD = (function () {
     "interior.gob.es (112, 091, 062); juntadeandalucia.es (902 102 112 voor toeristen); sanidad.gob.es/linea024 (024)",
     "barmer.de en gesund.bund.de (112, 110, 116117); telefonseelsorge.de (0800 111 0 111, 0800 111 0 222); W-Fragen: DGUV",
     "service-public.fr (112, 15, 17, 18, 114, SAS via 15); sante.fr (3114)",
-    "gov.uk 999 en 112; childline.org.uk (55); 111.wales.nhs.uk (please/police); crimestoppers-uk.org (0800 555 111); samaritans (116 123)"
+    "gov.uk 999 en 112; childline.org.uk (55); 111.wales.nhs.uk (please/police); crimestoppers-uk.org (0800 555 111); samaritans (116 123)",
+    "Reisbestemmingen: oesterreich.gv.at en gesundheit.gv.at (AT); ch.ch (CH); police.be (BE); gov.ie, 112.ie, garda.ie (IE); fcc.gov en samhsa.gov (US); canada.ca, 988.ca, canadiancrimestoppers.org (CA); studyaustralia.gov.au, healthdirect.gov.au (AU); gob.mx (MX); argentina.gob.ar (AR); minsalud.gov.co (CO); chileatiende.gob.cl (CL); gob.pe (PE)"
   ];
 
   return { echtBellen: ECHT_BELLEN, cats: CATS, zinnen: ZINNEN, land: LAND, script: SCRIPT, scriptEnUi: SCRIPT_EN_UI,
-    scriptAlgemeen: SCRIPT_ALGEMEEN, scriptAnoniem: SCRIPT_ANONIEM, ui: UI, talen: TALEN, bloed: BLOED, allergie: ALLERGIE,
+    scriptAlgemeen: SCRIPT_ALGEMEEN, scriptReis: SCRIPT_REIS, reisLanden: REIS_LANDEN, landVoor: landVoor, scriptAnoniem: SCRIPT_ANONIEM, ui: UI, talen: TALEN, bloed: BLOED, allergie: ALLERGIE,
     aandoening: AANDOENING, relatie: RELATIE, overdracht: overdracht, datum: datum, bronnen: BRONNEN };
 })();

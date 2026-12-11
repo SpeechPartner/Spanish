@@ -1,6 +1,6 @@
 // Hoofdpagina: alles uit de eigen cache, zodat de pagina ook zonder internet opent.
 // Verhoog CACHE bij elke release (zelfde nummer als de apps).
-var CACHE = "sp-hub-v5.0.1";
+var CACHE = "sp-hub-v5.1";
 var BESTANDEN = ["./", "index.html", "hub.css", "hub.js", "manifest.webmanifest", "img/ara.webp", "img/ara-voeten.webp", "img/icon-192.png", "img/icon-512.png", "img/apple-touch-icon.png",
   "img/logo-es.png", "img/logo-de.png", "img/logo-fr.png", "img/logo-en.png", "img/logo-nl.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BESTANDEN); }).then(function () { return self.skipWaiting(); })); });

@@ -22,8 +22,8 @@ button { font: inherit; cursor: pointer; }
 .hero-ara, .hero-voeten { display: block; width: 100%; height: auto; }
 .hero-ara { filter: drop-shadow(0 10px 18px rgba(0,0,20,.35)); }
 .hero-voeten { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
-/* De stok: zo breed als het scherm, op de hoogte van de poten (58,3% van de hoogte van de ara) */
-.stok { position: absolute; z-index: 1; top: 58.3%; left: calc(50% - 50vw); width: 100vw; height: calc(var(--w) * .085);
+/* De stok: zo breed als het scherm, op de hoogte van de poten (56,9% van de hoogte van de ara; de tenen liggen eroverheen) */
+.stok { position: absolute; z-index: 1; top: 56.9%; left: calc(50% - 50vw); width: 100vw; height: calc(var(--w) * .085);
   border-radius: 999px; background:
     repeating-linear-gradient(100deg, rgba(60,30,10,0) 0 26px, rgba(60,30,10,.18) 26px 29px, rgba(60,30,10,0) 29px 61px),
     linear-gradient(180deg, #b07a45 0%, #8a5a2e 38%, #6b4220 72%, #4f2f15 100%);
