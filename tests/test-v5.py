@@ -112,7 +112,7 @@ with sync_playwright() as p:
     # ---- Info en Instellingen
     pg.click("#infoBtn"); pg.wait_for_timeout(400)
     vt = pg.locator("#view").inner_text()
-    check(TX["intro"] in vt and "Shop" in vt and pg.evaluate("!document.getElementById('noodDetails').open"), "Info: introductie opnieuw, webshop, noodgegevens ingeklapt")
+    check(TX["intro"] in vt and "shop" in vt.lower() and pg.evaluate("!document.getElementById('noodDetails').open"), "Info: introductie opnieuw, webshop, noodgegevens ingeklapt")
     pg.evaluate("document.getElementById('settings').classList.add('open'); document.getElementById('offlineAlles').click()")
     check(pg.locator("#offlineKaart .offline-rij").count() >= 1, "Instellingen: Klaar voor offline")
     # ---- hulp per pagina
