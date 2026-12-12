@@ -302,6 +302,139 @@ de: Ich weiß es nicht. / Weiß ich nicht. / Keine Ahnung. / Ich weiß nicht.
 fr: Je ne sais pas. / Aucune idée. / J'en sais rien. / Je n'en sais rien.
 es: No sé. / No lo sé. / Ni idea. / No tengo ni idea.
 
+niet-zeker
+nl: Ik weet het niet zeker. / Ik ben er niet zeker van. / Ik weet het niet precies.
+en: I'm not sure. / I am not sure. / I'm not certain.
+de: Ich bin mir nicht sicher. / Ich weiß es nicht genau.
+fr: Je ne suis pas sûr[|e]. / Je n'en suis pas sûr[|e].
+es: No estoy segur[o|a].
+
+allergie-noten
+nl: Ik ben allergisch voor noten. / Ik heb een notenallergie.
+en: I'm allergic to nuts. / I am allergic to nuts. / I have a nut allergy.
+de: Ich bin allergisch gegen Nüsse. / Ich habe eine Nussallergie.
+fr: Je suis allergique aux fruits à coque.
+es: Soy alérgic[o|a] a los frutos secos.
+
+allergie-pindas
+nl: Ik ben allergisch voor pinda's. / Ik heb een pinda-allergie.
+en: I'm allergic to peanuts. / I am allergic to peanuts. / I have a peanut allergy.
+de: Ich bin allergisch gegen Erdnüsse. / Ich habe eine Erdnussallergie.
+fr: Je suis allergique aux arachides. / Je suis allergique aux cacahuètes.
+es: Soy alérgic[o|a] a los cacahuetes.
+
+allergie-gluten
+nl: Ik ben allergisch voor gluten. / Ik kan geen gluten eten.
+en: I'm allergic to gluten. / I am allergic to gluten. / I can't eat gluten.
+de: Ich bin allergisch gegen Gluten. / Ich vertrage kein Gluten.
+fr: Je suis allergique au gluten. / Je ne peux pas manger de gluten.
+es: Soy alérgic[o|a] al gluten. / No puedo comer gluten.
+
+lactose
+nl: Ik ben lactose-intolerant. / Ik kan geen lactose verdragen.
+en: I'm lactose intolerant. / I am lactose intolerant.
+de: Ich habe eine Laktoseintoleranz. / Ich vertrage keine Laktose.
+fr: Je suis intolérant[|e] au lactose.
+es: Soy intolerante a la lactosa.
+
+allergie-schaaldieren
+nl: Ik ben allergisch voor schaaldieren.
+en: I'm allergic to shellfish. / I am allergic to shellfish.
+de: Ich bin allergisch gegen Schalentiere.
+fr: Je suis allergique aux crustacés.
+es: Soy alérgic[o|a] al marisco.
+
+allergie-eieren
+nl: Ik ben allergisch voor eieren.
+en: I'm allergic to eggs. / I am allergic to eggs.
+de: Ich bin allergisch gegen Eier.
+fr: Je suis allergique aux œufs.
+es: Soy alérgic[o|a] al huevo.
+
+allergie-penicilline
+nl: Ik ben allergisch voor penicilline.
+en: I'm allergic to penicillin. / I am allergic to penicillin.
+de: Ich bin allergisch gegen Penicillin.
+fr: Je suis allergique à la pénicilline.
+es: Soy alérgic[o|a] a la penicilina.
+
+dichtstbij-apotheek
+nl: Waar is de dichtstbijzijnde apotheek?
+en: Where is the nearest pharmacy? / Where's the nearest pharmacy?
+de: Wo ist die nächste Apotheke?
+fr: Où est la pharmacie la plus proche ?
+es: ¿Dónde está la farmacia más cercana?
+
+dichtstbij-supermarkt
+nl: Waar is de dichtstbijzijnde supermarkt?
+en: Where is the nearest supermarket? / Where's the nearest supermarket?
+de: Wo ist der nächste Supermarkt?
+fr: Où est le supermarché le plus proche ?
+es: ¿Dónde está el supermercado más cercano?
+
+dichtstbij-geldautomaat
+nl: Waar is de dichtstbijzijnde geldautomaat?
+en: Where is the nearest cash machine? / Where's the nearest cash machine?
+de: Wo ist der nächste Geldautomat?
+fr: Où est le distributeur le plus proche ?
+es: ¿Dónde está el cajero más cercano?
+
+dichtstbij-bushalte
+nl: Waar is de dichtstbijzijnde bushalte?
+en: Where is the nearest bus stop? / Where's the nearest bus stop?
+de: Wo ist die nächste Bushaltestelle?
+fr: Où est l'arrêt de bus le plus proche ?
+es: ¿Dónde está la parada de autobús más cercana?
+
+dichtstbij-ziekenhuis
+nl: Waar is het dichtstbijzijnde ziekenhuis?
+en: Where is the nearest hospital? / Where's the nearest hospital?
+de: Wo ist das nächste Krankenhaus?
+fr: Où est l'hôpital le plus proche ?
+es: ¿Dónde está el hospital más cercano?
+
+dichtstbij-metrostation
+nl: Waar is de dichtstbijzijnde metrostation?
+en: Where is the nearest metro station? / Where's the nearest metro station?
+de: Wo ist die nächste U-Bahn-Station?
+fr: Où est la station de métro la plus proche ?
+es: ¿Dónde está la estación de metro más cercana?
+
+dichtstbij-wc
+nl: Waar is de dichtstbijzijnde wc? / Waar is het dichtstbijzijnde toilet?
+en: Where is the nearest toilet? / Where are the nearest toilets?
+de: Wo ist die nächste Toilette?
+fr: Où sont les toilettes les plus proches ?
+es: ¿Dónde está el baño más cercano?
+
+eten-heerlijk
+nl: Het eten was heerlijk. / Het eten was erg lekker.
+en: The food was delicious. / The food was lovely.
+de: Das Essen war köstlich. / Das Essen war sehr lecker.
+fr: Le repas était délicieux. / La nourriture était délicieuse.
+es: La comida estaba deliciosa. / La comida estaba buenísima.
+
+laatste-trein
+nl: Hoe laat gaat de laatste trein? / Wanneer gaat de laatste trein? / Hoe laat vertrekt de laatste trein?
+en: What time is the last train? / When does the last train leave?
+de: Wann fährt der letzte Zug?
+fr: À quelle heure part le dernier train ?
+es: ¿A qué hora sale el último tren?
+
+laatste-trein-centrum
+nl: Hoe laat gaat de laatste trein naar het centrum? / Wanneer gaat de laatste trein naar het centrum?
+en: What time is the last train to the city centre? / When does the last train to the city centre leave?
+de: Wann fährt der letzte Zug ins Zentrum?
+fr: À quelle heure part le dernier train pour le centre-ville ?
+es: ¿A qué hora sale el último tren al centro?
+
+laatste-trein-naar
+nl: Hoe laat gaat de laatste trein naar {X}? / Wanneer gaat de laatste trein naar {X}?
+en: What time is the last train to {X}?
+de: Wann fährt der letzte Zug nach {X}?
+fr: À quelle heure part le dernier train pour {X} ?
+es: ¿A qué hora sale el último tren a {X}?
+
 maakt-niet-uit
 nl: Het maakt me niet uit. / Maakt me niet uit. / Het maakt mij niet uit. / Maakt mij niet uit.
 en: I don't mind. / It doesn't matter to me.
@@ -882,6 +1015,69 @@ en: I miss you.
 de: Ich vermisse dich. / Du fehlst mir.
 fr: Tu me manques.
 es: Te echo de menos. / Te extraño.
+
+gemist
+nl: Ik heb je gemist. / Ik heb jou gemist.
+en: I missed you. / I've missed you. / I have missed you.
+de: Ich habe dich vermisst. / Du hast mir gefehlt.
+fr: Tu m'as manqué.
+es: Te he echado de menos. / Te eché de menos. / Te extrañé.
+
+mis-jullie
+nl: Ik mis jullie.
+en: I miss you all. / I miss you guys.
+de: Ich vermisse euch. / Ihr fehlt mir.
+fr: Vous me manquez.
+es: Os echo de menos. / Los extraño.
+
+gemist-jullie
+nl: Ik heb jullie gemist.
+en: I missed you all. / I've missed you all. / I missed you guys.
+de: Ich habe euch vermisst. / Ihr habt mir gefehlt.
+fr: Vous m'avez manqué.
+es: Os he echado de menos. / Los extrañé.
+
+mis-je-mij
+nl: Mis je me? / Mis je mij?
+en: Do you miss me?
+de: Vermisst du mich? / Fehle ich dir?
+fr: Je te manque ?
+es: ¿Me echas de menos? / ¿Me extrañas?
+
+mis-familie
+nl: Ik mis mijn familie.
+en: I miss my family.
+de: Ich vermisse meine Familie. / Meine Familie fehlt mir.
+fr: Ma famille me manque.
+es: Echo de menos a mi familia. / Extraño a mi familia.
+
+heimwee
+nl: Ik heb heimwee. / Ik mis thuis.
+en: I'm homesick. / I miss home.
+de: Ich habe Heimweh. / Ich vermisse mein Zuhause.
+fr: J'ai le mal du pays. / Ma maison me manque.
+es: Echo de menos mi casa. / Extraño mi casa.
+
+trein-gemist
+nl: Ik heb de trein gemist.
+en: I missed the train. / I've missed the train.
+de: Ich habe den Zug verpasst.
+fr: J'ai raté le train. / J'ai manqué le train.
+es: He perdido el tren. / Perdí el tren.
+
+bus-gemist
+nl: Ik heb de bus gemist.
+en: I missed the bus. / I've missed the bus.
+de: Ich habe den Bus verpasst.
+fr: J'ai raté le bus. / J'ai manqué le bus.
+es: He perdido el autobús. / Perdí el autobús.
+
+vlucht-gemist
+nl: Ik heb mijn vlucht gemist.
+en: I missed my flight. / I've missed my flight.
+de: Ich habe meinen Flug verpasst.
+fr: J'ai raté mon vol. / J'ai manqué mon vol.
+es: He perdido mi vuelo. / Perdí mi vuelo.
 
 hou-van-je
 nl: Ik hou van je. / Ik hou van jou. / Ik houd van je.

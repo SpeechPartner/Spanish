@@ -8,7 +8,7 @@ function run() {
   const O = require(path.join(ROOT, "js", "oefenen.js"));
   let fail = 0;
   const check = (naam, ok, info) => { console.log((ok ? "ok   " : "FOUT ") + "oefenen: " + naam + (ok || !info ? "" : "  (" + info + ")")); if (!ok) fail++; };
-  const SLUIT = /(cuídate|cuídese|cuídense|hasta|que tengas?|que disfrut|buen provecho|que te vaya|nos vemos|que se mejore|chao|adiós|que lo pases bien|que descanses|que aproveche)/i;
+  const SLUIT = /(cuídate|cuídese|cuídense|hasta|que tengas?|que pases?|que disfrut|buen provecho|que te vaya|nos vemos|que se mejore|chao|adiós|que lo pases bien|que descanses|que aproveche)/i;
   const LANGEN = ["nl", "en", "de", "fr"];
 
   check("er zijn gesprekken", O.SCENES.length >= 2, String(O.SCENES.length));
@@ -48,13 +48,33 @@ function run() {
         });
         const fout = b.opts.find((x) => x.k === "fout");
         const r1 = O.reactie(sc, v, bi, fout, 1), r2 = O.reactie(sc, v, bi, fout, 2), r3 = O.reactie(sc, v, bi, fout, 3);
-        check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 1e fout vraagt wat je bedoelt en geeft een nieuwe kans", r1.lijnen.length === 1 && (sc.u ? /qué quiere decir/i : /qué quieres decir/i).test(r1.lijnen[0]) && r1.opnieuw === true && r1.verder === false);
-        check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 2e fout vraagt of het goed gaat en geeft een nieuwe kans", r2.lijnen.length === 1 && (sc.u ? /se encuentra bien/i : /estás bien/i).test(r2.lijnen[0]) && r2.opnieuw === true);
+        const g0 = b.opts.find((x) => x.k === "goed"), tag = sc.id + " v" + v + " beurt " + (bi + 1);
+        if (fout.echt && fout.echt.soort === "mis") {
+          check(tag + ": antwoord op een andere vraag: een echt goed antwoord uit dit gesprek, de partner vraagt wat je bedoelt", fout.es !== g0.es && beurten.some((b2) => b2.opts.some((x) => x.k === "goed" && x.es === fout.es)) && (sc.u ? /qué quiere decir/i : /qué quieres decir/i).test(r1.lijnen[0]) && r1.opnieuw && r1.uitleg && r1.uitleg.nl, fout.es);
+        } else if (fout.echt) {
+          // echte fout: zelfde betekenis als het goede antwoord, maar één fout; de partner herhaalt de goede zin en de app legt uit
+          check(tag + ": echte fout lijkt op het goede antwoord maar is anders", fout.es !== g0.es && fout.echt.goed === g0.es && JSON.stringify(fout.gl) === JSON.stringify(g0.gl), fout.es);
+          const herh = (sc.u ? "¿Quiere decir: «" : "¿Quieres decir: «") + g0.es + "»?";
+          check(tag + ": 1e en 2e echte fout: de partner herhaalt de goede zin, nieuwe kans", r1.lijnen[0] === herh && r2.lijnen[0] === herh && r1.opnieuw === true && r2.opnieuw === true && r1.verder === false, r1.lijnen[0]);
+          check(tag + ": uitleg in vijf talen met het goede en het foute stuk", r1.uitleg && ["nl", "en", "de", "fr", "es"].every((l) => r1.uitleg[l] && r1.uitleg[l].indexOf("«" + fout.echt.juist + "»") >= 0 && r1.uitleg[l].indexOf("«" + fout.echt.fout + "»") >= 0) && fout.echt.juist !== fout.echt.fout, JSON.stringify(fout.echt));
+        } else {
+          check(tag + ": 1e fout vraagt wat je bedoelt en geeft een nieuwe kans", r1.lijnen.length === 1 && (sc.u ? /qué quiere decir/i : /qué quieres decir/i).test(r1.lijnen[0]) && r1.opnieuw === true && r1.verder === false);
+          check(tag + ": 2e fout vraagt of het goed gaat en geeft een nieuwe kans", r2.lijnen.length === 1 && (sc.u ? /se encuentra bien/i : /estás bien/i).test(r2.lijnen[0]) && r2.opnieuw === true);
+        }
         check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 3e fout sluit respectvol af", r3.lijnen.length === 1 && SLUIT.test(r3.lijnen[0]) && r3.opnieuw === false && r3.verder === false);
       });
     });
   });
 
+  // Echte fouten: de meeste foute antwoorden zijn een echte fout (lidwoord, werkwoordsvorm, je/u, ...)
+  { let tot = 0, echt = 0; O.SCENES.forEach((sc) => Object.keys(sc.versies).forEach((v) => sc.versies[v].forEach((b) => b.opts.forEach((x) => { if (x.k === "fout") { tot++; if (x.echt) echt++; } }))));
+    check("echte fouten: alle foute antwoorden zijn een echte fout of een antwoord op een andere vraag (" + echt + " van " + tot + ")", echt === tot); }
+  [["Me llamo Anna.", "werkwoord", "Me llama Anna."], ["Un billete para Toledo, por favor.", "lidwoord", "Una billete para Toledo, por favor."], ["Te la traigo ahora.", null, null]].forEach(([z, soort, uit]) => {
+    const f = O.maakFout(z, "es", false, 0);
+    check("echte fout: " + z + " → " + (uit || "geen"), soort ? f && f.soort === soort && f.es === uit : f === null, JSON.stringify(f));
+  });
+  const fu = O.maakFout("¿Puede ayudarme?", "es", true, 0);
+  check("echte fout: in een formeel gesprek je/u door elkaar", fu && fu.soort === "aanspreek" && fu.es === "¿Puedes ayudarme?", JSON.stringify(fu));
   // Een goed antwoord vraagt niet terug wat de partner net zelf heeft verteld (bijv. "Soy Lucía. ¿Y tú cómo te llamas?" -> niet "¿Y tú?")
   O.SCENES.forEach((sc) => Object.keys(sc.versies).forEach((v) => sc.versies[v].forEach((b, bi) => {
     const g = b.opts.find((x) => x.k === "goed");

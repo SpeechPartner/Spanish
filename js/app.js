@@ -1860,7 +1860,111 @@
   }
   function translateOneSit(text) { return sitVertaal(text, lang, sitDoel()) || translateOneBase(text); }
   function esToLangSit(text) { return sitVertaal(text, sitDoel(), lang) || esToLangBase(text); }
-  function translateOne(text) {
+  // ---- Nazorg van een vertaling: foutsoorten die in elke richting terugkomen ----
+  // 1. "werken" van een ding (de wifi werkt niet, de lift werkt) is functioneren, niet arbeiden:
+  //    trabajar → funcionar, arbeiten → funktionieren, travailler → marcher. Alleen als het onderwerp een apparaat of voorziening is.
+  var NZ_DING = {
+    es: "wifi|wi-fi|internet|tel[eé]fono|m[oó]vil|ascensor|calefacci[oó]n|aire acondicionado|ducha|grifo|luz|luces|tele|televisi[oó]n|ordenador|port[aá]til|tarjeta|cajero|m[aá]quina|aparato|enchufe|cargador|llave|cerradura|mando|nevera|frigor[ií]fico|lavadora|horno|coche|freno|frenos|bater[ií]a|cargador|wc|v[aá]ter|cisterna|secador|microondas|radiador|timbre|puerta|ventana|app|aplicaci[oó]n|p[aá]gina|web|red|se[nñ]al|router|m[oó]dem|wifi",
+    de: "wlan|wifi|internet|telefon|handy|smartphone|aufzug|lift|fahrstuhl|heizung|klimaanlage|dusche|wasserhahn|licht|fernseher|computer|laptop|karte|geldautomat|automat|maschine|ger[aä]t|steckdose|ladeger[aä]t|schl[uü]ssel|schloss|fernbedienung|k[uü]hlschrank|waschmaschine|ofen|auto|bremse|bremsen|akku|batterie|toilette|sp[uü]lung|f[oö]hn|mikrowelle|klingel|t[uü]r|fenster|app|seite|webseite|netz|router",
+    fr: "wifi|wi-fi|internet|t[eé]l[eé]phone|portable|ascenseur|chauffage|climatisation|clim|douche|robinet|lumi[eè]re|t[eé]l[eé]|t[eé]l[eé]vision|ordinateur|carte|distributeur|machine|appareil|prise|chargeur|cl[eé]|serrure|t[eé]l[eé]commande|frigo|r[eé]frig[eé]rateur|four|voiture|frein|freins|batterie|toilettes|chasse d'eau|s[eè]che-cheveux|micro-ondes|sonnette|porte|fen[eê]tre|appli|application|site|r[eé]seau|routeur"
+  };
+  var NZ_WW = {
+    es: [["trabajan", "funcionan"], ["trabaja", "funciona"], ["trabajaban", "funcionaban"], ["trabajaba", "funcionaba"], ["trabajó", "funcionó"], ["trabajaron", "funcionaron"], ["trabajado", "funcionado"], ["trabajar", "funcionar"], ["trabajando", "funcionando"], ["trabajará", "funcionará"]],
+    de: [["arbeiten", "funktionieren"], ["arbeitet", "funktioniert"], ["arbeiteten", "funktionierten"], ["arbeitete", "funktionierte"], ["gearbeitet", "funktioniert"]],
+    fr: [["travaillent", "marchent"], ["travaille", "marche"], ["travaillaient", "marchaient"], ["travaillait", "marchait"], ["travaillé", "marché"], ["travailler", "marcher"], ["travaillera", "marchera"]]
+  };
+  // tussen het ding en het werkwoord mogen alleen kleine woorden staan (een bezittelijk woord, "no", "ne", "nicht", "mehr")
+  var NZ_KLEIN = { es: "(?:\\s+(?:no|ya|todav[ií]a|nunca|tampoco|bien|mal))*", de: "(?:\\s+(?:nicht|mehr|noch|schon|gut|wieder|immer))*", fr: "(?:\\s+(?:ne|n'|pas|plus|bien|toujours))*" };
+  var NZ_LIDW = { es: "(?:el|la|los|las|mi|mis|tu|tus|su|sus|este|esta|ese|esa)", de: "(?:der|die|das|den|mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere|euer|eure|dieser|diese|dieses)", fr: "(?:le|la|l'|les|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|ce|cet|cette)" };
+  function nzWerken(t, naar) {
+    if (!NZ_DING[naar] || !t) return t;
+    var ding = "(?:" + NZ_DING[naar] + ")(?:s|en|e|n)?";
+    NZ_WW[naar].forEach(function (p) {
+      var ww = p[0], nieuw = p[1];
+      // ding ... werkwoord ("El wifi no trabaja", "Das WLAN arbeitet nicht", "Le wifi ne travaille pas")
+      var voor = new RegExp("(^|[\\s¿¡])(" + NZ_LIDW[naar] + "\\s*" + ding + NZ_KLEIN[naar] + "\\s+)" + ww + "(?![\\p{L}])", "giu");
+      t = t.replace(voor, function (m, a, b) { return a + b + nieuw; });
+      // werkwoord ... ding ("¿Trabaja el ascensor?", "Arbeitet das WLAN?", "Funktioniert … ") — direct erachter, zonder voorzetsel
+      var na = new RegExp("(^|[\\s¿¡])" + ww + "(" + NZ_KLEIN[naar] + "\\s+" + NZ_LIDW[naar] + "\\s*" + ding + ")(?![\\p{L}])", "giu");
+      t = t.replace(na, function (m, a, b) { var hoofd = m.charAt(a.length) === m.charAt(a.length).toUpperCase(); return a + (hoofd ? nieuw.charAt(0).toUpperCase() + nieuw.slice(1) : nieuw) + b; });
+    });
+    return t;
+  }
+  // 3. Nederlands "meer": "niet meer" is "no longer" (ne … plus, not anymore), "meer water" is "more water" (plus d'eau).
+  function nzMeer(t, naar, bron, van) {
+    if (van !== "nl" || !/\bmeer\b/i.test(bron || "")) return t;
+    var nietMeer = /\b(niet|geen|nooit)\b[^.?!]*\bmeer\b/i.test(bron);
+    if (naar === "fr") {
+      t = t.replace(/\b(ne|n')(\s*\S+)\s+pas plus\b/gi, "$1$2 plus");
+      t = t.replace(/\bplus (du|de la|des) /gi, "plus de ").replace(/\bplus de l'/gi, "plus d'");
+    }
+    if (naar === "en") {
+      if (nietMeer && /(\bnot\b|n't\b|\bnever\b)/i.test(t) && / more\b/.test(t)) {
+        t = t.replace(/ more\b(?! than)/, "").replace(/\s*([?.!]*)$/, function (m, p) { return " anymore" + p; });
+      } else {
+        t = t.replace(/(\b(?:want|need|like|have|bring|get|would like|'d like)\s+)(\w+) more(?=[?.!]|$)/i, "$1more $2");
+      }
+    }
+    return t;
+  }
+  // 4. Nederlandse uitvoer: "meer langzaam" is "langzamer", "een koorts" is "koorts", "ontbijt hebben" is "ontbijten",
+  //    "Ik ben niet zeker" is "Ik weet het niet zeker".
+  var NZ_VERGR = { langzaam: "langzamer", snel: "sneller", duur: "duurder", goedkoop: "goedkoper", groot: "groter", klein: "kleiner", mooi: "mooier", warm: "warmer", koud: "kouder", makkelijk: "makkelijker", moeilijk: "moeilijker", rustig: "rustiger", luid: "luider", hard: "harder", zacht: "zachter", vroeg: "vroeger", laat: "later", lang: "langer", kort: "korter", ver: "verder", duidelijk: "duidelijker", lekker: "lekkerder", oud: "ouder", jong: "jonger", zwaar: "zwaarder", licht: "lichter", goed: "beter", dichtbij: "dichterbij", stil: "stiller", schoon: "schoner", veilig: "veiliger", belangrijk: "belangrijker", vaak: "vaker", hoog: "hoger", laag: "lager", breed: "breder", dik: "dikker", dun: "dunner", sterk: "sterker", zwak: "zwakker", druk: "drukker" };
+  var NZ_KWAAL = "koorts|hoofdpijn|buikpijn|keelpijn|kiespijn|oorpijn|rugpijn|griep|diarree|honger|dorst|last van|jeuk";
+  function nzNl(t) {
+    t = t.replace(/\bmeer (\p{L}+)\b/gu, function (m, w) { var v = NZ_VERGR[w.toLowerCase()]; return v ? v : m; });
+    t = t.replace(new RegExp("\\b(heb|hebt|heeft|hebben|had|hadden)( \\p{L}+)? een (" + NZ_KWAAL + ")\\b", "giu"), function (m, ww, mid, k) { return ww + (mid || "") + " " + k; });
+    t = t.replace(/\b(wil|wilt|willen|heb|hebt|heeft|hebben|krijg|krijgt|neem|neemt|breng|brengt)((?: je| u| we| jullie| ik)?) (\p{L}+) meer(?=[?.!]|$)/giu, function (m, ww, wie, w) { return /^(het|niet|geen|dat|dit|hem|haar|ze|je|u|dan|nog|wel)$/i.test(w) ? m : ww + wie + " meer " + w; });
+    t = t.replace(/\b(samen )?ontbijt hebben\b/g, "$1ontbijten").replace(/\blunch hebben\b/g, "lunchen");
+    t = t.replace(/\b(ik|Ik) ben (niet )?zeker\b(?! van| dat)/g, function (m, ik, niet) { return ik + " weet het " + (niet || "") + "zeker"; });
+    t = t.replace(/\b(Ben|ben) je zeker\?/g, function (m, b) { return (b === "Ben" ? "Weet" : "weet") + " je het zeker?"; });
+    return t;
+  }
+  // 5. Foto's: "take a photo" (niet "do a photo"); plaats en tijd voor het voorwerp: "hier ein Foto machen", "hacer una foto aquí"
+  function nzVolgorde(t, naar) {
+    if (naar === "en") t = t.replace(/\b(do|does|did|doing|done)( a| an| some| the| this| that)? (photos?|pictures?|selfies?)\b/gi, function (m, w, d, f) { return { do: "take", does: "takes", did: "took", doing: "taking", done: "taken" }[w.toLowerCase()] + (d || "") + " " + f; });
+    if (naar === "de") t = t.replace(/\b(ein|eine|einen) (\p{Lu}\p{L}*) (hier|da|dort|heute|morgen|jetzt)\b/gu, "$3 $1 $2");
+    if (naar === "es") t = t.replace(/\b(hacer|sacar|tomar|hacerme|sacarme) (aquí|allí|ahí) (una|un|unas|unos) (\p{L}+)/gu, "$1 $3 $4 $2");
+    return t;
+  }
+  function nazorg(r, naar, bron, van) {
+    if (!r || !r.text || r.bank || r.whole || r.learned) return r;
+    var t = nzMeer(nzWerken(r.text, naar), naar, bron, van);
+    if (naar === "nl") t = nzNl(t);
+    t = nzVolgorde(t, naar);
+    // Engels "left" zonder voorwerp ("I left at eight") is vertrekken, niet gaan
+    if (van === "en" && naar === "nl" && /\b(left|leaves|leave)\b(?! (my|your|his|her|our|their|the|a|an|it|him|me|them|us)\b)/i.test(bron || "")) t = t.replace(/\bgegaan\b/, "vertrokken").replace(/\bging\b/, "vertrok").replace(/\bgingen\b/, "vertrokken").replace(/\bga\b/, "vertrek").replace(/\bgaat\b/, "vertrekt");
+    // de veiligheidscheck (terugvertalen) loopt op de zin van vóór de vervanging: die vertaler kent "funcionar" enz. niet altijd terug
+    if (t !== r.text) { r.nzOrig = r.text; r.text = t; }
+    return r;
+  }
+  // 2. Valt er een stuk van de zin weg ("een kaartje voor twee volwassenen" → "een kaartje")? Dan een waarschuwing.
+  //    Een getal dat verdwijnt telt altijd; anders drie of meer inhoudswoorden achter elkaar die in de terugvertaling ontbreken.
+  var NZ_GETAL = /^(\d+|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|eins|zwei|drei|vier|fuenf|funf|sechs|sieben|acht|neun|zehn|elf|zwoelf|zwolf|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce)$/;
+  var NZ_KLEINWOORD = /^(de|het|een|een|the|a|an|der|die|das|den|dem|des|ein|eine|einen|le|la|les|un|une|des|el|los|las|uno|una|en|and|und|et|y|of|or|oder|ou|o|is|ben|bent|zijn|am|are|is|bin|bist|ist|sind|suis|es|est|sommes|soy|eres|es|somos|ik|je|jij|u|hij|zij|ze|we|wij|i|you|he|she|it|we|they|ich|du|er|sie|es|wir|ihr|je|tu|il|elle|on|nous|vous|ils|elles|yo|tu|el|ella|nosotros|ustedes|me|mij|mi|mich|mir|moi|te|toi|dich|dir|ti|er|ook|too|also|auch|aussi|tambien|niet|not|nicht|pas|no|wel|toch|even|mal|nog|noch|encore|todavia|al|schon|deja|ya|dan|then|dann|alors|entonces|maar|but|aber|mais|pero|graag|please|bitte|plait|favor|alstublieft|alsjeblieft|hier|here|ici|aqui|daar|there|da|dort|la|alli|er|het|it|es|y|en)$/;
+  function nzWeg(bronWoorden, terugWoorden) {
+    var tel = {}; terugWoorden.forEach(function (w) { tel[w] = (tel[w] || 0) + 1; });
+    var ontbreekt = bronWoorden.map(function (w) { if (tel[w]) { tel[w]--; return false; } return true; });
+    var getal = bronWoorden.filter(function (w, i) { return ontbreekt[i] && NZ_GETAL.test(w) && w !== "een"; });
+    if (getal.length) return getal;
+    // drie of meer inhoudswoorden achter elkaar (gemeten: bij twee gaf dit te vaak een waarschuwing bij een goede vertaling)
+    var run = [], beste = [];
+    bronWoorden.forEach(function (w, i) {
+      if (ontbreekt[i]) { if (!NZ_KLEINWOORD.test(w) || run.length) run.push(w); }
+      else { if (run.filter(function (x) { return !NZ_KLEINWOORD.test(x); }).length >= 3 && run.length > beste.length) beste = run; run = []; }
+    });
+    if (run.filter(function (x) { return !NZ_KLEINWOORD.test(x); }).length >= 3 && run.length > beste.length) beste = run;
+    while (beste.length && NZ_KLEINWOORD.test(beste[beste.length - 1])) beste.pop();
+    return beste;
+  }
+  // Vooraf: "laten liggen/staan" (iets vergeten mee te nemen) en Engels "left my bag on the bus" zijn voor de vertaler "vergeten"
+  function vooraf(t, van) {
+    if (van === "nl") t = t.replace(/\b(heb|hebt|heeft|hebben|had|hadden)\b(.*?)\blaten (liggen|staan|hangen)\b/i, "$1$2vergeten");
+    if (van === "en") t = t.replace(/\b(I|you|he|she|we|they|I've|I have|we've|we have)\s+left\s+(my|your|his|her|our|their|the|a)\s+/i, function (m, w, d) { return w + " forgot " + d + " "; });
+    return t;
+  }
+  function translateOne(text) { return nazorg(translateOneRuw(vooraf(text, lang)), sitDoel(), text, lang); }
+  function translateOneRuw(text) {
     var r = translateOneSit(text);
     if (r && r.whole) return r;
     // Betekenisbank alleen voor hele zinnen, niet voor delen van een samengestelde zin
@@ -2073,7 +2177,12 @@
   function zekerNoot(box, bron, uit) {
     var z = zekerheid(bron, uit);
     if (!z) return null;
-    if (z.score < ZEKER_GRENS) box.appendChild(el("div", "note onzeker", z.terug ? T("Let op: deze vertaling is misschien niet goed. Terugvertaald staat er: {t}").replace("{t}", "“" + z.terug + "”") : T("Let op: deze vertaling is misschien niet goed.")));
+    if (z.score < ZEKER_GRENS) box.appendChild(el("div", "note onzeker", z.terug ? T("Let op: deze vertaling is misschien niet goed. Terugvertaald staat er: {t}").replace("{t}", "“" + z.terug + "”") : T("Let op: de app kon deze vertaling niet controleren. Lees hem extra goed na.")));
+    if (z.terug) {
+      // komt een stuk van de zin in de terugvertaling niet terug (een getal, of drie of meer woorden)? Dan noemen we dat stuk
+      var weg = nzWeg(BETEKENIS.woorden(bron, lang), BETEKENIS.woorden(z.terug, lang));
+      if (weg.length) { box.appendChild(el("div", "note onzeker weg", T("Let op: dit deel van je zin staat misschien niet in de vertaling: {w}").replace("{w}", "“" + weg.join(" ") + "”"))); z.score = Math.min(z.score, ZEKER_GRENS - 0.01); }
+    }
     return z.score;
   }
   // ---- Automatische vertaling op het toestel (js/berg.js) ----
@@ -2850,7 +2959,7 @@
     if (r.text) {
       delete box.dataset.zeker;
       box.appendChild(el("div", "es", r.text));
-      if (!r.whole && !r.bank && !r.learned) { var zs = zekerNoot(box, invoerT, r.text); if (zs !== null) box.dataset.zeker = String(zs); }
+      if (!r.whole && !r.bank && !r.learned) { var zs = zekerNoot(box, invoerT, r.nzOrig || r.text); if (zs !== null) box.dataset.zeker = String(zs); }
       if (r.whole) box.appendChild(el("div", "nl", T("Dit is een vaste zin uit de gids.")));
       valseHint(box, invoerT);
       var row = el("div", "row");
@@ -3403,7 +3512,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "5.1";
+  var APP_VERSION = "5.2";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -4347,6 +4456,7 @@
     if (opt.k === "matig") st.matigen = (st.matigen || 0) + 1;
     dagPunt();
     var r = OEFEN.reactie(sc, st.versie, st.beurt, opt, st.fouten, st.matigen);
+    if (r.uitleg) st.shown.push({ uitleg: r.uitleg });   // echte fout: korte uitleg in je eigen taal
     render(); oefScroll();
     oefLijnen(r.lijnen, 0, opt.k, function () {
       if (r.verder) { st.beurt++; st.matigen = 0; oefPartner(sc.versies[st.versie][st.beurt].p, "p", oefOpties); }
@@ -4403,6 +4513,7 @@
     w.appendChild(el("div", "oef-niv", oefNivTekst(st.versie, OEFEN.aantal(st.scene))));
     var list = el("div", "chat-list");
     st.shown.forEach(function (x) {
+      if (x.uitleg) { list.appendChild(el("div", "note oef-uitleg", L(x.uitleg))); return; }
       var b = el("div", "chat-b " + (x.me ? "me" : "partner"));
       var line = el("div", "chat-line");
       line.appendChild(el("div", "chat-es", oefNaam(x.es)));
@@ -4528,7 +4639,8 @@
     return w;
   }
   function opdRol(k) { return k === "goed" ? T("Goed antwoord") : (k === "matig" ? T("Te kort") : T("Past niet")); }
-  function opdWaarom(k) {
+  function opdWaarom(k, opt) {
+    if (k === "fout" && opt && opt.echt && typeof OEFEN.foutUitleg === "function") { var u = OEFEN.foutUitleg(opt.echt); if (u) return L(u); }
     return k === "goed" ? T("Dit antwoord past bij de vraag en houdt het gesprek gaande.")
       : (k === "matig" ? T("Te kort: de ander denkt dat je geen zin hebt om te praten.") : T("Dit past niet bij wat de ander zegt."));
   }
@@ -4564,7 +4676,7 @@
         var rij = el("div", "quiz-expl"), kop = el("div", "line-row"), tx = el("div", "txt");
         tx.appendChild(el("div", "es", opdNaam(opt.es)));
         tx.appendChild(el("div", "nl", opdNaamL(opt.gl)));
-        tx.appendChild(el("div", "nl", opdRol(opt.k) + (i === o.keuze ? "  ←" : "") + ": " + opdWaarom(opt.k)));
+        tx.appendChild(el("div", "nl", opdRol(opt.k) + (i === o.keuze ? "  ←" : "") + ": " + opdWaarom(opt.k, opt)));
         kop.appendChild(tx);
         if (opt.k === "goed") kop.appendChild(speakBtn(opdNaam(opt.es)));
         rij.appendChild(kop); fb.appendChild(rij);
@@ -4635,7 +4747,7 @@
             var rij = el("div", "quiz-expl"), kop = el("div", "line-row"), tx = el("div", "txt");
             tx.appendChild(el("div", "es", opdNaam(opt.es)));
             tx.appendChild(el("div", "nl", opdNaamL(opt.gl)));
-            tx.appendChild(el("div", "nl " + (k === "goed" ? "ok" : "bad"), opdRol(k) + ": " + opdWaarom(k)));
+            tx.appendChild(el("div", "nl " + (k === "goed" ? "ok" : "bad"), opdRol(k) + ": " + opdWaarom(k, opt)));
             kop.appendChild(tx);
             if (k === "goed") kop.appendChild(speakBtn(opdNaam(opt.es)));
             rij.appendChild(kop); k2.appendChild(rij);

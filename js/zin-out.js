@@ -92,7 +92,12 @@ var ZINO = (function () {
     if (lang === "nl") { var nn = nlNoun(np.inhoud.n); return nn ? h + " " + (np.inhoud.pl && nn.pl ? nn.pl : nn.w) : null; }
     return null;
   }
+  // Klachten zonder lidwoord ("Tengo fiebre", "Ik heb koorts"): in het Engels en Frans hoort er wel een lidwoord bij
+  var KLACHT_KAAL = { fiebre: { en: "a fever", fr: "de la fièvre" }, tos: { en: "a cough", fr: "de la toux" }, gripe: { en: "the flu", fr: "la grippe" },
+    diarrea: { en: "diarrhoea", fr: "la diarrhée" }, resfriado: { en: "a cold", fr: "un rhume" }, "náuseas": { en: "nausea", fr: "des nausées" } };
+  function klachtKaal(np, t) { return np && np.k === "n" && np.det === "none" && !np.pl && !(np.adjs || []).length && !np.of && !np.num && has(KLACHT_KAAL, np.n) ? KLACHT_KAAL[np.n][t] : null; }
   function enNP(np, role, generic, anyCtx) {
+    if (klachtKaal(np, "en")) return klachtKaal(np, "en");
     if (np && np.inhoud) return metInhoud(np, "en", function (x) { return enNP(x, role, generic, anyCtx); });
     if (dezeDagdeel(np, "en")) return dezeDagdeel(np, "en");
     if (!np) return null;
@@ -909,6 +914,7 @@ var ZINO = (function () {
   }
   var FR_TONIC = ["moi", "toi", null, "nous", "vous", "eux"];
   function frNP(np, opts) {
+    if (klachtKaal(np, "fr")) return klachtKaal(np, "fr");
     if (np && np.inhoud) return metInhoud(np, "fr", function (x) { return frNP(x, opts); });
     if (dezeDagdeel(np, "fr")) return dezeDagdeel(np, "fr");
     opts = opts || {};

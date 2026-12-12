@@ -372,8 +372,11 @@ var NL_ES = (function () {
     if (PROPER[nw] !== undefined) return { s: PROPER[nw], plural: false, fem: false, def: false, end: j + 1, proper: true };
     if (CAPS[nw] && !det) { var cn = nounEs(nw, dict); if (cn) return { s: cn.es.charAt(0).toUpperCase() + cn.es.slice(1), plural: false, fem: false, def: false, end: j + 1, proper: true }; }
     if (NAMES[nw] && !det) return { s: NAMES[nw], plural: false, fem: false, def: false, end: j + 1, proper: true, name: true };
-    var nn = nounEs(nw, dict);
+    var nn = (det && (nw === "meer" || nw === "meren")) ? { es: nw === "meer" ? "lago" : "lagos", plural: nw === "meren" } : nounEs(nw, dict);
     var adjEs = null, adjEnd = 0;
+    // een woord uit de vaste lijst met bijvoeglijke naamwoorden (goedkoop, groot) voor een zelfstandig naamwoord is bijvoeglijk,
+    // ook als het woordenboek het ook als zelfstandig naamwoord kent: "een goedkoop hotel" = "un hotel barato", niet "un barato hotel"
+    if (nn && ADJ[nw] !== undefined && rest.length >= 2 && ADJ[rest[1]] === undefined && nounEs(rest[1], dict)) nn = null;
     if (!nn && rest.length >= 2 && adjOf(nw, dict)) {
       // bijvoeglijk naamwoord voor het zelfstandig naamwoord: "grote stad" -> "ciudad grande"
       var nn2 = nounEs(rest[1], dict);
@@ -1107,7 +1110,10 @@ var smk = /^\s*(.+?) smaakt (?:(vandaag|elke dag|morgen|nu) )?(lekker|goed|zout|
     }
     // Mededelingen: [onderwerp] [ontkenning?] [werkwoord] [rest]
     var verbIdx = -1;
-    for (var i = 0; i < toks.length; i++) { if (FORM[toks[i]] || VERB[toks[i]]) { verbIdx = i; break; } }
+    // een woord direct na een lidwoord of bezittelijk woord is een zelfstandig naamwoord, ook als het ook een werkwoordsvorm is
+    // ("het boek is goed": boek, niet "ik boek")
+    var NA_LIDW = /^(de|het|een|mijn|jouw|uw|ons|onze|deze|dit)$/;
+    for (var i = 0; i < toks.length; i++) { if ((FORM[toks[i]] || VERB[toks[i]]) && !(i > 0 && NA_LIDW.test(toks[i - 1]) && nounEs(toks[i], dict))) { verbIdx = i; break; } }
     if (verbIdx < 0) return null;
     var subjToks = toks.slice(0, verbIdx), lem = FORM[toks[verbIdx]] || toks[verbIdx];
     var v = VERB[lem];
