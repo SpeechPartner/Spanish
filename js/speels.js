@@ -240,6 +240,11 @@
     var t = HOME_TXT[meldingTaal()], soort = browserSoort();
     return { titel: t.opnieuw, tekst: t.verwijder + " " + (t[soort] || (isIOSDevice() ? t.safari : t.chromeAndroid)), ok: t.ok };
   };
+  // Voor de introductie (eerste keer): alleen de stap voor deze browser, zonder "verwijder het oude icoon" (er is nog geen icoon)
+  window.THUIS_STAP = function () {
+    var t = HOME_TXT[meldingTaal()], soort = browserSoort();
+    return { tekst: t[soort] || (isIOSDevice() ? t.safari : t.chromeAndroid) };
+  };
   var HOME_KEY = "thuisMeldingGezien";
   function showHomeNotice() {
     if (isStandalone()) return;
