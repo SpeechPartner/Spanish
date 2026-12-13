@@ -454,3 +454,31 @@ mark.wv-mark { background: rgba(224, 161, 0, .28); color: inherit; border-radius
 .wv-knop.wv-mis { animation: wv-schud .35s; border-color: #c0392b; }
 @keyframes wv-schud { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .wv-knop.wv-mis { animation: none; } }
+/* 5.5: fout melden onderaan elke pagina, en de link van de woorden naar de opdracht */
+.meld-pagina { margin: 18px 0 4px; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, .15); text-align: center; }
+.meld-pagina .meld-form, .oef-kaart .meld-form { text-align: left; }
+.meld-les .meld-knop { opacity: .85; }
+.oef-kaart .meld-les { margin-top: 6px; }
+.wv-leer { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0, 0, 0, .08); }
+.wv-leer .note { margin-bottom: 6px; }
+/* 5.5: woorden van het gesprek gemarkeerd in wat de ander zegt; tik = vertaling */
+.wv-in { border-bottom: 2px dotted #e0a100; cursor: pointer; border-radius: 2px; }
+.wv-in:focus-visible { outline: 2px solid #e0a100; }
+.wv-gloss { font-size: .85em; font-style: italic; opacity: .85; }
+.wv-herhaal-noot, .wv-foutloos { margin-top: 8px; }
+/* 5.5: elk antwoord met 🔊, en je antwoord hardop zeggen */
+.oef-keuze-rij { display: flex; align-items: center; gap: 6px; }
+.oef-keuze-rij .oef-keuze { flex: 1 1 auto; min-width: 0; }
+.oef-keuze-rij .oef-keuze-luister { flex: 0 0 auto; }
+.oef-zeg { margin: 4px 0 8px; }
+.oef-gehoord { font-style: italic; }
+/* 5.5: meldingen bekijken en er één verwijderen (Instellingen) */
+.meld-lijst { margin: 6px 0 10px; }
+.meld-item { border: 1px solid rgba(0, 0, 0, .12); border-radius: 10px; padding: 8px 10px; margin: 6px 0; font-size: .92em; }
+.meld-item-kop { font-weight: 700; margin-bottom: 2px; }
+.meld-item-zin { font-style: italic; }
+.meld-weg { margin-top: 6px; }
+.meld-weg.zeker { background: #fde2e2; }
+/* 5.5: opdrachten in vier delen, met tijd per stap */
+.opd-delen { margin: 6px 0; }
+.opd-deel { font-size: .85em; }

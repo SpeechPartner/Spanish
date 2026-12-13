@@ -69,7 +69,7 @@ function run() {
   // Echte fouten: de meeste foute antwoorden zijn een echte fout (lidwoord, werkwoordsvorm, je/u, ...)
   { let tot = 0, echt = 0; O.SCENES.forEach((sc) => Object.keys(sc.versies).forEach((v) => sc.versies[v].forEach((b) => b.opts.forEach((x) => { if (x.k === "fout") { tot++; if (x.echt) echt++; } }))));
     check("echte fouten: alle foute antwoorden zijn een echte fout of een antwoord op een andere vraag (" + echt + " van " + tot + ")", echt === tot); }
-  [["Me llamo Anna.", "werkwoord", "Me llama Anna."], ["Un billete para Toledo, por favor.", "lidwoord", "Una billete para Toledo, por favor."], ["Te la traigo ahora.", null, null]].forEach(([z, soort, uit]) => {
+  [["Me llamo Anna.", "werkwoord", "Me llama Anna."], ["Un billete para Toledo, por favor.", "lidwoord", "Una billete para Toledo, por favor."], ["Vale, hasta mañana.", null, null], ["Te la traigo ahora.", "volgorde", "La te traigo ahora."]].forEach(([z, soort, uit]) => {
     const f = O.maakFout(z, "es", false, 0);
     check("echte fout: " + z + " → " + (uit || "geen"), soort ? f && f.soort === soort && f.es === uit : f === null, JSON.stringify(f));
   });

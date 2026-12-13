@@ -2279,26 +2279,34 @@
   // (mailto), zodat de gebruiker ziet wat er verstuurd wordt. Geen server, geen kosten.
   var MELD_ADRES = "speechpartner404@gmail.com", MELD_TIJD = 18 * 60 + 50;
   var MELD_REDENEN = [["betekenis", "De betekenis"], ["aanspreek", "Jij, u of jullie"], ["grammatica", "Grammatica of spelling"], ["anders", "Iets anders"]];
+  // 5.5: melden kan ook in elk les-, leer- en gespreksonderdeel. Dan gaat het om de inhoud van de oefening.
+  var MELD_REDENEN_LES = [["vertaling", m("De vertaling", "The translation", "Die Übersetzung", "La traduction")], ["uitleg", m("De uitleg", "The explanation", "Die Erklärung", "L'explication")],
+    ["antwoord", m("Het goede antwoord", "The correct answer", "Die richtige Antwort", "La bonne réponse")], ["anders", m("Iets anders", "Something else", "Etwas anderes", "Autre chose")]];
   function meldLijst() { var l = store.get("meldingen", []); return Array.isArray(l) ? l : []; }
   function meldBewaar(m) {
-    var l = meldLijst().filter(function (x) { return !(x.zin === m.zin && x.vert === m.vert); });
+    var l = meldLijst().filter(function (x) { return m.les || !(x.zin === m.zin && x.vert === m.vert); });
     m.d = new Date().toISOString().slice(0, 10); m.v = APP_VERSION;
     l.push(m);
     store.set("meldingen", l.slice(-200));
     meldInst();
   }
   // Knop "Meld fout" die zich bij een tik ontvouwt tot een klein formulier. info: { zin, vert, van, naar, bron }
-  function meldBlok(info, goed) {
-    var d = el("div", "meld");
-    function knop() { d.innerHTML = ""; d.appendChild(btn(T("Meld fout"), "small meld-knop", formulier)); }
+  // Een open meldformulier blijft open als de pagina opnieuw getekend wordt (bijv. door een download op de achtergrond):
+  // de app onthoudt welk formulier open stond, de gekozen reden en wat je al had getypt.
+  var meldOpenNu = null;
+  function meldBlok(info, goed, les) {
+    var d = el("div", "meld" + (les ? " meld-les" : "")), sleutel = (les ? "les|" : "") + info.bron + "|" + info.zin + "|" + info.vert;
+    function knop() { if (meldOpenNu && meldOpenNu.k === sleutel) meldOpenNu = null; d.innerHTML = ""; d.appendChild(btn(les ? "⚑ " + L(m("Meld een fout", "Report a mistake", "Fehler melden", "Signaler une erreur")) : T("Meld fout"), "small meld-knop", formulier)); }
     function formulier() {
       d.innerHTML = "";
+      if (!meldOpenNu || meldOpenNu.k !== sleutel) meldOpenNu = { k: sleutel, keuze: null, tekst: goed || "" };
+      var mo = meldOpenNu;
       var f = el("div", "meld-form");
       f.appendChild(el("div", "nl", T("Wat klopt er niet?")));
-      var keuze = null, ch = el("div", "chips");
-      MELD_REDENEN.forEach(function (r) {
-        var b = btn(T(r[1]), "small", function () {
-          keuze = r[0];
+      var keuze = mo.keuze, ch = el("div", "chips");
+      (les ? MELD_REDENEN_LES : MELD_REDENEN).forEach(function (r) {
+        var b = btn(les ? L(r[1]) : T(r[1]), "small" + (keuze === r[0] ? " primary" : ""), function () {
+          keuze = r[0]; mo.keuze = keuze;
           Array.prototype.forEach.call(ch.children, function (x) { x.classList.remove("primary"); });
           b.classList.add("primary");
         });
@@ -2307,11 +2315,15 @@
       });
       f.appendChild(ch);
       var inp = el("input", "meld-goed");
-      inp.type = "text"; inp.placeholder = T("Goede vertaling (als je die weet)"); inp.value = goed || "";
+      inp.type = "text"; inp.value = mo.tekst;
+      inp.addEventListener("input", function () { mo.tekst = inp.value; });
+      inp.placeholder = les ? L(m("Wat klopt er niet? Wat moet het zijn?", "What's wrong? What should it be?", "Was stimmt nicht? Wie sollte es sein?", "Qu'est-ce qui ne va pas ? Que faudrait-il ?")) : T("Goede vertaling (als je die weet)");
       f.appendChild(inp);
       var rij = el("div", "chips");
       rij.appendChild(btn(T("Bewaar melding"), "small primary meld-bewaar", function () {
-        meldBewaar({ zin: info.zin, vert: info.vert, van: info.van, naar: info.naar, bron: info.bron, reden: keuze || "anders", goed: inp.value.trim() });
+        meldBewaar({ zin: info.zin, vert: info.vert, van: info.van, naar: info.naar, bron: info.bron, reden: keuze || "anders", goed: inp.value.trim(), les: les ? 1 : 0 });
+        window.SP_MELD_BEWAARD = (window.SP_MELD_BEWAARD || 0) + 1;   // voor de test
+        meldOpenNu = null;
         d.innerHTML = "";
         d.appendChild(el("div", "note", T("Melding bewaard. Om 18:50 krijg je een herinnering om je meldingen te versturen.")));
       }));
@@ -2319,7 +2331,7 @@
       f.appendChild(rij);
       d.appendChild(f);
     }
-    knop();
+    if (meldOpenNu && meldOpenNu.k === sleutel) formulier(); else knop();
     return d;
   }
   // De mail: leesbaar voor de gebruiker, met per melding een vaste regel [van>naar · bron · reden · datum · versie]
@@ -2328,8 +2340,8 @@
     for (var i = 0; i < lijst.length; i++) {
       var m = lijst[i];
       var blok = [(i + 1) + ". [" + m.van + ">" + m.naar + " · " + m.bron + " · " + m.reden + " · " + m.d + " · " + m.v + "]",
-        T("Zin") + ": " + m.zin, T("Vertaling") + ": " + m.vert];
-      if (m.goed) blok.push(T("Goede vertaling") + ": " + m.goed);
+        T("Zin") + ": " + m.zin, (m.les ? "Waar" : T("Vertaling")) + ": " + m.vert];
+      if (m.goed) blok.push((m.les ? "Opmerking" : T("Goede vertaling")) + ": " + m.goed);
       var proef = regels.concat(blok, [""]);
       if (n && encodeURIComponent(proef.join("\n")).length > 6000) break;   // lange mails: de rest in een volgende
       regels = proef; n++;
@@ -2389,6 +2401,60 @@
     var n = meldLijst().length;
     st.textContent = T("Foutmeldingen klaar om te versturen: {n}").replace("{n}", n);
     ["meldVerstuur", "meldWis"].forEach(function (id) { var b = document.getElementById(id); if (b) b.hidden = !n; });
+    meldLijstInst(st);
+  }
+  function meldLes(bron, zin, waar) { return meldBlok({ zin: zin || "", vert: waar || "", van: lang, naar: BERG_DOEL, bron: bron }, "", true); }
+  // Waar ben je? Een korte beschrijving van het onderdeel op het scherm, voor bij de melding
+  function meldWaar() {
+    var d = [S.tab];
+    if (S.build) d = ["bouwen", "builder"];
+    if (S.tab === "leren") {
+      d.push(S.lMode || "");
+      if (S.lMode === "opdrachten" && S.opd && S.opd.scene) d.push(S.opd.scene, "stap " + (S.opd.stap + 1) + " " + (OPD_STAPPEN[S.opd.stap] || ""), "keer " + (S.opd.n + 1));
+    }
+    if (S.tab === "gesprek") { d.push(S.gMode || ""); if (S.gMode === "oefen" && S.oefen && S.oefen.scene) d.push(S.oefen.scene, "niveau " + S.oefen.versie, "beurt " + (S.oefen.beurt + 1)); }
+    return d.filter(Boolean).join(" · ");
+  }
+  // De eerste zin in de doeltaal die op het scherm staat (zo weten we welke oefening het is)
+  function meldZinOpScherm() {
+    var v = document.getElementById("view"), e = v && v.querySelector(".chat-b.partner .chat-es, .opd .chat-es, .big-es, .card .es, .chat-es");
+    return e ? e.textContent.trim().slice(0, 200) : "";
+  }
+  var MELD_GEEN = { info: 1, shop: 1, nood: 1, noodbel: 1, mijnzinnen: 1 };
+  function meldPagina() {
+    if (MELD_GEEN[S.tab] || (S.tab === "gesprek" && S.gMode !== "oefen")) return null;
+    var k = el("div", "meld-pagina");
+    k.appendChild(meldLes(S.build ? "bouwen" : S.tab, "", ""));
+    // de beschrijving pas bij het bewaren invullen: dan staat de juiste oefening op het scherm
+    var b = k.querySelector(".meld-knop");
+    k.addEventListener("click", function (e) {
+      var bw = e.target.closest && e.target.closest(".meld-bewaar");
+      if (bw) { var l = meldLijst(); if (l.length && !l[l.length - 1].vert) { l[l.length - 1].vert = meldWaar(); l[l.length - 1].zin = l[l.length - 1].zin || meldZinOpScherm(); store.set("meldingen", l); } }
+    });
+    return k;
+  }
+  // 5.5: bij Instellingen de meldingen zelf zien: per melding wat, waar en wanneer, en er één verwijderen
+  var meldOpen = false, meldWeg = -1;
+  function meldLijstInst(st) {
+    var box = document.getElementById("meldLijst");
+    if (!box) { box = el("div", "meld-lijst"); box.id = "meldLijst"; var na = st.parentNode; na.parentNode.insertBefore(box, na.nextSibling); }
+    box.innerHTML = "";
+    var l = meldLijst(); if (!l.length) { meldOpen = false; return; }
+    box.appendChild(btn((meldOpen ? "▴ " : "▾ ") + L(m("Bekijk je meldingen", "View your reports", "Deine Meldungen ansehen", "Voir tes signalements")) + " (" + l.length + ")", "small meld-toon", function () { meldOpen = !meldOpen; meldWeg = -1; meldInst(); }));
+    if (!meldOpen) return;
+    l.forEach(function (x, i) {
+      var r = el("div", "meld-item");
+      r.appendChild(el("div", "meld-item-kop", (i + 1) + ". " + x.d + " · " + x.bron + " · " + x.reden));
+      if (x.zin) r.appendChild(el("div", "meld-item-zin", x.zin));
+      if (x.vert) r.appendChild(el("div", "meld-item-vert", (x.les ? L(m("Waar", "Where", "Wo", "Où")) : T("Vertaling")) + ": " + x.vert));
+      if (x.goed) r.appendChild(el("div", "meld-item-goed", (x.les ? L(m("Opmerking", "Comment", "Anmerkung", "Remarque")) : T("Goede vertaling")) + ": " + x.goed));
+      var weg = btn(meldWeg === i ? L(m("Zeker? Tik nog eens", "Sure? Tap again", "Sicher? Noch einmal tippen", "Sûr ? Touche encore")) : "🗑 " + L(m("Verwijder", "Delete", "Löschen", "Supprimer")), "small meld-weg" + (meldWeg === i ? " zeker" : ""), function () {
+        if (meldWeg !== i) { meldWeg = i; meldInst(); return; }
+        var nu = meldLijst(); nu.splice(i, 1); store.set("meldingen", nu); meldWeg = -1; meldInst();
+      });
+      r.appendChild(weg);
+      box.appendChild(r);
+    });
   }
   window.SP_MELD = { lijst: meldLijst, herinner: meldHerinner, mail: function () { return meldMail(meldLijst()); } };
 
@@ -3548,7 +3614,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "5.4";
+  var APP_VERSION = "5.5";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -4436,9 +4502,21 @@
   }
   function oefWoordenOpen() {
     var st = S.oefen, wl = wvLijst(st.scene, st.versie) || [], idx = wl.map(function (x, i) { return i; });
-    st.woorden = { links: OEFEN.schud(idx), rechts: OEFEN.schud(idx), kies: null, paren: [], fout: null };
+    st.woorden = { links: OEFEN.schud(idx), rechts: OEFEN.schud(idx), kies: null, paren: [], fout: null, mis: [] };
   }
   // Klaar met de woorden (of overgeslagen): onthouden, en het gesprek begint (of gaat verder als het al bezig was)
+  // Een woord uit het verbindspel naar Herhalen: het komt in Mijn zinnen en is vandaag aan de beurt
+  function wvNaarHerhalen(w) {
+    var es = w[opdDoel()], l = mijnZinnen();
+    if (!es || l.some(function (z) { return z.es === es; })) return;
+    l.push({ es: es, eigen: L(w), d: vandaagDag(), box: 0, due: vandaagDag(), bron: "woorden" });
+    store.set("mijnZinnen", l.slice(-500));
+  }
+  // Foutloos verbonden: de twee woordstappen bij Opdrachten (uitleg0 en woordinvul) tellen als gedaan
+  function wvFoutloos(id) {
+    var i = OPD_STAPPEN.indexOf("uitleg1");
+    if (i > 0) opdBewaar(id, i, false);
+  }
   function oefWoordenKlaar() {
     var st = S.oefen, g = store.get("woordenGezien", {}) || {}, nw = {};
     Object.keys(g).forEach(function (k) { nw[k] = g[k]; });
@@ -4463,18 +4541,31 @@
     ws.rechts.forEach(function (i) {
       var af = ws.paren.indexOf(i) >= 0, b = btn((af ? "✓ " : "") + L(wl[i]), "wv-knop" + (af ? " wv-af" : "") + (ws.fout === i ? " wv-mis" : ""), function () {
         if (af || ws.kies === null) return;
-        if (ws.kies === i) { ws.paren.push(i); ws.kies = null; ws.fout = null; if (ws.paren.length === wl.length) mascotte(true); }
-        else ws.fout = i;
+        if (ws.kies === i) {
+          ws.paren.push(i); ws.kies = null; ws.fout = null;
+          if (ws.paren.length === wl.length) { mascotte(true); if (!ws.mis.length) wvFoutloos(st.scene); }
+        } else {
+          // 5.5: dit woord ken je nog niet goed: het komt terug bij Herhalen (en staat in Mijn zinnen)
+          ws.fout = i;
+          if (ws.mis.indexOf(ws.kies) < 0) { ws.mis.push(ws.kies); wvNaarHerhalen(wl[ws.kies]); }
+        }
         render();
       });
       b.setAttribute("data-wv", i); b.disabled = af; kol2.appendChild(b);
     });
     rooster.appendChild(kol1); rooster.appendChild(kol2); k.appendChild(rooster);
     var klaar = ws.paren.length === wl.length, begin = !st.shown.length;
+    if (ws.mis.length) k.appendChild(el("div", "note wv-herhaal-noot", "🔁 " + L(m("Woorden die je nog niet kende, komen terug bij Herhalen (Oefenen > Vandaag).", "Words you didn't know yet come back in Review (Practise > Today).", "Wörter, die du noch nicht kanntest, kommen beim Wiederholen wieder (Üben > Heute).", "Les mots que tu ne connaissais pas encore reviennent dans Réviser (S'entraîner > Aujourd'hui).")) + " " + ws.mis.map(function (x) { return wl[x][d]; }).join(", ")));
+    if (klaar && !ws.mis.length) k.appendChild(el("div", "note wv-foutloos", "✓ " + L(m("Foutloos! De woordstappen bij Opdrachten tellen als gedaan.", "No mistakes! The word steps in Tasks count as done.", "Fehlerfrei! Die Wortschritte bei den Aufgaben zählen als erledigt.", "Sans faute ! Les étapes de mots dans Exercices comptent comme faites."))));
     var rij = el("div", "chips wv-knoppen");
     if (klaar) rij.appendChild(btn((begin ? L(m("Start het gesprek", "Start the conversation", "Gespräch starten", "Commencer la conversation")) : L(m("Terug naar het gesprek", "Back to the conversation", "Zurück zum Gespräch", "Retour à la conversation"))) + " →", "primary small wv-start", oefWoordenKlaar));
     else rij.appendChild(btn(L(m("Ik ken ze al", "I know them already", "Die kenne ich schon", "Je les connais déjà")) + " →", "small wv-over", oefWoordenKlaar));
     k.appendChild(rij);
+    // Ken je ze nog niet? Dan leer je ze bij Leren > Opdrachten: met een voorbeeldzin uit dit gesprek en daarna invullen
+    var leer = el("div", "wv-leer");
+    leer.appendChild(el("div", "note", L(m("Ken je deze woorden nog niet? Leer ze eerst, met een zin uit dit gesprek.", "Don't know these words yet? Learn them first, with a sentence from this conversation.", "Kennst du diese Wörter noch nicht? Lerne sie zuerst, mit einem Satz aus diesem Gespräch.", "Tu ne connais pas encore ces mots ? Apprends-les d'abord, avec une phrase de cette conversation."))));
+    leer.appendChild(btn("📘 " + L(m("Leer deze woorden", "Learn these words", "Diese Wörter lernen", "Apprendre ces mots")), "small wv-leer-knop", function () { naarOpdrachtWoorden(st.scene, st.versie); }));
+    k.appendChild(leer);
     return k;
   }
   // ---------- Jouw naam in de oefengesprekken ----------
@@ -4510,7 +4601,8 @@
     return s;
   }
   function oefNaamL(o) { return oefNaam(L(o)); }
-  window.OEF_NAAM = { kies: oefKiesIk, naam: oefNaam, L: L, st: function () { return S.oefen; },   // voor de test
+  window.OEF_NAAM = { kies: oefKiesIk, naam: oefNaam, L: L, st: function () { return S.oefen; }, zeg: function (t) { oefSpraakVerwerk(t); }, lijkt: function (a, b) { return oefLijkt(a, b); },
+    markeer: function (t, id, v) { return Array.prototype.map.call(wvMarkeer(t, wvLijst(id, v)).querySelectorAll(".wv-in"), function (e) { return e.textContent; }); },   // voor de test
     zet: function (v, b) { var st = S.oefen; st.versie = v; st.beurt = b; st.shown = []; st.fouten = 0; st.matigen = 0; st.beurtFout = false; st.klaar = false; oefOpties(); } };
   // Partner "is aan het typen…", daarna verschijnt de tekst. Verlopen timers na een nieuwe start doen niets.
   function oefPartner(tekst, k, dan) {
@@ -4535,7 +4627,7 @@
     var st = S.oefen, sc = OEFEN.scene(st.scene);
     st.opts = null; st.totaal++; if (opt.k === "goed") st.goed++;
     if (opt.k !== "matig") mascotte(opt.k === "goed");   // ara: sprongetje of ondersteboven
-    st.shown.push({ me: true, es: opt.es, gl: opt.gl });
+    st.shown.push({ me: true, es: opt.es, gl: opt.gl, gehoord: st.gehoord || null }); st.gehoord = null; st.spraakNoot = null;
     if (opt.k === "fout") st.fouten = (st.fouten || 0) + 1;
     if (opt.k === "matig") st.matigen = (st.matigen || 0) + 1;
     dagPunt();
@@ -4561,20 +4653,56 @@
     render(); oefScroll();
   }
   // Keuzevak: duidelijk anders dan de chatberichten (eigen kopje, kleur en letters A/B/C)
+  // 5.5: spreektaal. Bij elk antwoord een 🔊 om het te horen, en je kunt je antwoord ook hardop zeggen:
+  // de app kiest dan het antwoord dat het meest lijkt op wat hij hoorde (met de spraakherkenning van de app).
   function oefKeuzes(opts) {
-    var box = el("div", "oef-keuzes");
+    var st = S.oefen, box = el("div", "oef-keuzes");
     box.setAttribute("role", "group");
     box.appendChild(el("div", "oef-keuzes-kop", "👇 " + T("Kies je antwoord")));
+    var zeg = el("div", "chips oef-zeg");
+    if (S.listening && st.zegt) zeg.appendChild(btn("⏹ " + L(m("Stop", "Stop", "Stopp", "Arrêter")), "primary small oef-zeg-stop", function () { stopMic(); }));
+    else zeg.appendChild(btn("🎤 " + L(m("Zeg je antwoord hardop", "Say your answer out loud", "Sag deine Antwort laut", "Dis ta réponse à voix haute")), "small oef-zeg-knop", function () {
+      st.zegt = true; st.spraakNoot = null;
+      startMic({ onText: oefSpraakVerwerk });
+      render();
+    }));
+    box.appendChild(zeg);
+    if (st.spraakNoot) box.appendChild(el("div", "note oef-spraak-noot", st.spraakNoot));
     opts.forEach(function (opt, i) {
+      var rij = el("div", "oef-keuze-rij");
       var b = el("button", "oef-keuze");
       b.type = "button";
       b.appendChild(el("span", "oef-letter", "ABC".charAt(i)));
       b.appendChild(el("div", "oef-es", oefNaam(opt.es)));
       b.appendChild(el("div", "oef-gl", oefNaamL(opt.gl)));
       b.addEventListener("click", function () { oefKies(opt); });
-      box.appendChild(b);
+      rij.appendChild(b);
+      var sp = speakBtn(oefNaam(opt.es)); sp.classList.add("oef-keuze-luister"); rij.appendChild(sp);
+      box.appendChild(rij);
     });
     return box;
+  }
+  // Wat lijkt het meest op wat je zei? Woorden vergelijken zonder hoofdletters, leestekens en accenten.
+  function oefWoordenVan(t) { return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, " ").split(/\s+/).filter(Boolean); }
+  function oefLijkt(a, b) {
+    var A = oefWoordenVan(a), B = oefWoordenVan(b); if (!A.length || !B.length) return 0;
+    var rest = B.slice(), gelijk = 0;
+    A.forEach(function (x) { var i = rest.indexOf(x); if (i >= 0) { gelijk++; rest.splice(i, 1); } });
+    return 2 * gelijk / (A.length + B.length);
+  }
+  function oefSpraakVerwerk(t) {
+    var st = S.oefen; if (!st || !st.opts) return;
+    st.zegt = false;
+    var scores = st.opts.map(function (o) { return { o: o, s: oefLijkt(t, oefNaam(o.es)) }; }).sort(function (a, b) { return b.s - a.s; });
+    var hoorde = L(m("Ik hoorde", "I heard", "Ich habe gehört", "J'ai entendu")) + ": «" + t + "»";
+    if (scores[0].s >= 0.5 && scores[0].s - (scores[1] ? scores[1].s : 0) >= 0.08) {
+      st.spraakNoot = null;
+      st.gehoord = hoorde;
+      oefKies(scores[0].o);
+      return;
+    }
+    st.spraakNoot = hoorde + ". " + L(m("Dat lijkt niet genoeg op een van de antwoorden. Zeg het nog eens, of tik je antwoord aan.", "That isn't close enough to one of the answers. Say it again, or tap your answer.", "Das ähnelt keiner Antwort genug. Sag es noch einmal oder tippe deine Antwort an.", "Ça ne ressemble pas assez à une des réponses. Redis-le ou touche ta réponse."));
+    render();
   }
   function oefKlaar(sc) {
     var st = S.oefen, card = el("div", "card oef-klaar");
@@ -4601,6 +4729,32 @@
     card.appendChild(row);
     return card;
   }
+  // 5.5: de woorden van dit gesprek staan gemarkeerd in wat de ander zegt. Een tik toont de vertaling eronder.
+  function wvMarkeer(tekst, wl) {
+    var d = el("div", "chat-es");
+    if (!wl || !wl.length) { d.textContent = tekst; return d; }
+    var plekken = [];
+    wl.forEach(function (w) {
+      var vormen = wvVormen(w).slice().sort(function (a, b) { return b.length - a.length; }), hit = null;
+      for (var j = 0; j < vormen.length && !hit; j++) hit = new RegExp("(?<!\\p{L})" + wvEsc(vormen[j]) + "(?!\\p{L})", "iu").exec(tekst);
+      // alleen de woordvormen zelf, niet op de stam: anders zou "tardar" (duren) ook "Buenas tardes" markeren
+      if (hit && !plekken.some(function (p2) { return hit.index < p2.i + p2.n && p2.i < hit.index + hit[0].length; })) plekken.push({ i: hit.index, n: hit[0].length, w: w });
+    });
+    plekken.sort(function (a, b) { return a.i - b.i; });
+    var pos = 0;
+    plekken.forEach(function (p2) {
+      d.appendChild(document.createTextNode(tekst.slice(pos, p2.i)));
+      var s2 = el("span", "wv-in", tekst.substr(p2.i, p2.n)), gl = el("span", "wv-gloss", " (" + L(p2.w) + ")");
+      s2.setAttribute("role", "button"); s2.tabIndex = 0; s2.title = L(p2.w); gl.hidden = true;
+      function wissel(e) { if (e) e.stopPropagation(); gl.hidden = !gl.hidden; s2.setAttribute("aria-expanded", gl.hidden ? "false" : "true"); }
+      s2.addEventListener("click", wissel);
+      s2.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wissel(); } });
+      d.appendChild(s2); d.appendChild(gl);
+      pos = p2.i + p2.n;
+    });
+    d.appendChild(document.createTextNode(tekst.slice(pos)));
+    return d;
+  }
   function oefChat() {
     var st = S.oefen, sc = OEFEN.scene(st.scene);
     var w = el("div", "chat oef-chat");
@@ -4617,10 +4771,11 @@
       if (x.uitleg) { list.appendChild(oefFoutKaart(x, sc)); return; }
       var b = el("div", "chat-b " + (x.me ? "me" : "partner"));
       var line = el("div", "chat-line");
-      line.appendChild(el("div", "chat-es", oefNaam(x.es)));
+      line.appendChild(x.me ? el("div", "chat-es", oefNaam(x.es)) : wvMarkeer(oefNaam(x.es), wvLijst(st.scene, st.versie)));
       line.appendChild(speakBtn(oefNaam(x.es)));
       b.appendChild(line);
       if (x.me && x.gl) b.appendChild(el("div", "chat-tr", oefNaamL(x.gl)));
+      if (x.me && x.gehoord) b.appendChild(el("div", "chat-tr oef-gehoord", "🎤 " + x.gehoord));
       // Vertaling van de partner: op Basis altijd zichtbaar, op Verdieping na een tik
       var vt = x.p ? OEFEN.vertaling(x.es) : null;
       if (vt && (st.versie === 1 || x.open)) b.appendChild(el("div", "chat-tr", oefNaamL(vt)));
@@ -4711,6 +4866,7 @@
     var ri = !x.hint && OEFEN.regelLink ? OEFEN.regelLink(e) : null;
     if (ri != null && RULES[ri]) knoppen.appendChild(btn("📖 " + L(m("Regel", "Rule", "Regel", "Règle")), "small oef-naar-regel", function () { naarRegel(ri); }));
     if (knoppen.childNodes.length) k.appendChild(knoppen);
+    if (e && e.goed) k.appendChild(meldLes("oefenen-fout", oefNaam(x.zin || "") + " → " + oefNaam(e.goed), meldWaar() + " · " + (e.regel || e.soort)));
     return k;
   }
   // Van een fout in Oefenen naar de regel (tabblad Regels), die regel in beeld en even oplichtend. Het gesprek blijft staan.
@@ -4728,6 +4884,15 @@
     opdStart(id, OPD_STAPPEN.indexOf("fouten"));
     if (S.opd) { S.opd.focus = e ? e.regel || e.soort : null; S.opd.vanOefen = true; }
     go("leren");
+  }
+  // 5.5: van de woorden vóór een gesprek naar de opdracht "Nieuwe woorden in dit gesprek", op hetzelfde niveau.
+  // Met "← Terug naar het gesprek" kom je weer bij de woorden; het gesprek is dan nog niet begonnen.
+  function naarOpdrachtWoorden(id, niv) {
+    S.lMode = "opdrachten";
+    opdStart(id, OPD_STAPPEN.indexOf("uitleg0"));
+    if (S.opd) { var nivs = wvNiveaus(OEFEN.scene(id)), i = nivs.indexOf(niv); S.opd.n = i < 0 ? 0 : i; S.opd.vanOefen = true; S.opd.focus = null; }
+    go("leren");
+    window.scrollTo(0, 0);
   }
   // Van de opdrachten naar een oefengesprek over hetzelfde onderwerp (op je eigen niveau)
   function naarOefenen(id) {
@@ -4860,7 +5025,7 @@
   function opdWaarom(k, opt) {
     if (k === "fout" && opt && opt.echt && typeof OEFEN.foutUitleg === "function") { var u = OEFEN.foutUitleg(opt.echt); if (u) return L(u); }
     return k === "goed" ? T("Dit antwoord past bij de vraag en houdt het gesprek gaande.")
-      : (k === "matig" ? T("Te kort: de ander denkt dat je geen zin hebt om te praten.") : T("Dit past niet bij wat de ander zegt."));
+      : (k === "matig" ? L(m("De ander denkt dat je geen zin hebt om te praten.", "The other person thinks you don't feel like talking.", "Der andere denkt, dass du keine Lust hast zu reden.", "L'autre pense que tu n'as pas envie de parler.")) : T("Dit past niet bij wat de ander zegt."));
   }
   function opdVormTip(sc) {
     var v = OPD_VORM[opdDoel()] || [null, null], vorm = sc.u ? v[0] : v[1];
@@ -4894,7 +5059,7 @@
         var rij = el("div", "quiz-expl"), kop = el("div", "line-row"), tx = el("div", "txt");
         tx.appendChild(el("div", "es", opdNaam(opt.es)));
         tx.appendChild(el("div", "nl", opdNaamL(opt.gl)));
-        tx.appendChild(el("div", "nl", opdRol(opt.k) + (i === o.keuze ? "  ←" : "") + ": " + opdWaarom(opt.k, opt)));
+        tx.appendChild(el("div", "nl", (i === o.keuze ? "👉 " + L(m("Jouw keuze", "Your choice", "Deine Wahl", "Ton choix")) + " · " : "") + opdRol(opt.k) + ": " + opdWaarom(opt.k, opt)));
         kop.appendChild(tx);
         if (opt.k === "goed") kop.appendChild(speakBtn(opdNaam(opt.es)));
         rij.appendChild(kop); fb.appendChild(rij);
@@ -5261,6 +5426,29 @@
     }
     return w;
   }
+  // 5.5: de 13 stappen in vier delen die je apart kunt kiezen, met per stap en per deel ongeveer hoe lang het duurt
+  var OPD_MIN = { uitleg0: 2, woordinvul: 2, uitleg1: 1, betekenis: 2, antwoord1: 2, uitleg2: 1, antwoord2: 2, fouten: 2, foutzoek1: 2, antwoord3: 2, foutzoek2: 2, verbeter: 2, volgorde: 2 };
+  var OPD_DELEN = [
+    { id: "woorden", icoon: "📚", naam: m("Woorden", "Words", "Wörter", "Mots"), van: "uitleg0", tot: "woordinvul" },
+    { id: "begrijpen", icoon: "💬", naam: m("Begrijpen en antwoorden", "Understand and answer", "Verstehen und antworten", "Comprendre et répondre"), van: "uitleg1", tot: "antwoord2" },
+    { id: "fouten", icoon: "🔍", naam: m("Fouten", "Mistakes", "Fehler", "Erreurs"), van: "fouten", tot: "verbeter" },
+    { id: "volgorde", icoon: "🧩", naam: m("Zinnen bouwen", "Building sentences", "Sätze bauen", "Construire des phrases"), van: "volgorde", tot: "volgorde" }
+  ];
+  function opdDeelVan(stap) { var n = OPD_STAPPEN[stap]; for (var i = 0; i < OPD_DELEN.length; i++) { var a = OPD_STAPPEN.indexOf(OPD_DELEN[i].van), b = OPD_STAPPEN.indexOf(OPD_DELEN[i].tot); if (stap >= a && stap <= b) return OPD_DELEN[i]; } return null; }
+  function opdDeelMin(d) { var a = OPD_STAPPEN.indexOf(d.van), b = OPD_STAPPEN.indexOf(d.tot), t = 0; for (var i = a; i <= b; i++) t += OPD_MIN[OPD_STAPPEN[i]] || 2; return t; }
+  function opdMinTekst(n) { return "± " + n + " " + L(m("min", "min", "Min.", "min")); }
+  // Een rij knoppen: spring naar het begin van een deel (het deel waarin je nu bent is gemarkeerd)
+  function opdDeelKnoppen(sc, stap) {
+    var rij = el("div", "chips opd-delen"), nu = opdDeelVan(stap);
+    OPD_DELEN.forEach(function (d) {
+      var b = btn(d.icoon + " " + L(d.naam) + " · " + opdMinTekst(opdDeelMin(d)), "small opd-deel" + (nu === d ? " primary" : ""), function () {
+        var v = S.opd && S.opd.vanOefen; opdStart(sc.id, OPD_STAPPEN.indexOf(d.van)); if (S.opd) S.opd.vanOefen = v; window.scrollTo(0, 0);
+      });
+      b.setAttribute("data-deel", d.id);
+      rij.appendChild(b);
+    });
+    return rij;
+  }
   function viewOpdrachten() {
     var w = el("div", "opd" + (S.opd && S.opd.scene ? "" : " oef-lijst"));
     if (S.opd && S.opd.scene) {
@@ -5282,7 +5470,9 @@
         return w;
       }
       var soort = OPD_STAPPEN[o.stap], nr = OPD_STAPPEN.slice(0, o.stap + 1).filter(function (x) { return x.indexOf("uitleg") !== 0; }).length;
-      w.appendChild(el("div", "oef-niv", T("Stap") + " " + (o.stap + 1) + " " + T("van") + " " + OPD_STAPPEN.length + " · " + (soort.indexOf("uitleg") === 0 ? T("Uitleg") : T("Opdracht") + " " + nr)));
+      w.appendChild(opdDeelKnoppen(sc, o.stap));
+      var dl = opdDeelVan(o.stap);
+      w.appendChild(el("div", "oef-niv opd-stapkop", T("Stap") + " " + (o.stap + 1) + " " + T("van") + " " + OPD_STAPPEN.length + " · " + (soort.indexOf("uitleg") === 0 ? T("Uitleg") : T("Opdracht") + " " + nr) + " · " + opdMinTekst(OPD_MIN[soort] || 2) + (dl ? " · " + dl.icoon + " " + L(dl.naam) : "")));
       var balk = el("div", "opd-balk");
       OPD_STAPPEN.forEach(function (x, i) { balk.appendChild(el("span", i < o.stap ? "af" : (i === o.stap ? "nu" : ""))); });
       w.appendChild(balk);
@@ -5299,7 +5489,7 @@
       open.appendChild(el("div", "oef-av", sc.partner.naam.charAt(0)));
       var tx = el("div", "oef-tekst");
       tx.appendChild(el("div", "oef-naam", L(sc.naam)));
-      tx.appendChild(el("div", "oef-niv", st.klaar ? T("Voltooid") + " ✓" : (st.stap ? T("Stap") + " " + (Math.min(st.stap, OPD_STAPPEN.length - 1) + 1) + " " + T("van") + " " + OPD_STAPPEN.length : T("Nieuw"))));
+      tx.appendChild(el("div", "oef-niv", (st.klaar ? T("Voltooid") + " ✓" : (st.stap ? T("Stap") + " " + (Math.min(st.stap, OPD_STAPPEN.length - 1) + 1) + " " + T("van") + " " + OPD_STAPPEN.length : T("Nieuw"))) + " · " + opdMinTekst(OPD_STAPPEN.reduce(function (t, x) { return t + (OPD_MIN[x] || 2); }, 0))));
       open.appendChild(tx);
       open.addEventListener("click", function () { opdStart(sc.id); });
       rij.appendChild(open);
@@ -5309,7 +5499,8 @@
   }
   window.OPD_TEST = { stappen: OPD_STAPPEN, volgorde: opdVolgordeZinnen, beurten: opdBeurten, st: function () { return S.opd; },
     plekNu: function () { var x = S.opd && S.opd.item; return x ? opdFoutPlek(opdNaam(x.goed.es), opdNaam(x.fout.es)) : null; },
-    open: function () { S.opd = null; S.tab = "leren"; S.lMode = "opdrachten"; render(); } };   // voor de test
+    open: function () { S.opd = null; S.tab = "leren"; S.lMode = "opdrachten"; render(); },
+    ga: function (naam) { if (S.opd) { opdStart(S.opd.scene, OPD_STAPPEN.indexOf(naam)); render(); } } };   // voor de test
 
   // Leren > Voortgang: totaal en per gesprek, met per niveau de beste score
   function viewLeerVoortgang() {
@@ -6268,6 +6459,7 @@
     if (dt) view.appendChild(dt);
     onthoudDeel();
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
+    var mp = meldPagina(); if (mp) view.appendChild(mp);   // 5.5: overal een fout kunnen melden
     paginaVraagteken(view);
     updateMic();
     if (typeof BERG !== "undefined") { BERG.zet(lang, BERG_DOEL); bergInst(); }
