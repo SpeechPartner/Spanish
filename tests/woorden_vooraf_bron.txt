@@ -1,0 +1,351 @@
+# Woorden vooraf: per gesprek en niveau de 5 woorden die je vooraf leert (zie tests/maak_woorden_vooraf.js).
+# Per regel: es | nl | en | de | fr. Achter ~ staan de vormen zoals ze in het gesprek staan (als die anders zijn).
+# Zelfstandige naamwoorden met lidwoord (behalve in het Engels), werkwoorden in de hele vorm.
+== kennismaken 1
+llamarse~llamo~llamas~te llamas | heten~heet | to be called~name | heißen~heiße | s'appeler~m'appelle~t'appelles
+libre~tiempo libre | vrij~vrije tijd | free~free time | frei~Freizeit | libre~temps libre
+cocinar | koken~kook | to cook~cook~cooking | kochen | cuisiner
+andar en bici~bici | fietsen | to cycle~cycling~bike | Rad fahren~Fahrrad~Rad | faire du vélo~vélo
+gustar~gusta | leuk vinden~vind~leuk | to like~like | mögen~gern~mag | aimer~aime~j'aime
+== station 1
+el billete | het kaartje~kaartje | ticket | die Fahrkarte~Fahrkarte~Ticket | le billet~billet
+de ida y vuelta~ida~vuelta | retour~enkele reis | return~single | hin und zurück~einfach | aller-retour~aller simple~aller
+el andén | het perron~perron~spoor | platform | das Gleis~Gleis | le quai~quai~voie
+salir~sale | vertrekken~vertrekt~gaat | to leave~leaves | abfahren~fährt | partir~part
+el tren | de trein~trein | train | der Zug~Zug | le train~train
+== weg 1
+a la izquierda~izquierda | links~linksaf | left | links | à gauche~gauche
+todo recto~recto | rechtdoor | straight on~straight | geradeaus | tout droit
+el semáforo | het stoplicht~stoplicht | traffic lights~lights | die Ampel~Ampel | le feu~feu~feux
+a pie~pie | lopend~lopen | on foot~walk | zu Fuß~Fuß | à pied~pied
+el autobús | de bus~bus | bus | der Bus~Bus | le bus~bus
+== taxi 1
+la prisa~prisa | haast | hurry~rush | die Eile~Eile~eilig | pressé~pressée~presse
+el tráfico | het verkeer~verkeer~druk | traffic | der Verkehr~Verkehr | la circulation~circulation~trafic
+tardar~tardamos | duren~duurt~over | to take (time)~take | dauern~dauert~brauchen | mettre~met~mettons
+llegar~llegamos | aankomen~zijn~er | to arrive~get there~there | ankommen~sind~da | arriver
+el cambio | het wisselgeld~wisselgeld~laat | change | das Wechselgeld~Wechselgeld~stimmt | la monnaie~monnaie
+== cafe 1
+la leche~leche | de melk~melk | milk~white | die Milch~Milch~Milchkaffee | le lait~lait
+para llevar~llevar | meenemen | to take away~take away~go | zum Mitnehmen~Mitnehmen | à emporter~emporter
+quedarse~quedas~quedo | blijven~blijf~hier | to stay~stay~here | bleiben~bleibst~bleibe~hier | rester~restes~reste~sur place
+comer | eten | to eat~eat | essen | manger
+quedarse~quedas | blijven~blijf | to stay~stay | bleiben~bleibst | rester~restes
+== restaurant 1
+la mesa~mesa | de tafel~tafel | table | der Tisch~Tisch | la table~table
+las personas~personas | personen | people~two~person | Personen | personnes
+la carta | de menukaart~kaart~menukaart | menu | die Speisekarte~Speisekarte~Karte | la carte~carte
+tomar~tomar | drinken | to drink~drink | trinken | prendre~prenez
+el plato del día~plato | de dagschotel~dagschotel | dish of the day~today's special~special | das Tagesgericht~Tagesgericht | le plat du jour~plat
+== betalen 1
+pagar | betalen | to pay~pay | bezahlen~zahlen | payer
+la tarjeta~tarjeta | de pinpas~pinpas~kaart | card | die Karte~Karte | la carte~carte
+en efectivo~efectivo | contant | cash | bar | en espèces~espèces
+el recibo | het bonnetje~bonnetje | receipt | der Kassenbon~Kassenbon~Beleg | le reçu~reçu~ticket
+la bolsa | de tas~tas~tasje | bag | die Tüte~Tüte | le sac~sac
+== hotel 1
+la reserva | de reservering~reservering~gereserveerd | reservation~booking | die Reservierung~Reservierung~reserviert | la réservation~réservation~réservé
+el pasaporte | het paspoort~paspoort | passport | der Pass~Pass~Reisepass | le passeport~passeport
+la habitación | de kamer~kamer | room | das Zimmer~Zimmer | la chambre~chambre
+el desayuno | het ontbijt~ontbijt | breakfast | das Frühstück~Frühstück | le petit-déjeuner~petit-déjeuner
+doble~doble | tweepersoons | double | Doppelzimmer | double
+== dokter 1
+la fiebre | de koorts~koorts | fever~temperature | das Fieber~Fieber | la fièvre~fièvre
+la garganta | de keel~keelpijn | throat | der Hals~Hals~Halsschmerzen | la gorge~gorge
+doler~duele | pijn doen~pijn~keelpijn | to hurt~hurts~sore | wehtun~weh~Halsschmerzen | faire mal~mal
+el medicamento | het medicijn~medicijn~medicijnen | medication~medicine | das Medikament~Medikament~Medikamente | le médicament~médicament~médicaments
+el jarabe | de siroop~siroop~hoestdrank | syrup | der Sirup~Sirup~Hustensaft | le sirop~sirop
+== afspraak 1
+la cita | de afspraak~afspraak | appointment | der Termin~Termin | le rendez-vous~rendez-vous
+el dentista | de tandarts~tandarts | dentist | der Zahnarzt~Zahnarzt~Zahnarztpraxis | le dentiste~dentiste
+el jueves | donderdag | Thursday | Donnerstag | jeudi
+la clínica dental~clínica | de tandartspraktijk~tandartspraktijk | dental clinic~clinic | die Zahnarztpraxis~Zahnarztpraxis | le cabinet dentaire~cabinet
+pedir~pedir | maken~vragen~graag | to book~book~make | einen Termin machen~Termin | prendre~prendre
+== openingstijden 1
+abrir~abren | opengaan~open | to open~open | öffnen~geöffnet~offen | ouvrir~ouvert~ouvre
+cerrar~cierran | sluiten~dicht~sluit | to close~close | schließen~schließt~zu | fermer~ferme
+la entrada | de toegang~toegang~entree | admission~entry | der Eintritt~Eintritt | l'entrée~entrée
+gratis | gratis | free | kostenlos~frei~gratis | gratuit~gratuite
+el domingo~domingos | zondag~zondagen | Sunday~Sundays | Sonntag~sonntags | dimanche~dimanches
+== wonen 1
+la habitación | de kamer~kamer | room | das Zimmer~Zimmer | la chambre~chambre
+al mes~mes | per maand~maand | a month~month | im Monat~Monat | par mois~mois
+incluido~incluidas~incluido | inbegrepen~inclusief~inbegrepen | included | inklusive~inbegriffen | compris~comprises~compris
+la luz | het licht~licht~stroom | electricity | der Strom~Strom | l'électricité~électricité
+entrar a vivir~entrar | erin trekken~intrekken~erin | to move in~move in | einziehen~einziehen | emménager
+== uitnodiging 1
+invitar | uitnodigen~kom | to invite~come | einladen~kommen | inviter~venir
+el sábado | zaterdag | Saturday | Samstag | samedi
+el postre | het toetje~toetje | dessert | der Nachtisch~Nachtisch | le dessert~dessert
+traer | meenemen~meebrengen | to bring~bring | mitbringen | apporter
+la bebida~bebida | het drankje~drankje~drinken | drink~drinks | das Getränk~Getränk | la boisson~boisson
+== toerist 1
+recomendar~recomiendas~recomiendo | aanraden~raad~raadt | to recommend~recommend | empfehlen~empfiehlst~empfehle | conseiller~conseilles~conseille
+la catedral | de kathedraal~kerk~kathedraal | cathedral~church | die Kathedrale~Kathedrale~Dom | la cathédrale~cathédrale~église
+la foto | de foto~foto | photo | das Foto~Foto | la photo~photo
+las vacaciones~vacaciones | de vakantie~vakantie | holiday | der Urlaub~Urlaub | les vacances~vacances
+precioso | prachtig | beautiful | wunderschön | magnifique
+== praatjes 1
+hacer calor~calor | warm~heet | hot~warm | heiß~warm | chaud~chaleur
+el parque | het park~park | park | der Park~Park | le parc~parc
+trabajar | werken | to work~work | arbeiten | travailler
+igualmente | jij ook~insgelijks | you too~same | gleichfalls~auch | toi aussi~pareillement~également
+dar un paseo~paseo | wandelen~wandeling~wandelen | to go for a walk~walk | spazieren gehen~Spaziergang~spazieren | se promener~promenade~balade~promener
+== sollicitatie 1
+la experiencia | de ervaring~ervaring | experience | die Erfahrung~Erfahrung | l'expérience~expérience
+la recepción | de receptie~receptie | reception | die Rezeption~Rezeption | la réception~réception
+aprender | leren | to learn~learn | lernen | apprendre
+trabajar~trabajé | werken~gewerkt | to work~worked | arbeiten~gearbeitet | travailler~travaillé
+hábleme~hábleme | vertel eens~vertel | tell me~tell | erzählen Sie~erzählen | parlez-moi~parlez
+== kennismaken 2
+el barrio | de buurt~buurt~wijk | neighbourhood~area | das Viertel~Viertel~Kiez | le quartier~quartier
+el mercadillo | de markt~markt~rommelmarkt | market | der Markt~Markt~Flohmarkt | le marché~marché
+el fin de semana~fin | het weekend~weekend | weekend | das Wochenende~Wochenende | le week-end~week-end
+quedar~quedamos | afspreken~spreken~af | to meet up~meet | sich treffen~treffen | se retrouver~retrouve
+alegrarse~alegra | blij zijn~blij~leuk | to be glad~glad | sich freuen~freut | être ravi~ravi~ravie
+== station 2
+la visita~visita | het bezoek~bezoek~bezoeken | visit | der Besuch~Besuch~besuchen | la visite~visite~visiter
+volver~vuelve~vuelvo | terugkomen~terug | to come back~back | zurückkommen~zurück | revenir~reviens~revient
+quedarse a dormir~dormir | blijven slapen~overnachten~slapen | to stay overnight~overnight | übernachten | dormir~rester
+probar~pruebe | proeven~probeer~proef | to try~try | probieren | goûter~goûtez
+esperar~espera | wachten~wacht | to wait~waiting | warten~wartet | attendre~attend
+== weg 2
+la librería | de boekwinkel~boekwinkel | bookshop | die Buchhandlung~Buchhandlung | la librairie~librairie
+cerca | vlakbij~vlak bij | near~close | in der Nähe~nah~nahe | près~proche
+el mapa | de plattegrond~plattegrond~kaart | map | der Stadtplan~Stadtplan~Karte | le plan~plan~carte
+leer | lezen~leest~lees | to read~read | lesen | lire
+juntos | samen | together | zusammen | ensemble
+== taxi 2
+la hermana | de zus~zus | sister | die Schwester~Schwester | la sœur~sœur
+el año~año | het jaar~jaar | year | das Jahr~Jahr | l'année~année~an
+difícil | moeilijk | difficult~hard | schwer~schwierig | difficile
+hablar | praten~spreken | to talk~talk~speak | reden~sprechen | parler
+seguir~siguen | nog steeds~nog | still | immer noch~noch | toujours~encore
+== cafe 2
+la receta | het recept~recept | recipe | das Rezept~Rezept | la recette~recette
+visitar | bezoeken | to visit~visit | besuchen | visiter
+traer~traigo | brengen~breng | to bring~bring | bringen~bringe | apporter~apporte
+deberías | zou moeten~moet | should | solltest~sollten | devrais~devriez
+recomendar~recomiendas | aanraden~raad | to recommend~recommend | empfehlen~empfiehlst | conseiller~conseilles
+== restaurant 2
+la receta | het recept~recept | recipe | das Rezept~Rezept | la recette~recette
+la abuela~abuela | de oma~oma | grandmother~grandma | die Oma~Oma | la grand-mère~grand-mère
+cocinar~cocina | koken~kookt | to cook~cooking | kochen~kocht | cuisiner~cuisine
+la ocasión | de gelegenheid~gelegenheid~bijzonders | occasion | der Anlass~Anlass | l'occasion~occasion
+acordarse~acuerdo | herinneren~herinner~weet | to remember~remember | sich erinnern~erinnere | se souvenir~souviens
+== betalen 2
+el datáfono | het pinapparaat~pinapparaat~apparaat | card machine~machine | das Kartengerät~Kartengerät~Gerät | le terminal~terminal
+lento | langzaam~traag | slow~slowly | langsam | lent~lentement
+recién hecho~recién | vers | fresh~freshly | frisch | frais~fraîchement
+aprender~aprendiendo | leren~leer | to learn~learning | lernen~lerne | apprendre~apprends
+llevar~llevas | meenemen~neem~mee | to take~taking | mitnehmen~nimmst~mit | prendre~prends
+== hotel 2
+la hija | de dochter~dochter | daughter | die Tochter~Tochter | la fille~fille
+estudiar~estudia | studeren~studeert | to study~studies~studying | studieren~studiert | étudier~étudie
+largo | lang | long | lang~lange | long~longue
+tranquilo~tranquila | rustig~rustige | quiet | ruhig~ruhiges | calme
+las vistas al mar~vistas | het uitzicht op zee~zeezicht~uitzicht | sea view~view | der Meerblick~Meerblick | la vue sur la mer~vue
+== dokter 2
+la tos | de hoest~hoest | cough | der Husten~Husten | la toux~toux
+seco~seca | droog~droge | dry | trocken~trockener | sec~sèche
+mejorar~mejora | beter worden~beter | to get better~better | besser werden~besser | aller mieux~mieux
+el cansancio | de vermoeidheid~moe~vermoeid | tiredness~tired | die Müdigkeit~müde | la fatigue~fatigue~fatigué
+molestar~molesta | last hebben~last | to bother~bothers | stören~stört | gêner~gêne
+== afspraak 2
+el mensaje | het bericht~bericht~berichtje | message | die Nachricht~Nachricht | le message~message
+recordar~recordárselo | herinneren~herinnering | to remind~reminder | erinnern~Erinnerung | rappeler~rappel
+el hueco | het gaatje~plekje~tijd | slot~gap | der Termin~Lücke~frei | le créneau~créneau~place
+la última vez~última | de vorige keer~vorige keer | last time | letztes Mal~letztes Mal | la dernière fois~dernière fois
+el doctor | de dokter~dokter~tandarts | doctor~dentist | der Doktor~Doktor~Arzt | le docteur~docteur~dentiste
+== openingstijden 2
+la exposición | de tentoonstelling~tentoonstelling | exhibition | die Ausstellung~Ausstellung | l'exposition~exposition
+la pintura | de schilderkunst~schilderijen~schilderkunst | painting~paintings | die Malerei~Malerei~Gemälde | la peinture~peinture
+el descuento | de korting~korting | discount | die Ermäßigung~Ermäßigung~Rabatt | la réduction~réduction
+el grupo | de groep~groep | group | die Gruppe~Gruppe | le groupe~groupe
+los niños~niños | de kinderen~kinderen | children | die Kinder~Kindern~Kinder | les enfants~enfants
+== wonen 2
+la enfermera | de verpleegkundige~verpleegkundige | nurse | die Krankenschwester~Krankenschwester~Pflegerin | l'infirmière~infirmière
+los animales~animales | de dieren~dieren | animals~pets | die Tiere~Tiere~Haustiere | les animaux~animaux
+la gata~gata | de kat~kat | cat | die Katze~Katze | la chatte~chatte~chat
+dedicarse~dedicas | doen~werk | to do (for a living)~do | arbeiten~machst~beruflich | faire~fais
+molestar~molestamos | in de weg zitten~weg | to disturb~disturb | stören~stören | déranger~dérange
+== uitnodiging 2
+el cumpleaños | de verjaardag~verjaardag~jarig | birthday | der Geburtstag~Geburtstag | l'anniversaire~anniversaire
+las ganas~ganas | heel graag~graag | to really want~really wants | sich freuen~freut~gern | avoir hâte~hâte~envie
+perderse~pierdes | verdwalen~verdwaalt | to get lost~lost | sich verlaufen~verläufst | se perdre~perds
+la cosa~cosa | het ding~iets | thing~something | die Sache~etwas | la chose~chose~quelque chose
+preguntar | vragen | to ask~ask | fragen | demander
+== toerist 2
+el pueblo | het dorp~dorp~dorpje | village | das Dorf~Dorf | le village~village
+las calles~calles | de straten~straatjes~straten | streets | die Straßen~Straßen~Gassen | les rues~rues~ruelles
+la música | de muziek~muziek | music | die Musik~Musik | la musique~musique
+viajar~viajas | reizen~reist | to travel~travel | reisen~reist | voyager~voyages
+emocionarse~emocioné | ontroerd zijn~ontroerd | to be moved~moved | gerührt sein~gerührt | être ému~ému~émue
+== praatjes 2
+los padres~padres | de ouders~ouders | parents | die Eltern~Eltern | les parents~parents
+merendar | langskomen~langs~hapje | to come round~snack | vorbeikommen~vorbei | passer~goûter
+las plantas~plantas | de planten~planten | plants | die Pflanzen~Balkonpflanzen~Pflanzen | les plantes~plantes
+mientras | terwijl | while | während | pendant que~pendant
+regar~regué | water geven~water | to water~watered | gießen~gegossen | arroser~arrosé
+== sollicitatie 2
+el currículum | het cv~cv | CV | der Lebenslauf~Lebenslauf | le CV~CV
+el problema~problemas | het probleem~problemen~probleem | problem~problems | das Problem~Probleme~Problem | le problème~problèmes~problème
+la situación | de situatie~situatie | situation | die Situation~Situation | la situation~situation
+encontrar~encontrado | vinden~gevonden | to find~find~found | finden~hergefunden~gefunden | trouver~trouvé
+resolver~resolvió | oplossen~opgelost | to solve~solved | lösen~gelöst | résoudre~résolu
+== kennismaken 3
+fácilmente | makkelijk | easily | leicht | facilement
+la condición | de voorwaarde~voorwaarde | condition | die Bedingung~Bedingung | la condition~condition
+antiguo~antiguos | oud~oude | old | alt~alten~alte | ancien~anciens
+encontrar~encontraste | vinden~gevonden | to find~find | finden~gefunden | trouver~trouvé
+parecer~pareció | lijken~leek~vond | to seem~seemed~thought | finden~fandest~gefunden | trouver~trouvé
+== station 3
+el retraso | de vertraging~vertraging | delay | die Verspätung~Verspätung | le retard~retard
+las molestias~molestias | het ongemak~ongemak | inconvenience | die Unannehmlichkeiten~Unannehmlichkeiten | le désagrément~désagrément
+el reembolso~devolvamos | de terugbetaling~terug | refund | die Erstattung~Erstattung | le remboursement~rembourse
+esperar | wachten | to wait~wait | warten | attendre
+enfrente | tegenover~aan de overkant | opposite | gegenüber | en face
+== weg 3
+la farmacia | de apotheek~apotheek | pharmacy~chemist | die Apotheke~Apotheke | la pharmacie~pharmacie
+las obras~obras | de werkzaamheden~werkzaamheden~werk | roadworks~works | die Baustelle~Baustelle~Bauarbeiten | les travaux~travaux
+cortado~cortada | afgesloten | closed | gesperrt | fermé~fermée~barrée
+la entrada~entrada | de ingang~ingang | entrance | der Eingang~Eingang | l'entrée~entrée
+el jardín | de tuin~tuin | garden | der Garten~Garten | le jardin~jardin
+== taxi 3
+el aeropuerto | het vliegveld~vliegveld | airport | der Flughafen~Flughafen | l'aéroport~aéroport
+el accidente | het ongeluk~ongeluk | accident | der Unfall~Unfall | l'accident~accident
+la autopista | de snelweg~snelweg | motorway | die Autobahn~Autobahn | l'autoroute~autoroute
+la carretera | de weg~weg | road | die Landstraße~Landstraße | la route~route
+los minutos~minutos | de minuten~minuten | minutes | die Minuten~Minuten | les minutes~minutes
+== cafe 3
+la entrevista | het sollicitatiegesprek~sollicitatiegesprek | interview | das Vorstellungsgespräch~Vorstellungsgespräch | l'entretien~entretien
+preocupar~preocupaba | zorgen maken~zorgen | to worry~worried | Sorgen machen~Sorgen | inquiéter~inquiétait
+roto | kapot | broken | kaputt | cassé~cassée~en panne
+contestar | antwoorden~beantwoorden | to answer~answer | antworten~beantworten | répondre
+las preguntas~preguntas | de vragen~vragen | questions | die Fragen~Fragen | les questions~questions
+== restaurant 3
+la alergia | de allergie~allergie~allergisch | allergy~allergic | die Allergie~Allergie~allergisch | l'allergie~allergie~allergique
+el gluten | het gluten~gluten | gluten | das Gluten~Gluten~glutenfrei | le gluten~gluten
+el pescado | de vis~vis | fish | der Fisch~Fisch | le poisson~poisson
+el cocinero | de kok~kok | chef~cook | der Koch~Koch | le cuisinier~cuisinier~chef
+acabarse~acabado | op zijn~op | to run out~run out~left | aus sein~aus | ne plus avoir~plus
+== betalen 3
+la fiesta | het feest~feest~feestje | party | die Feier~Feier~Party | la fête~fête
+la fiesta | het feest~feest~jarige | party~birthday | die Feier~Geburtstagskind~Feier | la fête~fête~anniversaire
+la tarta | de taart~taartje~taart | cake | der Kuchen~Kuchen | le gâteau~gâteau
+avisar | zeggen~zei | to say~saying | sagen~gesagt | dire~dit
+el regalo~regalo | het cadeau~krijg | gift~gift | das Geschenk~schenke | le cadeau~offre
+== hotel 3
+la limpieza | de schoonmaak~schoonmaak | cleaning | die Reinigung~Reinigung | le ménage~ménage
+la terraza | het terras~terras | terrace | die Terrasse~Terrasse | la terrasse~terrasse
+invitar~invitamos | aanbieden~bieden | to offer~offer | einladen~laden | offrir~offrir
+apetecer~apetece | zin hebben~zin | to fancy~like | Lust haben~Lust | avoir envie~envie
+agradable | prettig~fijn | nice~pleasant | angenehm~schön | agréable
+== dokter 3
+el análisis | het bloedonderzoek~bloedonderzoek~uitslagen | blood test~test | die Blutuntersuchung~Blutwerte~Untersuchung | l'analyse~analyses~prise de sang
+el hierro | het ijzer~ijzer | iron | das Eisen~Eisen | le fer~fer
+la carne | het vlees~vlees | meat | das Fleisch~Fleisch | la viande~viande
+las lentejas~lentejas | de linzen~linzen | lentils | die Linsen~Linsen | les lentilles~lentilles
+últimamente | de laatste tijd~laatste tijd | lately~recently | in letzter Zeit~letzter | ces derniers temps~derniers temps
+== afspraak 3
+el dolor | de pijn~pijn | pain | die Schmerzen~Schmerzen | la douleur~douleur~mal
+urgente | dringend~spoed | urgent | dringend | urgent~urgence
+empeorar~empeora | erger worden~erger | to get worse~worse | schlimmer werden~schlimmer | empirer~empire
+enseguida | meteen~direct | right away~straight away | sofort~gleich | tout de suite
+el paracetamol | de paracetamol~paracetamol | paracetamol | das Paracetamol~Paracetamol | le paracétamol~paracétamol
+== openingstijden 3
+el estudiante~estudiantes | de student~studenten~student | student~students | der Student~Studenten | l'étudiant~étudiants
+el festivo | de feestdag~feestdag | public holiday~holiday | der Feiertag~Feiertag | le jour férié~férié
+la confirmación | de bevestiging~bevestiging | confirmation | die Bestätigung~Bestätigung | la confirmation~confirmation
+el correo | de mail~mail~e-mail | email | die E-Mail~E-Mail | le mail~mail~e-mail
+costar~cuesta | kosten~kost | to cost~half price~price | kosten~kostet | coûter~coûte~tarif
+== wonen 3
+el casero | de verhuurder~verhuurder | landlord | der Vermieter~Vermieter | le propriétaire~propriétaire
+la calefacción | de verwarming~verwarming | heating | die Heizung~Heizung | le chauffage~chauffage
+funcionar~funciona | werken~werkt~doet | to work~work~working | funktionieren~funktioniert | marcher~marche~fonctionne
+el técnico | de monteur~monteur | engineer~repairman~technician | der Techniker~Techniker~Handwerker | le technicien~technicien~réparateur
+encender~encendía | aangaan~aan | to come on~come on~turn on | angehen~an | s'allumer~allumait~allumer
+== uitnodiging 3
+acordarse~acuerdas | nog weten~weet~nog | to remember~remember | sich erinnern~erinnerst | se souvenir~souviens
+jugar al fútbol~fútbol | voetballen~voetballen | to play football~football | Fußball spielen~Fußball | jouer au foot~foot
+el primo | de neef~neef | cousin | der Cousin~Cousin | le cousin~cousin
+acordarse~acuerdas | herinneren~weet | to remember~remember | sich erinnern~erinnerst~weißt | se souvenir~souviens
+jugar~juegan | spelen~spelen | to play~play | spielen | jouer~jouent
+== toerist 3
+el bisabuelo | de overgrootvader~overgrootvader | great-grandfather | der Urgroßvater~Urgroßvater | l'arrière-grand-père~arrière-grand-père
+el cementerio | de begraafplaats~begraafplaats | cemetery | der Friedhof~Friedhof | le cimetière~cimetière
+la tumba | het graf~graf | grave | das Grab~Grab | la tombe~tombe
+la banda | de band~band~fanfare | band | die Band~Band~Kapelle | le groupe~groupe~fanfare
+salvar~salvado | redden~gered | to save~saved | retten~gerettet | sauver~sauvé
+== praatjes 3
+diferente | anders | different | anders | différent~différente
+el edificio | het gebouw~gebouw | building | das Haus~Haus~Gebäude | l'immeuble~immeuble
+recoger~recogerlo | oprapen~opruimen~op | to pick up~pick it up~pick | aufheben~aufzuheben | ramasser
+el azúcar | de suiker~suiker | sugar | der Zucker~Zucker | le sucre~sucre
+hablar~hablar | praten | to talk~talk~talking | reden | parler
+== sollicitatie 3
+las expectativas salariales~expectativas | het gewenste salaris~salaris | salary expectations~salary | die Gehaltsvorstellungen~Gehaltsvorstellungen~Gehalt | les prétentions salariales~prétentions~salaire
+la respuesta | het antwoord~antwoord~bericht | answer~reply | die Antwort~Antwort~Rückmeldung | la réponse~réponse
+la segunda entrevista~segunda | het tweede gesprek~tweede | second interview~second | das zweite Gespräch~zweite | le deuxième entretien~deuxième~second
+el jefe de equipo~equipo | de teamleider~teamleider | team leader~team | die Teamleiterin~Teamleiterin~Team | la responsable~responsable~équipe
+el sábado~sábado | zaterdag | Saturday | samstags~Samstag | samedi
+== kennismaken 4
+el acento | het accent~accent | accent | der Akzent~Akzent | l'accent~accent
+echar de menos~echo~extrañas | missen~mis | to miss~miss | vermissen | manquer~manque~manquent
+el principio | het begin~begin | beginning~at first~first | der Anfang~Anfang | le début~début
+nadie | niemand | nobody~anyone | niemand~niemanden | personne
+el acento | het accent~accent | accent | der Akzent~Akzent | l'accent~accent
+== taxi 4
+las noticias~noticias | het nieuws~nieuws | news | die Nachrichten~Nachrichten~Neuigkeiten | les nouvelles~nouvelles
+la madre~madre | de moeder~moeder | mother~mum | die Mutter~Mutter | la mère~mère
+creer | geloven | to believe~believe | glauben | croire
+el número~número | het nummer~nummer | number | die Nummer~Nummer | le numéro~numéro
+las noticias~noticias | het nieuws~nieuws | news | die Neuigkeiten~Neuigkeiten | les nouvelles~nouvelles
+== cafe 4
+la sorpresa | de verrassing~verrassing | surprise | die Überraschung~Überraschung | la surprise~surprise
+enseñar~enseñarte | leren~laten zien | to teach~teach~show | beibringen~zeigen | apprendre~montrer
+el desastre | de ramp~ramp | disaster | die Katastrophe~Katastrophe | la catastrophe~catastrophe
+significar~significa | betekenen~betekent | to mean~means | bedeuten~bedeutet | signifier~signifie~compte
+animarse~animas | zin hebben~zin | to be up for~up for~fancy | Lust haben~Lust | ça te dit~dit
+== restaurant 4
+el cliente~clientes | de gast~gasten~klanten | customer~customers~guests | der Gast~Gäste~Kunden | le client~clients
+el negocio | de zaak~zaak | business | das Geschäft~Geschäft | l'affaire~affaire~entreprise
+brindar | proosten | to toast~toast | anstoßen | trinquer
+abrir~abrió | openen~opende~geopend | to open~opened | eröffnen~eröffnete~eröffnet | ouvrir~ouvert
+propio | eigen | own | eigenen~eigenes~eigen | propre
+== dokter 4
+el tratamiento | de behandeling~behandeling | treatment | die Behandlung~Behandlung | le traitement~traitement
+descansar | rusten~uitrusten | to rest~rest | sich ausruhen~ausruhen | se reposer~reposer
+las pantallas~pantallas | de schermen~schermen | screens | die Bildschirme~Bildschirme | les écrans~écrans
+preocupar~preocupa | zorgen maken~zorgen | to worry~worries~worried | Sorgen machen~Sorgen | inquiéter~inquiète
+proponer~propongo | voorstellen~stel | to suggest~suggest | vorschlagen~schlage | proposer~propose
+== wonen 4
+el hospital | het ziekenhuis~ziekenhuis | hospital | das Krankenhaus~Krankenhaus | l'hôpital~hôpital
+el paciente | de patiënt~patiënt | patient | der Patient~Patient~Patientin | le patient~patient~patiente
+la amistad | de vriendschap~maatje | friendship~friend | die Freundschaft~Freundin~Freund | l'amitié~amitié~amie
+llamar~hablar por teléfono | bellen | to call~phone~on the phone | telefonieren | appeler~téléphoner
+coger~cogió | pakken~gepakt | to take~took~held | nehmen~genommen | prendre~pris
+== uitnodiging 4
+la oportunidad | de kans~kans | opportunity~chance | die Chance~Chance~Gelegenheit | l'opportunité~opportunité~occasion
+organizar~organizarla | organiseren | to organise~organise | organisieren | organiser
+prometer~prometes | beloven~beloof | to promise~promise | versprechen~versprichst | promettre~promets
+importante | belangrijk~belangrijks | important | wichtig~Wichtiges | important~importante
+la familia~familia | de familie~familie | family | die Familie~Familie | la famille~famille
+== toerist 4
+las canciones~canciones | de liedjes~liedjes | songs | die Lieder~Lieder | les chansons~chansons
+la primavera | de lente~lente~voorjaar | spring | der Frühling~Frühling | le printemps~printemps
+cantar | zingen | to sing~sing | singen | chanter
+olvidar~olvidaré | vergeten | to forget~forget | vergessen | oublier~oublierai
+enseñar~enseñó | leren~leerde | to teach~taught | beibringen~beigebracht | apprendre~appris
+== praatjes 4
+contar~contarte | vertellen | to tell~tell | erzählen | annoncer~dire
+cuidar~cuidada | zorgen voor~verzorgd | to look after~looked after | sich kümmern~versorgt~gekümmert | prendre soin~entourée
+cariño | lieverd | love~dear | Schatz | mon cœur~cœur
+la razón | gelijk | right | recht | raison
+solo~sola | alleen | alone | allein | seul~seule
+== sollicitatie 4
+el contrato | het contract~contract | contract | der Vertrag~Vertrag | le contrat~contrat
+la empresa | het bedrijf~bedrijf | company | das Unternehmen~Unternehmen~Firma | l'entreprise~entreprise
+indefinido | voor onbepaalde tijd~onbepaalde tijd | permanent | unbefristet | CDI~durée indéterminée~indéterminée
+la prueba~prueba | de proeftijd~proeftijd | trial~trial period | die Probezeit~Probezeit | la période d'essai~période d'essai~essai
+ofrecer~ofrecerle | aanbieden~bieden | to offer~offer | anbieten | proposer~offrir

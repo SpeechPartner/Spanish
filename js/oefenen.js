@@ -2592,6 +2592,46 @@ var OEFEN = (function () {
     "en-tijdzin": RG("Na when, if, before en as soon as gebruik je de gewone tegenwoordige tijd, ook als het over later gaat: when you get home (niet when you will get home).", "After when, if, before and as soon as you use the present simple, even about the future: when you get home (not when you will get home).", "Nach when, if, before und as soon as steht das Present Simple, auch für die Zukunft: when you get home (nicht when you will get home).", "Après when, if, before et as soon as, on met le présent, même pour le futur : when you get home (pas when you will get home).", "Después de when, if, before y as soon as se usa el presente, también para el futuro: when you get home (no when you will get home)."),
     "nl-zijn": RG("Bij gaan, komen, blijven en vertrekken gebruik je zijn in de voltooide tijd: ik ben gegaan.", "Gaan, komen, blijven and vertrekken take zijn in the perfect tense: ik ben gegaan.", "Gaan, komen, blijven und vertrekken bilden das Perfekt mit zijn: ik ben gegaan.", "Gaan, komen, blijven et vertrekken se conjuguent avec zijn au passé : ik ben gegaan.", "Gaan, komen, blijven y vertrekken forman el perfecto con zijn: ik ben gegaan.")
   };
+  // 5.4: bij welke regel (tabblad Regels, index in RULES van deze app) een fout hoort, voor de knop 📖 Regel
+  var REGEL_LINK = {
+    "es-usted": 8, "es-gustar": 6, "es-gustan": 6, "es-serestar": 7, "es-estaen": 7, "es-ser": 7, "es-yo": 4, "es-genus": 0, "es-del": 0, "es-adj": 10, "es-vraag": 2, "es-accent": 2,
+    "de-genus": 0, "de-v2": 2, "de-bijzin": 3, "de-ichbin": 4, "de-kein": 6,
+    "en-is": 0, "en-3s": 0, "en-iam": 1, "en-weare": 1, "en-was": 1, "en-meervoud": 2, "en-an": 3, "en-do": 4, "en-does": 4, "en-wh": 4, "en-doesnt": 5, "en-didnt": 5, "en-ing": 6, "en-irr": 7, "en-past": 7,
+    "fr-genre": 0, "fr-du": 0, "fr-pluriel": 1, "fr-je": 2, "fr-nepas": 4, "fr-etre": 6, "fr-adj": 7, "fr-plaats": 7,
+    "nl-dehet": 0, "nl-ons": 0, "nl-meervoud": 1, "nl-inversie": 2, "nl-bijzin": 3, "nl-ikben": 4, "nl-zijn": 4, "nl-geen": 5, "nl-sterk": 6
+  };
+  function regelLink(info) { var i = info && REGEL_LINK[info.regel]; return typeof i === "number" && String(info.regel).slice(0, 2) === TAAL ? i : null; }
+  // 5.4: een korte tip (zonder het antwoord) als je eerst zelf mag zoeken
+  var FOUT_TIP = {
+    lidwoord: RG("Kijk goed naar het lidwoord.", "Look closely at the article.", "Schau dir den Artikel genau an.", "Regarde bien l'article.", "Fíjate bien en el artículo."),
+    werkwoord: RG("Kijk goed naar de vorm van het werkwoord.", "Look closely at the verb form.", "Schau dir die Verbform genau an.", "Regarde bien la forme du verbe.", "Fíjate bien en la forma del verbo."),
+    volgorde: RG("Kijk goed naar de volgorde van de woorden.", "Look closely at the word order.", "Schau dir die Wortstellung genau an.", "Regarde bien l'ordre des mots.", "Fíjate bien en el orden de las palabras."),
+    aanspreek: RG("Spreek je de ander hier beleefd of informeel aan?", "Are you being formal or informal here?", "Sprichst du hier höflich (Sie) oder mit du?", "Ici, tu vouvoies ou tu tutoies ?", "¿Aquí hablas de usted o de tú?"),
+    bijvoeglijk: RG("Kijk goed naar de vorm van het bijvoeglijk naamwoord.", "Look closely at the adjective form.", "Schau dir die Form des Adjektivs genau an.", "Regarde bien la forme de l'adjectif.", "Fíjate bien en la forma del adjetivo."),
+    zinsbouw: RG("Kijk goed hoe de zin is opgebouwd.", "Look closely at how the sentence is built.", "Schau dir den Satzbau genau an.", "Regarde bien la construction de la phrase.", "Fíjate bien en cómo está construida la frase."),
+    spelling: RG("Kijk goed naar de spelling en de leestekens.", "Look closely at the spelling and punctuation.", "Schau dir Schreibung und Satzzeichen genau an.", "Regarde bien l'orthographe et la ponctuation.", "Fíjate bien en la ortografía y los signos.")
+  };
+  // 5.4: op hogere niveaus vraagt de partner eerst wat je bedoelt (in de taal van het gesprek, je / u)
+  var VRAAG_NOG = {
+    es: ["Perdona, no te he entendido bien.", "Perdone, no le he entendido bien."], de: ["Entschuldigung, das habe ich nicht ganz verstanden.", "Entschuldigen Sie, das habe ich nicht ganz verstanden."],
+    fr: ["Pardon, je n'ai pas bien compris.", "Pardon, je n'ai pas bien compris."], en: ["Sorry, I didn't quite catch that.", "Sorry, I didn't quite catch that."],
+    nl: ["Sorry, ik begrijp je niet helemaal.", "Sorry, ik begrijp u niet helemaal."]
+  };
+  function vraagNog(formeel) { var h = VRAAG_NOG[TAAL] || VRAAG_NOG.es; return h[formeel ? 1 : 0]; }
+  // vertaling van die vraag (op niveau 1 direct zichtbaar, daarna op een tik), in de taal van de gebruiker
+  (function () {
+    var VT = {
+      "Perdona, no te he entendido bien.": RG("Sorry, ik heb je niet goed begrepen.", "Sorry, I didn't quite understand you.", "Entschuldige, ich habe dich nicht richtig verstanden.", "Pardon, je ne t'ai pas bien compris.", "Perdona, no te he entendido bien."),
+      "Perdone, no le he entendido bien.": RG("Sorry, ik heb u niet goed begrepen.", "Sorry, I didn't quite understand you.", "Entschuldigen Sie, ich habe Sie nicht richtig verstanden.", "Pardon, je ne vous ai pas bien compris.", "Perdone, no le he entendido bien."),
+      "Entschuldigung, das habe ich nicht ganz verstanden.": RG("Sorry, dat heb ik niet helemaal begrepen.", "Sorry, I didn't quite understand that.", "Entschuldigung, das habe ich nicht ganz verstanden.", "Pardon, je n'ai pas bien compris.", "Perdona, no lo he entendido del todo."),
+      "Entschuldigen Sie, das habe ich nicht ganz verstanden.": RG("Pardon, dat heb ik niet helemaal begrepen.", "Excuse me, I didn't quite understand that.", "Entschuldigen Sie, das habe ich nicht ganz verstanden.", "Excusez-moi, je n'ai pas bien compris.", "Perdone, no lo he entendido del todo."),
+      "Pardon, je n'ai pas bien compris.": RG("Sorry, ik heb het niet goed begrepen.", "Sorry, I didn't quite understand.", "Entschuldigung, ich habe das nicht richtig verstanden.", "Pardon, je n'ai pas bien compris.", "Perdona, no lo he entendido bien."),
+      "Sorry, I didn't quite catch that.": RG("Sorry, dat verstond ik niet helemaal.", "Sorry, I didn't quite catch that.", "Entschuldigung, das habe ich nicht ganz mitbekommen.", "Pardon, je n'ai pas bien saisi.", "Perdona, no lo he pillado del todo."),
+      "Sorry, ik begrijp je niet helemaal.": RG("Sorry, ik begrijp je niet helemaal.", "Sorry, I don't quite understand you.", "Entschuldige, ich verstehe dich nicht ganz.", "Pardon, je ne te comprends pas bien.", "Perdona, no te entiendo del todo."),
+      "Sorry, ik begrijp u niet helemaal.": RG("Sorry, ik begrijp u niet helemaal.", "Sorry, I don't quite understand you.", "Entschuldigen Sie, ich verstehe Sie nicht ganz.", "Pardon, je ne vous comprends pas bien.", "Perdone, no le entiendo del todo.")
+    };
+    (VRAAG_NOG[TAAL] || VRAAG_NOG.es).forEach(function (k) { if (VT[k] && !Object.prototype.hasOwnProperty.call(VERTALING, k)) VERTALING[k] = VT[k]; });
+  })();
   // De partner herhaalt de goede zin, in de taal van het gesprek (je / u)
   var HERHAAL = {
     es: ["¿Quieres decir: «{z}»?", "¿Quiere decir: «{z}»?"], de: ["Meinst du: „{z}“?", "Meinen Sie: „{z}“?"],
@@ -2925,12 +2965,14 @@ var OEFEN = (function () {
   // fouten = het aantal foute antwoorden in dit gesprek, deze meegeteld. 1e: "Wat bedoel je?", 2e: "Gaat het goed?",
   // 3e: de partner sluit het gesprek respectvol af.
   var MAX_FOUT = 3, MAX_MATIG = 2;
-  function reactie(sc, vers, beurt, opt, fouten, matigen) {
+  function reactie(sc, vers, beurt, opt, fouten, matigen, hint) {
     if (opt.k === "fout") {
       var n = Math.min(Math.max(fouten || 1, 1), MAX_FOUT), sl = sc.u ? SLUIT_FOUT_U : SLUIT_FOUT;
       // echte fout: de partner herhaalt de goede zin, de app legt de fout uit; bij de derde fout sluit de partner af
       // antwoord op een andere vraag: de partner vraagt wat je bedoelt (zoals vroeger), met de uitleg erbij
       if (opt.echt && opt.echt.soort === "mis") return { lijnen: [sl[n - 1]], verder: false, opnieuw: n < MAX_FOUT, uitleg: foutUitleg(opt.echt) };
+      // hint (hogere niveaus, eerste fout in deze beurt): de partner vraagt eerst wat je bedoelt, jij zoekt de fout zelf
+      if (opt.echt && hint && n < MAX_FOUT) return { lijnen: [vraagNog(sc.u)], verder: false, opnieuw: true, uitleg: foutUitleg(opt.echt), hint: true };
       if (opt.echt) return { lijnen: [n < MAX_FOUT ? herhaal(opt.echt.goed, sc.u) : sl[MAX_FOUT - 1]], verder: false, opnieuw: n < MAX_FOUT, uitleg: foutUitleg(opt.echt) };
       return { lijnen: [sl[n - 1]], verder: false, opnieuw: n < MAX_FOUT };
     }
@@ -2977,7 +3019,7 @@ var OEFEN = (function () {
     scene: scene, volgendeScene: volgendeScene, versie: versie, resultaat: resultaat, bijwerken: bijwerken,
     MAX_FOUT: MAX_FOUT, MAX_MATIG: MAX_MATIG, HERSTEL: HERSTEL, EMOTIE: EMOTIE, EMOTIE_U: EMOTIE_U, NIVEAUS: NIVEAUS, aantal: aantal, stand: stand, voortgang: voortgang, reset: reset, vertaling: vertaling, VERTALING: VERTALING,
     reactie: reactie, vertraging: vertraging, schud: schud, GEBRUIKER: GEBRUIKER, maakFout: maakFout, foutUitleg: foutUitleg, herhaal: herhaal, TAAL: TAAL,
-    FOUTSOORT: FOUTSOORT, GRADEN: GRADEN, REGEL: REGEL, foutRegel: foutRegel, venster: venster, doelGraad: doelGraad, fouten: fouten, FOUT_REGELS: FOUT_REGELS
+    FOUTSOORT: FOUTSOORT, GRADEN: GRADEN, REGEL: REGEL, foutRegel: foutRegel, venster: venster, doelGraad: doelGraad, fouten: fouten, FOUT_REGELS: FOUT_REGELS, REGEL_LINK: REGEL_LINK, regelLink: regelLink, FOUT_TIP: FOUT_TIP, vraagNog: vraagNog
   };
 })();
 if (typeof module !== "undefined") module.exports = OEFEN;

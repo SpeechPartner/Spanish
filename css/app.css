@@ -415,6 +415,22 @@ body.speels:not(.cafe)[data-lang] nav.bottomnav .btn.deel-btn.active, body.speel
 .oef-uitleg .oef-naar-opd, .oef-fouten-eind .oef-naar-opd { margin-top: 6px; }
 .oef-graad { opacity: .8; font-size: .82em; }
 .oef-fouten-eind { margin-top: 8px; padding: 8px 10px; border-left: 3px solid #c0392b; background: rgba(192, 57, 43, .06); border-radius: 8px; }
+/* 5.4: foutkaart (✗ jouw zin, ✓ de goede zin, 💡 de regel, knoppen) en hint */
+.oef-kaart .oef-kaart-r { display: flex; align-items: baseline; gap: 6px; margin: 4px 0; line-height: 1.4; }
+.oef-kaart .oef-kaart-teken { font-weight: 700; flex: 0 0 auto; }
+.oef-kaart-fout .oef-kaart-teken { color: #c0392b; }
+.oef-kaart-goed .oef-kaart-teken { color: #1e8449; }
+.oef-kaart-zin { flex: 1 1 auto; }
+.oef-kaart mark.oef-weg { background: rgba(192, 57, 43, .16); color: inherit; text-decoration: line-through; text-decoration-color: #c0392b; border-radius: 4px; padding: 0 2px; }
+.oef-kaart mark.oef-erbij { background: rgba(30, 132, 73, .18); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }
+.oef-kaart-goed .speak, .oef-kaart-goed button { flex: 0 0 auto; }
+.oef-kaart-regel, .oef-kaart-tip { display: block !important; }
+.oef-kaart-meer { margin: 2px 0 4px 22px; opacity: .9; }
+.oef-kaart .oef-meer { margin: 2px 0 0 18px; }
+.oef-kaart-knoppen { margin-top: 6px; }
+.oef-hint { border-left-color: #e0a100; background: rgba(224, 161, 0, .08); }
+.oef-stippen { letter-spacing: 1px; font-weight: 400; color: #c0392b; margin-left: 4px; }
+.regel-licht { box-shadow: 0 0 0 3px rgba(224, 161, 0, .7); transition: box-shadow .4s; }
 .opd-fout { border-left: 3px solid rgba(192, 57, 43, .5); padding-left: 8px; margin: 10px 0; }
 .opd-focus { border-left-color: #c0392b; background: rgba(192, 57, 43, .06); border-radius: 6px; }
 .opd-focus-kop { font-weight: 700; color: #c0392b; font-size: .86em; margin-bottom: 2px; }
@@ -424,3 +440,17 @@ body.speels:not(.cafe)[data-lang] nav.bottomnav .btn.deel-btn.active, body.speel
 .opd-verbeter .btn.opd-woord-fout { background: #c0392b; color: #fff; border-color: #c0392b; }
 .opd-verbeter .btn.opd-woord-mis { text-decoration: line-through; opacity: .7; }
 .opd-verbeter .btn.opd-woord-fout:disabled { opacity: 1; }
+/* 5.4: woorden vooraf (Leren > Opdrachten en vóór een oefengesprek) */
+.wv-rij { border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0; }
+.wv-rij:first-of-type { border-top: 0; }
+.wv-woord { font-weight: 700; }
+.wv-vb { margin: 4px 0 0 10px; padding-left: 8px; border-left: 2px solid rgba(0, 0, 0, .12); font-size: .94em; }
+mark.wv-mark { background: rgba(224, 161, 0, .28); color: inherit; border-radius: 4px; padding: 0 2px; font-weight: 700; }
+.wv-rooster { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.wv-kol { display: flex; flex-direction: column; gap: 8px; }
+.wv-knop { width: 100%; min-height: 44px; white-space: normal; }
+.wv-knop.wv-kies { outline: 3px solid #e0a100; }
+.wv-knop.wv-af, .wv-knop.wv-af:disabled { background: #d8f0e0 !important; color: #145a32 !important; border-color: #1e8449 !important; opacity: 1 !important; }
+.wv-knop.wv-mis { animation: wv-schud .35s; border-color: #c0392b; }
+@keyframes wv-schud { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .wv-knop.wv-mis { animation: none; } }

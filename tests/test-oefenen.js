@@ -153,6 +153,7 @@ function run() {
   // Elke zin van de partner heeft een vertaling in vier talen (ook de afsluitingen)
   const partnerZinnen = new Set(O.SLUIT_FOUT.concat(O.SLUIT_FOUT_U));
   O.EMOTIE.concat(O.EMOTIE_U).forEach((z) => partnerZinnen.add(z));
+  if (O.vraagNog) [false, true].forEach((u) => partnerZinnen.add(O.vraagNog(u)));   // 5.4: hint op hogere niveaus
   O.SCENES.forEach((x) => Object.keys(x.versies).forEach((v) => x.versies[v].forEach((b) => { partnerZinnen.add(b.p); if (b.h) partnerZinnen.add(b.h); b.opts.forEach((op2) => (op2.r || []).forEach((z) => partnerZinnen.add(z))); })));
   const zonder = [...partnerZinnen].filter((z) => { const v = O.vertaling(z); return !v || !LANGEN.every((l) => v[l] && v[l].length > 1); });
   check("elke partnerzin heeft een vertaling in vier talen", zonder.length === 0, zonder.slice(0, 5).join(" | "));
