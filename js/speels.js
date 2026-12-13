@@ -449,6 +449,24 @@
     owl.style.left = ""; owl.style.top = ""; owl.style.transform = "";
     UIL.stand = "thuis"; UIL.plek = null;
   }
+  // Iets doen op een vast moment van een animatie, gemeten met de klok van die animatie zelf (niet met een losse timer).
+  // Een timer kan op een drukke telefoon (bij het laden, of met de 3D-ara) te laat afgaan; dan zou de ara zonder vleugelslag
+  // zweven, of na het landen blijven klapperen. ms telt vanaf het begin van de animatie, de wachttijd (delay) meegeteld.
+  // Is de animatie klaar of weg (of is er geen), dan gebeurt het meteen.
+  function bijTijd(anim, ms, fn) {
+    var gedaan = false;
+    function doe() { if (!gedaan) { gedaan = true; fn(); } }
+    if (!anim) { setTimeout(doe, ms); return; }
+    (function kijk() {
+      if (gedaan) return;
+      var t = null, st = "";
+      try { t = anim.currentTime; st = anim.playState; } catch (e) { doe(); return; }
+      if (st === "finished" || st === "idle" || (t != null && t >= ms)) { doe(); return; }
+      requestAnimationFrame(kijk);
+    })();
+    setTimeout(doe, ms + 6000);   // vangnet als er geen beeldjes komen
+  }
+  UIL.bijTijd = bijTijd;
   function vlieg(plan, klaar) {
     UIL.bezig = true;
     owl.setAttribute("data-vliegt", "1");
@@ -578,8 +596,10 @@
     UIL.aanvliegWacht = wacht;
     try { a = owl.animate(plan.frames, { duration: plan.duur, delay: wacht, easing: "linear", fill: "backwards" }); } catch (e) {}
     owl.removeAttribute("data-weg");   // staat nu boven het scherm; de tak blijft zichtbaar in de koptekst
-    setTimeout(function () { owl.setAttribute("data-vliegt", "1"); setMood("happy", 1800); UIL.aanvlieg = "vliegt"; }, wacht);
-    var einde = function () { owl.removeAttribute("data-vliegt"); UIL.bezig = false; UIL.aanvlieg = "klaar"; thuiskomen(); rustOpnieuw(); naLanden(); };
+    var geland = false;
+    bijTijd(a, Math.max(0, wacht - 50), function () { if (geland) return;   // één beeldje vóór hij beweegt (dan is hij nog buiten beeld)
+      owl.setAttribute("data-vliegt", "1"); setMood("happy", 1800); UIL.aanvlieg = "vliegt"; });
+    var einde = function () { if (geland) return; geland = true; owl.removeAttribute("data-vliegt"); UIL.bezig = false; UIL.aanvlieg = "klaar"; thuiskomen(); rustOpnieuw(); naLanden(); };
     if (a && a.finished) a.finished.then(einde, einde); else setTimeout(einde, wacht + plan.duur);
   }
   UIL.aanvliegen = aanvliegen;
@@ -697,7 +717,7 @@
         UIL.splashLogoInCanvas = cv ? logoInCanvas : null;   // voor de test
         ara.setAttribute("data-vliegt", "1");
         // Aanvliegen van rechts buiten beeld, met een bocht omlaag naar het logo; afremmen en landen (even inveren)
-        ara.animate([
+        var aAan = ara.animate([
           { transform: "translate(75vw,-30vh) rotate(8deg)", offset: 0 },
           { transform: "translate(45vw,-20vh) rotate(4deg)", offset: 0.35 },
           { transform: "translate(16vw,-8vh) rotate(-4deg)", offset: 0.7 },
@@ -705,7 +725,7 @@
           { transform: "translate(0,3px) rotate(0)", offset: 0.95 },
           { transform: "translate(0,0) rotate(0)", offset: 1 }
         ], { duration: AAN, easing: "ease-out", fill: "both" });
-        na(AAN * 0.93, function () { ara.removeAttribute("data-vliegt"); if (k3) { k3.flap(false); k3.yaw(0); } });   // geland: kijkt je aan
+        bijTijd(aAan, AAN * 0.93, function () { ara.removeAttribute("data-vliegt"); if (k3) { k3.flap(false); k3.yaw(0); } });   // geland: kijkt je aan (op de klok van de vlucht)
         if (cv && k3.achter) {
           na(AAN * 0.8, function () { k3.achter(logoInCanvas); UIL.splashAchter = true; });   // bijna geland: staart achter het logo
           na(tOp + 300, function () { k3.achter(null); UIL.splashAchter = false; });          // opgevlogen: weer helemaal vrij
@@ -747,8 +767,8 @@
         zet(t + 850, x + vw * 0.75, y - vh * 1.15, -20);
         var duur = t + 850;
         UIL.SPLASHARA = duur;
-        ara.animate(fr.map(function (f) { return { transform: f.transform, offset: f.t / duur }; }), { duration: duur, delay: tOp, easing: "linear", fill: "forwards" });
-        na(tOp, function () {
+        var aOp = ara.animate(fr.map(function (f) { return { transform: f.transform, offset: f.t / duur }; }), { duration: duur, delay: tOp, easing: "linear", fill: "forwards" });
+        bijTijd(aOp, Math.max(0, tOp - 50), function () {   // klapperen precies als hij echt opstijgt (op de klok van die animatie)
           ara.setAttribute("data-vliegt", "1");
           if (k3) { k3.flap(true); k3.yaw(0); setTimeout(function () { k3.yaw(55); }, 900); setTimeout(k3.stop, duur + 100); }
         });
@@ -873,7 +893,9 @@
   var wakkerTot = 0, slaapTimer = null;
   function isNacht() { var u = UIL.uur(); return u >= 22 || u < 6; }
   function isOchtend() { var u = UIL.uur(); return u >= 6 && u < 10; }
-  function slaap() { if (UIL.stand !== "thuis" || UIL.bezig || nood() || wolkEl) return; kijkReset(); owl.setAttribute("data-slaapt", "1"); }
+  function slaap() { if (UIL.stand !== "thuis" || UIL.bezig || nood() || wolkEl) return; kijkReset(); owl.removeAttribute("data-vliegt"); owl.setAttribute("data-slaapt", "1"); }
+  // Vangnet: vliegt hij volgens zijn houding terwijl er geen vlucht bezig is, dan stoppen de vleugels
+  setInterval(function () { if (!UIL.bezig && owl.hasAttribute("data-vliegt")) { owl.removeAttribute("data-vliegt"); UIL.vliegHersteld = (UIL.vliegHersteld || 0) + 1; } }, 1500);
   function wakker() { wakkerTot = UIL.nu() + UIL.WAKKER; owl.removeAttribute("data-slaapt"); }
   function dagritme() {
     clearTimeout(slaapTimer);
