@@ -226,21 +226,4 @@ h = h.replace(a, '''aria-label="Laat de ander iets in het Spaans zeggen">🎤<sp
 open(ph, 'w').write(h)
 print("patch-indeling2: ok")
 
-# ---- Webshop: knop terug naar Info (de pagina hoort bij geen deel, en de tikgebaren staan nu uit) ----
-s = open(p).read()
-a = '''  function deelTabs() {
-    var d = deelVan(S.tab); if (!d) return null;'''
-assert s.count(a) == 1
-s = s.replace(a, '''  function deelTabs() {
-    var d = deelVan(S.tab);
-    if (!d && S.tab === "shop") {
-      var sr = el("div", "terug-rij");
-      sr.appendChild(btn("← Info", "small terug-hub", function () { go("info"); }));
-      return sr;
-    }
-    if (!d) return null;''')
-a = '''    if (tab === "info") { S.backTab = S.tab; S.backY = window.scrollY; S.infoLeaf = 0; }'''
-assert s.count(a) == 1
-s = s.replace(a, '''    if (tab === "info") { if (S.tab !== "shop") { S.backTab = S.tab; S.backY = window.scrollY; } S.infoLeaf = 0; }   // terug uit de webshop: Info onthoudt de pagina van daarvoor''')
-open(p, 'w').write(s)
-print("webshop terug: ok")
+# ---- Webshop: de knop "← Info" zit sinds 5.6.2 in de echte app zelf (viewShop) ----

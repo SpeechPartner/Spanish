@@ -20,7 +20,7 @@ var NOOD = (function () {
   ];
   var ZINNEN = [
     { cat: "hulp", id: "s19-b00",
-      z: t("Help! Help me alstublieft!", "Help! Please help me!", "Hilfe! Bitte helfen Sie mir!", "Au secours ! Aidez-moi, s'il vous plaît !", "¡Socorro! ¡Por favor, ayúdeme!"),
+      z: t("Help! Helpt u mij alstublieft!", "Help! Please help me!", "Hilfe! Bitte helfen Sie mir!", "Au secours ! Aidez-moi, s'il vous plaît !", "¡Socorro! ¡Por favor, ayúdeme!"),
       x: t("Bel alstublieft het alarmnummer.", "Please call the emergency services.", "Bitte rufen Sie den Notruf.", "Appelez les secours, s'il vous plaît.", "Llame a emergencias, por favor.") },
     { cat: "hulp", id: "s27-b04",
       z: t("Ik heb hulp nodig.", "I need help.", "Ich brauche Hilfe.", "J'ai besoin d'aide.", "Necesito ayuda."),
@@ -35,18 +35,18 @@ var NOOD = (function () {
       z: t("Ik voel me niet goed.", "I don't feel well.", "Mir geht es nicht gut.", "Je ne me sens pas bien.", "No me encuentro bien."),
       x: t("Ik heb een dokter nodig.", "I need a doctor.", "Ich brauche einen Arzt.", "J'ai besoin d'un médecin.", "Necesito un médico.") },
     { cat: "onwel", id: "s27-b02",
-      z: t("Ik ben duizelig.", "I feel dizzy.", "Mir ist schwindelig.", "J'ai la tête qui tourne.", "Estoy mareado."),
+      z: t("Ik ben duizelig.", "I feel dizzy.", "Mir ist schwindelig.", "J'ai la tête qui tourne.", "Tengo mareos."),
       f: { es: "Estoy mareada." },
       x: t("Mag ik even gaan zitten?", "Can I sit down for a moment?", "Kann ich mich kurz hinsetzen?", "Je peux m'asseoir un moment ?", "¿Puedo sentarme un momento?") },
     { cat: "onwel", id: "s27-b10",
-      z: t("Alles draait. Ik kan niet lopen.", "My head is spinning. I can't walk.", "Mir dreht sich alles. Ich kann nicht laufen.", "J'ai la tête qui tourne. Je ne peux pas marcher.", "Me da vueltas la cabeza. No puedo caminar."),
+      z: t("Alles draait om me heen. Ik kan niet lopen.", "My head is spinning. I can't walk.", "Mir dreht sich alles. Ich kann nicht laufen.", "J'ai la tête qui tourne. Je ne peux pas marcher.", "Me da vueltas la cabeza. No puedo caminar."),
       x: t("Wilt u een ambulance bellen?", "Could you call an ambulance?", "Können Sie einen Krankenwagen rufen?", "Vous pouvez appeler une ambulance ?", "¿Puede llamar a una ambulancia?") },
     { cat: "onwel", id: "s14-b08",
       z: t("Ik gebruik ook andere pillen. Zijn er wisselwerkingen?", "I also take other tablets. Are there interactions?", "Ich nehme auch andere Tabletten. Gibt es Wechselwirkungen?", "Je prends aussi d'autres comprimés. Il y a des interactions ?", "También tomo otras pastillas. ¿Hay interacciones?"),
       x: t("Hier is de lijst van mijn medicijnen.", "Here is the list of my medicines.", "Hier ist die Liste meiner Medikamente.", "Voici la liste de mes médicaments.", "Aquí tiene la lista de mis medicamentos.") },
     // Frans: "fruits à coque" (de allergeengroep); "noix" is alleen de walnoot. Ook zo in het situatieboek verbeterd.
     { cat: "allergie", id: "s26-b00",
-      z: t("Ik ben allergisch voor noten.", "I'm allergic to nuts.", "Ich bin allergisch gegen Nüsse.", "Je suis allergique aux fruits à coque.", "Soy alérgico a los frutos secos."),
+      z: t("Ik ben allergisch voor noten.", "I'm allergic to nuts.", "Ich bin allergisch gegen Nüsse.", "Je suis allergique aux fruits à coque.", "Los frutos secos me dan alergia."),
       f: { es: "Soy alérgica a los frutos secos." },
       x: t("Zitten er noten in dit eten?", "Are there nuts in this food?", "Sind in diesem Essen Nüsse?", "Est-ce qu'il y a des fruits à coque dans ce plat ?", "¿Esta comida lleva frutos secos?") },
     { cat: "diefstal", id: "s32-b04",
@@ -176,11 +176,11 @@ var NOOD = (function () {
   var SCRIPT_EN_UI = [
     t("De medewerker zegt: “Emergency, which service?”", null, "Die Leitstelle sagt: „Emergency, which service?“", "L'opérateur dit : « Emergency, which service? »", "El operador dice: «Emergency, which service?»"),
     t("Zeg eerst de hulpdienst: “Ambulance”, “Police”, “Fire” of “Coastguard”. Begin niet met “please”: dat kan klinken als “police”.", null, "Sag zuerst den Dienst: „Ambulance“, „Police“, „Fire“ oder „Coastguard“. Fang nicht mit „please“ an: Das kann wie „police“ klingen.", "Dis d'abord le service : « Ambulance », « Police », « Fire » ou « Coastguard ». Ne commence pas par « please » : ça peut sonner comme « police ».", "Di primero el servicio: «Ambulance», «Police», «Fire» o «Coastguard». No empieces con «please»: puede sonar como «police»."),
-    t("Je wordt doorverbonden met die hulpdienst.", null, "Du wirst mit diesem Dienst verbunden.", "Tu es mis en relation avec ce service.", "Te pasan con ese servicio."),
+    t("Je wordt doorverbonden met die hulpdienst.", null, "Du wirst mit diesem Dienst verbunden.", "On te met en relation avec ce service.", "Te pasan con ese servicio."),
     t("Zeg waar je bent.", null, "Sag, wo du bist.", "Dis où tu es.", "Di dónde estás."),
     t("Zeg wat er is gebeurd.", null, "Sag, was passiert ist.", "Dis ce qui s'est passé.", "Di qué ha pasado."),
     t("Heb je een tolk nodig? Zeg welke taal je spreekt.", null, "Brauchst du einen Dolmetscher? Sag, welche Sprache du sprichst.", "Tu as besoin d'un interprète ? Dis quelle langue tu parles.", "¿Necesitas un intérprete? Di qué idioma hablas."),
-    t("Kun je niet praten? Druk op 55 als dat gevraagd wordt. Je wordt doorverbonden met de politie.", null, "Du kannst nicht sprechen? Drück die 55, wenn du danach gefragt wirst. Du wirst mit der Polizei verbunden.", "Tu ne peux pas parler ? Appuie sur 55 quand on te le demande. Tu es mis en relation avec la police.", "¿No puedes hablar? Pulsa 55 cuando te lo pidan. Te pasan con la policía."),
+    t("Kun je niet praten? Druk op 55 als dat gevraagd wordt. Je wordt doorverbonden met de politie.", null, "Du kannst nicht sprechen? Drück die 55, wenn du danach gefragt wirst. Du wirst mit der Polizei verbunden.", "Tu ne peux pas parler ? Appuie sur 55 quand on te le demande. On te met en relation avec la police.", "¿No puedes hablar? Pulsa 55 cuando te lo pidan. Te pasan con la policía."),
     t("Blijf aan de lijn. Hang pas op als dat gezegd wordt.", null, "Bleib dran. Leg erst auf, wenn man es dir sagt.", "Reste en ligne. Ne raccroche pas avant qu'on te le dise.", "No cuelgues hasta que te lo digan.")
   ];
   // Een gewoon (geen spoed) nummer: korte volgorde, in het Engels en in de taal van het land
@@ -190,7 +190,7 @@ var NOOD = (function () {
     t("Ik bel omdat …", "I'm calling because …", "Ich rufe an, weil …", "J'appelle parce que…", "Llamo porque…"),
     t("Kunt u dat herhalen, alstublieft?", "Could you repeat that, please?", "Können Sie das bitte wiederholen?", "Vous pouvez répéter, s'il vous plaît ?", "¿Puede repetirlo, por favor?")
   ];
-  var SCRIPT_ANONIEM = t("Je hoeft je naam niet te zeggen.", "You do not have to give your name.", "Du musst deinen Namen nicht sagen.", "Tu n'es pas obligé de donner ton nom.", "No tienes que decir tu nombre.");
+  var SCRIPT_ANONIEM = t("Je hoeft je naam niet te zeggen.", "You do not have to give your name.", "Du musst deinen Namen nicht sagen.", "Tu n'as pas besoin de donner ton nom.", "No tienes que decir tu nombre.");
 
   // ---------- Reisbestemmingen: landen waar dezelfde taal wordt gesproken (nagekeken 11-12-2026) ----------
   // Heeft de gebruiker bij Vandaag > Op reis een bestemming gekozen, dan toont de pagina Nood de nummers van dat land.
@@ -231,7 +231,7 @@ var NOOD = (function () {
     naam: t("Zwitserland", "Switzerland", "Schweiz", "Suisse", "Suiza"),
     kop: t("Noodnummers in Zwitserland", "Emergency numbers in Switzerland", "Notrufnummern in der Schweiz", "Numéros d'urgence en Suisse", "Números de emergencia en Suiza"),
     spoed: [
-      { nr: "112", naam: "Notruf / Urgence 112", d: t("Elk noodgeval; je komt bij de politie", "Any emergency; you are put through to the police", "Jeder Notfall; du wirst mit der Polizei verbunden", "Toute urgence ; tu es mis en relation avec la police", "Cualquier emergencia; te pasan con la policía") },
+      { nr: "112", naam: "Notruf / Urgence 112", d: t("Elk noodgeval; je komt bij de politie", "Any emergency; you are put through to the police", "Jeder Notfall; du wirst mit der Polizei verbunden", "Toute urgence ; on te met en relation avec la police", "Cualquier emergencia; te pasan con la policía") },
       { nr: "144", naam: "Sanität / Ambulance 144", d: t("Ambulance", "Ambulance", "Rettungsdienst", "Ambulance", "Ambulancia") },
       { nr: "117", naam: "Polizei / Police 117", d: t("Politie", "Police", "Polizei", "Police", "Policía") },
       { nr: "118", naam: "Feuerwehr / Pompiers 118", d: t("Brandweer", "Fire brigade", "Feuerwehr", "Pompiers", "Bomberos") }
@@ -294,7 +294,7 @@ var NOOD = (function () {
     kop: t("Noodnummers in Australië", "Emergency numbers in Australia", "Notrufnummern in Australien", "Numéros d'urgence en Australie", "Números de emergencia en Australia"),
     spoed: [
       { nr: "000", naam: "Triple Zero 000", d: t("Politie, ambulance en brandweer", "Police, ambulance and fire", "Polizei, Rettungsdienst und Feuerwehr", "Police, ambulance et pompiers", "Policía, ambulancia y bomberos") },
-      { nr: "112", naam: "Emergency 112", d: t("Alleen vanaf een mobiele telefoon; je komt bij 000", "Mobile phones only; you are put through to 000", "Nur vom Handy; du wirst mit der 000 verbunden", "Depuis un portable uniquement ; tu es mis en relation avec le 000", "Solo desde un móvil; te pasan con el 000") }
+      { nr: "112", naam: "Emergency 112", d: t("Alleen vanaf een mobiele telefoon; je komt bij 000", "Mobile phones only; you are put through to 000", "Nur vom Handy; du wirst mit der 000 verbunden", "Depuis un portable uniquement ; on te met en relation avec le 000", "Solo desde un móvil; te pasan con el 000") }
     ],
     algemeen: [
       { nr: "131 444", naam: "Police Assistance Line", d: t("Politie als het geen spoed is, bijvoorbeeld om diefstal te melden", "Police when it is not urgent, for example to report a theft", "Polizei, wenn es nicht dringend ist, zum Beispiel um einen Diebstahl zu melden", "Police quand ce n'est pas urgent, par exemple pour signaler un vol", "Policía cuando no es urgente, por ejemplo para denunciar un robo") },
@@ -411,9 +411,9 @@ var NOOD = (function () {
     vraag1: t("Wil je {nr} bellen ({naam})?", "Do you want to call {nr} ({naam})?", "Möchtest du {nr} anrufen ({naam})?", "Tu veux appeler le {nr} ({naam}) ?", "¿Quieres llamar al {nr} ({naam})?"),
     jaBellen: t("Ja, bellen", "Yes, call", "Ja, anrufen", "Oui, appeler", "Sí, llamar"),
     annuleer: t("Annuleren", "Cancel", "Abbrechen", "Annuler", "Cancelar"),
-    vraag2Spoed: t("Weet je het zeker? Bel een alarmnummer alleen bij echte nood.", "Are you sure? Only call an emergency number in a real emergency.", "Bist du sicher? Ruf eine Notrufnummer nur in einem echten Notfall an.", "Tu es sûr ? N'appelle un numéro d'urgence qu'en cas de vraie urgence.", "¿Estás seguro? Llama a un número de emergencia solo en una emergencia real."),
-    vraag2: t("Weet je zeker dat je dit nummer wilt bellen?", "Are you sure you want to call this number?", "Bist du sicher, dass du diese Nummer anrufen möchtest?", "Tu es sûr de vouloir appeler ce numéro ?", "¿Seguro que quieres llamar a este número?"),
-    jaZeker: t("Ja, ik weet het zeker", "Yes, I'm sure", "Ja, ich bin sicher", "Oui, j'en suis sûr", "Sí, estoy seguro"),
+    vraag2Spoed: t("Weet je het zeker? Bel een alarmnummer alleen bij echte nood.", "Are you sure? Only call an emergency number in a real emergency.", "Bist du sicher? Ruf eine Notrufnummer nur in einem echten Notfall an.", "Tu confirmes ? N'appelle un numéro d'urgence qu'en cas de vraie urgence.", "¿Seguro? Llama a un número de emergencia solo en una emergencia real."),
+    vraag2: t("Weet je zeker dat je dit nummer wilt bellen?", "Are you sure you want to call this number?", "Bist du sicher, dass du diese Nummer anrufen möchtest?", "Tu veux vraiment appeler ce numéro ?", "¿Seguro que quieres llamar a este número?"),
+    jaZeker: t("Ja, ik weet het zeker", "Yes, I'm sure", "Ja, ich bin sicher", "Oui, je confirme", "Sí, seguro"),
     script: t("Zo gaat het gesprek", "How the call goes", "So läuft der Anruf", "Comment se passe l'appel", "Así va la llamada"),
     scriptAlgemeen: t("Handige zinnen voor dit gesprek", "Useful sentences for this call", "Nützliche Sätze für dieses Gespräch", "Phrases utiles pour cet appel", "Frases útiles para esta llamada"),
     testBellen: t("Deze versie belt nog niet zelf. Bel {nr} met de telefoon-app van je toestel.", "This version does not make the call yet. Call {nr} with the phone app on your device.", "Diese Version ruft noch nicht selbst an. Ruf {nr} mit der Telefon-App deines Geräts an.", "Cette version n'appelle pas encore elle-même. Appelle le {nr} avec l'application téléphone de ton appareil.", "Esta versión todavía no llama. Llama al {nr} con la aplicación de teléfono de tu dispositivo."),
@@ -426,12 +426,12 @@ var NOOD = (function () {
     // Info: formulier en overdrachtskaart
     formTitel: t("Mijn noodgegevens", "My emergency details", "Meine Notfalldaten", "Mes données d'urgence", "Mis datos de emergencia"),
     formUitleg: t("Vul in wat je wilt. Deze gegevens worden alleen op dit toestel bewaard; de app stuurt niets weg. De kaart hieronder zet ze om in gewone zinnen in de taal van het land.", "Fill in what you want. These details are only stored on this device; the app does not send anything. The card below turns them into plain sentences in the language of the country.", "Füll aus, was du möchtest. Diese Daten bleiben nur auf diesem Gerät; die App verschickt nichts. Die Karte darunter macht daraus einfache Sätze in der Sprache des Landes.", "Remplis ce que tu veux. Ces données restent uniquement sur cet appareil ; l'application n'envoie rien. La carte ci-dessous les transforme en phrases simples dans la langue du pays.", "Rellena lo que quieras. Estos datos solo se guardan en este dispositivo; la aplicación no envía nada. La tarjeta de abajo los convierte en frases sencillas en el idioma del país."),
-    kaartTitel: t("Mijn gegevens voor de hulpverlener", "My details for the helper", "Meine Daten für die Helfer", "Mes données pour les secours", "Mis datos para quien me atiende"),
+    kaartTitel: t("Mijn gegevens voor de hulpverlener", "My details for emergency responders", "Meine Daten für die Helfer", "Mes données pour les secours", "Mis datos para quien me atiende"),
     kaartUitleg2: t("Laat deze kaart zien of laat hem voorlezen. Er staat alleen in wat je hebt ingevuld.", "Show this card or let it be read aloud. It only contains what you filled in.", "Zeig diese Karte oder lass sie vorlesen. Sie enthält nur, was du ausgefüllt hast.", "Montre cette carte ou fais-la lire à voix haute. Elle contient seulement ce que tu as rempli.", "Enseña esta tarjeta o haz que la lea en voz alta. Solo contiene lo que has rellenado."),
     kaartLeeg: t("Nog niets ingevuld. Vul eerst het formulier hierboven in.", "Nothing filled in yet. Fill in the form above first.", "Noch nichts ausgefüllt. Füll zuerst das Formular oben aus.", "Rien n'est encore rempli. Remplis d'abord le formulaire ci-dessus.", "Todavía no has rellenado nada. Rellena primero el formulario de arriba."),
     allesVoorlezen: t("Lees alles voor", "Read everything aloud", "Alles vorlesen", "Tout lire à voix haute", "Leer todo en voz alta"),
     wis: t("Wis mijn gegevens", "Delete my details", "Meine Daten löschen", "Effacer mes données", "Borrar mis datos"),
-    wisZeker: t("Weet je het zeker? Al je noodgegevens worden gewist.", "Are you sure? All your emergency details will be deleted.", "Bist du sicher? Alle deine Notfalldaten werden gelöscht.", "Tu es sûr ? Toutes tes données d'urgence seront effacées.", "¿Estás seguro? Se borrarán todos tus datos de emergencia."),
+    wisZeker: t("Weet je het zeker? Al je noodgegevens worden gewist.", "Are you sure? All your emergency details will be deleted.", "Bist du sicher? Alle deine Notfalldaten werden gelöscht.", "Tu confirmes ? Toutes tes données d'urgence seront effacées.", "¿Seguro? Se borrarán todos tus datos de emergencia."),
     jaWis: t("Ja, wis alles", "Yes, delete everything", "Ja, alles löschen", "Oui, tout effacer", "Sí, borrar todo"),
     bewaard: t("Bewaard op dit toestel", "Saved on this device", "Auf diesem Gerät gespeichert", "Enregistré sur cet appareil", "Guardado en este dispositivo"),
     // Velden

@@ -3841,10 +3841,10 @@
            "Erkennt die App einen Satz oder ein Wort nicht, kannst du es ihr selbst beibringen. Tu das nur, wenn du die Bedeutung sicher kennst; dafür gibt es einen Prüfknopf (nachfragen oder online prüfen). Was du beibringst, bleibt auf deinem eigenen Gerät.",
            "Si l'application ne reconnaît pas une phrase ou un mot, tu peux le lui apprendre. Fais-le seulement si tu es sûr du sens ; un bouton de vérification t'aide (demander ou vérifier en ligne). Ce que tu enseignes reste sur ton propre appareil.") },
     { t: m("Over de maker", "About the maker", "Über den Entwickler", "À propos de l'auteur"),
-      b: m("SpeechPartner.Spanish is ontworpen en gemaakt door Abel, in samenwerking met Claude (Anthropic). Abel bedacht de opzet, de inhoud en de werkwijze; Claude heeft de code en de teksten uitgewerkt en getest.",
-           "SpeechPartner.Spanish was designed and created by Abel, in collaboration with Claude (Anthropic). Abel devised the concept, content and approach; Claude developed and tested the code and texts.",
-           "SpeechPartner.Spanish wurde von Abel entworfen und erstellt, in Zusammenarbeit mit Claude (Anthropic). Abel hat das Konzept, den Inhalt und die Herangehensweise entwickelt; Claude hat den Code und die Texte ausgearbeitet und getestet.",
-           "SpeechPartner.Spanish a été conçu et créé par Abel, en collaboration avec Claude (Anthropic). Abel a imaginé le concept, le contenu et la démarche ; Claude a développé et testé le code et les textes.") },
+      b: m("SpeechPartner.Spanish is ontworpen en gemaakt door SpeechPartner™, in samenwerking met Claude (Anthropic). SpeechPartner™ bedacht de opzet, de inhoud en de werkwijze; Claude heeft de code en de teksten uitgewerkt en getest.",
+           "SpeechPartner.Spanish was designed and created by SpeechPartner™, in collaboration with Claude (Anthropic). SpeechPartner™ devised the concept, content and approach; Claude developed and tested the code and texts.",
+           "SpeechPartner.Spanish wurde von SpeechPartner™ entworfen und erstellt, in Zusammenarbeit mit Claude (Anthropic). SpeechPartner™ hat das Konzept, den Inhalt und die Herangehensweise entwickelt; Claude hat den Code und die Texte ausgearbeitet und getestet.",
+           "SpeechPartner.Spanish a été conçu et créé par SpeechPartner™, en collaboration avec Claude (Anthropic). SpeechPartner™ a imaginé le concept, le contenu et la démarche ; Claude a développé et testé le code et les textes.") },
     { t: m("Bronnen en licenties", "Sources and licences", "Quellen und Lizenzen", "Sources et licences"),
       b: m("Woordenlijst: Wiktionary, CC BY-SA 4.0, via kaikki.org. Spraakherkenning: Whisper (OpenAI, MIT-licentie) via Hugging Face en Transformers.js (Apache 2.0). De app zelf is gratis; er wordt niets verkocht.",
            "Word list: Wiktionary, CC BY-SA 4.0, via kaikki.org. Speech recognition: Whisper (OpenAI, MIT licence) via Hugging Face and Transformers.js (Apache 2.0). The app itself is free; nothing is sold.",
@@ -4133,7 +4133,7 @@
     });
     var head = el("div", "card");
     head.appendChild(el("div", "sec-title", "SpeechPartner.Spanish"));
-    head.appendChild(el("div", "nl", T("Versie") + " " + APP_VERSION + " · " + T("Gemaakt door Abel, met Claude")));
+    head.appendChild(el("div", "nl", T("Versie") + " " + APP_VERSION + " · " + T("Gemaakt door SpeechPartner™, met Claude")));
     w.appendChild(head);
     return w;
   }

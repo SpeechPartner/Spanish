@@ -1275,7 +1275,7 @@ var smk = /^\s*(.+?) smaakt (?:(vandaag|elke dag|morgen|nu) )?(lekker|goed|zout|
     // Vaste werkwoordstructuren
     var conj;
     if (v.reflexive) {
-      // "ik heet Abel" -> "me llamo Abel"
+      // "ik heet Anna" -> "me llamo Anna"
       var rPers = [0, 1, 2, 3, 4, 5].indexOf(p);
       var rf = v.p[p] || v.p[2];
       var nameTxt = restN.length ? restN.join(" ") : "";

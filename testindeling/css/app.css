@@ -53,6 +53,7 @@ header.top {
 .shop-cup { height: 230px; width: auto; max-width: 70%; object-fit: contain; }
 .shop-page p { max-width: 420px; margin: 0; }
 .shop-page .btn { display: inline-block; text-decoration: none; }
+.shop-page .shop-terug { align-self: flex-start; }
 .logo { cursor: pointer; }
 .setrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0; }
 .setrow label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); flex: 1; min-width: 150px; }

@@ -192,8 +192,8 @@ with sync_playwright() as p:
     klik(pg, "#setBtn")
     # Webshop: knop terug naar Info, en daarna brengt i je terug naar de pagina van vóór Info
     klik(pg, ".info-tegels .tegel", 0)
-    check(pg.evaluate("() => !!document.querySelector('.shop-page') && !!document.querySelector('.terug-hub')"), "Webshop: knop terug")
-    klik(pg, ".terug-hub")
+    check(pg.evaluate("() => !!document.querySelector('.shop-page') && !!document.querySelector('#shopTerug')"), "Webshop: knop terug")
+    klik(pg, "#shopTerug")
     check(pg.evaluate("() => !!document.querySelector('.info-tegels')"), "Webshop terug: naar Info")
     klik(pg, "#infoBtn")
     check(pg.evaluate("() => !!document.querySelector('.z-filter')"), "i na de webshop: terug naar Zinnen (de pagina van vóór Info)")

@@ -24,6 +24,8 @@
     },
     set: function (k, v) { try { localStorage.setItem("gg_" + k, JSON.stringify(v)); } catch (e) {} }
   };
+  // Zinnen over jezelf in de vorm van "Mijn geslacht" (zelf.js)
+  if (typeof ZELF !== "undefined") ZELF.zet(store.get("eigenGeslacht", "m") === "f");
 
   // Of dit een verse kopie op het beginscherm is, moet bepaald worden vóór de app iets opslaat
   var FRESH_COPY = (function () {
@@ -395,7 +397,7 @@
       window.scrollTo(0, y);
       return;
     }
-    if (tab === "info") { S.backTab = S.tab; S.backY = window.scrollY; S.infoLeaf = 0; }
+    if (tab === "info") { if (S.tab !== "shop") { S.backTab = S.tab; S.backY = window.scrollY; } S.infoLeaf = 0; }   // terug uit de webshop: Info onthoudt de pagina van daarvoor
     if (tab === S.tab) { render(); window.scrollTo(0, 0); return; }
     var dir = tabIdx(tab) > tabIdx(S.tab) ? 1 : -1;
     flipTo(view, dir, function () { S.tab = tab; S.build = null; render(); });
@@ -3706,7 +3708,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "5.6.1";
+  var APP_VERSION = "5.6.2";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -4166,10 +4168,10 @@
            "Erkennt die App einen Satz oder ein Wort nicht, kannst du es ihr selbst beibringen. Tu das nur, wenn du die Bedeutung sicher kennst; dafür gibt es einen Prüfknopf (nachfragen oder online prüfen). Was du beibringst, bleibt auf deinem eigenen Gerät.",
            "Si l'application ne reconnaît pas une phrase ou un mot, tu peux le lui apprendre. Fais-le seulement si tu es sûr du sens ; un bouton de vérification t'aide (demander ou vérifier en ligne). Ce que tu enseignes reste sur ton propre appareil.") },
     { t: m("Over de maker", "About the maker", "Über den Entwickler", "À propos de l'auteur"),
-      b: m("SpeechPartner.Spanish is ontworpen en gemaakt door Abel, in samenwerking met Claude (Anthropic). Abel bedacht de opzet, de inhoud en de werkwijze; Claude heeft de code en de teksten uitgewerkt en getest.",
-           "SpeechPartner.Spanish was designed and created by Abel, in collaboration with Claude (Anthropic). Abel devised the concept, content and approach; Claude developed and tested the code and texts.",
-           "SpeechPartner.Spanish wurde von Abel entworfen und erstellt, in Zusammenarbeit mit Claude (Anthropic). Abel hat das Konzept, den Inhalt und die Herangehensweise entwickelt; Claude hat den Code und die Texte ausgearbeitet und getestet.",
-           "SpeechPartner.Spanish a été conçu et créé par Abel, en collaboration avec Claude (Anthropic). Abel a imaginé le concept, le contenu et la démarche ; Claude a développé et testé le code et les textes.") },
+      b: m("SpeechPartner.Spanish is ontworpen en gemaakt door SpeechPartner™, in samenwerking met Claude (Anthropic). SpeechPartner™ bedacht de opzet, de inhoud en de werkwijze; Claude heeft de code en de teksten uitgewerkt en getest.",
+           "SpeechPartner.Spanish was designed and created by SpeechPartner™, in collaboration with Claude (Anthropic). SpeechPartner™ devised the concept, content and approach; Claude developed and tested the code and texts.",
+           "SpeechPartner.Spanish wurde von SpeechPartner™ entworfen und erstellt, in Zusammenarbeit mit Claude (Anthropic). SpeechPartner™ hat das Konzept, den Inhalt und die Herangehensweise entwickelt; Claude hat den Code und die Texte ausgearbeitet und getestet.",
+           "SpeechPartner.Spanish a été conçu et créé par SpeechPartner™, en collaboration avec Claude (Anthropic). SpeechPartner™ a imaginé le concept, le contenu et la démarche ; Claude a développé et testé le code et les textes.") },
     { t: m("Bronnen en licenties", "Sources and licences", "Quellen und Lizenzen", "Sources et licences"),
       b: m("Woordenlijst: Wiktionary, CC BY-SA 4.0, via kaikki.org. Spraakherkenning: Whisper (OpenAI, MIT-licentie) via Hugging Face en Transformers.js (Apache 2.0). Natuurlijke stem: Piper (MIT). Automatische vertaling: Bergamot (MPL 2.0) met vertaalmodellen van Mozilla. 3D-ara: three.js (MIT).",
            "Word list: Wiktionary, CC BY-SA 4.0, via kaikki.org. Speech recognition: Whisper (OpenAI, MIT licence) via Hugging Face and Transformers.js (Apache 2.0). Natural voice: Piper (MIT). Automatic translation: Bergamot (MPL 2.0) with Mozilla's translation models. 3D macaw: three.js (MIT).",
@@ -4194,7 +4196,7 @@
            "Questions par sujet pour lancer ou entretenir une conversation."),
       k: [m("Lees de vraag hardop en luister naar het voorbeeld.", "Read the question aloud and listen to the example.", "Lies die Frage laut vor und höre das Beispiel an.", "Lis la question à voix haute et écoute l'exemple."),
           m("Gebruik ze als het gesprek stilvalt.", "Use them when the conversation stalls.", "Nutze sie, wenn das Gespräch stockt.", "Utilise-les quand la conversation s'arrête."),
-          m("Situaties: lees en beluister een heel gesprek uit 25 situaties, zoals station, restaurant en dokter.", "Situations: read and listen to a whole conversation from 25 situations, such as the station, a restaurant and the doctor.", "Situationen: Lies und hör ein ganzes Gespräch aus 25 Situationen, zum Beispiel Bahnhof, Restaurant und Arzt.", "Situations : lis et écoute une conversation entière parmi 25 situations, comme la gare, le restaurant et le médecin."),
+          m("Situaties: lees en beluister een heel gesprek uit 36 situaties, zoals station, restaurant en dokter.", "Situations: read and listen to a whole conversation from 36 situations, such as the station, a restaurant and the doctor.", "Situationen: Lies und hör ein ganzes Gespräch aus 36 Situationen, zum Beispiel Bahnhof, Restaurant und Arzt.", "Situations : lis et écoute une conversation entière parmi 36 situations, comme la gare, le restaurant et le médecin."),
           m("Oefenen: de ander zegt iets en jij kiest wat je terugzegt.", "Practise: the other person says something and you choose what to say back.", "Üben: Die andere Person sagt etwas und du wählst, was du antwortest.", "S'entraîner : l'autre personne dit quelque chose et tu choisis ce que tu réponds.")] },
     { n: m("Vastlopen", "Stuck", "Hänger", "Bloqué"),
       w: m("Wat je zegt als je even niets weet.", "What to say when you don't know what to say.", "Was du sagst, wenn dir nichts einfällt.", "Que dire quand tu ne sais plus quoi dire."),
@@ -4273,7 +4275,7 @@
             m("Automatische vertaling: een vertaalmodel op je telefoon vertaalt zinnen waar de app zelf geen vertaling voor heeft. Eenmalig 50 tot 100 MB van de eigen site, daarna ook offline. De andere Speech Partner-apps gebruiken hetzelfde model.", "Automatic translation: a translation model on your phone translates sentences the app has no translation for. Once 50 to 100 MB from our own site, then also offline. The other Speech Partner apps use the same model.", "Automatische Übersetzung: Ein Übersetzungsmodell auf deinem Telefon übersetzt Sätze, für die die App selbst keine Übersetzung hat. Einmalig 50 bis 100 MB von der eigenen Website, danach auch offline. Die anderen Speech-Partner-Apps nutzen dasselbe Modell.", "Traduction automatique : un modèle de traduction sur ton téléphone traduit les phrases que l'application ne sait pas traduire. Une fois 50 à 100 Mo depuis notre propre site, ensuite aussi hors ligne. Les autres applications Speech Partner utilisent le même modèle.")] },
       { h: m("Voorlezen en spreken", "Reading aloud and speaking", "Vorlesen und Sprechen", "Lecture et parole"),
         k: [m("Gesprekspartner: automatisch, neutraal (o/a), man (hij) of vrouw (zij). Automatisch leidt het alleen af uit een zin die de partner over zichzelf zegt.", "Conversation partner: automatic, neutral (o/a), man (he) or woman (she). Automatic only uses a sentence in which the partner describes themselves.", "Gesprächspartner: automatisch, neutral (o/a), Mann (er) oder Frau (sie). Automatisch leitet nur aus einem Satz ab, in dem der Partner sich selbst beschreibt.", "Partenaire : automatique, neutre (o/a), homme (il) ou femme (elle). Automatique ne se base que sur une phrase où le partenaire se décrit lui-même."),
-            m("Mijn geslacht: man (Estoy cansado) of vrouw (Estoy cansada). Zo krijgen zinnen over jezelf de juiste Spaanse vorm.", "My gender: male (Estoy cansado) or female (Estoy cansada). This gives sentences about yourself the right Spanish form.", "Mein Geschlecht: männlich (Estoy cansado) oder weiblich (Estoy cansada). So bekommen Sätze über dich die richtige spanische Form.", "Mon genre : masculin (Estoy cansado) ou féminin (Estoy cansada). Ainsi, les phrases sur toi ont la bonne forme en espagnol."),
+            m("Mijn geslacht: man (Estoy cansado) of vrouw (Estoy cansada). Zo krijgen zinnen over jezelf de juiste Spaanse vorm, bij het vertalen en in de vaste zinnen.", "My gender: male (Estoy cansado) or female (Estoy cansada). This gives sentences about yourself the right Spanish form, in translations and in the ready-made sentences.", "Mein Geschlecht: männlich (Estoy cansado) oder weiblich (Estoy cansada). So bekommen Sätze über dich die richtige spanische Form, beim Übersetzen und in den fertigen Sätzen.", "Mon genre : masculin (Estoy cansado) ou féminin (Estoy cansada). Ainsi, les phrases sur toi ont la bonne forme en espagnol, dans les traductions et dans les phrases toutes faites."),
             m("Snelheid van voorlezen: stel het tempo in.", "Reading speed: set the tempo.", "Vorlesegeschwindigkeit: stelle das Tempo ein.", "Vitesse de lecture : règle le rythme."),
             m("Stem van voorlezen: Automatisch kiest de beste stem van je telefoon; je kunt ook zelf een stem kiezen.", "Reading voice: Automatic picks the best voice on your phone; you can also choose one yourself.", "Vorlesestimme: Automatisch wählt die beste Stimme deines Telefons; du kannst auch selbst eine wählen.", "Voix de lecture : Automatique choisit la meilleure voix de ton téléphone ; tu peux aussi en choisir une."),
             m("Natuurlijke stem gebruiken: een stem die echter klinkt. Hij wordt pas gedownload als je dit aanzet (eenmalig ongeveer 60 MB, van Hugging Face).", "Use the natural voice: a voice that sounds more natural. It is only downloaded when you turn this on (once, about 60 MB, from Hugging Face).", "Natürliche Stimme verwenden: eine Stimme, die natürlicher klingt. Sie wird erst heruntergeladen, wenn du das einschaltest (einmalig etwa 60 MB, von Hugging Face).", "Utiliser la voix naturelle : une voix plus naturelle. Elle n'est téléchargée que si tu l'actives (une seule fois, environ 60 Mo, depuis Hugging Face)."),
@@ -4457,7 +4459,7 @@
     });
     var head = el("div", "card");
     head.appendChild(el("div", "sec-title", "SpeechPartner.Spanish"));
-    head.appendChild(el("div", "nl", T("Versie") + " " + APP_VERSION + " · " + T("Gemaakt door Abel, met Claude")));
+    head.appendChild(el("div", "nl", T("Versie") + " " + APP_VERSION + " · " + T("Gemaakt door SpeechPartner™, met Claude")));
     w.appendChild(head);
     return w;
   }
@@ -4793,7 +4795,7 @@
       oefKies(scores[0].o);
       return;
     }
-    st.spraakNoot = hoorde + ". " + L(m("Dat lijkt niet genoeg op een van de antwoorden. Zeg het nog eens, of tik je antwoord aan.", "That isn't close enough to one of the answers. Say it again, or tap your answer.", "Das ähnelt keiner Antwort genug. Sag es noch einmal oder tippe deine Antwort an.", "Ça ne ressemble pas assez à une des réponses. Redis-le ou touche ta réponse."));
+    st.spraakNoot = hoorde + ". " + L(m("Dat lijkt niet genoeg op een van de antwoorden. Zeg het nog eens, of tik je antwoord aan.", "That isn't close enough to one of the answers. Say it again, or tap your answer.", "Das passt zu keiner Antwort. Sag es noch einmal oder tippe deine Antwort an.", "Ça ne ressemble pas assez à une des réponses. Redis-le ou touche ta réponse."));
     render();
   }
   function oefKlaar(sc) {
@@ -6433,6 +6435,10 @@
   // ---------- Webshop: eigen pagina (vrijwillige donatie), laatste knop in de onderste balk ----------
   function viewShop() {
     var w = el("div", "shop-page");
+    // Terug naar Info: de webshop hoort bij geen tab, dus zonder deze knop zit je vast.
+    var terug = btn("← Info", "small shop-terug", function () { go("info"); });
+    terug.id = "shopTerug";
+    w.appendChild(terug);
     var img = el("img", "shop-cup");
     img.src = "img/koffiekopje.png";
     img.alt = L(m("Een kopje koffie", "A cup of coffee", "Eine Tasse Kaffee", "Une tasse de café"));
@@ -6704,6 +6710,7 @@
     });
     if (document.getElementById("ownGenSel")) document.getElementById("ownGenSel").addEventListener("change", function (e) {
       store.set("eigenGeslacht", e.target.value === "f" ? "f" : "m");
+      if (typeof ZELF !== "undefined") { ZELF.zet(e.target.value === "f"); render(); }
       if (!document.getElementById("transOut").hidden) showTranslation();
     });
     if (document.getElementById("genSel")) document.getElementById("genSel").addEventListener("change", function (e) {

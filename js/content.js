@@ -7,23 +7,23 @@ var PHRASES = {
   "Gesprek openen": [
     p("¿Qué tal?", "Hoe gaat het?", "How's it going?", "Wie geht's?", "Ça va ?"),
     p("Cuénteme cómo fue su fin de semana.", "Vertelt u eens hoe uw weekend was.", "Tell me how your weekend was.", "Erzählen Sie, wie Ihr Wochenende war.", "Dites-moi comment s'est passé votre week-end."),
-    p("Me alegro de verle.", "Leuk u te zien.", "Nice to see you.", "Schön, Sie zu sehen.", "Ravi de vous voir.")
+    p("Me alegro de verle.", "Leuk u te zien.", "Nice to see you.", "Schön, Sie zu sehen.", "Ça me fait plaisir de vous voir.")
   ],
   "Doorvragen": [
     p("¿Y tú?", "En jij?", "And you?", "Und du?", "Et toi ?"),
     p("¿Cómo fue?", "Hoe was het?", "How was it?", "Wie war es?", "Comment ça s'est passé ?"),
     p("¿Por qué?", "Waarom?", "Why?", "Warum?", "Pourquoi ?"),
     p("¿Desde cuándo?", "Sinds wanneer?", "Since when?", "Seit wann?", "Depuis quand ?"),
-    p("Cuéntame más.", "Vertel meer.", "Tell me more.", "Erzähl mehr.", "Raconte-moi plus."),
+    p("Cuéntame más.", "Vertel eens meer.", "Tell me more.", "Erzähl mal mehr.", "Raconte-m'en plus."),
     p("¿Qué pasó después?", "Wat gebeurde er daarna?", "What happened after that?", "Was ist danach passiert?", "Qu'est-ce qui s'est passé après ?")
   ],
   "Meningen geven": [
     p("Creo que sí.", "Ik denk van wel.", "I think so.", "Ich glaube schon.", "Je crois que oui."),
     p("Creo que no.", "Ik denk van niet.", "I don't think so.", "Ich glaube nicht.", "Je crois que non."),
-    p("Me parece bien.", "Ik vind het goed.", "I think that's fine.", "Das finde ich gut.", "Ça me paraît bien."),
+    p("Me parece bien.", "Ik vind het goed.", "Sounds good to me.", "Das finde ich gut.", "Ça me paraît bien."),
     p("Me parece un poco raro.", "Ik vind het een beetje raar.", "I think it's a bit strange.", "Das finde ich etwas komisch.", "Ça me paraît un peu bizarre."),
-    p("A mí me gusta mucho.", "Ik vind het erg leuk.", "I really like it.", "Ich mag es sehr.", "Moi, j'aime beaucoup."),
-    p("Yo no estoy de acuerdo.", "Ik ben het er niet mee eens.", "I don't agree.", "Ich bin nicht einverstanden.", "Je ne suis pas d'accord.")
+    p("A mí me gusta mucho.", "Ik vind het erg leuk.", "I really like it.", "Das gefällt mir sehr.", "Moi, j'aime beaucoup."),
+    p("Yo no estoy de acuerdo.", "Ik ben het er niet mee eens.", "I don't agree.", "Da bin ich anderer Meinung.", "Je ne suis pas d'accord.")
   ],
   "Tijd winnen": [
     p("A ver...", "Even kijken...", "Let me see...", "Mal sehen...", "Voyons voir..."),
@@ -33,23 +33,23 @@ var PHRASES = {
   ],
   "Herhaling vragen": [
     p("¿Puedes repetirlo, por favor?", "Kun je dat herhalen, alsjeblieft?", "Can you repeat that, please?", "Kannst du das bitte wiederholen?", "Tu peux le répéter, s'il te plaît ?"),
-    p("Más despacio, por favor.", "Iets langzamer, alsjeblieft.", "Slower, please.", "Etwas langsamer, bitte.", "Plus lentement, s'il te plaît."),
-    p("No entiendo.", "Ik begrijp het niet.", "I don't understand.", "Ich verstehe nicht.", "Je ne comprends pas."),
+    p("Más despacio, por favor.", "Iets langzamer, alsjeblieft.", "A bit slower, please.", "Etwas langsamer, bitte.", "Plus lentement, s'il te plaît."),
+    p("No entiendo.", "Ik begrijp het niet.", "I don't understand.", "Ich verstehe das nicht.", "Je ne comprends pas."),
     p("¿Qué significa...?", "Wat betekent...?", "What does ... mean?", "Was bedeutet ...?", "Que signifie... ?")
   ],
   "Afronden": [
     p("Tengo que irme.", "Ik moet gaan.", "I have to go.", "Ich muss gehen.", "Je dois y aller."),
-    p("Me alegro de verte.", "Leuk je gezien te hebben.", "Nice to have seen you.", "Schön, dich gesehen zu haben.", "Ravi de t'avoir vu."),
-    p("Hablamos luego.", "We praten later.", "Let's talk later.", "Wir sprechen später.", "On se parle plus tard."),
+    p("Me alegro de verte.", "Leuk je gezien te hebben.", "It was nice seeing you.", "Schön, dich gesehen zu haben.", "Ça m'a fait plaisir de te voir."),
+    p("Hablamos luego.", "We spreken elkaar later.", "Talk to you later.", "Wir sprechen uns später.", "On se parle plus tard."),
     p("Nos vemos.", "Tot ziens.", "See you.", "Bis bald.", "À bientôt.")
   ],
   "Bedanken": [
     p("Muchas gracias por la oferta.", "Heel erg bedankt voor het aanbod.", "Thank you so much for the offer.", "Vielen Dank für das Angebot.", "Merci beaucoup pour la proposition."),
     p("Es muy amable de tu parte, gracias.", "Dat is erg aardig van je, bedankt.", "That's very kind of you, thank you.", "Das ist sehr nett von dir, danke.", "C'est très gentil de ta part, merci."),
     p("Muchas gracias, pero no hace falta.", "Heel erg bedankt, maar het hoeft niet.", "Thank you very much, but there's no need.", "Vielen Dank, aber das ist nicht nötig.", "Merci beaucoup, mais ce n'est pas nécessaire."),
-    p("Gracias de verdad por tu ayuda.", "Echt bedankt voor je hulp.", "Thank you truly for your help.", "Wirklich danke für deine Hilfe.", "Merci vraiment pour ton aide."),
-    p("Te agradezco que hayas pensado en mí.", "Bedankt dat je aan mij hebt gedacht.", "I appreciate that you thought of me.", "Danke, dass du an mich gedacht hast.", "Merci d'avoir pensé à moi."),
-    p("Te lo agradezco de corazón.", "Ik ben je er oprecht dankbaar voor.", "I'm sincerely grateful to you for it.", "Ich bin dir von Herzen dankbar.", "Je t'en remercie du fond du cœur."),
+    p("Gracias de verdad por tu ayuda.", "Echt bedankt voor je hulp.", "Thanks so much for your help.", "Danke dir wirklich für deine Hilfe.", "Merci beaucoup pour ton aide."),
+    p("Te agradezco que hayas pensado en mí.", "Bedankt dat je aan mij hebt gedacht.", "Thanks for thinking of me.", "Danke, dass du an mich gedacht hast.", "Merci d'avoir pensé à moi."),
+    p("Te lo agradezco de corazón.", "Ik ben je er oprecht dankbaar voor.", "I'm really grateful, from the bottom of my heart.", "Ich bin dir von Herzen dankbar.", "Je t'en remercie du fond du cœur."),
     p("Gracias por todo lo que has hecho por mí.", "Bedankt voor alles wat je voor me hebt gedaan.", "Thank you for everything you've done for me.", "Danke für alles, was du für mich getan hast.", "Merci pour tout ce que tu as fait pour moi.")
   ]
 };
@@ -81,7 +81,7 @@ var HELP_OPTIONS = [
   helpOpt("Busstation", "Bus station", "Busbahnhof", "Gare routière", "No soy de aquí. ¿Dónde está la estación de autobuses?", "Ik kom hier niet vandaan. Waar is het busstation?", "I'm not from here. Where is the bus station?", "Ich komme nicht von hier. Wo ist der Busbahnhof?", "Je ne suis pas d'ici. Où est la gare routière ?"),
   helpOpt("Trein", "Train", "Zug", "Train", "Quiero ir a la estación de tren. ¿A qué hora sale el próximo tren?", "Ik wil naar het station. Hoe laat vertrekt de volgende trein?", "I want to go to the train station. What time does the next train leave?", "Ich möchte zum Bahnhof. Wann fährt der nächste Zug ab?", "Je veux aller à la gare. À quelle heure part le prochain train ?"),
   helpOpt("Kaartje", "Ticket", "Fahrkarte", "Billet", "¿Cuánto cuesta el billete al centro?", "Hoeveel kost het kaartje naar het centrum?", "How much is the ticket to the city centre?", "Wie viel kostet die Fahrkarte ins Zentrum?", "Combien coûte le billet pour le centre-ville ?"),
-  helpOpt("Hulp", "Help", "Hilfe", "Aide", "Estoy perdido. ¿Me puede ayudar a encontrar la farmacia?", "Ik ben verdwaald. Kunt u me helpen de apotheek te vinden?", "I'm lost. Can you help me find the pharmacy?", "Ich habe mich verlaufen. Können Sie mir helfen, die Apotheke zu finden?", "Je suis perdu. Pouvez-vous m'aider à trouver la pharmacie ?")
+  helpOpt("Hulp", "Help", "Hilfe", "Aide", "Me he perdido. ¿Me puede ayudar a encontrar la farmacia?", "Ik ben verdwaald. Kunt u me helpen de apotheek te vinden?", "I'm lost. Can you help me find the pharmacy?", "Ich habe mich verlaufen. Können Sie mir helfen, die Apotheke zu finden?", "Je ne trouve pas mon chemin. Pouvez-vous m'aider à trouver la pharmacie ?")
 ];
 
 var STUCK = [
@@ -96,7 +96,7 @@ var STUCK = [
 // Onderwerpen: vragen voor als het gesprek stilvalt
 var TOPICS = [
   p("¿Qué te gusta hacer los fines de semana?", "Wat doe je graag in het weekend?", "What do you like doing on weekends?", "Was machst du gern am Wochenende?", "Qu'est-ce que tu aimes faire le week-end ?"),
-  p("¿Cómo es tu trabajo o tu estudio?", "Hoe is je werk of studie?", "What's your job or studies like?", "Wie ist deine Arbeit oder dein Studium?", "Comment est ton travail ou tes études ?"),
+  p("¿Cómo es tu trabajo o tu estudio?", "Hoe gaat het met je werk of studie?", "How are your job or studies going?", "Wie ist deine Arbeit oder dein Studium?", "Ton travail ou tes études, ça se passe comment ?"),
   p("¿Qué música escuchas últimamente?", "Wat voor muziek luister je de laatste tijd?", "What music have you been listening to lately?", "Welche Musik hörst du in letzter Zeit?", "Quelle musique écoutes-tu ces temps-ci ?"),
   p("¿Qué serie o película te gustó?", "Welke serie of film vond je goed?", "What series or film did you like?", "Welche Serie oder welcher Film hat dir gefallen?", "Quelle série ou quel film t'a plu ?"),
   p("¿Qué planes tienes para las vacaciones?", "Wat zijn je plannen voor de vakantie?", "What are your plans for the holidays?", "Was hast du für den Urlaub vor?", "Quels sont tes projets pour les vacances ?"),
@@ -124,11 +124,11 @@ var WHEN = {
   "¿Y tú?": m("als iemand jou iets vraagt en jij het terugvraagt.", "when someone asks you something and you ask back.", "wenn dich jemand etwas fragt und du zurückfragst.", "quand on te pose une question et que tu la renvoies."),
   "¿Cómo fue?": m("als je wilt weten hoe iets is gegaan.", "when you want to know how something went.", "wenn du wissen willst, wie etwas gelaufen ist.", "quand tu veux savoir comment ça s'est passé."),
   "¿Por qué?": m("als je de reden wilt weten.", "when you want to know the reason.", "wenn du den Grund wissen willst.", "quand tu veux connaître la raison."),
-  "¿Desde cuándo?": m("als je wilt weten sinds wanneer iets zo is.", "when you want to know since when something is like this.", "wenn du wissen willst, seit wann etwas so ist.", "quand tu veux savoir depuis quand c'est comme ça."),
+  "¿Desde cuándo?": m("als je wilt weten sinds wanneer iets zo is.", "when you want to know how long something has been like this.", "wenn du wissen willst, seit wann etwas so ist.", "quand tu veux savoir depuis quand c'est comme ça."),
   "Cuéntame más.": m("als je wilt dat iemand meer vertelt.", "when you want someone to tell you more.", "wenn du möchtest, dass jemand mehr erzählt.", "quand tu veux que quelqu'un en dise plus."),
   "¿Qué pasó después?": m("als je wilt weten wat er daarna gebeurde.", "when you want to know what happened next.", "wenn du wissen willst, was danach passiert ist.", "quand tu veux savoir ce qui s'est passé ensuite."),
-  "Creo que sí.": m("als je het ergens mee eens bent, maar niet helemaal zeker weet.", "when you agree with something but aren't completely sure.", "wenn du etwas zustimmst, dir aber nicht ganz sicher bist.", "quand tu es plutôt d'accord, mais pas tout à fait sûr."),
-  "Creo que no.": m("als je denkt dat iets niet zo is.", "when you think something isn't so.", "wenn du denkst, dass etwas nicht so ist.", "quand tu penses que ce n'est pas le cas."),
+  "Creo que sí.": m("als je het ergens mee eens bent, maar niet helemaal zeker weet.", "when you agree with something but aren't completely sure.", "wenn du zustimmst, dir aber nicht ganz sicher bist.", "quand tu es plutôt d'accord, mais pas tout à fait sûr."),
+  "Creo que no.": m("als je denkt dat iets niet zo is.", "when you think something isn't true.", "wenn du denkst, dass etwas nicht so ist.", "quand tu penses que ce n'est pas le cas."),
   "Me parece bien.": m("als je iets goed vindt.", "when you think something is good.", "wenn du etwas gut findest.", "quand tu trouves que quelque chose est bien."),
   "Me parece un poco raro.": m("als je iets een beetje vreemd vindt.", "when you find something a bit strange.", "wenn du etwas ein bisschen seltsam findest.", "quand tu trouves quelque chose un peu bizarre."),
   "A mí me gusta mucho.": m("als je zegt dat je iets erg leuk vindt.", "when you say you really like something.", "wenn du sagst, dass dir etwas sehr gefällt.", "quand tu dis que tu aimes beaucoup quelque chose."),
@@ -137,7 +137,7 @@ var WHEN = {
   "Espera, lo pienso.": m("als je wilt dat iemand even wacht.", "when you want someone to wait a moment.", "wenn du möchtest, dass jemand kurz wartet.", "quand tu veux que quelqu'un attende un peu."),
   "Déjame pensar.": m("als je even tijd nodig hebt om na te denken.", "when you need a moment to think.", "wenn du einen Moment zum Nachdenken brauchst.", "quand tu as besoin d'un moment pour réfléchir."),
   "Bueno, pues...": m("als je iets nieuws gaat zeggen of een besluit neemt.", "when you are about to say something new or decide.", "wenn du etwas Neues sagen oder dich entscheiden willst.", "quand tu vas dire quelque chose de nouveau ou décider."),
-  "¿Puedes repetirlo, por favor?": m("als je iets niet goed hebt gehoord.", "when you didn't hear something well.", "wenn du etwas nicht gut verstanden hast.", "quand tu n'as pas bien entendu."),
+  "¿Puedes repetirlo, por favor?": m("als je iets niet goed hebt gehoord.", "when you didn't hear something properly.", "wenn du etwas nicht gut verstanden hast.", "quand tu n'as pas bien entendu."),
   "Más despacio, por favor.": m("als iemand te snel praat.", "when someone speaks too fast.", "wenn jemand zu schnell spricht.", "quand quelqu'un parle trop vite."),
   "No entiendo.": m("als je iets niet begrijpt.", "when you don't understand something.", "wenn du etwas nicht verstehst.", "quand tu ne comprends pas quelque chose."),
   "¿Qué significa...?": m("als je wilt weten wat een woord betekent.", "when you want to know what a word means.", "wenn du wissen willst, was ein Wort bedeutet.", "quand tu veux savoir ce qu'un mot signifie."),
@@ -152,7 +152,7 @@ var WHEN = {
   "Es lo que se usa para...": m("als je uitlegt waarvoor iets dient.", "when you explain what something is used for.", "wenn du erklärst, wofür etwas benutzt wird.", "quand tu expliques à quoi sert quelque chose."),
   "¿Me explicas esa palabra?": m("als je wilt dat iemand een woord uitlegt.", "when you want someone to explain a word.", "wenn du möchtest, dass jemand ein Wort erklärt.", "quand tu veux que quelqu'un explique un mot."),
   "¿Qué te gusta hacer los fines de semana?": m("om een gesprek over het weekend te beginnen.", "to start a conversation about the weekend.", "um ein Gespräch über das Wochenende zu beginnen.", "pour lancer une conversation sur le week-end."),
-  "¿Cómo es tu trabajo o tu estudio?": m("om te vragen naar het werk of de studie van iemand.", "to ask about someone's job or studies.", "um nach Arbeit oder Studium zu fragen.", "pour demander le travail ou les études de quelqu'un."),
+  "¿Cómo es tu trabajo o tu estudio?": m("om te vragen naar het werk of de studie van iemand.", "to ask about someone's job or studies.", "um nach Arbeit oder Studium zu fragen.", "pour parler du travail ou des études de quelqu'un."),
   "¿Qué música escuchas últimamente?": m("om over muziek te praten.", "to talk about music.", "um über Musik zu sprechen.", "pour parler de musique."),
   "¿Qué serie o película te gustó?": m("om over een film of serie te praten.", "to talk about a film or series.", "um über einen Film oder eine Serie zu sprechen.", "pour parler d'un film ou d'une série."),
   "¿Qué planes tienes para las vacaciones?": m("om over vakantie te praten.", "to talk about holidays.", "um über den Urlaub zu sprechen.", "pour parler des vacances."),
@@ -233,20 +233,20 @@ var REACT = [
       { es: "¿Y tú?", m: m("En jij?", "And you?", "Und du?", "Et toi ?"), styles: [
         ["blij", "Yo también, muy bien.", m("Ik ook, heel goed.", "I'm doing well too.", "Mir auch, sehr gut.", "Moi aussi, très bien.")],
         ["eerlijk", "Yo estoy bien, gracias por preguntar.", m("Met mij gaat het goed, bedankt dat je vraagt.", "I'm fine, thanks for asking.", "Mir geht es gut, danke der Nachfrage.", "Ça va bien, merci de demander.")],
-        ["doorvragen", "¿Y tú qué tal el fin de semana?", m("En hoe was je weekend?", "And how was your weekend?", "Und wie war dein Wochenende?", "Et ton week-end, comment s'est-il passé ?")]
+        ["doorvragen", "¿Y tú qué tal el fin de semana?", m("En hoe was je weekend?", "And how was your weekend?", "Und wie war dein Wochenende?", "Et ton week-end, c'était comment ?")]
       ] }
     ] },
   { kind: "vraag", es: "¿Qué hiciste ayer?", m: m("Wat heb je gisteren gedaan?", "What did you do yesterday?", "Was hast du gestern gemacht?", "Qu'est-ce que tu as fait hier ?"),
     styles: [
-      ["eerlijk", "Fui al supermercado y después estudié.", m("Ik ging naar de supermarkt en daarna heb ik gestudeerd.", "I went to the supermarket and then I studied.", "Ich bin zum Supermarkt gegangen und danach habe ich gelernt.", "Je suis allé au supermarché puis j'ai étudié.")],
-      ["leuk", "Fui al cine con un amigo. Fue muy divertido.", m("Ik ging met een vriend naar de bioscoop. Het was erg leuk.", "I went to the cinema with a friend. It was great fun.", "Ich bin mit einem Freund ins Kino gegangen. Es war sehr lustig.", "Je suis allé au cinéma avec un ami. C'était très sympa.")],
+      ["eerlijk", "Fui al supermercado y después estudié.", m("Ik ben naar de supermarkt gegaan en daarna heb ik gestudeerd.", "I went to the supermarket and then I studied.", "Ich bin zum Supermarkt gegangen und danach habe ich gelernt.", "Je suis allé au supermarché puis j'ai étudié.")],
+      ["leuk", "Fui al cine con un amigo. Fue muy divertido.", m("Ik ging met een vriend naar de bioscoop. Het was erg leuk.", "I went to the cinema with a friend. It was great fun.", "Ich bin mit einem Freund ins Kino gegangen. Es war richtig schön.", "Je suis allé au cinéma avec un ami. C'était très sympa.")],
       ["kort", "Nada especial, descansé en casa.", m("Niets bijzonders, ik heb thuis gerust.", "Nothing special, I rested at home.", "Nichts Besonderes, ich habe mich zu Hause ausgeruht.", "Rien de spécial, je me suis reposé à la maison.")],
-      ["grappig", "Cociné y casi quemé la cena, ¡jaja!", m("Ik kookte en verbrandde bijna het eten, haha!", "I cooked and almost burned dinner, haha!", "Ich habe gekocht und fast das Abendessen verbrannt, haha!", "J'ai cuisiné et j'ai failli cramer le dîner, haha !")]
+      ["grappig", "Cociné y casi quemé la cena, ¡jaja!", m("Ik heb gekookt en het eten bijna laten aanbranden, haha!", "I cooked and almost burned dinner, haha!", "Ich habe gekocht und fast das Essen anbrennen lassen, haha!", "J'ai cuisiné et j'ai failli cramer le dîner, haha !")]
     ],
     vervolg: [
       { es: "¿Y tú qué hiciste?", m: m("En wat heb jij gedaan?", "And what did you do?", "Und was hast du gemacht?", "Et toi, qu'est-ce que tu as fait ?"), styles: [
         ["doorvragen", "¿Y qué tal fue?", m("En hoe was het?", "And how was it?", "Und wie war es?", "Et c'était comment ?")],
-        ["eerlijk", "Nada más, fue un día tranquilo.", m("Niets meer, het was een rustige dag.", "Nothing more, it was a quiet day.", "Mehr nicht, es war ein ruhiger Tag.", "Rien d'autre, c'était une journée calme.")]
+        ["eerlijk", "Nada más, fue un día tranquilo.", m("Verder niets, het was een rustige dag.", "Nothing else, it was a quiet day.", "Sonst nichts, es war ein ruhiger Tag.", "Rien d'autre, c'était une journée calme.")]
       ] }
     ] },
   { kind: "vraag", es: "¿Qué vas a hacer el fin de semana?", m: m("Wat ga je dit weekend doen?", "What are you going to do this weekend?", "Was machst du dieses Wochenende?", "Que vas-tu faire ce week-end ?"),
@@ -259,7 +259,7 @@ var REACT = [
       { es: "¿Quieres venir?", m: m("Wil je meekomen?", "Do you want to come?", "Willst du mitkommen?", "Tu veux venir ?"), styles: [
         ["ja", "¡Sí, claro! ¿A qué hora?", m("Ja, zeker! Hoe laat?", "Yes, of course! What time?", "Ja, klar! Um wie viel Uhr?", "Oui, bien sûr ! À quelle heure ?")],
         ["nee", "Lo siento, hoy no puedo.", m("Sorry, vandaag kan ik niet.", "Sorry, I can't today.", "Tut mir leid, heute kann ich nicht.", "Désolé, je ne peux pas aujourd'hui.")],
-        ["later", "Déjame pensarlo y te digo.", m("Laat me er even over nadenken, dan laat ik het weten.", "Let me think about it and I'll let you know.", "Lass mich kurz darüber nachdenken, dann sage ich dir Bescheid.", "Laisse-moi y réfléchir, je te dis.")]
+        ["later", "Déjame pensarlo y te digo.", m("Laat me er even over nadenken, dan laat ik het weten.", "Let me think about it and I'll let you know.", "Lass mich kurz darüber nachdenken, dann sage ich dir Bescheid.", "Laisse-moi y réfléchir, je te redis.")]
       ] }
     ] },
   { kind: "vertelt", es: "Estoy cansado.", m: m("Ik ben moe.", "I'm tired.", "Ich bin müde.", "Je suis fatigué."),
@@ -271,21 +271,21 @@ var REACT = [
     ],
     vervolg: [
       { es: "Trabajé mucho.", m: m("Ik heb veel gewerkt.", "I worked a lot.", "Ich habe viel gearbeitet.", "J'ai beaucoup travaillé."), styles: [
-        ["meeleven", "Qué duro. Espero que mañana sea más fácil.", m("Wat zwaar. Ik hoop dat morgen makkelijker wordt.", "How hard. I hope tomorrow is easier.", "Wie anstrengend. Ich hoffe, morgen wird es leichter.", "Quelle galère. J'espère que demain sera plus facile.")],
+        ["meeleven", "Qué duro. Espero que mañana sea más fácil.", m("Wat zwaar. Ik hoop dat morgen makkelijker wordt.", "That sounds tough. I hope tomorrow is easier.", "Wie anstrengend. Ich hoffe, morgen wird es leichter.", "Quelle galère. J'espère que demain sera plus facile.")],
         ["doorvragen", "¿Qué tipo de trabajo haces?", m("Wat voor werk doe je?", "What kind of work do you do?", "Was für eine Arbeit machst du?", "Quel genre de travail tu fais ?")]
       ] }
     ] },
   { kind: "vertelt", es: "Tengo un examen mañana.", m: m("Ik heb morgen een tentamen.", "I have an exam tomorrow.", "Ich habe morgen eine Prüfung.", "J'ai un examen demain."),
     styles: [
       ["steun", "¡Mucha suerte! Seguro que va bien.", m("Veel succes! Het komt vast goed.", "Good luck! I'm sure it'll go well.", "Viel Erfolg! Das wird sicher gut.", "Bonne chance ! Ça va sûrement bien se passer.")],
-      ["vragen", "¿De qué es el examen?", m("Over wat gaat het tentamen?", "What is the exam about?", "Worum geht es bei der Prüfung?", "Sur quoi porte l'examen ?")],
-      ["grappig", "¡Pobre! Yo odio los exámenes.", m("Arme jij! Ik haat tentamens.", "Poor you! I hate exams.", "Du Arme! Ich hasse Prüfungen.", "Pauvre toi ! Je déteste les examens.")],
+      ["vragen", "¿De qué es el examen?", m("Waar gaat het tentamen over?", "What is the exam about?", "Worum geht es bei der Prüfung?", "Sur quoi porte l'examen ?")],
+      ["grappig", "¡Pobre! Yo odio los exámenes.", m("Arme jij! Ik haat tentamens.", "Poor you! I hate exams.", "Oje! Ich hasse Prüfungen.", "Pauvre toi ! Je déteste les examens.")],
       ["praktisch", "¿Qué hora es?", m("Hoe laat is het?", "What time is it?", "Wie spät ist es?", "Quelle heure est-il ?")]
     ],
     vervolg: [
       { es: "Estoy un poco nervioso.", m: m("Ik ben een beetje zenuwachtig.", "I'm a bit nervous.", "Ich bin ein bisschen nervös.", "Je suis un peu nerveux."), styles: [
-        ["steun", "Tranquilo, has estudiado mucho.", m("Rustig, je hebt hard gestudeerd.", "Calm down, you've studied a lot.", "Ruhig, du hast viel gelernt.", "Calme-toi, tu as beaucoup étudié.")],
-        ["advies", "Respira y ten confianza.", m("Adem in en vertrouw op jezelf.", "Breathe and have confidence.", "Atme durch und vertrau dir.", "Respire et aie confiance.")]
+        ["steun", "Tranquilo, has estudiado mucho.", m("Rustig maar, je hebt hard gestudeerd.", "Don't worry, you've studied hard.", "Keine Sorge, du hast viel gelernt.", "Calme-toi, tu as beaucoup étudié.")],
+        ["advies", "Respira y ten confianza.", m("Adem in en vertrouw op jezelf.", "Take a deep breath and trust yourself.", "Atme durch und vertrau dir.", "Respire un bon coup et fais-toi confiance.")]
       ] }
     ] },
   { kind: "vertelt", es: "Fui al médico.", m: m("Ik ben naar de dokter geweest.", "I went to the doctor.", "Ich war beim Arzt.", "Je suis allé chez le médecin."),
@@ -296,20 +296,20 @@ var REACT = [
     ],
     vervolg: [
       { es: "Estoy mejor, gracias.", m: m("Het gaat beter, bedankt.", "I'm better, thanks.", "Es geht mir besser, danke.", "Je vais mieux, merci."), styles: [
-        ["blij", "¡Qué alivio! Me alegro.", m("Wat een opluchting! Fijn voor je.", "What a relief! I'm glad.", "Was für eine Erleichterung! Schön für dich.", "Quel soulagement ! Je suis content.")],
-        ["doorvragen", "¿Y qué te recomendaron?", m("En wat hebben ze aanbevolen?", "And what did they recommend?", "Und was haben sie empfohlen?", "Et qu'est-ce qu'ils t'ont conseillé ?")]
+        ["blij", "¡Qué alivio! Me alegro.", m("Wat een opluchting! Fijn voor je.", "What a relief! I'm glad.", "Was für eine Erleichterung! Schön für dich.", "Quel soulagement ! Tant mieux.")],
+        ["doorvragen", "¿Y qué te recomendaron?", m("En wat hebben ze je aangeraden?", "And what did they recommend?", "Und was haben sie dir geraten?", "Et qu'est-ce qu'ils t'ont conseillé ?")]
       ] }
     ] },
   { kind: "vertelt", es: "Me voy de vacaciones la semana que viene.", m: m("Ik ga volgende week op vakantie.", "I'm going on holiday next week.", "Ich fahre nächste Woche in den Urlaub.", "Je pars en vacances la semaine prochaine."),
     styles: [
       ["blij", "¡Qué bien! ¿A dónde vas?", m("Wat leuk! Waar ga je naartoe?", "How nice! Where are you going?", "Wie schön! Wohin fährst du?", "Super ! Tu vas où ?")],
-      ["jaloers", "¡Qué envidia! Yo también necesito vacaciones.", m("Wat benijdenswaardig! Ik heb ook vakantie nodig.", "How lucky! I need a holiday too.", "Wie beneidenswert! Ich brauche auch Urlaub.", "Quelle chance ! J'ai aussi besoin de vacances.")],
+      ["jaloers", "¡Qué envidia! Yo también necesito vacaciones.", m("Wat heerlijk! Ik heb ook vakantie nodig.", "How lucky! I need a holiday too.", "Wie beneidenswert! Ich brauche auch Urlaub.", "Quelle chance ! J'ai aussi besoin de vacances.")],
       ["vragen", "¿Cuánto tiempo vas a estar?", m("Hoe lang blijf je?", "How long will you stay?", "Wie lange bleibst du?", "Combien de temps tu restes ?")],
-      ["grappig", "No te olvides de mí en la playa.", m("Vergeet me niet op het strand.", "Don't forget me on the beach.", "Vergiss mich am Strand nicht.", "N'oublie pas de me ramener une photo de la plage.")]
+      ["grappig", "No te olvides de mí en la playa.", m("Stuur je me een foto van het strand?", "Send me a photo from the beach!", "Schick mir ein Foto vom Strand!", "Envoie-moi une photo de la plage !")]
     ],
     vervolg: [
       { es: "Voy a Barcelona.", m: m("Ik ga naar Barcelona.", "I'm going to Barcelona.", "Ich fahre nach Barcelona.", "Je vais à Barcelone."), styles: [
-        ["enthousiast", "¡Me encanta Barcelona! Come paella.", m("Ik hou van Barcelona! Eet paella.", "I love Barcelona! Eat paella.", "Ich liebe Barcelona! Iss Paella.", "J'adore Barcelone ! Mange de la paella.")],
+        ["enthousiast", "¡Me encanta Barcelona! Come paella.", m("Ik ben dol op Barcelona! Eet daar zeker paella.", "I love Barcelona! You have to try the paella.", "Ich liebe Barcelona! Iss unbedingt Paella.", "J'adore Barcelone ! Mange de la paella là-bas.")],
         ["doorvragen", "¿Ya has estado allí?", m("Ben je daar al eens geweest?", "Have you been there before?", "Warst du schon mal dort?", "Tu y es déjà allé ?")]
       ] }
     ] }
@@ -418,7 +418,7 @@ var RULES = [
     test: { vraag: m("Welke schrijfwijze is goed?", "Which spelling is correct?", "Welche Schreibweise ist richtig?", "Quelle écriture est correcte ?"), opties: ["que quieres?", "¿Qué quieres?"], juist: 1 } },
   { titel: m("4. Ontkennen: no voor het werkwoord", "4. Negating: no before the verb", "4. Verneinen: no vor dem Verb", "4. La négation : no devant le verbe"),
     uitleg: m("Je zet no voor het werkwoord. Zo maak je een zin negatief.", "You put no before the verb. That's how you make a sentence negative.", "Du setzt no vor das Verb. So verneinst du einen Satz.", "On met no devant le verbe. C'est ainsi qu'on fait une phrase négative."),
-    voorbeelden: [["No tengo tiempo.", m("Ik heb geen tijd.", "I don't have time.", "Ich habe keine Zeit.", "Je n'ai pas le temps.")], ["No entiendo.", m("Ik begrijp het niet.", "I don't understand.", "Ich verstehe nicht.", "Je ne comprends pas.")]],
+    voorbeelden: [["No tengo tiempo.", m("Ik heb geen tijd.", "I don't have time.", "Ich habe keine Zeit.", "Je n'ai pas le temps.")], ["No entiendo.", m("Ik begrijp het niet.", "I don't understand.", "Ich verstehe das nicht.", "Je ne comprends pas.")]],
     test: { vraag: m("Waar zet je no?", "Where do you put no?", "Wo setzt du no hin?", "Où met-on no ?"), opties: [m("achter het werkwoord", "after the verb", "nach dem Verb", "après le verbe"), m("voor het werkwoord", "before the verb", "vor dem Verb", "devant le verbe")], juist: 1 } },
   { titel: m("5. Het werkwoord past zich aan de persoon aan", "5. The verb changes with the person", "5. Das Verb passt sich der Person an", "5. Le verbe s'adapte à la personne"),
     uitleg: m("yo = ik, tú = jij, él/ella = hij/zij, nosotros = wij, ellos/ellas = zij (meervoud). Elke persoon krijgt een eigen uitgang. Bij -ar zijn de uitgangen: o, as, a, amos, an.", "yo = I, tú = you, él/ella = he/she, nosotros = we, ellos/ellas = they. Each person gets its own ending. For -ar verbs the endings are: o, as, a, amos, an.", "yo = ich, tú = du, él/ella = er/sie, nosotros = wir, ellos/ellas = sie (Mehrzahl). Jede Person bekommt eine eigene Endung. Bei -ar sind die Endungen: o, as, a, amos, an.", "yo = je, tú = tu, él/ella = il/elle, nosotros = nous, ellos/ellas = ils/elles. Chaque personne a sa terminaison. Pour les verbes en -ar : o, as, a, amos, an."),
@@ -469,19 +469,19 @@ var TALK = [
   { re: "^(hola )?(que tal|como va todo|como andas|como te va|como va)( todo)?$", es: "¿Qué tal?", m: m("Hoe gaat het?", "How's it going?", "Wie geht's?", "Ça va ?"),
     a: [p("Muy bien, ¿y tú?", "Heel goed, en met jou?", "Very well, and you?", "Sehr gut, und dir?", "Très bien, et toi ?"), p("Todo bien, gracias.", "Alles goed, bedankt.", "All good, thanks.", "Alles gut, danke.", "Tout va bien, merci.")] },
   { re: "mucho gusto|encantad[oa]|un placer", es: "Mucho gusto.", m: m("Aangenaam.", "Nice to meet you.", "Freut mich.", "Enchanté."),
-    a: [p("Igualmente.", "Insgelijks.", "Likewise.", "Gleichfalls.", "De même."), p("El gusto es mío.", "Het genoegen is aan mijn kant.", "The pleasure is mine.", "Die Freude ist ganz meinerseits.", "Tout le plaisir est pour moi.")] },
+    a: [p("Igualmente.", "Ook aangenaam.", "Likewise.", "Gleichfalls.", "De même."), p("El gusto es mío.", "Het genoegen is geheel aan mijn kant.", "The pleasure is mine.", "Die Freude ist ganz meinerseits.", "Tout le plaisir est pour moi.")] },
   { re: "^(hola|buenas)$", es: "¡Hola!", m: m("Hallo!", "Hello!", "Hallo!", "Salut !"),
     a: [p("¡Hola! ¿Qué tal?", "Hallo! Hoe gaat het?", "Hello! How's it going?", "Hallo! Wie geht's?", "Salut ! Ça va ?"), p("¡Hola! Mucho gusto.", "Hallo! Aangenaam.", "Hello! Nice to meet you.", "Hallo! Freut mich.", "Salut ! Enchanté.")] },
   { re: "^(hola )?buenos dias", es: "¡Buenos días!", m: m("Goedemorgen!", "Good morning!", "Guten Morgen!", "Bonjour !"),
     a: [p("¡Buenos días! ¿Cómo estás?", "Goedemorgen! Hoe gaat het met je?", "Good morning! How are you?", "Guten Morgen! Wie geht es dir?", "Bonjour ! Comment vas-tu ?")] },
-  { re: "^(hola )?buenas tardes", es: "¡Buenas tardes!", m: m("Goedemiddag!", "Good afternoon!", "Guten Tag!", "Bon après-midi !"),
-    a: [p("¡Buenas tardes! ¿Qué tal?", "Goedemiddag! Hoe gaat het?", "Good afternoon! How's it going?", "Guten Tag! Wie geht's?", "Bon après-midi ! Ça va ?")] },
+  { re: "^(hola )?buenas tardes", es: "¡Buenas tardes!", m: m("Goedemiddag!", "Good afternoon!", "Guten Tag!", "Bonjour !"),
+    a: [p("¡Buenas tardes! ¿Qué tal?", "Goedemiddag! Hoe gaat het?", "Good afternoon! How's it going?", "Guten Tag! Wie geht's?", "Bonjour ! Ça va ?")] },
   { re: "^(hola )?buenas noches", es: "¡Buenas noches!", m: m("Goedenavond!", "Good evening!", "Guten Abend!", "Bonsoir !"),
     a: [p("¡Buenas noches! ¿Qué tal?", "Goedenavond! Hoe gaat het?", "Good evening! How's it going?", "Guten Abend! Wie geht's?", "Bonsoir ! Ça va ?")] },
   { re: "^(muchas |muchisimas )?gracias", es: "Gracias.", m: m("Dank je.", "Thank you.", "Danke.", "Merci."),
     a: [p("De nada.", "Graag gedaan.", "You're welcome.", "Gern geschehen.", "De rien."), p("No hay de qué.", "Geen dank.", "Don't mention it.", "Keine Ursache.", "Il n'y a pas de quoi.")] },
   { re: "^de nada|no hay de que", es: "De nada.", m: m("Graag gedaan.", "You're welcome.", "Gern geschehen.", "De rien."),
-    a: [p("Muy amable.", "Heel vriendelijk.", "Very kind of you.", "Sehr freundlich.", "C'est très gentil.")] },
+    a: [p("Muy amable.", "Heel aardig van je.", "Very kind of you.", "Sehr nett von dir.", "C'est très gentil.")] },
   { re: "adios|hasta luego|hasta pronto|hasta manana|nos vemos|chao", es: "¡Hasta luego!", m: m("Tot ziens!", "See you later!", "Bis später!", "À plus tard !"),
     a: [p("¡Hasta luego!", "Tot ziens!", "See you later!", "Bis später!", "À plus tard !"), p("¡Nos vemos! Cuídate.", "Tot ziens! Pas goed op jezelf.", "See you! Take care.", "Bis bald! Pass auf dich auf.", "À bientôt ! Prends soin de toi.")] },
   { re: "que hora es|tienes hora", es: "¿Qué hora es?", m: m("Hoe laat is het?", "What time is it?", "Wie spät ist es?", "Quelle heure est-il ?"),
@@ -495,9 +495,9 @@ var TALK = [
   { re: "estas (aqui )?de vacaciones", es: "¿Estás de vacaciones?", m: m("Ben je op vakantie?", "Are you on holiday?", "Bist du im Urlaub?", "Tu es en vacances ?"),
     a: [p("Sí, estoy de vacaciones.", "Ja, ik ben op vakantie.", "Yes, I'm on holiday.", "Ja, ich bin im Urlaub.", "Oui, je suis en vacances."), p("No, estoy aquí por trabajo.", "Nee, ik ben hier voor werk.", "No, I'm here for work.", "Nein, ich bin beruflich hier.", "Non, je suis ici pour le travail.")] },
   { re: "cuanto tiempo (te quedas|vas a estar|te vas a quedar|llevas aqui)", es: "¿Cuánto tiempo te quedas?", m: m("Hoe lang blijf je?", "How long are you staying?", "Wie lange bleibst du?", "Tu restes combien de temps ?"),
-    a: [p("Me quedo … días.", "Ik blijf … dagen.", "I'm staying … days.", "Ich bleibe … Tage.", "Je reste … jours."), p("Una semana.", "Een week.", "One week.", "Eine Woche.", "Une semaine.")] },
-  { re: "es tu primera vez", es: "¿Es tu primera vez aquí?", m: m("Is dit je eerste keer hier?", "Is this your first time here?", "Bist du zum ersten Mal hier?", "C'est ta première fois ici ?"),
-    a: [p("Sí, es mi primera vez.", "Ja, het is mijn eerste keer.", "Yes, it's my first time.", "Ja, es ist mein erstes Mal.", "Oui, c'est ma première fois."), p("No, ya estuve aquí antes.", "Nee, ik ben hier al eerder geweest.", "No, I've been here before.", "Nein, ich war schon einmal hier.", "Non, je suis déjà venu ici.")] },
+    a: [p("Me quedo … días.", "Ik blijf … dagen.", "I'm staying for … days.", "Ich bleibe … Tage.", "Je reste … jours."), p("Una semana.", "Een week.", "One week.", "Eine Woche.", "Une semaine.")] },
+  { re: "es tu primera vez", es: "¿Es tu primera vez aquí?", m: m("Ben je hier voor het eerst?", "Is this your first time here?", "Bist du zum ersten Mal hier?", "C'est la première fois que tu viens ici ?"),
+    a: [p("Sí, es mi primera vez.", "Ja, ik ben hier voor het eerst.", "Yes, it's my first time.", "Ja, ich bin zum ersten Mal hier.", "Oui, c'est la première fois."), p("No, ya estuve aquí antes.", "Nee, ik ben hier al eerder geweest.", "No, I've been here before.", "Nein, ich war schon einmal hier.", "Non, je connais déjà.")] },
   { re: "que (quieres|quiere|vas a|va a|desea|deseas|te pongo|le pongo) ?(tomar|beber|comer|pedir)?$|que (quieres|vas a) (tomar|beber|comer|pedir)", es: "¿Qué quieres tomar?", m: m("Wat wil je bestellen?", "What would you like to have?", "Was möchtest du bestellen?", "Qu'est-ce que tu veux prendre ?"),
     a: [p("Quiero un café, por favor.", "Ik wil graag een koffie.", "I'd like a coffee, please.", "Ich möchte bitte einen Kaffee.", "Je voudrais un café, s'il vous plaît."), p("Una cerveza, por favor.", "Een biertje, alsjeblieft.", "A beer, please.", "Ein Bier, bitte.", "Une bière, s'il vous plaît."), p("¿Qué me recomiendas?", "Wat raad je me aan?", "What do you recommend?", "Was empfiehlst du mir?", "Qu'est-ce que tu me conseilles ?")] },
   { re: "algo mas", es: "¿Algo más?", m: m("Nog iets?", "Anything else?", "Noch etwas?", "Autre chose ?"),
@@ -509,13 +509,13 @@ var TALK = [
   { re: "^estas bien|te encuentras bien|todo bien$", es: "¿Estás bien?", m: m("Gaat het goed met je?", "Are you okay?", "Geht es dir gut?", "Ça va ?"),
     a: [p("Sí, estoy bien, gracias.", "Ja, het gaat goed, dank je.", "Yes, I'm fine, thanks.", "Ja, mir geht es gut, danke.", "Oui, ça va, merci."), p("Más o menos.", "Het gaat wel.", "So-so.", "Es geht so.", "Comme ci, comme ça.")] },
   { re: "cuando (llegaste|llego|has llegado)", es: "¿Cuándo llegaste?", m: m("Wanneer ben je aangekomen?", "When did you arrive?", "Wann bist du angekommen?", "Quand es-tu arrivé ?"),
-    a: [p("Llegué ayer.", "Ik ben gisteren aangekomen.", "I arrived yesterday.", "Ich bin gestern angekommen.", "Je suis arrivé hier."), p("Llegué hace … días.", "Ik ben … dagen geleden aangekomen.", "I arrived … days ago.", "Ich bin vor … Tagen angekommen.", "Je suis arrivé il y a … jours.")] },
+    a: [p("Llegué ayer.", "Ik ben gisteren aangekomen.", "I arrived yesterday.", "Ich bin gestern angekommen.", "Je suis là depuis hier."), p("Llegué hace … días.", "Ik ben … dagen geleden aangekomen.", "I arrived … days ago.", "Ich bin vor … Tagen angekommen.", "Je suis là depuis … jours.")] },
   { re: "cuando (te vas|se va|vuelves|regresas)", es: "¿Cuándo te vas?", m: m("Wanneer ga je weg?", "When are you leaving?", "Wann fährst du ab?", "Tu pars quand ?"),
     a: [p("Me voy mañana.", "Ik ga morgen weg.", "I'm leaving tomorrow.", "Ich fahre morgen ab.", "Je pars demain."), p("Me voy la semana que viene.", "Ik ga volgende week weg.", "I'm leaving next week.", "Ich fahre nächste Woche ab.", "Je pars la semaine prochaine.")] },
   { re: "con quien (viajas|estas|vienes|has venido)", es: "¿Con quién viajas?", m: m("Met wie reis je?", "Who are you travelling with?", "Mit wem reist du?", "Tu voyages avec qui ?"),
-    a: [p("Estoy con mis amigos.", "Ik ben met mijn vrienden.", "I'm with my friends.", "Ich bin mit meinen Freunden hier.", "Je suis avec mes amis."), p("Viajo solo.", "Ik reis alleen.", "I'm travelling alone.", "Ich reise allein.", "Je voyage seul.")] },
+    a: [p("Estoy con mis amigos.", "Ik ben hier met vrienden.", "I'm with my friends.", "Ich bin mit meinen Freunden hier.", "Je suis avec mes amis."), p("Viajo solo.", "Ik reis alleen.", "I'm travelling alone.", "Ich reise allein.", "Je voyage seul.")] },
   { re: "buen provecho|que aproveche", es: "¡Buen provecho!", m: m("Eet smakelijk!", "Enjoy your meal!", "Guten Appetit!", "Bon appétit !"),
-    a: [p("Gracias, igualmente.", "Dank je, insgelijks.", "Thanks, you too.", "Danke, gleichfalls.", "Merci, toi aussi.")] },
+    a: [p("Gracias, igualmente.", "Dank je, jij ook.", "Thanks, you too.", "Danke, gleichfalls.", "Merci, toi aussi.")] },
   { re: "^salud$", es: "¡Salud!", m: m("Proost!", "Cheers!", "Prost!", "Santé !"),
     a: [p("¡Salud!", "Proost!", "Cheers!", "Prost!", "Santé !")] },
   { re: "bienvenid[oa]", es: "¡Bienvenido!", m: m("Welkom!", "Welcome!", "Willkommen!", "Bienvenue !"),
@@ -533,20 +533,20 @@ var TALK = [
   { re: "^quieres ", gen: true, es: "¿Quieres …?", m: m("Wil je …?", "Do you want …?", "Möchtest du …?", "Tu veux … ?"),
     a: [p("Sí, por favor.", "Ja, graag.", "Yes, please.", "Ja, bitte.", "Oui, s'il te plaît."), p("No, gracias.", "Nee, dank je.", "No, thank you.", "Nein, danke.", "Non, merci.")] },
   { re: "(como|que tal) (estuvo|fue|estuviste|fuiste|estuvieron|fueron) (tu |el |su |vuestro )?(fin de semana|finde)", es: "¿Cómo estuvo tu fin de semana?", m: m("Hoe was je weekend?", "How was your weekend?", "Wie war dein Wochenende?", "Comment s'est passé ton week-end ?"),
-    a: [p("Muy bien, gracias. ¿Y el tuyo?", "Heel goed, dank je. En het jouwe?", "Very good, thanks. And yours?", "Sehr gut, danke. Und deins?", "Très bien, merci. Et le tien ?"), p("Fue tranquilo. Descansé mucho.", "Het was rustig. Ik heb veel gerust.", "It was quiet. I rested a lot.", "Es war ruhig. Ich habe viel ausgeruht.", "C'était calme. Je me suis beaucoup reposé.")] }
+    a: [p("Muy bien, gracias. ¿Y el tuyo?", "Heel goed, dank je. En het jouwe?", "Very good, thanks. And yours?", "Sehr gut, danke. Und deins?", "Très bien, merci. Et le tien ?"), p("Fue tranquilo. Descansé mucho.", "Het was rustig. Ik heb veel gerust.", "It was quiet. I rested a lot.", "Es war ruhig. Ich habe mich viel ausgeruht.", "C'était calme. Je me suis beaucoup reposé.")] }
 ];
 
 // Andere manieren om dezelfde boodschap te zeggen. De sleutel is de zin zoals hierboven (zonder leestekens).
 var ALT = {
   "¿Qué tal?": [
     p("¿Cómo estás?", "Hoe gaat het met je?", "How are you?", "Wie geht es dir?", "Comment tu vas ?"),
-    p("¿Cómo va todo?", "Hoe gaat alles?", "How is everything going?", "Wie läuft alles?", "Tout va bien ?"),
+    p("¿Cómo va todo?", "Hoe gaat het allemaal?", "How is everything going?", "Wie läuft's so?", "Tout va bien ?"),
     p("¿Qué hay de nuevo?", "Wat is er nieuws?", "What's new?", "Was gibt es Neues?", "Quoi de neuf ?"),
     p("¿Qué onda?", "Hoe is het?", "What's up?", "Was geht?", "Ça roule ?")
   ],
   "¿Cómo estás?": [
     p("¿Qué tal?", "Hoe gaat het?", "How's it going?", "Wie geht's?", "Ça va ?"),
-    p("¿Cómo te va?", "Hoe gaat het met je?", "How are things going for you?", "Wie geht es dir so?", "Comment ça va pour toi ?")
+    p("¿Cómo te va?", "Hoe gaat het met je?", "How are things with you?", "Wie geht es dir so?", "Comment ça va pour toi ?")
   ],
   "¿Qué tal el fin de semana?": [
     p("¿Cómo fue el fin de semana?", "Hoe was het weekend?", "How was the weekend?", "Wie war das Wochenende?", "Comment s'est passé le week-end ?"),
@@ -565,7 +565,7 @@ var ALT = {
     p("Hasta mañana.", "Tot morgen.", "See you tomorrow.", "Bis morgen.", "À demain.")
   ],
   "No entiendo.": [
-    p("No comprendo.", "Ik begrijp het niet.", "I don't understand.", "Ich verstehe nicht.", "Je ne comprends pas."),
+    p("No comprendo.", "Ik begrijp het niet.", "I don't understand.", "Ich verstehe das nicht.", "Je ne comprends pas."),
     p("No lo entiendo.", "Ik snap het niet.", "I don't get it.", "Ich verstehe es nicht.", "Je n'y comprends rien.")
   ],
   "¿Puedes repetirlo, por favor?": [
@@ -576,15 +576,15 @@ var ALT = {
   ],
   "Tengo que irme.": [
     p("Me tengo que ir.", "Ik moet gaan.", "I have to go.", "Ich muss gehen.", "Je dois partir."),
-    p("Me voy.", "Ik ga.", "I'm off.", "Ich gehe.", "Je m'en vais.")
+    p("Me voy.", "Ik ga ervandoor.", "I'm off.", "Ich gehe.", "Je m'en vais.")
   ],
   "Me parece bien.": [
     p("Estoy de acuerdo.", "Ik ben het ermee eens.", "I agree.", "Einverstanden.", "Je suis d'accord."),
     p("Está bien.", "Goed.", "Okay.", "Gut.", "D'accord.")
   ],
   "Me alegro de verte.": [
-    p("Qué bueno verte.", "Wat fijn je te zien.", "Good to see you.", "Schön, dich zu sehen.", "Ravi de te voir."),
-    p("Me da gusto verte.", "Wat leuk om je te zien.", "Nice to see you.", "Schön, dich zu sehen.", "Content de te voir.")
+    p("Qué bueno verte.", "Wat fijn je te zien.", "Good to see you.", "Schön, dich zu sehen.", "Ça fait plaisir de te voir."),
+    p("Me da gusto verte.", "Wat leuk om je te zien.", "Nice to see you.", "Schön, dich zu sehen.", "Ça me fait plaisir de te voir.")
   ],
   "Creo que sí.": [
     p("Supongo que sí.", "Ik denk van wel.", "I think so.", "Ich glaube schon.", "Je pense que oui."),
@@ -592,7 +592,7 @@ var ALT = {
   ],
   "¡Qué bien verte!": [
     p("¡Qué alegría verte!", "Wat fijn je te zien!", "So nice to see you!", "Schön, dich zu sehen!", "Quel plaisir de te voir !"),
-    p("¡Qué gusto verte!", "Leuk je te zien!", "Good to see you!", "Schön dich zu sehen!", "Ravi de te voir !")
+    p("¡Qué gusto verte!", "Leuk je te zien!", "Good to see you!", "Wie schön, dich zu sehen!", "Ça fait plaisir de te voir !")
   ],
   "¿Y tú?": [
     p("¿Y tú qué opinas?", "En wat vind jij?", "And what do you think?", "Und was denkst du?", "Et toi, qu'en penses-tu ?"),
@@ -600,7 +600,7 @@ var ALT = {
   ],
   "¿Cómo fue?": [
     p("¿Qué tal fue?", "Hoe ging het?", "How did it go?", "Wie war es?", "Comment ça s'est passé ?"),
-    p("¿Cómo salió?", "Hoe is het afgelopen?", "How did it turn out?", "Wie ist es ausgegangen?", "Comment ça a tourné ?")
+    p("¿Cómo salió?", "Hoe is het afgelopen?", "How did it turn out?", "Wie ist es ausgegangen?", "Ça s'est fini comment ?")
   ],
   "¿Por qué?": [
     p("¿Y eso por qué?", "Waarom dan?", "Why is that?", "Warum denn?", "Pourquoi ça ?"),
@@ -608,10 +608,10 @@ var ALT = {
   ],
   "¿Desde cuándo?": [
     p("¿Hace cuánto?", "Hoe lang al?", "How long has it been?", "Seit wann?", "Depuis quand ?"),
-    p("¿Desde cuándo es así?", "Sinds wanneer is het zo?", "Since when has it been like that?", "Seit wann ist das so?", "Depuis quand c'est comme ça ?")
+    p("¿Desde cuándo es así?", "Sinds wanneer is het zo?", "How long has it been like that?", "Seit wann ist das so?", "Depuis quand c'est comme ça ?")
   ],
   "Cuéntame más.": [
-    p("Dime más.", "Vertel het me.", "Tell me.", "Erzähl mir.", "Dis-moi."),
+    p("Dime más.", "Vertel me meer.", "Tell me more.", "Erzähl mir mehr.", "Dis-m'en plus."),
     p("¿Qué más?", "Wat nog meer?", "What else?", "Was noch?", "Quoi d'autre ?")
   ],
   "¿Qué pasó después?": [
@@ -628,10 +628,10 @@ var ALT = {
   ],
   "A mí me gusta mucho.": [
     p("Me encanta.", "Ik vind het heerlijk.", "I love it.", "Ich liebe es.", "J'adore ça."),
-    p("Me gusta muchísimo.", "Ik vind het super leuk.", "I like it a lot.", "Es gefällt mir sehr.", "Ça me plaît beaucoup.")
+    p("Me gusta muchísimo.", "Ik vind het superleuk.", "I like it a lot.", "Es gefällt mir sehr.", "Ça me plaît beaucoup.")
   ],
   "Yo no estoy de acuerdo.": [
-    p("No estoy de acuerdo.", "Ik ben het niet eens.", "I don't agree.", "Ich bin nicht einverstanden.", "Je ne suis pas d'accord."),
+    p("No estoy de acuerdo.", "Ik ben het er niet mee eens.", "I don't agree.", "Da bin ich anderer Meinung.", "Je ne suis pas d'accord."),
     p("No lo veo así.", "Ik zie het niet zo.", "I don't see it that way.", "Ich sehe das nicht so.", "Je ne vois pas les choses comme ça.")
   ],
   "A ver...": [
@@ -647,7 +647,7 @@ var ALT = {
     p("Dame un segundo.", "Geef me even een seconde.", "Give me a second.", "Gib mir eine Sekunde.", "Donne-moi une seconde.")
   ],
   "Bueno, pues...": [
-    p("Bueno, entonces...", "Nou, dan...", "Well, so...", "Also, dann...", "Bon, alors..."),
+    p("Bueno, entonces...", "Nou, dan...", "Okay, so...", "Also, dann...", "Bon, alors..."),
     p("Pues bien...", "Nou, goed dan...", "Well then...", "Nun gut...", "Eh bien...")
   ],
   "¿Qué significa...?": [
@@ -657,7 +657,7 @@ var ALT = {
     p("¿Cómo se dice eso en español?", "Hoe zeg je dat in het Spaans?", "How do you say that in Spanish?", "Wie sagt man das auf Spanisch?", "Comment on dit ça en espagnol ?")
   ],
   "No me sale la palabra.": [
-    p("No me acuerdo de la palabra.", "Ik kan het woord niet vinden.", "I can't remember the word.", "Mir fällt das Wort nicht ein.", "Le mot ne me vient pas."),
+    p("No me acuerdo de la palabra.", "Ik kom niet op het woord.", "I can't remember the word.", "Mir fällt das Wort nicht ein.", "Le mot ne me vient pas."),
     p("Se me olvida la palabra.", "Het woord is me even kwijt.", "I've forgotten the word.", "Ich habe das Wort vergessen.", "J'ai oublié le mot.")
   ],
   "Lo digo de otra manera.": [
@@ -668,14 +668,14 @@ var ALT = {
     p("Es parecido a...", "Het lijkt op...", "It's similar to...", "Es ist ähnlich wie...", "C'est un peu comme...")
   ],
   "Es lo que se usa para...": [
-    p("Sirve para...", "Het is om ... mee te doen.", "It's used for...", "Es dient zum...", "Ça sert à...")
+    p("Sirve para...", "Daar kun je ... mee.", "It's used for...", "Damit kann man ...", "Ça sert à...")
   ],
   "¿Me explicas esa palabra?": [
     p("¿Qué significa esa palabra?", "Wat betekent dat woord?", "What does that word mean?", "Was bedeutet das Wort?", "Que veut dire ce mot ?")
   ],
   "Ayer fui al cine con mi amigo.": [
     p("Ayer fui al cine con un amigo.", "Gisteren ging ik met een vriend naar de bioscoop.", "Yesterday I went to the cinema with a friend.", "Gestern bin ich mit einem Freund ins Kino gegangen.", "Hier, je suis allé au cinéma avec un ami."),
-    p("Ayer salí con mi amigo.", "Gisteren ben ik met mijn vriend uit geweest.", "Yesterday I went out with my friend.", "Gestern bin ich mit meinem Freund ausgegangen.", "Hier, je suis sorti avec mon ami.")
+    p("Ayer salí con mi amigo.", "Gisteren ben ik met mijn vriend uitgegaan.", "Yesterday I went out with my friend.", "Gestern bin ich mit meinem Freund ausgegangen.", "Hier, je suis sorti avec mon ami.")
   ],
   "Hoy estoy cansado porque trabajé mucho.": [
     p("Estoy cansado hoy porque trabajé mucho.", "Ik ben vandaag moe, want ik heb veel gewerkt.", "I'm tired today because I worked a lot.", "Ich bin heute müde, weil ich viel gearbeitet habe.", "Je suis fatigué aujourd'hui parce que j'ai beaucoup travaillé.")
@@ -686,14 +686,14 @@ var ALT = {
   ],
   "Creo que va a llover mañana.": [
     p("Creo que mañana lloverá.", "Ik denk dat het morgen regent.", "I think it'll rain tomorrow.", "Ich glaube, morgen regnet es.", "Je pense qu'il va pleuvoir demain."),
-    p("Parece que mañana va a llover.", "Het lijkt erop dat het morgen gaat regenen.", "It looks like it's going to rain tomorrow.", "Es sieht so aus, als ob es morgen regnet.", "Il semble qu'il va pleuvoir demain.")
+    p("Parece que mañana va a llover.", "Het lijkt erop dat het morgen gaat regenen.", "It looks like it's going to rain tomorrow.", "Es sieht so aus, als würde es morgen regnen.", "On dirait qu'il va pleuvoir demain.")
   ],
   "Cuando tengo tiempo, leo un libro.": [
     p("Si tengo tiempo, leo un libro.", "Als ik tijd heb, lees ik een boek.", "If I have time, I read a book.", "Wenn ich Zeit habe, lese ich ein Buch.", "Quand j'ai le temps, je lis un livre."),
     p("Leo un libro cuando tengo tiempo.", "Ik lees een boek als ik tijd heb.", "I read a book when I have time.", "Ich lese ein Buch, wenn ich Zeit habe.", "Je lis un livre quand j'ai le temps.")
   ],
   "Quiero aprender más palabras.": [
-    p("Quiero aprender más vocabulario.", "Ik wil meer woordenschat leren.", "I want to learn more vocabulary.", "Ich möchte mehr Vokabeln lernen.", "Je veux apprendre plus de vocabulaire."),
+    p("Quiero aprender más vocabulario.", "Ik wil mijn woordenschat uitbreiden.", "I want to learn more vocabulary.", "Ich möchte mehr Vokabeln lernen.", "Je veux apprendre plus de vocabulaire."),
     p("Me gustaría aprender más palabras.", "Ik zou graag meer woorden leren.", "I would like to learn more words.", "Ich würde gern mehr Wörter lernen.", "J'aimerais apprendre plus de mots.")
   ]
 };
@@ -711,7 +711,8 @@ var HELP_GUIDE = [
   { t: m("Begin hier", "Start here", "Hier anfangen", "Commencer ici"), s: [
     m("Onderaan staan drie delen: Zeggen, Oefenen en Begrijpen. Bovenaan de pagina kies je een pagina binnen dat deel. Nood staat altijd bovenaan. Info open je met het i-knopje in de banner.", "At the bottom are three parts: Say, Practise and Understand. At the top of the page you choose a page within that part. Emergency is always at the top. Info opens with the i button in the banner.", "Unten stehen drei Teile: Sagen, Üben und Verstehen. Oben auf der Seite wählst du eine Seite in diesem Teil. Notfall steht immer oben. Info öffnest du mit dem i-Knopf im Banner.", "En bas, il y a trois parties : Dire, S'entraîner et Comprendre. En haut de la page, tu choisis une page dans cette partie. Urgence est toujours en haut. Info s'ouvre avec le bouton i dans la bannière."),
     m("Het ?-knopje rechtsboven op elke pagina opent een kaart met uitleg over die pagina. Sluit hem met het kruisje.", "The ? button at the top right of each page opens a card explaining that page. Close it with the cross.", "Der ?-Knopf oben rechts auf jeder Seite öffnet eine Karte mit Erklärungen zu dieser Seite. Schließe sie mit dem Kreuz.", "Le bouton ? en haut à droite de chaque page ouvre une carte qui explique cette page. Ferme-la avec la croix."),
-    m("Tik nogmaals op Info om terug te gaan naar de pagina waar je was.", "Tap Info again to go back to the page you were on.", "Tippe erneut auf Info, um zur vorherigen Seite zurückzukehren.", "Touche de nouveau Info pour revenir à la page précédente.") ] },
+    m("Tik nogmaals op Info om terug te gaan naar de pagina waar je was.", "Tap Info again to go back to the page you were on.", "Tippe erneut auf Info, um zur vorherigen Seite zurückzukehren.", "Touche de nouveau Info pour revenir à la page précédente."),
+    m("De webshop staat bij Info. Met ← Info bovenaan de webshop ga je terug.", "The shop is under Info. Use ← Info at the top of the shop to go back.", "Der Webshop ist unter Info. Mit ← Info oben im Webshop kommst du zurück.", "La boutique se trouve dans Info. Avec ← Info en haut de la boutique, tu reviens en arrière.") ] },
   { t: m("Wisselen en bladeren", "Switching and turning pages", "Wechseln und Blättern", "Changer et tourner les pages"), s: [
     m("Tik op een leeg stuk aan de uiterste linker- of rechterkant van de pagina om naar de vorige of volgende pagina van het deel te gaan.", "Tap an empty strip at the far left or right edge of the page to go to the previous or next page of the part.", "Tippe auf eine leere Stelle ganz am linken oder rechten Rand der Seite, um zum vorherigen oder nächsten Reiter zu gehen.", "Touche un espace vide tout à gauche ou tout à droite de la page pour aller à l'onglet précédent ou suivant."),
     m("Tik op een tabblad om het te openen. Tik op een leeg stuk in de banner om het thema te wisselen.", "Tap a tab to open it. Tap an empty part of the banner to change the theme.", "Tippe auf einen Reiter, um ihn zu öffnen. Tippe auf eine leere Stelle im Banner, um das Thema zu wechseln.", "Touche un onglet pour l'ouvrir. Touche un espace vide de la bannière pour changer de thème."),
@@ -734,7 +735,7 @@ var HELP_GUIDE = [
     m("Kies een onderwerp met vragen om een gesprek te beginnen of gaande te houden.", "Choose a topic with questions to start or keep a conversation going.", "Wähle ein Thema mit Fragen, um ein Gespräch zu beginnen oder am Laufen zu halten.", "Choisis un sujet avec des questions pour lancer ou entretenir une conversation."),
     m("Lees de vraag hardop en luister naar het voorbeeld.", "Read the question aloud and listen to the example.", "Lies die Frage laut vor und höre das Beispiel an.", "Lis la question à voix haute et écoute l'exemple."),
     m("Gebruik de vragen als het gesprek stilvalt.", "Use the questions when the conversation stalls.", "Nutze die Fragen, wenn das Gespräch stockt.", "Utilise les questions quand la conversation s'arrête."),
-    m("Situaties: lees en beluister een heel gesprek uit 25 situaties, zoals station, restaurant en dokter.", "Situations: read and listen to a whole conversation from 25 situations, such as the station, a restaurant and the doctor.", "Situationen: Lies und hör ein ganzes Gespräch aus 25 Situationen, zum Beispiel Bahnhof, Restaurant und Arzt.", "Situations : lis et écoute une conversation entière parmi 25 situations, comme la gare, le restaurant et le médecin."),
+    m("Situaties: lees en beluister een heel gesprek uit 36 situaties, zoals station, restaurant en dokter.", "Situations: read and listen to a whole conversation from 36 situations, such as the station, a restaurant and the doctor.", "Situationen: Lies und hör ein ganzes Gespräch aus 36 Situationen, zum Beispiel Bahnhof, Restaurant und Arzt.", "Situations : lis et écoute une conversation entière parmi 36 situations, comme la gare, le restaurant et le médecin."),
     m("Oefenen: de ander zegt iets en jij kiest wat je terugzegt.", "Practise: the other person says something and you choose what to say back.", "Üben: Die andere Person sagt etwas und du wählst, was du antwortest.", "S'entraîner : l'autre personne dit quelque chose et tu choisis ce que tu réponds.") ] },
   { t: m("Vastlopen", "Stuck", "Hänger", "Bloqué"), s: [
     m("Je vindt Vastlopen als knop bovenaan de pagina Zinnen, naast Doorvragen.", "You'll find Stuck as a button at the top of the Phrases page, next to Ask follow-ups.", "Du findest Hänger als Knopf oben auf der Seite Sätze, neben Nachfragen.", "Tu trouves Bloqué comme bouton en haut de la page Phrases, à côté de Poser des questions."),
@@ -806,7 +807,7 @@ var HELP_GUIDE = [
     m("Elk gesprek heeft 3 of 4 niveaus: Basis (korte zinnen, met de vertaling onder elke zin van je gesprekspartner), Verdieping (persoonlijker), Gevorderd (langer, met een kleine complicatie) en Vloeiend (diep en persoonlijk). Vanaf Verdieping tik je op 'Toon vertaling' als je een zin niet begrijpt.", "Each conversation has 3 or 4 levels: Basic (short sentences, with the translation under each of your partner's sentences), Deeper (more personal), Advanced (longer, with a small complication) and Fluent (deep and personal). From Deeper on, tap 'Show translation' if you don't understand a sentence.", "Jedes Gespräch hat 3 oder 4 Stufen: Grundstufe (kurze Sätze, mit der Übersetzung unter jedem Satz deines Gesprächspartners), Vertiefung (persönlicher), Fortgeschritten (länger, mit einer kleinen Komplikation) und Fließend (tief und persönlich). Ab der Vertiefung tippst du auf 'Übersetzung zeigen', wenn du einen Satz nicht verstehst.", "Chaque conversation a 3 ou 4 niveaux : Base (phrases courtes, avec la traduction sous chaque phrase de ton interlocuteur), Approfondissement (plus personnel), Avancé (plus long, avec une petite complication) et Courant (profond et personnel). À partir de l'Approfondissement, touche « Afficher la traduction » si tu ne comprends pas une phrase."),
     m("Haal je een niveau (minstens 75% goed en tot het eind), dan oefen je de volgende keer een niveau hoger. Lukt het niet, dan ga je een niveau terug. Haal je het hoogste niveau, dan is het gesprek voltooid.", "If you pass a level (at least 75% right and reach the end), next time you practise one level higher. If not, you go one level down. Pass the highest level and the conversation is completed.", "Schaffst du eine Stufe (mindestens 75% richtig und bis zum Ende), übst du beim nächsten Mal eine Stufe höher. Klappt es nicht, geht es eine Stufe zurück. Schaffst du die höchste Stufe, ist das Gespräch abgeschlossen.", "Si tu réussis un niveau (au moins 75 % de bonnes réponses jusqu'au bout), la fois suivante tu t'entraînes un niveau au-dessus. Sinon, tu redescends d'un niveau. Si tu réussis le niveau le plus élevé, la conversation est terminée."),
     m("In de lijst zie je per gesprek op welk niveau je zit. Met Reset begin je een gesprek opnieuw op Basis; tik twee keer om te bevestigen. Je volledige voortgang (beste score en hoe vaak je hebt geoefend) staat bij Leren > Voortgang.", "In the list you see which level you are at for each conversation. Reset starts a conversation again at Basic; tap twice to confirm. Your full progress (best score and how often you practised) is under Learn > Progress.", "In der Liste siehst du für jedes Gespräch, auf welcher Stufe du bist. Mit Zurücksetzen beginnst du ein Gespräch wieder in der Grundstufe; tippe zweimal zur Bestätigung. Deinen ganzen Fortschritt (bestes Ergebnis und wie oft du geübt hast) findest du unter Lernen > Fortschritt.", "Dans la liste, tu vois à quel niveau tu es pour chaque conversation. Réinitialiser recommence une conversation au niveau Base ; touche deux fois pour confirmer. Ta progression complète (meilleur score et nombre d'entraînements) se trouve dans Apprendre > Progression."),
-    m("Tik op het luidsprekertje om een zin te horen. Oefenen werkt helemaal offline.", "Tap the speaker icon to hear a sentence. Practising works completely offline.", "Tippe auf den Lautsprecher, um einen Satz zu hören. Üben funktioniert komplett offline.", "Touche le haut-parleur pour entendre une phrase. L'entraînement fonctionne entièrement hors ligne."), m("In de gesprekken heet je zoals je bij Nood bij je gegevens hebt ingevuld, met voornaam en achternaam. Heb je daar niets ingevuld, dan krijg je per gesprek een willekeurige naam. Je naam blijft op je toestel.", "In the conversations you are called by the name you entered in your details under Emergency, first name and surname. If you have not entered anything there, you get a random name for each conversation. Your name stays on your device.", "In den Gesprächen heißt du so, wie du es unter Notfall bei deinen Angaben eingetragen hast, mit Vor- und Nachnamen. Hast du dort nichts eingetragen, bekommst du pro Gespräch einen zufälligen Namen. Dein Name bleibt auf deinem Gerät.", "Dans les conversations, tu portes le nom que tu as saisi dans tes informations sous Urgence, prénom et nom. Si tu n'as rien saisi, tu reçois un nom au hasard pour chaque conversation. Ton nom reste sur ton appareil.") ] },
+    m("Tik op het luidsprekertje om een zin te horen. Oefenen werkt helemaal offline.", "Tap the speaker icon to hear a sentence. Practising works completely offline.", "Tippe auf den Lautsprecher, um einen Satz zu hören. Üben funktioniert komplett offline.", "Touche le haut-parleur pour entendre une phrase. L'entraînement fonctionne entièrement hors ligne."), m("In de gesprekken heet je zoals je bij Info onder Mijn noodgegevens hebt ingevuld, met voornaam en achternaam. Heb je daar niets ingevuld, dan krijg je per gesprek een willekeurige naam. Je naam blijft op je toestel.", "In the conversations you are called by the name you entered under Info > My emergency details, first name and surname. If you have not entered anything there, you get a random name for each conversation. Your name stays on your device.", "In den Gesprächen heißt du so, wie du es unter Info > Meine Notfalldaten eingetragen hast, mit Vor- und Nachnamen. Hast du dort nichts eingetragen, bekommst du pro Gespräch einen zufälligen Namen. Dein Name bleibt auf deinem Gerät.", "Dans les conversations, tu portes le nom que tu as saisi dans Info > Mes données d'urgence, prénom et nom. Si tu n'as rien saisi, tu reçois un nom au hasard pour chaque conversation. Ton nom reste sur ton appareil.") ] },
   { t: m("Gesprek: kies een openingszin", "Conversation: choose an opening sentence", "Gespräch: einen Eröffnungssatz wählen", "Conversation : choisir une phrase d'ouverture"), s: [
     m("Ga naar Zinnen en kies de groep 'Gesprek openen'.", "Go to Sentences and choose the group 'Start a conversation'.", "Gehe zu Sätze und wähle die Gruppe 'Gespräch beginnen'.", "Va dans Phrases et choisis le groupe « Commencer la conversation »."),
     m("Tik op de wisselende zin (of veeg). Die komt als jouw beurt in Gesprek, en de gesprekspartner antwoordt positief.", "Tap the changing sentence (or swipe). It appears as your turn in Conversation, and the conversation partner replies positively.", "Tippe auf den wechselnden Satz (oder wische). Er erscheint als dein Beitrag im Gespräch, und der Gesprächspartner antwortet positiv.", "Touche la phrase qui change (ou glisse). Elle apparaît comme ton tour dans Conversation, et l'interlocuteur répond positivement."),
