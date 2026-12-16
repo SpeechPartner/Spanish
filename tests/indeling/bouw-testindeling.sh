@@ -1,0 +1,15 @@
+#!/bin/sh
+# Bouwt de testversie "nieuwe indeling" uit de Spaanse app: kopie zonder hub/tests, eigen opslag (ti_) en eigen cache.
+# Gebruik: sh bouw-testindeling.sh <nr>   (verhoog nr bij elke push)
+set -e
+NR=${1:-1}; BRON=/home/claude/spanish; DOEL=/home/claude/testindeling
+rm -rf $DOEL; mkdir -p $DOEL
+(cd $BRON && tar cf - --exclude=.git --exclude=tests --exclude=hub --exclude=hubtest --exclude=testversie --exclude=vertaaltest --exclude=testindeling --exclude='*.orig' .) | (cd $DOEL && tar xf -)
+cd $DOEL
+sed -i 's/gg_/ti_/g' index.html webshop.html js/app.js js/speels.js js/berg.js
+sed -i "s/const CACHE_VERSION = \"gespreksgids-v[0-9.]*\";/const CACHE_VERSION = \"sp-testindeling-v$NR\";/" sw.js
+sed -i 's/"name": "\([^"]*\)"/"name": "\1 (test indeling)"/; s/"short_name": "\([^"]*\)"/"short_name": "Test indeling"/' manifest.webmanifest
+python3 /home/claude/werk/patch-indeling.py js/app.js
+python3 /home/claude/werk/patch-indeling2.py js/app.js index.html
+python3 /home/claude/werk/patch-indeling-css.py css/app.css
+grep -q "sp-testindeling-v$NR" sw.js && echo "gebouwd: $DOEL (cache sp-testindeling-v$NR)"
