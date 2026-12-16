@@ -35,6 +35,11 @@ with sync_playwright() as p:
         nz = pg.evaluate("[...document.querySelectorAll('#view .card')].filter(c => c.querySelector('.es') && c.querySelector('.nl')).length")
         nv = pg.locator("#view .card .vlag").count()
         check(nv > 0 and nv >= nz - 2, f"{app}: Zinnen: een vlaggetje op de vertaalkaarten ({nv} van {nz})", (nv, nz))
+        # 5.6.1: het vlaggetje is dezelfde knop als "⚑ Meld een fout" onderaan de pagina (geen eigen blauwe stijl)
+        stijl = pg.evaluate("""(() => { const v = document.querySelector('#view .card .vlag'), k = document.querySelector('#view .meld-pagina .meld-knop'); if (!v || !k) return null;
+            const a = getComputedStyle(v), b = getComputedStyle(k), w = ['backgroundColor', 'borderTopColor', 'color', 'fontSize', 'borderTopWidth', 'borderRadius'];
+            return { zelfde: w.every(x => a[x] === b[x]), v: w.map(x => a[x]), k: w.map(x => b[x]), tekst: v.textContent }; })()""")
+        check(stijl and stijl["zelfde"] and stijl["tekst"] == "⚑", f"{app}: het vlaggetje ziet eruit als de knop onderaan de pagina", stijl)
         naar(pg, "zeggen", "reageren")
         check(pg.locator("#view .card .vlag").count() > 0, f"{app}: Reageren: vlaggetjes")
         naar(pg, "zeggen", "onderwerpen")

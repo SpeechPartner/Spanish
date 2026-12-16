@@ -2447,7 +2447,8 @@
     if (!regels.length) return null;
     card.classList.add("heeft-vlag");
     card._vlagRegels = regels;
-    var b = el("button", "vlag" + (vlagGemeld(regels) ? " gemeld" : ""));
+    // dezelfde knop als "⚑ Meld een fout" onderaan de pagina (gewone kleine knop van de app), alleen met het vlaggetje
+    var b = el("button", "btn small vlag" + (vlagGemeld(regels) ? " gemeld primary" : ""));
     b.type = "button";
     b.textContent = "⚑";
     b.title = L(m("Meld een foute vertaling", "Report a wrong translation", "Falsche Übersetzung melden", "Signaler une traduction fausse"));
@@ -3705,7 +3706,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "5.6";
+  var APP_VERSION = "5.6.1";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
