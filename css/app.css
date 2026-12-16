@@ -482,3 +482,15 @@ mark.wv-mark { background: rgba(224, 161, 0, .28); color: inherit; border-radius
 /* 5.5: opdrachten in vier delen, met tijd per stap */
 .opd-delen { margin: 6px 0; }
 .opd-deel { font-size: .85em; }
+/* 5.6: vlaggetje op elke vertaalkaart (rechtsboven) en het venster om een foute vertaling te melden */
+.vlag-rij { display: flex; justify-content: flex-end; margin: -4px -4px 2px 0; }
+.sit-wie.met-vlag { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vlag { width: 36px; height: 36px; min-width: 36px; border-radius: 50%; border: 2.5px solid #1aa7e0; background: transparent; color: #1aa7e0; font-size: 17px; line-height: 1; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: none; }
+.vlag:focus-visible { outline: 3px solid #1aa7e0; outline-offset: 2px; }
+.vlag.gemeld { border-color: #c0392b; color: #fff; background: #c0392b; }
+.vlag-sheet .meld-form { margin-top: 6px; }
+.vlag-sheet .meld-vraag { font-weight: 700; margin-top: 10px; }
+.meld-wat { border-left: 3px solid #1aa7e0; padding: 4px 8px; margin: 4px 0 8px; }
+.vlag-keus { display: block; width: 100%; text-align: left; border: 2px solid rgba(0, 0, 0, .15); border-radius: 12px; padding: 8px 10px; margin: 6px 0; background: #fff; }
+.vlag-keus.gekozen { border-color: #1aa7e0; box-shadow: 0 0 0 2px rgba(26, 167, 224, .25); }
+.meld-item-kant { font-size: .95em; }

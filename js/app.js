@@ -249,6 +249,7 @@
     line.appendChild(speakBtn(it.es));
     line.appendChild(sterKnop(it.es, L(it.m)));
     card.appendChild(line);
+    vlagOp(card, [[it.es, L(it.m)]], "zinnen");
     card.appendChild(explainBox(it.es));
     if (extra) card.appendChild(extra);
     return card;
@@ -582,6 +583,7 @@
     line.appendChild(speakBtn(sitDoelTx(r)));
     if (ster) line.appendChild(sterKnop(sitDoelTx(r), sitEigenTx(r)));
     c.appendChild(line);
+    vlagOp(c, [[sitDoelTx(r), sitEigenTx(r)]], "situatie");
     return c;
   }
 
@@ -605,7 +607,9 @@
         line.appendChild(tx);
         line.appendChild(speakBtn(sitDoelTx(vr)));
         b.appendChild(line);
+        if (b._vlagRegels) b._vlagRegels.push([sitDoelTx(vr), sitEigenTx(vr)]);   // het vlaggetje meldt ook deze zin
       });
+      var vb = b.querySelector(".vlag"); if (vb && b._vlagRegels && vlagGemeld(b._vlagRegels)) vb.classList.add("gemeld");
       lijst.appendChild(b);
     });
     w.appendChild(lijst);
@@ -1533,6 +1537,7 @@
       line.appendChild(tx);
       line.appendChild(speakBtn(s[1]));
       c.appendChild(line);
+      vlagOp(c, [[s[1], L(s[2])]], "reageren");
       f.appendChild(c);
     });
     return f;
@@ -1560,6 +1565,7 @@
         S.rOpen = S.rOpen === gi ? null : gi; S.rSub = null; render();
       }));
       card.appendChild(head);
+      vlagOp(card, [[e.es, L(e.m)]], "reageren");
       card.appendChild(explainBox(e.es));
       if (S.rOpen === gi) {
         card.appendChild(el("h2", "", T("Jouw antwoord (stijl)")));
@@ -2278,7 +2284,10 @@
   // 18:50 (klok van het toestel) een herinnering zodra de app open is. Versturen gaat met de eigen mailapp
   // (mailto), zodat de gebruiker ziet wat er verstuurd wordt. Geen server, geen kosten.
   var MELD_ADRES = "speechpartner404@gmail.com", MELD_TIJD = 18 * 60 + 50;
-  var MELD_REDENEN = [["betekenis", "De betekenis"], ["aanspreek", "Jij, u of jullie"], ["grammatica", "Grammatica of spelling"], ["anders", "Iets anders"]];
+  var MELD_REDENEN = [["betekenis", m("De betekenis klopt niet", "The meaning is wrong", "Die Bedeutung stimmt nicht", "Le sens est faux")], ["aanspreek", "Jij, u of jullie"],
+    ["onnatuurlijk", m("Klinkt onnatuurlijk", "Sounds unnatural", "Klingt unnatürlich", "Ça ne sonne pas naturel")], ["grammatica", "Grammatica of spelling"], ["anders", "Iets anders"]];
+  // 5.6: bij een foute vertaling: zit de fout in de zin in de doeltaal of in de vertaling?
+  var MELD_KANT = [["zin", m("In de zin", "In the sentence", "Im Satz", "Dans la phrase")], ["vertaling", m("In de vertaling", "In the translation", "In der Übersetzung", "Dans la traduction")], ["weet", m("Weet ik niet", "Not sure", "Weiß ich nicht", "Je ne sais pas")]];
   // 5.5: melden kan ook in elk les-, leer- en gespreksonderdeel. Dan gaat het om de inhoud van de oefening.
   var MELD_REDENEN_LES = [["vertaling", m("De vertaling", "The translation", "Die Übersetzung", "La traduction")], ["uitleg", m("De uitleg", "The explanation", "Die Erklärung", "L'explication")],
     ["antwoord", m("Het goede antwoord", "The correct answer", "Die richtige Antwort", "La bonne réponse")], ["anders", m("Iets anders", "Something else", "Etwas anderes", "Autre chose")]];
@@ -2294,18 +2303,27 @@
   // Een open meldformulier blijft open als de pagina opnieuw getekend wordt (bijv. door een download op de achtergrond):
   // de app onthoudt welk formulier open stond, de gekozen reden en wat je al had getypt.
   var meldOpenNu = null;
-  function meldBlok(info, goed, les) {
+  function meldBlok(info, goed, les, opts) {
+    opts = opts || {};
     var d = el("div", "meld" + (les ? " meld-les" : "")), sleutel = (les ? "les|" : "") + info.bron + "|" + info.zin + "|" + info.vert;
-    function knop() { if (meldOpenNu && meldOpenNu.k === sleutel) meldOpenNu = null; d.innerHTML = ""; d.appendChild(btn(les ? "⚑ " + L(m("Meld een fout", "Report a mistake", "Fehler melden", "Signaler une erreur")) : T("Meld fout"), "small meld-knop", formulier)); }
+    function knop() { if (meldOpenNu && meldOpenNu.k === sleutel) meldOpenNu = null; if (opts.open && opts.dicht) { opts.dicht(); return; } d.innerHTML = ""; d.appendChild(btn(les ? "⚑ " + L(m("Meld een fout", "Report a mistake", "Fehler melden", "Signaler une erreur")) : "⚑ " + T("Meld fout"), "small meld-knop", formulier)); }
     function formulier() {
       d.innerHTML = "";
-      if (!meldOpenNu || meldOpenNu.k !== sleutel) meldOpenNu = { k: sleutel, keuze: null, tekst: goed || "" };
+      if (!meldOpenNu || meldOpenNu.k !== sleutel) meldOpenNu = { k: sleutel, keuze: null, kant: null, tekst: goed || "" };
       var mo = meldOpenNu;
       var f = el("div", "meld-form");
-      f.appendChild(el("div", "nl", T("Wat klopt er niet?")));
+      if (!les && !opts.zonderWat) {
+        // wat je meldt: de zin en de vertaling, zodat je ziet waar het over gaat (in het venster met meer zinnen staat dat er al)
+        var wat = el("div", "meld-wat");
+        var zDoel = info.naar === BERG_DOEL ? info.vert : info.zin, zEigen = info.naar === BERG_DOEL ? info.zin : info.vert;
+        wat.appendChild(el("div", "es", zDoel));
+        wat.appendChild(el("div", "nl", zEigen));
+        f.appendChild(wat);
+      }
+      f.appendChild(el("div", "nl meld-vraag", (les ? "" : "1. ") + T("Wat klopt er niet?")));
       var keuze = mo.keuze, ch = el("div", "chips");
       (les ? MELD_REDENEN_LES : MELD_REDENEN).forEach(function (r) {
-        var b = btn(les ? L(r[1]) : T(r[1]), "small" + (keuze === r[0] ? " primary" : ""), function () {
+        var b = btn(typeof r[1] === "string" ? T(r[1]) : L(r[1]), "small" + (keuze === r[0] ? " primary" : ""), function () {
           keuze = r[0]; mo.keuze = keuze;
           Array.prototype.forEach.call(ch.children, function (x) { x.classList.remove("primary"); });
           b.classList.add("primary");
@@ -2314,6 +2332,22 @@
         ch.appendChild(b);
       });
       f.appendChild(ch);
+      var kant = mo.kant;
+      if (!les) {
+        f.appendChild(el("div", "nl meld-vraag", "2. " + L(m("Waar zit de fout?", "Where is the mistake?", "Wo ist der Fehler?", "Où est l'erreur ?"))));
+        var kch = el("div", "chips");
+        MELD_KANT.forEach(function (r) {
+          var b = btn(L(r[1]), "small" + (kant === r[0] ? " primary" : ""), function () {
+            kant = r[0]; mo.kant = kant;
+            Array.prototype.forEach.call(kch.children, function (x) { x.classList.remove("primary"); });
+            b.classList.add("primary");
+          });
+          b.setAttribute("data-kant", r[0]);
+          kch.appendChild(b);
+        });
+        f.appendChild(kch);
+        f.appendChild(el("div", "nl meld-vraag", "3. " + L(m("Hoe moet het wel? (als je het weet)", "What should it be? (if you know)", "Wie sollte es sein? (wenn du es weißt)", "Que faudrait-il ? (si tu le sais)"))));
+      }
       var inp = el("input", "meld-goed");
       inp.type = "text"; inp.value = mo.tekst;
       inp.addEventListener("input", function () { mo.tekst = inp.value; });
@@ -2321,17 +2355,18 @@
       f.appendChild(inp);
       var rij = el("div", "chips");
       rij.appendChild(btn(T("Bewaar melding"), "small primary meld-bewaar", function () {
-        meldBewaar({ zin: info.zin, vert: info.vert, van: info.van, naar: info.naar, bron: info.bron, reden: keuze || "anders", goed: inp.value.trim(), les: les ? 1 : 0 });
+        meldBewaar({ zin: info.zin, vert: info.vert, van: info.van, naar: info.naar, bron: info.bron, reden: keuze || "anders", goed: inp.value.trim(), les: les ? 1 : 0, kant: les ? undefined : (kant || "weet") });
         window.SP_MELD_BEWAARD = (window.SP_MELD_BEWAARD || 0) + 1;   // voor de test
         meldOpenNu = null;
         d.innerHTML = "";
-        d.appendChild(el("div", "note", T("Melding bewaard. Om 18:50 krijg je een herinnering om je meldingen te versturen.")));
+        d.appendChild(el("div", "note meld-klaar", T("Melding bewaard. Om 18:50 krijg je een herinnering om je meldingen te versturen.")));
+        if (opts.naBewaar) opts.naBewaar(d);
       }));
       rij.appendChild(btn(T("Annuleer"), "small", knop));
       f.appendChild(rij);
       d.appendChild(f);
     }
-    if (meldOpenNu && meldOpenNu.k === sleutel) formulier(); else knop();
+    if (opts.open || (meldOpenNu && meldOpenNu.k === sleutel)) formulier(); else knop();
     return d;
   }
   // De mail: leesbaar voor de gebruiker, met per melding een vaste regel [van>naar · bron · reden · datum · versie]
@@ -2341,6 +2376,7 @@
       var m = lijst[i];
       var blok = [(i + 1) + ". [" + m.van + ">" + m.naar + " · " + m.bron + " · " + m.reden + " · " + m.d + " · " + m.v + "]",
         T("Zin") + ": " + m.zin, (m.les ? "Waar" : T("Vertaling")) + ": " + m.vert];
+      if (m.kant) blok.push("Fout in: " + ({ zin: "de zin", vertaling: "de vertaling", weet: "weet niet" }[m.kant] || m.kant));
       if (m.goed) blok.push((m.les ? "Opmerking" : T("Goede vertaling")) + ": " + m.goed);
       var proef = regels.concat(blok, [""]);
       if (n && encodeURIComponent(proef.join("\n")).length > 6000) break;   // lange mails: de rest in een volgende
@@ -2403,6 +2439,60 @@
     ["meldVerstuur", "meldWis"].forEach(function (id) { var b = document.getElementById(id); if (b) b.hidden = !n; });
     meldLijstInst(st);
   }
+  // 5.6: op elke kaart met een vertaling rechtsboven een vlaggetje. Tik erop: een venster om precies die vertaling te
+  // melden (bij meer zinnen op de kaart kies je eerst welke). Een gemelde vertaling heeft een rood vlaggetje.
+  function vlagGemeld(regels) { var l = meldLijst(); return regels.some(function (r) { return l.some(function (x) { return x.zin === r[0] && x.vert === r[1]; }); }); }
+  function vlagOp(card, regels, bron) {
+    regels = (regels || []).filter(function (r) { return r && r[0] && r[1]; });
+    if (!regels.length) return null;
+    card.classList.add("heeft-vlag");
+    card._vlagRegels = regels;
+    var b = el("button", "vlag" + (vlagGemeld(regels) ? " gemeld" : ""));
+    b.type = "button";
+    b.textContent = "⚑";
+    b.title = L(m("Meld een foute vertaling", "Report a wrong translation", "Falsche Übersetzung melden", "Signaler une traduction fausse"));
+    b.setAttribute("aria-label", b.title);
+    b.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); S.vlag = { regels: card._vlagRegels, bron: bron, i: card._vlagRegels.length > 1 ? -1 : 0 }; meldOpenNu = null; render(); });
+    b.addEventListener("keydown", function (e) { e.stopPropagation(); });
+    // in de kop van de kaart (naast "Jij" of "De ander"), anders in een eigen regel bovenaan
+    var kop = card.querySelector(":scope > .sit-wie");
+    if (kop) { kop.classList.add("met-vlag"); kop.appendChild(b); }
+    else { var rij = el("div", "vlag-rij"); rij.appendChild(b); card.insertBefore(rij, card.firstChild); }
+    return b;
+  }
+  function vlagSheet() {
+    var v = S.vlag, bg = el("div", "sheet-bg vlag-bg");
+    function dicht() { S.vlag = null; meldOpenNu = null; render(); }
+    bg.addEventListener("click", function (e) { if (e.target === bg) dicht(); });
+    var sh = el("div", "sheet card vlag-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    var kop = el("div", "sheet-kop");
+    kop.appendChild(el("div", "sec-title", "⚑ " + L(m("Foute vertaling melden", "Report a wrong translation", "Falsche Übersetzung melden", "Signaler une traduction fausse"))));
+    var x = btn("✕", "small sheet-dicht", dicht); x.setAttribute("aria-label", T("Sluiten"));
+    kop.appendChild(x);
+    sh.appendChild(kop);
+    if (v.regels.length > 1) {
+      sh.appendChild(el("div", "nl meld-vraag", L(m("Welke zin wil je melden?", "Which sentence do you want to report?", "Welchen Satz willst du melden?", "Quelle phrase veux-tu signaler ?"))));
+      v.regels.forEach(function (r, i) {
+        var k = el("button", "vlag-keus" + (v.i === i ? " gekozen" : ""));
+        k.type = "button";
+        k.appendChild(el("div", "es", (i ? T("Of:") + " " : "") + r[0]));
+        k.appendChild(el("div", "nl", r[1]));
+        k.setAttribute("data-vlag-i", i);
+        k.addEventListener("click", function () { v.i = i; meldOpenNu = null; render(); });
+        sh.appendChild(k);
+      });
+    }
+    if (v.i >= 0) {
+      var r = v.regels[v.i];
+      sh.appendChild(meldBlok({ zin: r[0], vert: r[1], van: BERG_DOEL, naar: lang, bron: v.bron }, "", false, {
+        open: true, dicht: dicht, zonderWat: v.regels.length > 1,
+        naBewaar: function (d) { d.appendChild(btn(L(m("Klaar", "Done", "Fertig", "Terminé")), "primary small vlag-klaar", dicht)); }
+      }));
+    }
+    bg.appendChild(sh);
+    return bg;
+  }
   function meldLes(bron, zin, waar) { return meldBlok({ zin: zin || "", vert: waar || "", van: lang, naar: BERG_DOEL, bron: bron }, "", true); }
   // Waar ben je? Een korte beschrijving van het onderdeel op het scherm, voor bij de melding
   function meldWaar() {
@@ -2447,6 +2537,7 @@
       r.appendChild(el("div", "meld-item-kop", (i + 1) + ". " + x.d + " · " + x.bron + " · " + x.reden));
       if (x.zin) r.appendChild(el("div", "meld-item-zin", x.zin));
       if (x.vert) r.appendChild(el("div", "meld-item-vert", (x.les ? L(m("Waar", "Where", "Wo", "Où")) : T("Vertaling")) + ": " + x.vert));
+      if (x.kant) { var kk = MELD_KANT.filter(function (q) { return q[0] === x.kant; })[0]; r.appendChild(el("div", "meld-item-kant", L(m("Fout in", "Mistake in", "Fehler in", "Erreur dans")) + ": " + (kk ? L(kk[1]).replace(/^(In de|In the|Im|In der|Dans la) /i, "") : x.kant))); }
       if (x.goed) r.appendChild(el("div", "meld-item-goed", (x.les ? L(m("Opmerking", "Comment", "Anmerkung", "Remarque")) : T("Goede vertaling")) + ": " + x.goed));
       var weg = btn(meldWeg === i ? L(m("Zeker? Tik nog eens", "Sure? Tap again", "Sicher? Noch einmal tippen", "Sûr ? Touche encore")) : "🗑 " + L(m("Verwijder", "Delete", "Löschen", "Supprimer")), "small meld-weg" + (meldWeg === i ? " zeker" : ""), function () {
         if (meldWeg !== i) { meldWeg = i; meldInst(); return; }
@@ -3614,7 +3705,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "5.5";
+  var APP_VERSION = "5.6";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -4776,6 +4867,8 @@
       b.appendChild(line);
       if (x.me && x.gl) b.appendChild(el("div", "chat-tr", oefNaamL(x.gl)));
       if (x.me && x.gehoord) b.appendChild(el("div", "chat-tr oef-gehoord", "🎤 " + x.gehoord));
+      var vtr = x.me ? x.gl : OEFEN.vertaling(x.es);
+      if (vtr) vlagOp(b, [[oefNaam(x.es), oefNaamL(vtr)]], "oefenen");
       // Vertaling van de partner: op Basis altijd zichtbaar, op Verdieping na een tik
       var vt = x.p ? OEFEN.vertaling(x.es) : null;
       if (vt && (st.versie === 1 || x.open)) b.appendChild(el("div", "chat-tr", oefNaamL(vt)));
@@ -5250,6 +5343,7 @@
       if (vb.gl) z.appendChild(el("div", "chat-tr", opdNaamL(vb.gl)));
       rij.appendChild(z);
     }
+    vlagOp(rij, [[w[opdDoel()], L(w)]].concat(vb && vb.gl ? [[opdNaam(vb.t), opdNaamL(vb.gl)]] : []), "woorden");
     return rij;
   }
   function opdStapView(sc) {
@@ -5552,7 +5646,7 @@
       head.appendChild(speakBtn(t.es));
       b.appendChild(head);
       var tr = gVertaling(t);
-      if (tr) b.appendChild(el("div", "chat-tr", tr));
+      if (tr) { b.appendChild(el("div", "chat-tr", tr)); vlagOp(b, [[t.es, tr]], "gesprek"); }
       else if (!mine && bergAan()) {
         // Geen eigen vertaling: de automatische vertaling vult in zodra die klaar is
         var bt = el("div", "chat-tr geen", T("Nog geen volledige zinsvertaling. Tik op Verbeter vertaling om er een toe te voegen."));
@@ -6460,6 +6554,7 @@
     onthoudDeel();
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
     var mp = meldPagina(); if (mp) view.appendChild(mp);   // 5.5: overal een fout kunnen melden
+    if (S.vlag) view.appendChild(vlagSheet());   // 5.6: een foute vertaling melden via het vlaggetje
     paginaVraagteken(view);
     updateMic();
     if (typeof BERG !== "undefined") { BERG.zet(lang, BERG_DOEL); bergInst(); }

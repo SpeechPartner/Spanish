@@ -137,7 +137,7 @@ with sync_playwright() as p:
     open_app(pg, NL, "spnl_", "es")
     vertaal(pg, "Tengo hambre.")
     knop = pg.locator("#transOut .meld-knop")
-    check(knop.count() == 1 and knop.inner_text() == "Avisar de un error", "Spaanse interface: " + (knop.inner_text() if knop.count() else ""))
+    check(knop.count() == 1 and knop.inner_text() == "⚑ Avisar de un error", "Spaanse interface: " + (knop.inner_text() if knop.count() else ""))
     knop.click(); pg.click("#transOut .meld-bewaar")
     pg.clock.fast_forward(60 * 1000)
     pg.wait_for_function("document.getElementById('meldKaart')", timeout=6000)
