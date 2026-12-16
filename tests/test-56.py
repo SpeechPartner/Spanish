@@ -19,6 +19,10 @@ def check(ok, wat, info=""):
 def naar(pg, deel, tab):
     pg.evaluate("d => document.querySelector('#nav [data-deel=' + d + ']').click()", deel); pg.wait_for_timeout(250)
     pg.evaluate("t => (document.querySelector('.deel-tabs [data-tab=' + t + ']') || {click(){}}).click()", tab); pg.wait_for_timeout(350)
+# 6.0: Zinnen heeft drie filters: 0 Per onderwerp, 1 Per situatie, 2 Wat zeg ik terug?
+def filter_(pg, i):
+    naar(pg, "praten", "zinnen")
+    pg.evaluate("i => document.querySelectorAll('.z-filter .sub-tab')[i].click()", i); pg.wait_for_timeout(400)
 
 with sync_playwright() as p:
     px = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
@@ -31,7 +35,7 @@ with sync_playwright() as p:
         pg.goto(f"{BASIS}/{map_}/index.html"); pg.wait_for_selector("#nav .deel-btn", timeout=30000); pg.wait_for_timeout(800)
         pg.evaluate("document.querySelector('.reinstall-note button') && document.querySelector('.reinstall-note button').click()")
         # --- vlaggetjes op de kaarten ---
-        naar(pg, "zeggen", "zinnen")
+        filter_(pg, 0)
         nz = pg.evaluate("[...document.querySelectorAll('#view .card')].filter(c => c.querySelector('.es') && c.querySelector('.nl')).length")
         nv = pg.locator("#view .card .vlag").count()
         check(nv > 0 and nv >= nz - 2, f"{app}: Zinnen: een vlaggetje op de vertaalkaarten ({nv} van {nz})", (nv, nz))
@@ -40,10 +44,9 @@ with sync_playwright() as p:
             const a = getComputedStyle(v), b = getComputedStyle(k), w = ['backgroundColor', 'borderTopColor', 'color', 'fontSize', 'borderTopWidth', 'borderRadius'];
             return { zelfde: w.every(x => a[x] === b[x]), v: w.map(x => a[x]), k: w.map(x => b[x]), tekst: v.textContent }; })()""")
         check(stijl and stijl["zelfde"] and stijl["tekst"] == "⚑", f"{app}: het vlaggetje ziet eruit als de knop onderaan de pagina", stijl)
-        naar(pg, "zeggen", "reageren")
-        check(pg.locator("#view .card .vlag").count() > 0, f"{app}: Reageren: vlaggetjes")
-        naar(pg, "zeggen", "onderwerpen")
-        pg.evaluate("[...document.querySelectorAll('#view .sub-seg:not(.deel-tabs) .sub-tab')][1].click()"); pg.wait_for_timeout(400)
+        filter_(pg, 2)
+        check(pg.locator("#view .card .vlag").count() > 0, f"{app}: Wat zeg ik terug?: vlaggetjes")
+        filter_(pg, 1)
         kaarten = pg.locator("#view .sit-b").count(); vl = pg.locator("#view .sit-b .vlag").count()
         check(kaarten > 0 and vl == kaarten, f"{app}: Situaties: elk bericht een vlaggetje ({vl}/{kaarten})", (vl, kaarten))
         check(pg.evaluate("[...document.querySelectorAll('#view .sit-b')].every(c => c.querySelector('.sit-wie.met-vlag .vlag'))"), f"{app}: het vlaggetje staat rechts naast Jij / De ander")
@@ -87,9 +90,11 @@ with sync_playwright() as p:
         check(pg.locator("#meldLijst .meld-item-kant").count() >= 1, f"{app}: het overzicht bij Instellingen zegt waar de fout zit")
         pg.evaluate("document.getElementById('setBtn').click()"); pg.wait_for_timeout(300)
         # --- Oefenen: vlaggetje op de berichten, klik opent niet ook iets anders ---
-        naar(pg, "zeggen", "gesprek")
-        pg.evaluate("document.querySelectorAll('button.gsp-tab')[2].click()"); pg.wait_for_timeout(300)
-        pg.evaluate("document.querySelectorAll('.oef-open')[0].click()"); pg.wait_for_timeout(300)
+        # 6.0: het oefengesprek is de vijfde stap van een onderwerp bij Leren
+        pg.evaluate("document.querySelector('#nav [data-deel=leren]').click()"); pg.wait_for_timeout(300)
+        pg.evaluate("(document.querySelector('.terug-hub') || {click(){}}).click()"); pg.wait_for_timeout(200)
+        pg.evaluate("document.querySelector('.lp-onderwerp').click()"); pg.wait_for_timeout(300)
+        pg.evaluate("document.querySelector('.lp-stap[data-stap=gesprek] .lp-start').click()"); pg.wait_for_timeout(400)
         pg.evaluate("document.querySelector('.wv-over') && document.querySelector('.wv-over').click()"); pg.wait_for_function("OEF_NAAM.st().opts", timeout=20000)
         check(pg.locator(".chat-b.partner .vlag").count() >= 1, f"{app}: Oefenen: vlaggetje op het bericht van de ander")
         pg.evaluate("document.querySelector('.chat-b.partner .vlag').click()"); pg.wait_for_timeout(250)
@@ -98,7 +103,7 @@ with sync_playwright() as p:
         check(pg.locator(".vlag-sheet").count() == 0, f"{app}: ✕ sluit het venster")
         # --- Gesprek > Chat: na een zin van jou ---
         # een gesprek beginnen via de wisselkaart bij Zinnen (die gaat naar Gesprek > Chat)
-        naar(pg, "zeggen", "zinnen")
+        filter_(pg, 0)
         pg.evaluate("document.querySelector('#view .carousel .es').click()"); pg.wait_for_timeout(900)
         nb = pg.locator("#view .chat-b").count(); nvb = pg.locator("#view .chat-b .vlag").count()
         check(nb >= 1, f"{app}: Chat: gesprek begonnen ({nb} berichten)")

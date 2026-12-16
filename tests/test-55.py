@@ -18,9 +18,8 @@ def check(ok, wat, info=""):
     print(("  ok  " if ok else "  FOUT ") + wat + ("" if ok else "  (" + str(info)[:240] + ")"))
     if not ok: fouten.append(wat)
 
-def naar(pg, deel, tab):
-    pg.evaluate("d => document.querySelector('#nav [data-deel=' + d + ']').click()", deel); pg.wait_for_timeout(250)
-    pg.evaluate("t => (document.querySelector('.deel-tabs [data-tab=' + t + ']') || {click(){}}).click()", tab); pg.wait_for_timeout(350)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav60 import naar, oefengesprek   # 6.0: vier delen; naar() kent ook de oude namen
 
 with sync_playwright() as p:
     px = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
@@ -33,23 +32,21 @@ with sync_playwright() as p:
         pg.goto(f"{BASIS}/{map_}/index.html"); pg.wait_for_selector("#nav .deel-btn", timeout=30000); pg.wait_for_timeout(800)
         pg.evaluate("document.querySelector('.reinstall-note button') && document.querySelector('.reinstall-note button').click()")
         # --- 1. woorden vooraf -> opdracht ---
-        naar(pg, "zeggen", "gesprek")
-        pg.evaluate("document.querySelectorAll('button.gsp-tab')[2].click()"); pg.wait_for_timeout(300)
-        pg.evaluate("document.querySelectorAll('.oef-open')[0].click()"); pg.wait_for_timeout(300)
+        oefengesprek(pg, 0)
         # ook een ander niveau dan 1: zet het gesprek op niveau 2 (de knop leest het niveau bij het tikken)
         pg.evaluate("(() => { const s = OEF_NAAM.st(); if (WOORDEN_VOORAF[s.scene][2]) s.versie = 2; })()")
         st = pg.evaluate("(() => { const s = OEF_NAAM.st(); return { scene: s.scene, versie: s.versie, woorden: WOORDEN_VOORAF[s.scene][s.versie].length }; })()")
         check(pg.locator(".wv-spel .wv-leer-knop").count() == 1, f"{app}: bij de woorden vóór het gesprek staat 📘 Leer deze woorden")
         pg.evaluate("document.querySelector('.wv-leer-knop').click()"); pg.wait_for_timeout(500)
         o = pg.evaluate("""(() => { const k = document.querySelector('#view .wv-kaart'); return k ? { rijen: k.querySelectorAll('.wv-rij').length, niv: (k.querySelector('.oef-niv') || {}).textContent || '',
-             terug: !![...document.querySelectorAll('#view button')].find(b => /^← /.test(b.textContent)) } : null; })()""")
+             terug: !![...document.querySelectorAll('#view button')].find(b => /^← /.test(b.textContent) && !b.classList.contains('terug-hub')) } : null; })()""")
         niv_tekst = pg.evaluate("([v, id]) => { const sc = OEFEN.scene(id); return document.querySelector('#view .wv-kaart .oef-niv') ? document.querySelector('#view .wv-kaart .oef-niv').textContent : ''; }", [st["versie"], st["scene"]])
         check(o is not None and o["rijen"] == st["woorden"], f"{app}: de knop opent de opdracht Nieuwe woorden in dit gesprek", o)
         eerste = pg.evaluate("([id, v]) => WOORDEN_VOORAF[id][v][0][OPD_TEST.st() ? (OEFEN.TAAL || 'es') : 'es']", [st["scene"], st["versie"]])
         check(pg.evaluate("t => [...document.querySelectorAll('#view .wv-woord')].some(e => e.textContent === t)", eerste), f"{app}: de woorden van dát niveau: {eerste}")
         check(o is not None and o["niv"].strip().split(" ")[1:2] == [str(st["versie"])], f"{app}: op hetzelfde niveau als het gesprek ({st['versie']}): {o and o['niv']}", o)
         check(o is not None and o["terug"], f"{app}: met een knop terug naar het gesprek")
-        pg.evaluate("[...document.querySelectorAll('#view button')].find(b => /^← /.test(b.textContent)).click()"); pg.wait_for_timeout(500)
+        pg.evaluate("[...document.querySelectorAll('#view button')].find(b => /^← /.test(b.textContent) && !b.classList.contains('terug-hub')).click()"); pg.wait_for_timeout(500)
         check(pg.locator(".wv-spel").count() == 1, f"{app}: terug bij de woorden van hetzelfde gesprek")
         pg.evaluate("document.querySelector('.wv-over').click()"); pg.wait_for_function("OEF_NAAM.st().opts", timeout=20000)
         # --- 2. foutkaart: melden ---

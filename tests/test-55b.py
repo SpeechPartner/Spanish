@@ -18,14 +18,11 @@ def check(ok, wat, info=""):
     print(("  ok  " if ok else "  FOUT ") + wat + ("" if ok else "  (" + str(info)[:240] + ")"))
     if not ok: fouten.append(wat)
 
-def naar(pg, deel, tab):
-    pg.evaluate("d => document.querySelector('#nav [data-deel=' + d + ']').click()", deel); pg.wait_for_timeout(250)
-    pg.evaluate("t => (document.querySelector('.deel-tabs [data-tab=' + t + ']') || {click(){}}).click()", tab); pg.wait_for_timeout(350)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav60 import naar, oefengesprek   # 6.0: vier delen; naar() kent ook de oude namen
 
 def gesprek(pg, i):
-    naar(pg, "zeggen", "gesprek")
-    pg.evaluate("document.querySelectorAll('button.gsp-tab')[2].click()"); pg.wait_for_timeout(300)
-    pg.evaluate("i => document.querySelectorAll('.oef-open')[i].click()", i); pg.wait_for_timeout(300)
+    oefengesprek(pg, i)
 
 with sync_playwright() as p:
     px = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")

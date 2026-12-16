@@ -17,8 +17,10 @@ with sync_playwright() as p:
         pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(900)
         pg.evaluate("var n=document.querySelector('.reinstall-note button'); if(n) n.click();")
         pg.evaluate("OPD_TEST.open()"); pg.wait_for_timeout(250)
-        chips = pg.evaluate("[...document.querySelectorAll('#view .chips button')].map(b=>b.textContent)")
-        check(f"{app}: Leren heeft de kop Opdrachten (laatste knop)", len(chips) >= 6 and chips[-1] in TITEL.values(), chips)
+        # 6.0: opdrachten horen bij Leren (leerpad); geen rij Leren-knoppen, wel een knop terug naar het onderwerp
+        chips = pg.evaluate("[...document.querySelectorAll('#view .chips > .btn')].map(b=>b.textContent).filter(t => /Kaarten|Quiz|Grammatica|Cards|Karten|Cartes/.test(t))")
+        actief = pg.evaluate("(document.querySelector('#nav .active') || {dataset: {}}).dataset.deel")
+        check(f"{app}: opdrachten horen bij Leren, zonder Kaarten/Quiz-knoppen", not chips and actief == "leren", [chips, actief])
         rijen = pg.evaluate("document.querySelectorAll('#view .oef-lijst .oef-rij').length")
         check(f"{app}: lijst met alle 16 gespreksonderwerpen", rijen == 16, rijen)
         problemen = []

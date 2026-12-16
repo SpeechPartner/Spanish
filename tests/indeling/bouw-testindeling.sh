@@ -9,7 +9,10 @@ cd $DOEL
 sed -i 's/gg_/ti_/g' index.html webshop.html js/app.js js/speels.js js/berg.js
 sed -i "s/const CACHE_VERSION = \"gespreksgids-v[0-9.]*\";/const CACHE_VERSION = \"sp-testindeling-v$NR\";/" sw.js
 sed -i 's/"name": "\([^"]*\)"/"name": "\1 (test indeling)"/; s/"short_name": "\([^"]*\)"/"short_name": "Test indeling"/' manifest.webmanifest
+# Sinds 6.0 zit de nieuwe indeling in de echte app; de patches alleen nog op een oudere bron
+if ! grep -q "function viewLeerpad" js/app.js; then
 python3 /home/claude/werk/patch-indeling.py js/app.js
 python3 /home/claude/werk/patch-indeling2.py js/app.js index.html
 python3 /home/claude/werk/patch-indeling-css.py css/app.css
+fi
 grep -q "sp-testindeling-v$NR" sw.js && echo "gebouwd: $DOEL (cache sp-testindeling-v$NR)"

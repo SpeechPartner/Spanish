@@ -2,7 +2,9 @@
 Zonder bestemming staan de nummers van het land van de app; met een andere bestemming die van dat land,
 met een korte uitleg onder de keuze en een regel op de noodkaart.
 Gebruik: python3 tests/test-reis-nood.py <basisadres>, bijvoorbeeld http://127.0.0.1:8870"""
-import sys
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav60 import naar
 from playwright.sync_api import sync_playwright
 
 BASIS = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:8870"
@@ -33,7 +35,7 @@ with sync_playwright() as p:
         check(pg.locator(".nood-reisnoot").count() == 0, f"{app}: zonder reis geen reisregel op de noodkaart")
         pg.evaluate("document.querySelector('.dock-nood').click()"); pg.wait_for_timeout(300)
         # 2. Op reis: keuze met het land van de app voorop en een uitleg eronder
-        pg.evaluate("document.querySelector('#nav [data-deel=oefenen]').click()"); pg.wait_for_timeout(250); pg.evaluate("document.querySelector('.deel-tabs [data-tab=vandaag]').click()"); pg.wait_for_timeout(250); pg.wait_for_timeout(300)
+        naar(pg, "oefenen", "vandaag")
         opties = pg.evaluate("[...document.querySelectorAll('#reisLand option')].map(o => o.value)")
         check(len(opties) >= 2 and opties[0] == doel and reis in opties, f"{app}: bestemmingen {opties}")
         uitleg = pg.locator(".reis .reis-uitleg").inner_text() if pg.locator(".reis .reis-uitleg").count() else ""
@@ -52,7 +54,7 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelector('.nood-bel .small').click()"); pg.wait_for_timeout(200)
         # 4. Terug naar het eigen land
         pg.evaluate("document.querySelector('.dock-nood').click()"); pg.wait_for_timeout(300)
-        pg.evaluate("document.querySelector('#nav [data-deel=oefenen]').click()"); pg.wait_for_timeout(250); pg.evaluate("document.querySelector('.deel-tabs [data-tab=vandaag]').click()"); pg.wait_for_timeout(250); pg.wait_for_timeout(300)
+        naar(pg, "oefenen", "vandaag")
         pg.select_option("#reisLand", doel); pg.wait_for_timeout(200)
         nrs = nood_nummers(pg)
         check(thuisnr in nrs and pg.locator(".nood-reisnoot").count() == 0, f"{app}: terug naar {doel}: weer de eigen nummers")

@@ -73,7 +73,14 @@ rep('''  function deelTabs() {
 rep('''    [["chat", "💬 " + T("Chat")], ["tolk", "🗣️ " + T("Tolkmodus")], ["oefen", "🎯 " + T("Oefenen")]].forEach(function (x) {''',
     '''    [["chat", "💬 " + T("Chat")], ["tolk", "🗣️ " + T("Tolkmodus")]].filter(function () { return gMode() !== "oefen"; }).forEach(function (x) {''')
 # --- Leren-modi: per deel alleen wat erbij hoort ---
-rep('''    [["kaarten", "Kaarten"], ["quiz", "Quiz"], ["grammatica", "Grammatica"], ["patronen", "Patronen"], ["voortgang", "Voortgang"], ["notities", "Notities"], ["opdrachten", "Opdrachten"]].forEach(function (k) {''',
+# gedeelde bron (de, fr, en, nl): daar staat een filter voor de grammatica, die blijft in de nieuwe groep
+_ged = '''    [["kaarten", "Kaarten"], ["quiz", "Quiz"], ["grammatica", "Grammatica"], ["patronen", "Patronen"], ["voortgang", "Voortgang"], ["notities", "Notities"], ["opdrachten", "Opdrachten"]].filter(function (k) { return MET_GRAMMATICA || k[0] !== "grammatica"; }).forEach(function (k) {'''
+if _ged in s:
+    rep(_ged, '''    var groep = S.lMode === "opdrachten" ? [] : (["grammatica", "patronen", "notities"].indexOf(S.lMode) >= 0
+      ? [["grammatica", "Grammatica"], ["patronen", "Patronen"], ["notities", "Notities"]]
+      : [["kaarten", "Kaarten"], ["quiz", "Quiz"], ["voortgang", "Voortgang"]]);
+    groep.filter(function (k) { return MET_GRAMMATICA || k[0] !== "grammatica"; }).forEach(function (k) {''')
+else: rep('''    [["kaarten", "Kaarten"], ["quiz", "Quiz"], ["grammatica", "Grammatica"], ["patronen", "Patronen"], ["voortgang", "Voortgang"], ["notities", "Notities"], ["opdrachten", "Opdrachten"]].forEach(function (k) {''',
     '''    var groep = S.lMode === "opdrachten" ? [] : (["grammatica", "patronen", "notities"].indexOf(S.lMode) >= 0
       ? [["grammatica", "Grammatica"], ["patronen", "Patronen"], ["notities", "Notities"]]
       : [["kaarten", "Kaarten"], ["quiz", "Quiz"], ["voortgang", "Voortgang"]]);
@@ -258,7 +265,7 @@ rep('''  // ---------- Onderwerpen ----------''', r'''  // ================= TES
      ["❓", m("Gespreksvragen", "Conversation questions", "Gesprächsfragen", "Questions de conversation"), function () { S.onTab = "vragen"; go("onderwerpen"); }],
      ["⭐", "Mijn zinnen", function () { go("mijnzinnen"); }],
      ["📐", m("Grammatica", "Grammar", "Grammatik", "Grammaire"), function () { S.lMode = "grammatica"; go("leren"); }]
-    ].forEach(function (t) { g.appendChild(btn(t[0] + " " + (typeof t[1] === "string" ? T(t[1]) : L(t[1])), "tegel", t[2])); });
+    ].filter(function (t) { return t[0] !== "📐" || typeof GRAMMAR === "undefined" || GRAMMAR.length > 0; }).forEach(function (t) { g.appendChild(btn(t[0] + " " + (typeof t[1] === "string" ? T(t[1]) : L(t[1])), "tegel", t[2])); });
     w.appendChild(g);
     return w;
   }
@@ -287,7 +294,7 @@ s = s.replace(oud, oud + '''    { n: m("Leerpad", "Learning path", "Lernpfad", "
     { n: m("Naslag", "Look up", "Nachschlagen", "Référence"),
       w: m("Alles opzoeken op één plek: zinnen, situaties, regels en onderwerpen.", "Look everything up in one place: phrases, situations, rules and topics.", "Alles an einem Ort nachschlagen: Sätze, Situationen, Regeln und Themen.", "Tout chercher au même endroit : phrases, situations, règles et thèmes."),
       k: [m("Typ een woord in het Spaans of in je eigen taal.", "Type a word in Spanish or in your own language.", "Tippe ein Wort auf Spanisch oder in deiner Sprache.", "Tape un mot en espagnol ou dans ta langue."),
-          m("Of kies een tegel: Regels, Zin bouwen, Situaties, Gespreksvragen, Mijn zinnen of Grammatica.", "Or choose a tile: Rules, Build a sentence, Situations, Conversation questions, My phrases or Grammar.", "Oder wähle eine Kachel: Regeln, Satz bauen, Situationen, Gesprächsfragen, Meine Sätze oder Grammatik.", "Ou choisis une tuile : Règles, Construire une phrase, Situations, Questions, Mes phrases ou Grammaire.")] },
+          m("Of kies een tegel: Regels, Zin bouwen, Gespreksvragen, Mijn woorden en zinnen of Grammatica.", "Or choose a tile: Rules, Build a sentence, Conversation questions, My words and sentences or Grammar.", "Oder wähle eine Kachel: Regeln, Satz bauen, Gesprächsfragen, Meine Wörter und Sätze oder Grammatik.", "Ou choisis une tuile : Règles, Construire une phrase, Questions de conversation, Mes mots et phrases ou Grammaire.")] },
 ''')
 open(p, 'w').write(s)
 print("hulp: ok")

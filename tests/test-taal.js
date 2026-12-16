@@ -93,6 +93,28 @@ for (const app of Object.keys(INFORMEEL)) {
   }
 }
 
+// 4d. Woorden vooraf: elk woord dat vóór een oefengesprek geleerd wordt, komt in dat gesprek ook echt voor
+//     (anders heeft de opdracht Woorden geen voorbeeldzin). Foutsoort: een woord in het gesprek vervangen, de woordenlijst niet.
+for (const app of APPS) {
+  const T = { spanish: "es", german: "de", french: "fr", english: "en", dutch: "nl" }[app];
+  const ctx = { window: {}, console: console }; ctx.self = ctx.window; vm.createContext(ctx);
+  vm.runInContext(lees(app, "oefenen.js") + "\n;this.__S = (typeof OEFEN !== 'undefined' ? OEFEN : window.OEFEN).SCENES;", ctx);
+  const S = ctx.__S;
+  vm.runInContext(lees(app, "woorden-vooraf.js").replace(/^(var|const|let) WOORDEN_VOORAF/m, "WOORDEN_VOORAF"), ctx);
+  const W = ctx.WOORDEN_VOORAF, mis = [];
+  for (const sc of S) for (const [v, turns] of Object.entries(sc.versies)) {
+    const lijst = (W[sc.id] || {})[v] || [];
+    const tekst = turns.map((t) => [t.p, t.h].concat(t.opts.filter((o) => o.k !== "fout").map((o) => [o.es].concat(o.r || []).join(" "))).join(" ")).join(" ").toLowerCase();
+    for (const w of lijst) {
+      const vormen = [String(w[T] || "").replace(/^(el|la|los|las|der|die|das|le|la|les|l'|the|de|het|een|un|une)\s+/i, "")].concat(w[T + "~"] || []).map((x) => x.toLowerCase());
+      // werkwoorden en bijvoeglijke naamwoorden verbuigen: elk woord van de vorm mag op de stam (zonder laatste letters) gevonden worden
+      const stam = (x) => x.replace(/^(to|se|s'|sich)\s+/, "").split(/\s+/).filter((y) => y.length > 2).every((y) => tekst.indexOf(y.length > 5 ? y.slice(0, y.length - 2) : y.slice(0, Math.max(3, y.length - 1))) >= 0);
+      if (!vormen.some((x) => x && (tekst.indexOf(x) >= 0 || stam(x)))) mis.push(sc.id + "/" + v + ": " + w[T]);
+    }
+  }
+  check(app + ": woorden vooraf komen in het gesprek voor", mis.length === 0, mis.slice(0, 4).join(" | "));
+}
+
 // 4b. Privacy: geen persoonlijke naam van de maker in de openbare apps.
 for (const app of APPS) {
   const dir = path.join(ROOT, app, "js");

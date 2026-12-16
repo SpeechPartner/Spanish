@@ -48,10 +48,11 @@
   <div class="transbar">
     <input id="vtxt" type="text" autocomplete="off" autocapitalize="sentences" data-ph="Vertaal Nederlands naar Spaans" aria-label="Vertaal">
     <button id="vbtn" class="btn primary" type="button" data-i18n="Vertaal">Vertaal</button>
-    <button id="mbtn" class="btn mic" type="button" aria-label="Spreek een Spaanse reactie in">🎤</button>
+    <button id="mbtn" class="btn mic" type="button" aria-label="Laat de ander iets in het Spaans zeggen" data-i18n-aria="Laat de ander iets in het Spaans zeggen">🎤<span class="mic-taal">ES</span></button>
   </div>
   <div id="transOut" class="transout" hidden></div>
   <div id="settings" class="settings" aria-hidden="true">
+    <div class="set-kop">⚙ <span data-i18n="Instellingen">Instellingen</span> <span class="note" data-i18n="Wat je zelf instelt. Uitleg en webshop staan bij i.">Wat je zelf instelt. Uitleg en webshop staan bij i.</span></div>
     <div class="setrow">
       <label><span data-i18n="Taal">Taal</span>
         <select id="langSel">
@@ -110,6 +111,9 @@
     <div class="setrow">
       <label class="grow chk"><input id="bergOk" type="checkbox"> <span data-i18n="Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)">Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)</span></label>
       <p id="bergStatus" class="note" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div class="setrow">
+      <label class="grow chk"><input id="tikGebaren" type="checkbox"> <span data-i18n="Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen">Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen</span></label>
     </div>
     <div class="setrow">
       <label class="grow chk"><input id="papRust" type="checkbox"> <span data-i18n="Papegaai vliegt uit zichzelf als je de app een tijdje niet gebruikt">Papegaai vliegt uit zichzelf als je de app een tijdje niet gebruikt</span></label>

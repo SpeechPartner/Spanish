@@ -130,7 +130,7 @@ rep('''    var papRust = document.getElementById("papRust");''', '''    var tikG
 # ---- 4. De microfoon in de vertaalbalk: zeg duidelijk wat hij doet ----
 rep('''    var label = S.listening ? T("Stop") : T("Spreek een Spaanse reactie in");
     b.textContent = S.listening ? "⏹" : "🎤";''', '''    var label = S.listening ? T("Stop") : L(m("Laat de ander iets in het Spaans zeggen: het komt in Gesprek, met de vertaling", "Let the other person say something in Spanish: it goes to Conversation, with the translation", "Lass die andere Person etwas auf Spanisch sagen: es kommt ins Gespräch, mit Übersetzung", "Laisse l'autre dire quelque chose en espagnol : ça va dans Conversation, avec la traduction"));
-    if (S.listening) b.textContent = "⏹"; else b.innerHTML = "🎤<span class=\\"mic-taal\\">ES</span>";''')
+    if (S.listening) b.textContent = "⏹"; else b.innerHTML = "🎤<span class=\\"mic-taal\\">" + (typeof DOELC !== "undefined" ? DOELC : "es").toUpperCase() + "</span>";''')
 rep('''      var lm = el("div", "bad listen-msg", "● " + T("Luistert…"));''', '''      var lm = el("div", "bad listen-msg", "● " + L(m("Luistert naar Spaans… Daarna zie je het in Gesprek, met de vertaling.", "Listening for Spanish… Then you'll see it in Conversation, with the translation.", "Hört auf Spanisch… Danach siehst du es im Gespräch, mit Übersetzung.", "Écoute l'espagnol… Ensuite tu le vois dans Conversation, avec la traduction.")));''')
 
 # ---- 5. Stap "Zinnen bouwen" heet "Woordvolgorde" (Zin bouwen is iets anders) ----
@@ -212,17 +212,18 @@ a = '''    <div class="setrow">
       <label class="grow chk"><input id="papRust" type="checkbox">'''
 assert h.count(a) == 1
 h = h.replace(a, '''    <div class="setrow">
-      <label class="grow chk"><input id="tikGebaren" type="checkbox"> <span>Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen</span></label>
+      <label class="grow chk"><input id="tikGebaren" type="checkbox"> <span data-i18n="Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen">Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen</span></label>
     </div>
 ''' + a)
 a = '''  <div id="settings" class="settings" aria-hidden="true">
 '''
 assert h.count(a) == 1
-h = h.replace(a, a + '''    <div class="set-kop">⚙ Instellingen <span class="note">: wat je zelf instelt. Uitleg en webshop staan bij <b>i</b>.</span></div>
+h = h.replace(a, a + '''    <div class="set-kop">⚙ <span data-i18n="Instellingen">Instellingen</span> <span class="note" data-i18n="Wat je zelf instelt. Uitleg en webshop staan bij i.">Wat je zelf instelt. Uitleg en webshop staan bij i.</span></div>
 ''')
-a = '''aria-label="Spreek een Spaanse reactie in">🎤</button>'''
-assert h.count(a) == 1
-h = h.replace(a, '''aria-label="Laat de ander iets in het Spaans zeggen">🎤<span class="mic-taal">ES</span></button>''')
+import re as _re
+_m = _re.search(r'(<button id="mbtn" class="btn mic" type="button") aria-label="[^"]*"( data-i18n-aria="[^"]*")?>🎤</button>', h)
+assert _m
+h = h.replace(_m.group(0), _m.group(1) + ' aria-label="Laat de ander iets in het Spaans zeggen" data-i18n-aria="Laat de ander iets in het Spaans zeggen">🎤<span class="mic-taal">ES</span></button>')
 open(ph, 'w').write(h)
 print("patch-indeling2: ok")
 

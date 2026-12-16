@@ -495,7 +495,7 @@ mark.wv-mark { background: rgba(224, 161, 0, .28); color: inherit; border-radius
 .vlag-keus.gekozen { border-color: currentColor; border-width: 3px; }
 .meld-item-kant { font-size: .95em; }
 
-/* TEST INDELING: vier delen, leerpad, tegels, zoeken */
+/* Indeling 6.0: vier delen, leerpad, tegels, zoeken */
 nav#nav .deel-btn.deel-btn { font-size: 13px !important; padding-left: 3px !important; padding-right: 3px !important; letter-spacing: -0.2px; }
 nav#nav { gap: 5px !important; }
 .terug-rij { margin: 4px 0 10px; }
@@ -520,7 +520,7 @@ nav#nav { gap: 5px !important; }
 .ns-kop { font-weight: 700; margin: 12px 0 6px; }
 .ns-hit { display: block; width: 100%; text-align: left; cursor: pointer; }
 
-/* TEST INDELING ronde 2 */
+/* Indeling 6.0 ronde 2 */
 .btn.mic .mic-taal { font-size: 10px; font-weight: 800; margin-left: 1px; vertical-align: super; letter-spacing: 0; }
 .sub-tab.vast-knop { flex: 0 0 auto; }
 .sub-seg .sub-tab.vast-knop:not(.active) { background: #fff3cd; color: #7a4b00; }
