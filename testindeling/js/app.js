@@ -398,7 +398,7 @@
       window.scrollTo(0, y);
       return;
     }
-    if (tab === "info") { S.backTab = S.tab; S.backY = window.scrollY; S.infoLeaf = 0; }
+    if (tab === "info") { if (S.tab !== "shop") { S.backTab = S.tab; S.backY = window.scrollY; } S.infoLeaf = 0; }   // terug uit de webshop: Info onthoudt de pagina van daarvoor
     if (tab === S.tab) { render(); window.scrollTo(0, 0); return; }
     var dir = tabIdx(tab) > tabIdx(S.tab) ? 1 : -1;
     flipTo(view, dir, function () { S.tab = tab; S.build = null; render(); });
@@ -2783,7 +2783,13 @@
   function tabNaam(t) { var x = TABS.filter(function (y) { return y[0] === t; })[0]; return x ? T(x[1]) : t; }
   // De pagina's van het huidige deel, als tabjes bovenaan de pagina
   function deelTabs() {
-    var d = deelVan(S.tab); if (!d) return null;
+    var d = deelVan(S.tab);
+    if (!d && S.tab === "shop") {
+      var sr = el("div", "terug-rij");
+      sr.appendChild(btn("← Info", "small terug-hub", function () { go("info"); }));
+      return sr;
+    }
+    if (!d) return null;
     if (d.hub) {
       if (S.tab === d.hub) return null;
       // terug naar de beginpagina van dit deel (bij Leren: naar het onderwerp waar je mee bezig bent)

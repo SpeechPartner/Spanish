@@ -189,7 +189,14 @@ with sync_playwright() as p:
     check(len(it) == 2 and "Webshop" in it[0], "Info: tegels Webshop en Instellingen", it)
     klik(pg, ".info-tegels .tegel", 1)
     check(pg.evaluate("() => document.getElementById('settings').classList.contains('open')"), "tegel Instellingen opent Instellingen")
-    klik(pg, "#setBtn"); klik(pg, "#infoBtn")
+    klik(pg, "#setBtn")
+    # Webshop: knop terug naar Info, en daarna brengt i je terug naar de pagina van vóór Info
+    klik(pg, ".info-tegels .tegel", 0)
+    check(pg.evaluate("() => !!document.querySelector('.shop-page') && !!document.querySelector('.terug-hub')"), "Webshop: knop terug")
+    klik(pg, ".terug-hub")
+    check(pg.evaluate("() => !!document.querySelector('.info-tegels')"), "Webshop terug: naar Info")
+    klik(pg, "#infoBtn")
+    check(pg.evaluate("() => !!document.querySelector('.z-filter')"), "i na de webshop: terug naar Zinnen (de pagina van vóór Info)")
     # 10. dagdoel
     deel(pg, "vandaag")
     check("Woorden, Begrijpen en Fouten" in tekst(pg), "dagdoel: wat telt, met voorbeeld")
