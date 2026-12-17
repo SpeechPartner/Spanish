@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "gespreksgids-v6.0.1";
+const CACHE_VERSION = "gespreksgids-v6.1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -58,6 +58,7 @@ const ASSETS = [
   "./js/dubbelzinnig.js",
   "./js/berg.js",
   "./js/zelf.js",
+  "./js/ocr.js",
   "./js/app.js",
   "./js/whisper-worker.js",
   "./manifest.webmanifest",
@@ -94,6 +95,7 @@ self.addEventListener("fetch", (event) => {
   // (sp-vertaaltest-v1), die alle apps delen: niet nog eens in de cache van deze app
   // De hoofdpagina (hub/) en de testmappen hebben een eigen service worker of geen: niet via deze app laten lopen
   if (/\/(hub|hubtest|testversie)\//.test(new URL(event.request.url).pathname)) return;
+  if (new URL(event.request.url).pathname.indexOf("/Spanish/ocr/") >= 0) { event.respondWith(caches.match(event.request).then((c) => c || fetch(event.request))); return; }
   if (new URL(event.request.url).pathname.indexOf("/vertaaltest/") >= 0) { event.respondWith(caches.match(event.request).then((c) => c || fetch(event.request))); return; }
   event.respondWith(
     caches.match(event.request).then((cached) => {

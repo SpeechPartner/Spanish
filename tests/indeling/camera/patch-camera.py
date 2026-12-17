@@ -281,4 +281,20 @@ vervang(C, '''  { t: m("Gesprek: tolkmodus", "Conversation: interpreter mode", "
   { t: m("Gesprek: tolkmodus", "Conversation: interpreter mode", "Gespräch: Dolmetschmodus", "Conversation : mode interprète"), s: [''')
 with open(os.path.join(D, "css", "app.css"), "a", encoding="utf8") as f:
     f.write(open(os.path.join(HIER, "camera.css"), encoding="utf8").read())
+
+# Knoplabel (aria) via T(): UI-woordenboek
+with open(os.path.join(D, "js", "i18n.js"), "a", encoding="utf8") as f:
+    f.write('\nUI["Foto vertalen"] = m("Foto vertalen", "Translate a photo", "Foto übersetzen", "Traduire une photo");\n')
+# Spaanse gebruikerstaal in de apps Duits, Frans, Engels en Nederlands (i18n-es.js, sleutel = Nederlandse tekst)
+ES = os.path.join(D, "js", "i18n-es.js")
+if os.path.exists(ES):
+    import json
+    bestaand = open(ES, encoding="utf8").read()
+    regels = []
+    for nl, es in json.load(open(os.path.join(HIER, "es-ui-camera.json"), encoding="utf8")).items():
+        sleutel = "ES_UI[" + json.dumps(nl, ensure_ascii=False) + "]"
+        if sleutel not in bestaand:
+            regels.append(sleutel + " = " + json.dumps(es, ensure_ascii=False) + ";")
+    with open(ES, "a", encoding="utf8") as f:
+        f.write("\n// Foto vertalen\n" + "\n".join(regels) + "\n")
 print("patch-camera: klaar")

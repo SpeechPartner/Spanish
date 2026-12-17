@@ -533,3 +533,14 @@ nav#nav { gap: 5px !important; }
 /* Een uitlegvak (.note) midden in een regel breekt anders in losse stukjes af: houd het vak heel */
 span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .info-tegels { margin-top: 0; }
+
+/* Testversie: Foto vertalen */
+.transbar .btn.cam { padding-left: 10px; padding-right: 10px; }
+.camera .cam-foto { margin: 8px 0; }
+.camera .cam-foto canvas { width: 100%; height: auto; display: block; border-radius: 10px; touch-action: none; }
+.camera .cam-knoppen { margin: 6px 0 10px; }
+.camera .cam-regel.gekozen { outline: 3px solid #ffd400; }
+.camera .cam-edit { width: 100%; font-size: 17px; padding: 6px 8px; margin-bottom: 6px; }
+.camera .cam-tip { margin-top: 16px; }
+.camera .cam-regel .txt { width: 100%; }
+.camera .cam-knoppen-regel { display: flex; gap: 8px; margin-top: 8px; }
