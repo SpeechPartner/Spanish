@@ -76,7 +76,7 @@ with sync_playwright() as p:
     shot(pg, "2-leren.png")
     eerste = pg.evaluate("() => document.querySelector('.lp-onderwerp').dataset.lp")
     klik(pg, ".lp-onderwerp")
-    stappen = pg.evaluate("() => [...document.querySelectorAll('.lp-stap')].map(k => k.dataset.stap)")
+    stappen = pg.evaluate("() => [...document.querySelectorAll('.lp-stap:not(.lp-basis)')].map(k => k.dataset.stap)")
     check(stappen == ["woorden", "begrijpen", "fouten", "volgorde", "gesprek"], "onderwerp: vijf stappen", stappen)
     check("Woordvolgorde" in tekst(pg) and "Zinnen bouwen" not in tekst(pg), "stap heet Woordvolgorde")
     check(pg.evaluate("() => document.querySelector('.lp-stap.nu') && document.querySelector('.lp-stap.nu').dataset.stap") == "woorden", "eerste stap gemarkeerd als volgende")
@@ -101,7 +101,7 @@ with sync_playwright() as p:
     check(pg.evaluate("() => document.querySelectorAll('.gsp-tab').length") == 0, "oefengesprek: geen chat/tolk-keuze")
     shot(pg, "5-oefengesprek.png")
     klik(pg, ".terug-hub")
-    check(pg.evaluate("() => document.querySelectorAll('.lp-stap').length") == 5, "terug uit oefengesprek: naar het onderwerp")
+    check(pg.evaluate("() => document.querySelectorAll('.lp-stap:not(.lp-basis)').length") == 5, "terug uit oefengesprek: naar het onderwerp")
     klik(pg, ".terug-hub")
     check(pg.evaluate("() => document.querySelectorAll('.lp-onderwerp').length") == n, "Alle onderwerpen: terug naar de lijst")
     check(pg.evaluate("id => document.querySelector('.lp-onderwerp[data-lp=' + id + '] .oef-niv').innerText", eerste).startswith("1 "), "lijst toont 1 van 5 stappen")
@@ -219,7 +219,7 @@ with sync_playwright() as p:
     except Exception: pass
     if klik(pg2, ".intro-over"):
         pg2.wait_for_timeout(600)
-        check(pg2.evaluate("() => document.querySelectorAll('.lp-stap').length") == 5, "na de introductie (leren): eerste onderwerp met de stappen")
+        check(pg2.evaluate("() => document.querySelectorAll('.lp-stap:not(.lp-basis)').length") == 5, "na de introductie (leren): eerste onderwerp met de stappen")
     else: check(False, "introductie niet gevonden")
     pg2.close()
     check(not pe, "geen fouten in de console", pe[:3])
