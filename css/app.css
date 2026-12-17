@@ -529,5 +529,7 @@ nav#nav { gap: 5px !important; }
 .mz-not-knop { margin-top: 6px; }
 .mz-eigen { margin-top: 18px; }
 .set-kop { font-weight: 800; margin: 0 0 8px; }
-.set-kop .note { font-weight: 400; }
+.set-kop .note { font-weight: 400; display: block; margin: 6px 0 0; }
+/* Een uitlegvak (.note) midden in een regel breekt anders in losse stukjes af: houd het vak heel */
+span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .info-tegels { margin-top: 0; }
