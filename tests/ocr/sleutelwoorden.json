@@ -1,0 +1,362 @@
+{
+ "01_sp_menukaart_recht.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "platos",
+   "combinados",
+   "menu",
+   "dia",
+   "jamon",
+   "paella",
+   "croquetas",
+   "calamares",
+   "melon",
+   "gallega"
+  ]
+ },
+ "02_sp_menukaart_sierletters.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "menu",
+   "espanol",
+   "primero",
+   "ensalada",
+   "mixta",
+   "esparragos",
+   "mayonesa",
+   "arroz",
+   "cubana",
+   "segundos",
+   "calamares",
+   "romana",
+   "dorada",
+   "plancha",
+   "pollo",
+   "brasa",
+   "postre"
+  ]
+ },
+ "03_sp_krijtbord_dagmenu.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "morcilla",
+   "callos",
+   "carne",
+   "albondigas",
+   "tortilla",
+   "croquetas",
+   "empanada"
+  ],
+  "kader": [
+   0.3,
+   0.18,
+   0.73,
+   1.0
+  ]
+ },
+ "04_sp_menukaart_schuin.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "menu",
+   "empanadas",
+   "caseras",
+   "entrada",
+   "parrilla",
+   "plato",
+   "principal",
+   "postre",
+   "bebidas",
+   "refrescos",
+   "agua",
+   "mineral",
+   "cafe"
+  ]
+ },
+ "05_sp_menukaart_avond.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "dorada",
+   "plancha",
+   "postre",
+   "cafe"
+  ],
+  "kader": [
+   0.6,
+   0.08,
+   1.0,
+   0.97
+  ]
+ },
+ "06_sp_kassabon.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "cafe",
+   "fecha",
+   "ticket",
+   "descripcion",
+   "precio",
+   "importe",
+   "mesa",
+   "leche",
+   "total",
+   "gracias",
+   "visita",
+   "contado"
+  ]
+ },
+ "07_sp_straatnaambord.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "calle",
+   "martin",
+   "heros"
+  ],
+  "kader": [
+   0.55,
+   0.08,
+   0.82,
+   0.32
+  ]
+ },
+ "10_sp_waarschuwingsbord.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "ayuntamiento",
+   "iruela",
+   "atencion",
+   "prohibido",
+   "acceso",
+   "almena",
+   "peligro",
+   "caida"
+  ],
+  "kader": [
+   0.12,
+   0.08,
+   0.97,
+   0.62
+  ]
+ },
+ "11_sp_prijskaartje.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "alubias",
+   "garbanzos",
+   "lentejas"
+  ],
+  "kader": [
+   0.0,
+   0.0,
+   0.5,
+   0.45
+  ]
+ },
+ "12_sp_bord_veraf.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "calle",
+   "basilica"
+  ],
+  "kader": [
+   0.33,
+   0.38,
+   0.62,
+   0.58
+  ]
+ },
+ "13_sp_bijsluiter_medicijn.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "guayacinamil",
+   "marca",
+   "registrada",
+   "inyectable",
+   "vias",
+   "respiratorias",
+   "formula",
+   "preparado",
+   "laboratorio",
+   "barcelona"
+  ],
+  "kader": [
+   0.03,
+   0.18,
+   0.97,
+   0.87
+  ]
+ },
+ "14_sp_etiket_ingredienten.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "queso",
+   "gluten",
+   "ingredientes",
+   "leche",
+   "fermentos",
+   "lacticos",
+   "calcio",
+   "sodio",
+   "contiene",
+   "derivados",
+   "lacteos",
+   "conservar",
+   "refrigerado"
+  ]
+ },
+ "15_sp_folder_flyer.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "carnaval",
+   "santa",
+   "cruz",
+   "tenerife",
+   "febrero",
+   "interes",
+   "turistico",
+   "internacional"
+  ],
+  "kader": [
+   0.0,
+   0.8,
+   1.0,
+   1.0
+  ]
+ },
+ "16_sp_formulier.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "ejercito",
+   "espanol",
+   "cartilla",
+   "militar",
+   "caja",
+   "recluta",
+   "alistamiento",
+   "general",
+   "corresponde",
+   "documento",
+   "identidad",
+   "personal",
+   "obligatoria",
+   "leyes",
+   "febrero"
+  ]
+ },
+ "17_sp_handgeschreven_briefje.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "ciudadania",
+   "politica"
+  ],
+  "kader": [
+   0.18,
+   0.12,
+   0.72,
+   1.0
+  ]
+ },
+ "18_sp_spiegeling_glas.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "quemad",
+   "viejos",
+   "lenos",
+   "bebed",
+   "vinos",
+   "leed",
+   "libros",
+   "tened",
+   "amigos"
+  ],
+  "kader": [
+   0.22,
+   0.12,
+   0.75,
+   0.92
+  ]
+ },
+ "20_sp_scherm.jpg": {
+  "taal": "spa",
+  "woorden": [
+   "billetes"
+  ]
+ },
+ "21_de_krijtbord_dagmenu.jpg": {
+  "taal": "deu",
+  "woorden": [
+   "augustiner",
+   "munchen",
+   "brotzeiten",
+   "obatzda",
+   "wurstsalat",
+   "kalter",
+   "braten",
+   "gemischter",
+   "brot"
+  ]
+ },
+ "22_fr_kassabon.jpg": {
+  "taal": "fra",
+  "woorden": [
+   "rappel",
+   "toutes",
+   "pizzas",
+   "surgelees",
+   "possession",
+   "produit",
+   "consommez",
+   "informations",
+   "service",
+   "client",
+   "gratuits"
+  ]
+ },
+ "23_nl_vertrekbord_ns.jpg": {
+  "taal": "nld",
+  "woorden": [
+   "vertrekkende",
+   "treinen",
+   "vertrek",
+   "brussel",
+   "zuid",
+   "spoor",
+   "intercity",
+   "haag",
+   "centraal",
+   "leiden",
+   "sprinter",
+   "breda",
+   "rotterdam",
+   "minuten",
+   "hoofddorp",
+   "klas"
+  ]
+ },
+ "24_nl_etiket_ingredienten.jpg": {
+  "taal": "nld",
+  "woorden": [
+   "ingredienten",
+   "room",
+   "vetgehalte",
+   "behandeld",
+   "melk",
+   "stabilisator"
+  ]
+ },
+ "25_en_bord.jpg": {
+  "taal": "eng",
+  "woorden": [
+   "caution",
+   "corrosive",
+   "sulphuric",
+   "acid",
+   "enter"
+  ],
+  "kader": [
+   0.4,
+   0.33,
+   0.7,
+   0.68
+  ]
+ }
+}

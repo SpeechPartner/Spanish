@@ -4,7 +4,7 @@
 set -e
 NR=${1:-1}; BRON=/home/claude/spanish; DOEL=/home/claude/testindeling
 rm -rf $DOEL; mkdir -p $DOEL
-(cd $BRON && tar cf - --exclude=.git --exclude=tests --exclude=hub --exclude=hubtest --exclude=testversie --exclude=vertaaltest --exclude=testindeling --exclude='*.orig' .) | (cd $DOEL && tar xf -)
+(cd $BRON && tar cf - --exclude=.git --exclude=tests --exclude=hub --exclude=hubtest --exclude=testversie --exclude=vertaaltest --exclude=testindeling --exclude=ocr --exclude=ocr_testset --exclude='*.orig' .) | (cd $DOEL && tar xf -)
 cd $DOEL
 sed -i 's/gg_/ti_/g' index.html webshop.html js/app.js js/speels.js js/berg.js
 sed -i "s/const CACHE_VERSION = \"gespreksgids-v[0-9.]*\";/const CACHE_VERSION = \"sp-testindeling-v$NR\";/" sw.js
@@ -18,3 +18,5 @@ fi
 grep -q "sp-testindeling-v$NR" sw.js && echo "gebouwd: $DOEL (cache sp-testindeling-v$NR)"
 # Testversie 6: stap 0 Eerst de basis en Oefen dit gesprek (alleen in de testversie)
 python3 /home/claude/werk/basis/patch-basis.py $DOEL
+# Testversie 8: Foto vertalen (alleen in de testversie)
+python3 /home/claude/werk/camera/patch-camera.py $DOEL

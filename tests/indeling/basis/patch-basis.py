@@ -33,7 +33,7 @@ vervang(A, '''"small terug-hub", function () { S.lpOpen = null; render(); }));''
 
 FUNCS = r'''
   // Alleen in de testversie: toegang voor de browsertest
-  window.SP_TI = { S: function () { return S; }, render: function () { render(); }, gids: function () { return TAB_GUIDE; }, L: function (x) { return L(x); } };
+  window.SP_TI = { S: function () { return S; }, render: function () { render(); }, gids: function () { return TAB_GUIDE; }, L: function (x) { return L(x); }, vertaal: function (t) { return esToLang(t); } };
   // ---- Stap 0: eerst de basis (per onderwerp, voor wie net begint) ----
   function lpHeeftBasis(id) { return typeof LP_BASIS !== "undefined" && !!LP_BASIS[id]; }
   function lpBasisKlaar(id) { var s = store.get("lpBasis", {}); return !!(s && s[id]); }
