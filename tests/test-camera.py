@@ -2,8 +2,9 @@
 - 📷 naast de microfoon opent de pagina Foto vertalen; eerst de eenmalige download (met grootte), daarna een foto kiezen.
 - Na de download staan motor en taalbestand in de cache sp-ocr-v1.
 - Kader slepen op de foto, Lees tekst: regels met vertaling, 🔊, ☆ en ✏️; verbeteren werkt.
-- Meting: per foto uit de testset het deel van de sleutelwoorden dat de app leest (met kader zoals een gebruiker
-  dat zou slepen); het gemiddelde moet minstens MIN_SCORE zijn en het formulier en de waarschuwing moeten goed gaan.
+- Meting: per foto uit de testset het deel van de sleutelwoorden dat de app leest, met kader zoals een gebruiker
+  dat zou slepen en ook zonder kader (hele foto); het gemiddelde moet minstens MIN_SCORE zijn en het formulier,
+  de menukaart en de waarschuwing moeten goed gaan. Ook de andere talen (Duits, Frans, Nederlands, Engels).
 - Offline: na de download werkt lezen ook zonder internet.
 - Hulpteksten noemen Foto vertalen; geen fouten in de console.
 Gebruik: python3 tests/test-camera.py [adres testindeling/index.html] [map testset] [sleutelwoorden.json]"""
@@ -14,8 +15,8 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8870/testindeling/
 SET = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/werk/ocr/testset"
 SW = json.load(open(sys.argv[3] if len(sys.argv) > 3 else "/home/claude/werk/ocr/sleutelwoorden.json", encoding="utf8"))
 LIVE = "github.io" in URL
-BASIS = "https://speechpartner.github.io/Spanish/ocr/" if LIVE else "http://127.0.0.1:8870/spanish/ocr/"
-MIN_SCORE = 30   # nulmeting Tesseract 17-12-2026: 32%; bewaakt dat het niet slechter wordt
+BASIS = "https://speechpartner.github.io/Spanish/ocr/paddle/" if LIVE else "http://127.0.0.1:8870/spanish/ocr/paddle/"
+MIN_SCORE = 50   # PaddleOCR 17-12-2026: 58% met kader, Tesseract was 32%; bewaakt dat het niet slechter wordt
 fouten = []
 def check(ok, wat, info=""):
     print(("  ok  " if ok else "  FOUT ") + wat + ("" if ok else "  (" + str(info)[:300] + ")"))
@@ -37,19 +38,19 @@ with sync_playwright() as p:
     pg.on("console", lambda m: pe.append(m.text) if m.type == "error" and "favicon" not in m.text and "Failed to load resource" not in m.text else None)
     pg.add_init_script("window.SP_TEST_UUR = 12; window.OCR_BASIS = %s; try { if (!sessionStorage.getItem('t')) { localStorage.clear(); sessionStorage.setItem('t', '1'); } localStorage.setItem('ti_introKlaar', 'true'); localStorage.setItem('ti_lang', JSON.stringify('nl')); localStorage.setItem('ti_toegevoegd', JSON.stringify('9.9')) } catch (e) {}" % json.dumps(BASIS))
     pg.goto(URL); pg.wait_for_timeout(5000)
-    pg.evaluate("() => caches.delete('sp-ocr-v1')")
+    pg.evaluate("() => caches.delete('sp-ocr-v2')")
 
     check(pg.evaluate("() => !!document.getElementById('cbtn')"), "📷-knop naast de microfoon")
     klik(pg, "#cbtn"); pg.wait_for_timeout(600)
     t = tekst(pg)
     check("Foto vertalen" in t and "MB" in t and pg.evaluate("() => !!document.querySelector('.cam-dl')"), "pagina Foto vertalen met eenmalige download", t[:200])
     klik(pg, ".cam-dl")
-    for i in range(120):
+    for i in range(300):
         if pg.evaluate("() => SP_TI.S().camKlaar === true"): break
         pg.wait_for_timeout(500)
     check(pg.evaluate("() => SP_TI.S().camKlaar === true"), "download klaar", tekst(pg)[:200])
-    n = pg.evaluate("() => caches.open('sp-ocr-v1').then(c => c.keys()).then(k => k.length)")
-    check(n == 4, "motor en taalbestand in de cache sp-ocr-v1", n)
+    n = pg.evaluate("() => caches.open('sp-ocr-v2').then(c => c.keys()).then(k => k.length)")
+    check(n == 6, "leesmotor en modellen in de cache sp-ocr-v2", n)
     check(pg.evaluate("() => !!document.querySelector('.cam-kies-knop')"), "daarna: knop Maak of kies een foto")
 
     # Een foto met kader: de waarschuwing
@@ -88,18 +89,22 @@ with sync_playwright() as p:
     check(pg.evaluate("() => document.querySelector('.cam-regel .es').textContent") == "Peligro" and "gevaar" in tekst(pg, ".cam-regel").lower(), "✏️ verbeteren werkt en de vertaling past zich aan", tekst(pg, ".cam-regel"))
 
     # Meting op de testset
-    uitslag = {}
+    uitslag = {}; heel = {}
     for f, s in SW.items():
-        if s["taal"] != "spa" or not os.path.exists(os.path.join(SET, f)): continue
-        foto(f); kader(s.get("kader"))
-        t0 = time.time(); r = lees()
-        alles = norm(" ".join(r))
-        gev = [w for w in s["woorden"] if norm(w).strip() in alles]
-        uitslag[f] = {"score": round(100 * len(gev) / len(s["woorden"])), "s": round(time.time() - t0, 1), "regels": r[:30]}
-        print("      %-34s %3d%%  %4.1f s  %d regels" % (f, uitslag[f]["score"], uitslag[f]["s"], len(r)))
-    gem = round(sum(u["score"] for u in uitslag.values()) / max(1, len(uitslag)))
-    json.dump(uitslag, open("/tmp/camera-meting.json", "w"), ensure_ascii=False, indent=1)
-    check(gem >= MIN_SCORE, "gemiddeld %d%% van de sleutelwoorden gelezen (Spaans, %d foto's)" % (gem, len(uitslag)), gem)
+        if not os.path.exists(os.path.join(SET, f)): continue
+        for met in (True, False):
+            foto(f); kader(s.get("kader") if met else None)
+            t0 = time.time(); r = lees()
+            alles = norm(" ".join(r))
+            gev = [w for w in s["woorden"] if norm(w).strip() in alles]
+            u = {"score": round(100 * len(gev) / len(s["woorden"])), "s": round(time.time() - t0, 1), "regels": r[:30], "taal": s["taal"]}
+            (uitslag if met else heel)[f] = u
+        print("      %-34s kader %3d%% %4.1f s | hele foto %3d%% %4.1f s" % (f, uitslag[f]["score"], uitslag[f]["s"], heel[f]["score"], heel[f]["s"]))
+    def gem(d, sp=True): x = [u["score"] for u in d.values() if (u["taal"] == "spa") == sp]; return round(sum(x) / max(1, len(x)))
+    json.dump({"kader": uitslag, "heel": heel}, open("/tmp/camera-meting.json", "w"), ensure_ascii=False, indent=1)
+    check(gem(uitslag) >= MIN_SCORE, "Spaans met kader: gemiddeld %d%% van de sleutelwoorden gelezen" % gem(uitslag), gem(uitslag))
+    check(gem(heel) >= MIN_SCORE, "Spaans hele foto: gemiddeld %d%%" % gem(heel), gem(heel))
+    check(gem(uitslag, False) >= MIN_SCORE, "andere talen met kader: gemiddeld %d%%" % gem(uitslag, False), gem(uitslag, False))
     for f in ["16_sp_formulier.jpg", "10_sp_waarschuwingsbord.jpg", "01_sp_menukaart_recht.jpg"]:
         if f in uitslag: check(uitslag[f]["score"] >= 80, "goed leesbaar: " + f, uitslag[f]["score"])
 

@@ -59,7 +59,6 @@ const ASSETS = [
   "./js/dubbelzinnig.js",
   "./js/berg.js",
   "./js/zelf.js",
-  "./js/voorbewerk.js",
   "./js/ocr.js",
   "./js/app.js",
   "./js/whisper-worker.js",

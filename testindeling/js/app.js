@@ -877,6 +877,43 @@
     setTimeout(function () { camTeken(cv); }, 0);
     return wrap;
   }
+
+  // Leesfouten herstellen met de woordenlijst van de app: een woord dat niet bestaat, maar wel als je één
+  // letter vervangt die de leesmotor vaak verwart (O/D, C/G, I/l/1, 0/O ...), wordt dat woord. Accenten erbij
+  // als het woord maar op één manier bestaat (CAIDA → CAÍDA). Bij twijfel blijft het woord zoals het was.
+  var CAM_VERWAR = { o: "dqc0", d: "o", c: "goe", g: "c", i: "lt1", l: "i1", e: "fc", f: "e", u: "v", v: "u", n: "mh", m: "n", h: "n", s: "5", b: "e", t: "i", "0": "o", "1": "il", "5": "s", "6": "g", "8": "b" };
+  var CAM_WOORD = null;
+  function camKaal(w) { return String(w).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function camWoorden() {
+    if (CAM_WOORD) return CAM_WOORD;
+    var V = {}, voeg = function (w) { if (!w || /\s/.test(w)) return; var k = camKaal(w); if (V[k] === undefined) V[k] = w; else if (V[k] !== w) V[k] = null; };
+    Object.keys(REVS[lang] || {}).forEach(voeg);
+    if (typeof ZINC !== "undefined" && ZINC.ESF) Object.keys(ZINC.ESF).forEach(voeg);
+    return (CAM_WOORD = V);
+  }
+  function camVorm(orig, woord) {
+    if (/[A-Za-zÀ-ÿ]/.test(orig) && orig === orig.toUpperCase()) return woord.toUpperCase();
+    if (orig.charAt(0) === orig.charAt(0).toUpperCase()) return woord.charAt(0).toUpperCase() + woord.slice(1);
+    return woord;
+  }
+  function camCorrigeer(tekst) {
+    var V = camWoorden();
+    return String(tekst).replace(/[0-9A-Za-zÀ-ÿ]{4,}/g, function (w) {
+      if (/^\d+$/.test(w)) return w;
+      var k = camKaal(w);
+      if (V[k] !== undefined) return V[k] ? camVorm(w, V[k]) : w;
+      var kand = {};
+      for (var i = 0; i < k.length; i++) {
+        var alt = CAM_VERWAR[k.charAt(i)] || "";
+        for (var j = 0; j < alt.length; j++) {
+          var x = k.slice(0, i) + alt.charAt(j) + k.slice(i + 1);
+          if (V[x]) kand[V[x]] = 1;
+        }
+      }
+      var ks = Object.keys(kand);
+      return ks.length === 1 ? camVorm(w, ks[0]) : w;
+    });
+  }
   function camLees() {
     var c = S.cam; if (!c || !c.beeld || c.bezig) return;
     c.bezig = true; c.regels = null; c.fout = ""; c.gekozen = null;
@@ -885,6 +922,7 @@
       c.status = L(m("Tekst lezen…", "Reading text…", "Text wird gelesen…", "Lecture du texte…")) + " " + Math.round(p * 100) + "%";
       var s = document.querySelector(".cam-status"); if (s) s.textContent = c.status;
     } }).then(function (r) {
+      r.forEach(function (x) { x.gelezen = x.tekst; x.tekst = camCorrigeer(x.tekst); });
       c.bezig = false; c.status = ""; c.regels = r; render();
       var l = document.querySelector(".cam-regels"); if (l && l.scrollIntoView) l.scrollIntoView({ block: "start" });
     }, function (e) {
@@ -970,7 +1008,7 @@
     }
     if (c.status && !c.beeld) w.appendChild(el("div", "note cam-status", c.status));
     if (c.beeld) {
-      w.appendChild(el("div", "note", L(m("Sleep met je vinger een kader om de tekst die je wilt lezen: dat werkt beter dan de hele foto. Tik daarna op Lees tekst.", "Drag a frame around the text you want to read with your finger: that works better than the whole photo. Then tap Read text.", "Zieh mit dem Finger einen Rahmen um den Text, den du lesen willst: Das klappt besser als das ganze Foto. Tippe dann auf Text lesen.", "Trace avec ton doigt un cadre autour du texte à lire : c'est plus fiable que la photo entière. Puis touche Lire le texte."))));
+      w.appendChild(el("div", "note", L(m("Tik op Lees tekst. Wil je maar een deel lezen, sleep dan eerst met je vinger een kader om die tekst.", "Tap Read text. To read only part of it, first drag a frame around that text with your finger.", "Tippe auf Text lesen. Willst du nur einen Teil lesen, zieh zuerst mit dem Finger einen Rahmen um diesen Text.", "Touche Lire le texte. Pour ne lire qu'une partie, trace d'abord avec ton doigt un cadre autour de ce texte."))));
       w.appendChild(camCanvas());
       var rij = el("div", "chips cam-knoppen");
       var lb = btn("🔎 " + (c.kader ? L(m("Lees tekst in het kader", "Read text in the frame", "Text im Rahmen lesen", "Lire le texte du cadre")) : L(m("Lees tekst", "Read text", "Text lesen", "Lire le texte"))), "primary cam-lees", camLees);
@@ -4818,10 +4856,10 @@
           m("Is een onderwerp nog te moeilijk? Kies boven stap 1 de stap 0 Eerst de basis: korte zinnen zoals ¡Hola! en Soy..., woord voor woord uitgelegd, met de taalregels voor dat gesprek en een korte check.", "Is a topic still too hard? Above step 1, choose step 0 The basics first: short sentences like ¡Hola! and Soy..., explained word by word, with the language rules for that conversation and a quick check.", "Ist ein Thema noch zu schwer? Wähle über Schritt 1 den Schritt 0 Erst die Grundlagen: kurze Sätze wie ¡Hola! und Soy..., Wort für Wort erklärt, mit den Sprachregeln für dieses Gespräch und einer kurzen Prüfung.", "Un thème est encore trop difficile ? Au-dessus de l'étape 1, choisis l'étape 0 D'abord les bases : des phrases courtes comme ¡Hola! et Soy..., expliquées mot à mot, avec les règles pour cette conversation et une petite vérification.")] },
     { n: m("Foto vertalen", "Translate a photo", "Foto übersetzen", "Traduire une photo"),
       w: m("Maak een foto van een menukaart, bord of etiket: de app leest de tekst en vertaalt elke regel.", "Take a photo of a menu, sign or label: the app reads the text and translates every line.", "Mach ein Foto von einer Speisekarte, einem Schild oder Etikett: Die App liest den Text und übersetzt jede Zeile.", "Prends en photo un menu, un panneau ou une étiquette : l'application lit le texte et traduit chaque ligne."),
-      k: [m("Tik bovenaan op 📷 naast de microfoon. De eerste keer download je de leesmotor (eenmalig, een paar MB); daarna werkt het offline.", "Tap 📷 next to the microphone at the top. The first time you download the reading engine (once, a few MB); after that it works offline.", "Tippe oben auf 📷 neben dem Mikrofon. Beim ersten Mal lädst du die Lese-Engine herunter (einmalig, ein paar MB); danach geht es offline.", "Touche 📷 à côté du micro en haut. La première fois, tu télécharges le moteur de lecture (une fois, quelques Mo) ; ensuite, ça marche hors ligne."),
-          m("Sleep met je vinger een kader om de tekst en tik op Lees tekst.", "Drag a frame around the text with your finger and tap Read text.", "Zieh mit dem Finger einen Rahmen um den Text und tippe auf Text lesen.", "Trace un cadre autour du texte avec ton doigt et touche Lire le texte."),
+      k: [m("Tik bovenaan op 📷 naast de microfoon. De eerste keer download je de leesmotor (eenmalig, ongeveer 28 MB voor alle talen); daarna werkt het offline.", "Tap 📷 next to the microphone at the top. The first time you download the reading engine (once, about 28 MB for all languages); after that it works offline.", "Tippe oben auf 📷 neben dem Mikrofon. Beim ersten Mal lädst du die Lese-Engine herunter (einmalig, etwa 28 MB für alle Sprachen); danach geht es offline.", "Touche 📷 à côté du micro en haut. La première fois, tu télécharges le moteur de lecture (une fois, environ 28 Mo pour toutes les langues) ; ensuite, ça marche hors ligne."),
+          m("Tik op Lees tekst. Wil je maar een deel, sleep dan eerst een kader om die tekst.", "Tap Read text. For just one part, first drag a frame around that text.", "Tippe auf Text lesen. Für nur einen Teil zieh zuerst einen Rahmen um diesen Text.", "Touche Lire le texte. Pour une partie seulement, trace d'abord un cadre autour de ce texte."),
           m("Elke regel krijgt een vertaling, 🔊 om hem te horen en ☆ om hem te bewaren. Met ✏️ verbeter je een verkeerd gelezen regel.", "Each line gets a translation, 🔊 to hear it and ☆ to save it. Use ✏️ to correct a misread line.", "Jede Zeile bekommt eine Übersetzung, 🔊 zum Anhören und ☆ zum Speichern. Mit ✏️ korrigierst du eine falsch gelesene Zeile.", "Chaque ligne a une traduction, 🔊 pour l'écouter et ☆ pour la garder. Avec ✏️, tu corriges une ligne mal lue."),
-          m("Gedrukte tekst lukt het best. Handschrift en krijtborden lukken vaak niet.", "Printed text works best. Handwriting and chalkboards often don't work.", "Gedruckter Text klappt am besten. Handschrift und Kreidetafeln klappen oft nicht.", "Le texte imprimé marche le mieux. L'écriture manuscrite et les ardoises marchent souvent mal.")] },
+          m("Gedrukte tekst lukt het best. Handschrift en kleine of sierlijke letters lukken vaak niet.", "Printed text works best. Handwriting and small or decorative letters often don't work.", "Gedruckter Text klappt am besten. Handschrift und kleine oder verzierte Buchstaben klappen oft nicht.", "Le texte imprimé marche le mieux. L'écriture manuscrite et les lettres petites ou décoratives marchent souvent mal.")] },
     { n: m("Naslag", "Look up", "Nachschlagen", "Référence"),
       w: m("Alles opzoeken op één plek: zinnen, situaties, regels en onderwerpen.", "Look everything up in one place: phrases, situations, rules and topics.", "Alles an einem Ort nachschlagen: Sätze, Situationen, Regeln und Themen.", "Tout chercher au même endroit : phrases, situations, règles et thèmes."),
       k: [m("Typ een woord in het Spaans of in je eigen taal.", "Type a word in Spanish or in your own language.", "Tippe ein Wort auf Spanisch oder in deiner Sprache.", "Tape un mot en espagnol ou dans ta langue."),

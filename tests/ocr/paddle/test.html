@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body><script src="dist/paddle.min.js"></script>
+<script>
+const P = SPPaddle; const base = location.href.replace(/[^/]*$/, "");
+P.ort.env.wasm.wasmPaths = { mjs: base + "dist/ort-wasm-simd-threaded.mjs", wasm: base + "dist/ort-wasm-simd-threaded.wasm" };
+P.ort.env.wasm.numThreads = 1;
+window.svc = new P.PaddleOcrService({ model: { detection: base + "models/det.onnx", recognition: base + "models/latin_rec.onnx", charactersDictionary: base + "models/latin_dict.txt" }, processing: { engine: "canvas-native" }, session: { executionProviders: ["wasm"] } });
+window.klaar = svc.initialize().then(() => "ok", (e) => "FOUT " + e);
+window.lees = async (url, k) => { const bl = await (await fetch(url)).blob(); const bm = await createImageBitmap(bl, { imageOrientation: "from-image" });
+  let c = document.createElement("canvas"); const sx = k ? k[0]*bm.width : 0, sy = k ? k[1]*bm.height : 0, sw = k ? (k[2]-k[0])*bm.width : bm.width, sh = k ? (k[3]-k[1])*bm.height : bm.height;
+  c.width = Math.round(sw); c.height = Math.round(sh); c.getContext("2d").drawImage(bm, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  const t0 = performance.now(); const r = await svc.recognize(c); return { text: r.text, ms: performance.now() - t0, lines: (r.lines || []).length, keys: Object.keys(r) }; };
+</script>
