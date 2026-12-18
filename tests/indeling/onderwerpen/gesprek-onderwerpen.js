@@ -129,6 +129,20 @@ var GESPREK_ONDERWERPEN = (function () {
         "¿Siempre hace tanto calor?|=|Is het altijd zo warm?|=|Is it always this hot?|Ist es immer so warm?|=|Il fait toujours aussi chaud ?|=",
         "¿Está lejos de aquí?|=|Is dat ver van hier?|=|Is it far from here?|Ist das weit von hier?|=|C'est loin d'ici ?|=",
         "¿Cómo llego allí?|=|Hoe kom ik daar?|=|How do I get there?|Wie komme ich dorthin?|=|Comment est-ce que j'y vais ?|="] },
+    { id: "bedanken", ico: "🙏", naam: N("Bedanken", "Thanks", "Danken", "Merci", "Gracias"),
+      vragen: [
+        "¿Puedo ayudarte en algo?|¿Puedo ayudarle en algo?|Kan ik je ergens mee helpen?|Kan ik u ergens mee helpen?|Can I help you with anything?|Kann ich dir irgendwie helfen?|Kann ich Ihnen irgendwie helfen?|Je peux t'aider ?|Je peux vous aider ?",
+        "¿Te ha gustado?|¿Le ha gustado?|Vond je het leuk?|Vond u het leuk?|Did you enjoy it?|Hat es dir gefallen?|Hat es Ihnen gefallen?|Ça t'a plu ?|Ça vous a plu ?",
+        "¿Te invito a un café?|¿Le invito a un café?|Mag ik je op een kop koffie trakteren?|Mag ik u op een kop koffie trakteren?|Can I buy you a coffee?|Darf ich dich auf einen Kaffee einladen?|Darf ich Sie auf einen Kaffee einladen?|Je peux t'offrir un café ?|Je peux vous offrir un café ?",
+        "¿Cómo puedo devolverte el favor?|¿Cómo puedo devolverle el favor?|Hoe kan ik iets voor je terugdoen?|Hoe kan ik iets voor u terugdoen?|How can I return the favour?|Wie kann ich mich bei dir revanchieren?|Wie kann ich mich bei Ihnen revanchieren?|Comment est-ce que je peux te remercier ?|Comment est-ce que je peux vous remercier ?"],
+      over: [
+        "Muchas gracias.|Heel erg bedankt.|Thank you very much.|Vielen Dank.|Merci beaucoup.",
+        "Gracias por tu ayuda.|Gracias por su ayuda.|Bedankt voor je hulp.|Bedankt voor uw hulp.|Thanks for your help.|Danke für deine Hilfe.|Danke für Ihre Hilfe.|Merci pour ton aide.|Merci pour votre aide.",
+        "Eres muy amable.|Es usted muy amable.|Wat aardig van je.|Wat vriendelijk van u.|That's very kind of you.|Das ist sehr nett von dir.|Das ist sehr nett von Ihnen.|C'est très gentil de ta part.|C'est très gentil de votre part."],
+      door: [
+        "¿Necesitas algo más?|¿Necesita algo más?|Heb je nog iets nodig?|Heeft u nog iets nodig?|Do you need anything else?|Brauchst du noch etwas?|Brauchen Sie noch etwas?|Tu as besoin d'autre chose ?|Vous avez besoin d'autre chose ?",
+        "¿No es molestia?|=|Is het geen moeite?|=|Is it no trouble?|Macht es dir keine Mühe?|Macht es Ihnen keine Mühe?|Ça ne te dérange pas ?|Ça ne vous dérange pas ?",
+        "¿Te puedo escribir?|¿Le puedo escribir?|Mag ik je een berichtje sturen?|Mag ik u een bericht sturen?|Can I message you?|Darf ich dir schreiben?|Darf ich Ihnen schreiben?|Je peux t'écrire ?|Je peux vous écrire ?"] },
     { id: "afscheid", ico: "👋", naam: N("Afscheid", "Goodbye", "Abschied", "Au revoir", "Despedida"), afscheid: true,
       vragen: [
         "Bueno, tengo que irme.|=|Nou, ik moet gaan.|=|Well, I have to go.|So, ich muss jetzt gehen.|=|Bon, je dois y aller.|=",

@@ -1,0 +1,190 @@
+# Eerst de basis, Franse app. W|stukje|nl|en|de|fr|es   S|zin|nl|en|de|fr|es|stukjes (met +)   Z|onderwerp|regels
+W|Salut !|hoi, hallo (informeel)|hi (informal)|hallo (informell)|-|hola (informal)
+W|Je|ik|I|ich|-|yo
+W|je|ik|I|ich|-|yo
+W|suis|ben (van être)|am (from être)|bin (von être)|-|soy, estoy (de être)
+W|Je m'appelle|ik heet (letterlijk: ik noem mezelf)|my name is (literally: I call myself)|ich heiße (wörtlich: ich nenne mich)|-|me llamo
+W|Comment|hoe|how|wie|-|cómo
+W|tu t'appelles ?|heet jij (tu = jij, informeel)|are you called (tu = informal you)|heißt du (tu = du)|-|te llamas (tu = tú)
+W|viens|kom (van venir)|come (from venir)|komme (von venir)|-|vengo (de venir)
+W|des Pays-Bas|uit Nederland (des = de + les)|from the Netherlands (des = de + les)|aus den Niederlanden (des = de + les)|-|de los Países Bajos (des = de + les)
+W|C'est|het is, dat is|it is|es ist|-|es
+W|un plaisir|een plezier (mannelijk: un)|a pleasure (masculine: un)|eine Freude (männlich: un)|-|un placer (masculino: un)
+W|Un|een (bij een mannelijk woord)|a (with a masculine word)|ein (bei einem männlichen Wort)|-|un (con una palabra masculina)
+W|un|een (bij een mannelijk woord)|a (with a masculine word)|ein (bei einem männlichen Wort)|-|un (con una palabra masculina)
+W|billet,|kaartje (le billet)|ticket (le billet)|Fahrkarte (le billet)|-|billete (le billet)
+W|s'il vous plaît|alstublieft (letterlijk: als het u bevalt)|please (literally: if it pleases you)|bitte (wörtlich: wenn es Ihnen gefällt)|-|por favor (literalmente: si le gusta)
+W|aller-retour|retour (heen en terug)|return (there and back)|Hin- und Rückfahrt|-|ida y vuelta
+W|À quelle heure|hoe laat|what time|um wie viel Uhr|-|a qué hora
+W|part|vertrekt (van partir)|leaves (from partir)|fährt ab (von partir)|-|sale (de partir)
+W|le train ?|de trein (le: mannelijk)|the train (le: masculine)|der Zug (le: männlich)|-|el tren (le: masculino)
+W|Merci beaucoup|heel erg bedankt|thank you very much|vielen Dank|-|muchas gracias
+W|Pardon,|pardon|excuse me|Entschuldigung|-|perdone
+W|où est|waar is|where is|wo ist|-|dónde está
+W|le musée ?|het museum (le: mannelijk)|the museum (le: masculine)|das Museum (le: männlich)|-|el museo (le: masculino)
+W|Tout droit|rechtdoor|straight on|geradeaus|-|todo recto
+W|À gauche|naar links|to the left|nach links|-|a la izquierda
+W|ou|of|or|oder|-|o
+W|à droite|naar rechts|to the right|nach rechts|-|a la derecha
+W|loin ?|ver|far|weit|-|lejos
+W|À l'hôtel,|naar het hotel (à + l'hôtel)|to the hotel (à + l'hôtel)|zum Hotel (à + l'hôtel)|-|al hotel (à + l'hôtel)
+W|Ce n'est pas|het is niet (ne … pas = niet)|it is not (ne … pas = not)|es ist nicht (ne … pas = nicht)|-|no es (ne … pas = no)
+W|urgent|dringend|urgent|dringend|-|urgente
+W|combien ?|hoeveel|how much|wie viel|-|cuánto
+W|combien|hoeveel|how much|wie viel|-|cuánto
+W|Merci.|dank u, bedankt|thanks|danke|-|gracias
+W|Merci|dank u, bedankt|thank you|danke|-|gracias
+W|Au revoir !|tot ziens|goodbye|auf Wiedersehen|-|adiós
+W|café,|koffie (le café)|coffee (le café)|Kaffee (le café)|-|café (le café)
+W|Avec|met|with|mit|-|con
+W|du lait|melk (du = wat, een beetje)|milk (du = some)|Milch (du = etwas)|-|leche (du = un poco de)
+W|À emporter|om mee te nemen|to take away|zum Mitnehmen|-|para llevar
+W|Sur place|hier (opeten of opdrinken)|to have here|hier (essen oder trinken)|-|para tomar aquí
+W|Une|een (bij een vrouwelijk woord)|a (with a feminine word)|eine (bei einem weiblichen Wort)|-|una (con una palabra femenina)
+W|une|een (bij een vrouwelijk woord)|a (with a feminine word)|eine (bei einem weiblichen Wort)|-|una (con una palabra femenina)
+W|table|tafel (la table)|table (la table)|Tisch (la table)|-|mesa (la table)
+W|pour deux,|voor twee|for two|für zwei|-|para dos
+W|voudrais|zou graag willen (van vouloir, beleefd)|would like (from vouloir, polite)|möchte (von vouloir, höflich)|-|quisiera (de vouloir, cortés)
+W|de l'eau|water (de l' = wat, een beetje)|some water (de l' = some)|Wasser (de l' = etwas)|-|agua (de l' = un poco de)
+W|délicieux !|heerlijk|delicious|köstlich|-|delicioso
+W|L'addition,|de rekening (l'addition)|the bill (l'addition)|die Rechnung (l'addition)|-|la cuenta (l'addition)
+W|Ça|het, dat|it, that|das, es|-|eso
+W|coûte|kost (van coûter)|costs (from coûter)|kostet (von coûter)|-|cuesta (de coûter)
+W|Par carte,|met de (bank)kaart|by card|mit Karte|-|con tarjeta
+W|En espèces|contant|in cash|bar|-|en efectivo
+W|sac,|tas, tasje (le sac)|bag (le sac)|Tüte (le sac)|-|bolsa (le sac)
+W|Bonjour|goedendag, hallo|hello, good morning|guten Tag|-|buenos días
+W|J'ai|ik heb (van avoir)|I have (from avoir)|ich habe (von avoir)|-|tengo (de avoir)
+W|réservation|reservering (la réservation)|booking (la réservation)|Reservierung (la réservation)|-|reserva (la réservation)
+W|Voici|hier is|here is|hier ist|-|aquí tiene
+W|mon passeport|mijn paspoort|my passport|mein Pass|-|mi pasaporte
+W|Il y a|er is, er zijn|there is|es gibt|-|hay
+W|du wifi ?|wifi|wifi|WLAN|-|wifi
+W|Qu'est-ce qui|wat|what|was|-|qué
+W|ne va pas ?|gaat niet goed (ne … pas = niet)|is wrong (ne … pas = not)|stimmt nicht (ne … pas = nicht)|-|no va bien (ne … pas = no)
+W|ne me sens pas|voel me niet (van se sentir)|don't feel (from se sentir)|fühle mich nicht (von se sentir)|-|no me siento (de se sentir)
+W|bien|goed|well|gut|-|bien
+W|J'ai mal|ik heb pijn|it hurts|ich habe Schmerzen|-|me duele
+W|à la tête|aan het hoofd|in the head|am Kopf|-|la cabeza
+W|de la fièvre|koorts (de la = wat, een beetje)|a fever|Fieber|-|fiebre
+W|rendez-vous|afspraak (le rendez-vous)|appointment (le rendez-vous)|Termin (le rendez-vous)|-|cita (le rendez-vous)
+W|Vous avez|heeft u (vous = u, beleefd)|do you have (vous = polite you)|haben Sie (vous = Sie)|-|tiene usted (vous = usted)
+W|quelque chose|iets|something|etwas|-|algo
+W|lundi ?|maandag|Monday|Montag|-|lunes
+W|Lundi,|maandag|on Monday|am Montag|-|el lunes
+W|je ne peux pas|ik kan niet (van pouvoir)|I can't (from pouvoir)|ich kann nicht (von pouvoir)|-|no puedo (de pouvoir)
+W|Le matin|'s ochtends|in the morning|am Morgen|-|por la mañana
+W|Vous ouvrez|gaat u open (van ouvrir)|do you open (from ouvrir)|öffnen Sie (von ouvrir)|-|abren (de ouvrir)
+W|à quelle heure ?|hoe laat|at what time|um wie viel Uhr|-|a qué hora
+W|Vous fermez|gaat u dicht (van fermer)|do you close (from fermer)|schließen Sie (von fermer)|-|cierran (de fermer)
+W|Aujourd'hui,|vandaag|today|heute|-|hoy
+W|c'est fermé|het is gesloten|it's closed|es ist geschlossen|-|está cerrado
+W|Demain|morgen|tomorrow|morgen|-|mañana
+W|cherche|zoek (van chercher, een -er-werkwoord)|look for (from chercher, an -er verb)|suche (von chercher, ein -er-Verb)|-|busco (de chercher, un verbo en -er)
+W|chambre|kamer (la chambre)|room (la chambre)|Zimmer (la chambre)|-|habitación (la chambre)
+W|par mois ?|per maand|a month|im Monat|-|al mes
+W|Je peux|mag ik, kan ik (van pouvoir)|can I (from pouvoir)|kann ich (von pouvoir)|-|puedo (de pouvoir)
+W|la voir ?|hem zien (la = la chambre)|see it (la = the room)|es sehen (la = das Zimmer)|-|verla (la = la habitación)
+W|Tu viens|kom jij (tu = jij, informeel)|are you coming (tu = informal you)|kommst du (tu = du)|-|vienes (tu = tú)
+W|samedi ?|zaterdag|on Saturday|am Samstag|-|el sábado
+W|Oui,|ja|yes|ja|-|sí
+W|avec plaisir|graag (letterlijk: met plezier)|with pleasure|gern|-|con mucho gusto
+W|pour|voor|for|für|-|por
+W|l'invitation|de uitnodiging|the invitation|die Einladung|-|la invitación
+W|en vacances|op vakantie|on holiday|im Urlaub|-|de vacaciones
+W|ma première fois|mijn eerste keer (ma: vrouwelijk)|my first time (ma: feminine)|mein erstes Mal (ma: weiblich)|-|mi primera vez (ma: femenino)
+W|ici|hier|here|hier|-|aquí
+W|Tu me prends|neem jij mij (van prendre)|will you take me (from prendre)|nimmst du mich (von prendre)|-|me tomas (de prendre)
+W|en photo ?|op de foto|in a photo|aufs Foto|-|en una foto
+W|magnifique|prachtig|beautiful|wunderschön|-|precioso
+W|Ça va ?|hoe gaat het? (letterlijk: het gaat?)|how are you? (literally: it goes?)|wie geht's? (wörtlich: es geht?)|-|¿qué tal? (literalmente: ¿va?)
+W|Il fait|het is (bij het weer)|it is (for the weather)|es ist (beim Wetter)|-|hace (para el tiempo)
+W|chaud|warm|hot|warm|-|calor
+W|À plus tard|tot straks|see you later|bis später|-|hasta luego
+W|travaillé|gewerkt (passé composé: avoir + travaillé)|worked (passé composé: avoir + travaillé)|gearbeitet (passé composé: avoir + travaillé)|-|trabajado (passé composé: avoir + travaillé)
+W|dans un hôtel|in een hotel|in a hotel|in einem Hotel|-|en un hotel
+W|J'aime|ik vind het leuk, ik hou van|I like|ich mag|-|me gusta
+W|travailler|werken (het hele werkwoord)|to work (the infinitive)|arbeiten (die Grundform)|-|trabajar (el infinitivo)
+W|avec des gens|met mensen|with people|mit Menschen|-|con gente
+Z|kennismaken|2,0,5
+S|Salut !|Hoi!|Hi!|Hallo!|-|¡Hola!|Salut !
+S|Je suis Anna.|Ik ben Anna.|I'm Anna.|Ich bin Anna.|-|Soy Anna.|Je+suis+Anna.
+S|Je m'appelle Anna.|Ik heet Anna.|My name is Anna.|Ich heiße Anna.|-|Me llamo Anna.|Je m'appelle+Anna.
+S|Comment tu t'appelles ?|Hoe heet je?|What's your name?|Wie heißt du?|-|¿Cómo te llamas?|Comment+tu t'appelles ?
+S|Je viens des Pays-Bas.|Ik kom uit Nederland.|I'm from the Netherlands.|Ich komme aus den Niederlanden.|-|Soy de los Países Bajos.|Je+viens+des Pays-Bas
+S|C'est un plaisir.|Aangenaam.|Nice to meet you.|Freut mich.|-|Mucho gusto.|C'est+un plaisir
+Z|station|0,5
+S|Un billet, s'il vous plaît.|Een kaartje, alstublieft.|A ticket, please.|Eine Fahrkarte, bitte.|-|Un billete, por favor.|Un+billet,+s'il vous plaît
+S|Un aller-retour.|Een retour.|A return.|Hin und zurück.|-|Ida y vuelta.|Un+aller-retour
+S|À quelle heure part le train ?|Hoe laat vertrekt de trein?|What time does the train leave?|Wann fährt der Zug ab?|-|¿A qué hora sale el tren?|À quelle heure+part+le train ?
+S|Merci beaucoup.|Heel erg bedankt.|Thank you very much.|Vielen Dank.|-|Muchas gracias.|Merci beaucoup
+Z|weg|0,5
+S|Pardon, où est le musée ?|Pardon, waar is het museum?|Excuse me, where is the museum?|Entschuldigung, wo ist das Museum?|-|Perdone, ¿dónde está el museo?|Pardon,+où est+le musée ?
+S|Tout droit.|Rechtdoor.|Straight on.|Geradeaus.|-|Todo recto.|Tout droit
+S|À gauche ou à droite.|Naar links of naar rechts.|To the left or to the right.|Nach links oder nach rechts.|-|A la izquierda o a la derecha.|À gauche+ou+à droite
+S|C'est loin ?|Is het ver?|Is it far?|Ist es weit?|-|¿Está lejos?|C'est+loin ?
+Z|taxi|4,2
+S|À l'hôtel, s'il vous plaît.|Naar het hotel, alstublieft.|To the hotel, please.|Zum Hotel, bitte.|-|Al hotel, por favor.|À l'hôtel,+s'il vous plaît
+S|Ce n'est pas urgent.|Het heeft geen haast.|It's not urgent.|Es ist nicht eilig.|-|No es urgente.|Ce n'est pas+urgent
+S|C'est combien ?|Hoeveel is het?|How much is it?|Was macht das?|-|¿Cuánto es?|C'est+combien ?
+S|Merci. Au revoir !|Dank u. Tot ziens!|Thanks. Goodbye!|Danke. Auf Wiedersehen!|-|Gracias. ¡Adiós!|Merci.+Au revoir !
+Z|cafe|0,1
+S|Un café, s'il vous plaît.|Een koffie, alstublieft.|A coffee, please.|Einen Kaffee, bitte.|-|Un café, por favor.|Un+café,+s'il vous plaît
+S|Avec du lait.|Met melk.|With milk.|Mit Milch.|-|Con leche.|Avec+du lait
+S|À emporter.|Om mee te nemen.|To take away.|Zum Mitnehmen.|-|Para llevar.|À emporter
+S|Sur place.|Voor hier.|To have here.|Für hier.|-|Para tomar aquí.|Sur place
+Z|restaurant|0,7
+S|Une table pour deux, s'il vous plaît.|Een tafel voor twee, alstublieft.|A table for two, please.|Einen Tisch für zwei, bitte.|-|Una mesa para dos, por favor.|Une+table+pour deux,+s'il vous plaît
+S|Je voudrais de l'eau.|Ik wil graag water.|I'd like some water.|Ich möchte Wasser.|-|Quisiera agua.|Je+voudrais+de l'eau
+S|C'est délicieux !|Het is heerlijk!|It's delicious!|Es ist köstlich!|-|¡Está delicioso!|C'est+délicieux !
+S|L'addition, s'il vous plaît.|De rekening, alstublieft.|The bill, please.|Die Rechnung, bitte.|-|La cuenta, por favor.|L'addition,+s'il vous plaît
+Z|betalen|0,2
+S|Ça coûte combien ?|Hoeveel kost het?|How much does it cost?|Was kostet das?|-|¿Cuánto cuesta?|Ça+coûte+combien ?
+S|Par carte, s'il vous plaît.|Met de kaart, alstublieft.|By card, please.|Mit Karte, bitte.|-|Con tarjeta, por favor.|Par carte,+s'il vous plaît
+S|En espèces.|Contant.|In cash.|Bar.|-|En efectivo.|En espèces
+S|Un sac, s'il vous plaît.|Een tasje, alstublieft.|A bag, please.|Eine Tüte, bitte.|-|Una bolsa, por favor.|Un+sac,+s'il vous plaît
+Z|hotel|2,0,5
+S|Bonjour.|Goedendag.|Hello.|Guten Tag.|-|Buenos días.|Bonjour
+S|J'ai une réservation.|Ik heb een reservering.|I have a booking.|Ich habe eine Reservierung.|-|Tengo una reserva.|J'ai+une+réservation
+S|Voici mon passeport.|Hier is mijn paspoort.|Here's my passport.|Hier ist mein Pass.|-|Aquí tiene mi pasaporte.|Voici+mon passeport
+S|Il y a du wifi ?|Is er wifi?|Is there wifi?|Gibt es WLAN?|-|¿Hay wifi?|Il y a+du wifi ?
+Z|dokter|2,4
+S|Qu'est-ce qui ne va pas ?|Wat is er aan de hand?|What's wrong?|Was fehlt Ihnen?|-|¿Qué le pasa?|Qu'est-ce qui+ne va pas ?
+S|Je ne me sens pas bien.|Ik voel me niet goed.|I don't feel well.|Ich fühle mich nicht gut.|-|No me encuentro bien.|Je+ne me sens pas+bien
+S|J'ai mal à la tête.|Ik heb hoofdpijn.|I have a headache.|Ich habe Kopfschmerzen.|-|Me duele la cabeza.|J'ai mal+à la tête
+S|J'ai de la fièvre.|Ik heb koorts.|I have a fever.|Ich habe Fieber.|-|Tengo fiebre.|J'ai+de la fièvre
+Z|afspraak|4,0,5
+S|Je voudrais un rendez-vous.|Ik wil graag een afspraak.|I'd like an appointment.|Ich hätte gern einen Termin.|-|Quisiera una cita.|Je+voudrais+un+rendez-vous
+S|Vous avez quelque chose lundi ?|Heeft u iets op maandag?|Do you have anything on Monday?|Haben Sie am Montag etwas?|-|¿Tiene algo el lunes?|Vous avez+quelque chose+lundi ?
+S|Lundi, je ne peux pas.|Maandag kan ik niet.|I can't on Monday.|Am Montag kann ich nicht.|-|El lunes no puedo.|Lundi,+je ne peux pas
+S|Le matin.|'s Ochtends.|In the morning.|Am Vormittag.|-|Por la mañana.|Le matin
+Z|openingstijden|5,3
+S|Vous ouvrez à quelle heure ?|Hoe laat gaat u open?|What time do you open?|Wann öffnen Sie?|-|¿A qué hora abren?|Vous ouvrez+à quelle heure ?
+S|Vous fermez à quelle heure ?|Hoe laat gaat u dicht?|What time do you close?|Wann schließen Sie?|-|¿A qué hora cierran?|Vous fermez+à quelle heure ?
+S|Aujourd'hui, c'est fermé.|Vandaag is het gesloten.|It's closed today.|Heute ist geschlossen.|-|Hoy está cerrado.|Aujourd'hui,+c'est fermé
+S|Demain.|Morgen.|Tomorrow.|Morgen.|-|Mañana.|Demain
+Z|wonen|3,0,5
+S|Je cherche une chambre.|Ik zoek een kamer.|I'm looking for a room.|Ich suche ein Zimmer.|-|Busco una habitación.|Je+cherche+une+chambre
+S|Ça coûte combien par mois ?|Hoeveel kost het per maand?|How much is it a month?|Wie viel kostet es im Monat?|-|¿Cuánto cuesta al mes?|Ça+coûte+combien+par mois ?
+S|Je peux la voir ?|Mag ik hem zien?|Can I see it?|Kann ich es sehen?|-|¿Puedo verla?|Je peux+la voir ?
+S|C'est bien.|Dat is goed.|That's fine.|Das ist gut.|-|Está bien.|C'est+bien
+Z|uitnodiging|5,2
+S|Tu viens samedi ?|Kom je zaterdag?|Are you coming on Saturday?|Kommst du am Samstag?|-|¿Vienes el sábado?|Tu viens+samedi ?
+S|Oui, avec plaisir.|Ja, graag.|Yes, with pleasure.|Ja, gern.|-|Sí, con mucho gusto.|Oui,+avec plaisir
+S|À quelle heure ?|Hoe laat?|What time?|Um wie viel Uhr?|-|¿A qué hora?|À quelle heure
+S|Merci pour l'invitation.|Bedankt voor de uitnodiging.|Thanks for the invitation.|Danke für die Einladung.|-|Gracias por la invitación.|Merci+pour+l'invitation
+Z|toerist|2,7
+S|Je suis en vacances.|Ik ben op vakantie.|I'm on holiday.|Ich bin im Urlaub.|-|Estoy de vacaciones.|Je+suis+en vacances
+S|C'est ma première fois ici.|Het is mijn eerste keer hier.|It's my first time here.|Es ist mein erstes Mal hier.|-|Es mi primera vez aquí.|C'est+ma première fois+ici
+S|Tu me prends en photo ?|Maak je een foto van me?|Will you take a photo of me?|Machst du ein Foto von mir?|-|¿Me haces una foto?|Tu me prends+en photo ?
+S|C'est magnifique.|Het is prachtig.|It's beautiful.|Es ist wunderschön.|-|Es precioso.|C'est+magnifique
+Z|praatjes|2,5
+S|Bonjour !|Goedemorgen!|Good morning!|Guten Morgen!|-|¡Buenos días!|Bonjour
+S|Ça va ?|Hoe gaat het?|How are you?|Wie geht's?|-|¿Qué tal?|Ça va ?
+S|Il fait chaud.|Het is warm.|It's hot.|Es ist warm.|-|Hace calor.|Il fait+chaud
+S|À plus tard.|Tot straks.|See you later.|Bis später.|-|Hasta luego.|À plus tard
+Z|sollicitatie|2,6
+S|Bonjour.|Goedendag.|Hello.|Guten Tag.|-|Buenos días.|Bonjour
+S|Je m'appelle Anna.|Ik heet Anna.|My name is Anna.|Ich heiße Anna.|-|Me llamo Anna.|Je m'appelle+Anna.
+S|J'ai travaillé dans un hôtel.|Ik heb in een hotel gewerkt.|I worked in a hotel.|Ich habe in einem Hotel gearbeitet.|-|Trabajé en un hotel.|J'ai+travaillé+dans un hôtel
+S|J'aime travailler avec des gens.|Ik werk graag met mensen.|I like working with people.|Ich arbeite gern mit Menschen.|-|Me gusta trabajar con gente.|J'aime+travailler+avec des gens

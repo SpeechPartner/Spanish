@@ -1,4 +1,4 @@
-"""Browsertest gespreksonderwerpen (versie 6.4) in alle vijf apps, via de knoppen.
+"""Browsertest gespreksonderwerpen (versie 6.5) in alle vijf apps, via de knoppen.
 Chat: strook met 9 onderwerpen rechts; een tik geeft 3 zinnen (vraag, over jou, doorvraag) in de taal van de app met
 vertaling; na het antwoord van de ander staat bovenaan een reactie met de volgende vraag van hetzelfde onderwerp;
 u-vorm als de ander die gebruikt; geen afscheid te vroeg en altijd een vraag erbij. Tolkmodus: strook, zin kiezen,
@@ -45,7 +45,9 @@ with sync_playwright() as p:
         pg.evaluate("() => { const b = [...document.querySelectorAll('button')].find(x => /^\\s*(💬\\s*)?Chat\\s*$/.test(x.textContent)); b && b.click(); }"); pg.wait_for_timeout(400)
         pg.wait_for_selector("#gIn", timeout=8000)
         n = pg.evaluate("() => document.querySelectorAll('.gond-strook .gond-knop').length")
-        check(n == 9, "chat: strook met 9 onderwerpen", n)
+        check(n == 10, "chat: strook met 10 onderwerpen (met Bedanken vóór Afscheid)", n)
+        volg = pg.evaluate("() => [...document.querySelectorAll('.gond-strook .gond-knop')].map(b => b.dataset.gond).slice(-2)")
+        check(volg == ["bedanken", "afscheid"], "Bedanken staat vóór Afscheid", volg)
         klik(".gond-knop[data-gond=wonen]"); pg.wait_for_timeout(400)
         z = zinnen()
         check(len(z) == 3 and z[0][1] and z[0][0] != z[0][1], "Wonen: 3 zinnen met vertaling", z)
@@ -68,7 +70,7 @@ with sync_playwright() as p:
         # tolkmodus
         pg.evaluate("() => { const b = [...document.querySelectorAll('button')].find(x => /Tolk|Interpret|Dolmetsch|interprète|intérprete/i.test(x.textContent) && x.closest('.gsp')); b && b.click(); }"); pg.wait_for_timeout(500)
         n = pg.evaluate("() => document.querySelectorAll('.tolk .gond-strook .gond-knop').length")
-        check(n == 9, "tolkmodus: strook met 9 onderwerpen", n)
+        check(n == 10, "tolkmodus: strook met 10 onderwerpen", n)
         klik(".tolk .gond-knop[data-gond=hobby]"); pg.wait_for_timeout(400)
         z = zinnen()
         pg.evaluate("() => document.querySelector('.gond-paneel .gond-zin').click()"); pg.wait_for_timeout(500)
