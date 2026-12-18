@@ -19,4 +19,7 @@ grep -q "sp-testindeling-v$NR" sw.js && echo "gebouwd: $DOEL (cache sp-testindel
 # Testversie 6: stap 0 Eerst de basis en Oefen dit gesprek (alleen in de testversie)
 python3 /home/claude/werk/basis/patch-basis.py $DOEL
 # Foto vertalen: lijst met kopjes en op de foto (testversie)
-python3 /home/claude/werk/camera2/patch-camera2.py $DOEL
+# (sinds 6.2 zit dit in de echte app; dan niet nog eens)
+grep -q "function camRij" js/app.js || python3 /home/claude/werk/camera2/patch-camera2.py $DOEL
+# Foto vertalen: woorden van menukaarten, bonnen en etiketten, en herstel van leesfouten (testversie)
+python3 /home/claude/werk/fotowoorden/patch-fotowoorden.py $DOEL

@@ -682,7 +682,7 @@
   // Leesfouten herstellen met de woordenlijst van de app: een woord dat niet bestaat, maar wel als je één
   // letter vervangt die de leesmotor vaak verwart (O/D, C/G, I/l/1, 0/O ...), wordt dat woord. Accenten erbij
   // als het woord maar op één manier bestaat (CAIDA → CAÍDA). Bij twijfel blijft het woord zoals het was.
-  var CAM_VERWAR = { o: "dqc0", d: "o", c: "goe", g: "c", i: "lt1", l: "i1", e: "fc", f: "e", u: "v", v: "u", n: "mh", m: "n", h: "n", s: "5", b: "e", t: "i", "0": "o", "1": "il", "5": "s", "6": "g", "8": "b" };
+  var CAM_VERWAR = { o: "dqc0", d: "o", c: "goe", g: "c", i: "lt1", l: "i1", e: "fc", f: "e", u: "vn", v: "u", n: "mhu", m: "n", h: "n", s: "5", b: "e", t: "i", "0": "o", "1": "il", "5": "s", "6": "g", "8": "b" };
   var CAM_WOORD = null;
   function camKaal(w) { return String(w).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function camWoorden() {
@@ -735,8 +735,30 @@
     var pos = 0;
     return r.map(function (s) { var o = w.substr(pos, s.length); pos += s.length; return camVorm(o, V[s] || s); }).join(" ");
   }
+  var CAM_KLEIN = { y: 1, o: 1, a: 1, e: 1, de: 1, en: 1, el: 1, la: 1, al: 1, con: 1, del: 1, sin: 1, su: 1, los: 1, las: 1, por: 1, se: 1, un: 1, mi: 1, tu: 1, lo: 1, le: 1 };
+  // Aan elkaar geplakte woorden in gewone letters (conpatatas, salylevadura): alleen als elk stuk een gewoon woord is
+  function camSplitsKlein(w) {
+    if (w.length < 7 || camDoel() !== "es") return null;   // Spaans; Duitse samenstellingen (Kartoffelauflauf) blijven heel
+    var s = camSplits(w); if (!s) return null;
+    var st = s.split(" ");
+    // een losse letter alleen midden in (sal y levadura), niet aan het eind (seguirá is geen "seguir a")
+    var eind = camKaal(st[st.length - 1]);
+    if (!(st.length <= 3 && (eind.length > 1 || eind === "y") && st[0].length > 1 &&
+      st.every(function (x) { var k = camKaal(x); return k.length >= 3 || CAM_KLEIN[k]; }))) return null;
+    // met een klein woord ertussen (conpatatas, depescado) altijd; twee gewone woorden alleen als het tweede met een
+    // klinker begint (polloasado, viejosamigos): Spaanse samenstellingen doen dat zelden (sobremesa, abrelatas, girasol)
+    if (st.some(function (x) { return CAM_KLEIN[camKaal(x)]; })) return s;
+    return st.length === 2 && /^[aeiouáéíóú]/.test(camKaal(st[1])) ? s : null;
+  }
   function camCorrigeer(tekst) {
     var V = camWoorden();
+    // Losse tekens die aan een woord vastzitten (barra′, pescado´)
+    tekst = String(tekst).replace(/([A-Za-zÀ-ÿ])[′″´`]+/g, "$1");
+    // Afgebroken woorden (perso- na): aan elkaar als het samen een bestaand woord is, of geen van beide stukken een woord is (en het eerste minstens 3 letters heeft)
+    tekst = tekst.replace(/([A-Za-zÀ-ÿ]{2,})- ([a-zà-ÿ]{2,})/g, function (heel, a, b) {
+      var k = camKaal(a + b);
+      return V[k] || (a.length >= 3 && !V[camKaal(a)] && !V[camKaal(b)]) ? a + b : heel;
+    });
     // Losse letters met spaties (M E N Ú D EL DÍA): aan elkaar en daarna opnieuw in woorden verdelen
     tekst = String(tekst).replace(/(^|\s)((?:[A-ZÁÉÍÓÚÑ]{1,2} ){2,}[A-ZÁÉÍÓÚÑ]{1,2})(?=\s|$)/g, function (heel, voor, r) { return voor + camLos(r); });
     function camLos(r) { var j = r.replace(/ /g, ""), v = camWoorden()[camKaal(j)]; return v ? camVorm(j, v) : (camSplits(j) || r); }
@@ -765,7 +787,8 @@
       var ks = Object.keys(kand);
       if (ks.length === 1) return camVorm(w, ks[0]);
       // alleen woorden in hoofdletters opdelen: daar ontbreken de spaties vaak (SEAVISAGRÚA); gewone woorden niet
-      return w.length >= 10 && w === w.toUpperCase() && /^[A-ZÀ-Þ]+$/.test(w) ? (camSplits(w) || w) : w;
+      if (w.length >= 10 && w === w.toUpperCase() && /^[A-ZÀ-Þ]+$/.test(w)) return camSplits(w) || w;
+      return /^[A-ZÀ-Þ]?[a-zß-ÿ]+$/.test(w) ? (camSplitsKlein(w) || w) : w;
     });
   }
   function camLees() {
@@ -792,11 +815,44 @@
   }
   // Vertaling van een regel: een hele, grammaticale vertaling als de app die heeft; anders de woorden los.
   // tekst: om te tonen; woord: true als het een woord-voor-woord-uitleg is (geen zin)
+  var CAM_KAART = {
+    primeros: m("voorgerechten", "starters", "Vorspeisen", "entrées"), entrantes: m("voorgerechten", "starters", "Vorspeisen", "entrées"),
+    segundos: m("hoofdgerechten", "main courses", "Hauptgerichte", "plats principaux"), postres: m("desserts", "desserts", "Nachspeisen", "desserts"),
+    total: m("totaal", "total", "Summe", "total"), cambio: m("wisselgeld", "change", "Wechselgeld", "monnaie rendue"),
+    efectivo: m("contant", "cash", "bar", "espèces"), tarjeta: m("pinpas / creditcard", "card", "Karte", "carte bancaire")
+  };
+  function camGloss(zin) {
+    var PH = (typeof PHRASES_ES !== "undefined" && PHRASES_ES[lang]) || {}, PF = (typeof FOTO_FRASEN !== "undefined" && FOTO_FRASEN[lang]) || {};
+    var tw = String(zin).split(/\s+/).filter(function (w) { return w.replace(/[¿?¡!.,;:…"“”()]+/g, ""); });
+    var kaal = function (w) { return w.toLowerCase().replace(/[¿?¡!.,;:…"“”()]+/g, ""); };
+    var heel = wordGloss(tw.join(" ")) || [], uit = [];
+    // Eén woord op een kaart of bon (kopje of met een bedrag erachter): de betekenis op een menukaart of bon
+    var woorden = tw.filter(function (w) { return /[A-Za-zÀ-ÿ]/.test(w); });
+    if (woorden.length === 1 && camDoel() === "es" && CAM_KAART[kaal(woorden[0])]) {
+      var kv = L(CAM_KAART[kaal(woorden[0])]);
+      return tw.map(function (w) { return /[A-Za-zÀ-ÿ]/.test(w) ? kv : w.replace(/[¿?¡!.,;:…"“”()]+$/, ""); });
+    }
+    for (var i = 0; i < tw.length; i++) {
+      var hit = null;
+      for (var n = 4; n >= 2 && !hit; n--) {
+        if (i + n > tw.length) continue;
+        var c = tw.slice(i, i + n).map(kaal).join(" ");
+        if (PF[c] !== undefined) hit = { n: n, v: PF[c] };
+        else if (PH[c] !== undefined) hit = { n: n, v: PH[c] };
+      }
+      if (hit) { uit.push(hit.v); i += hit.n - 1; continue; }
+      var g = heel.length === tw.length ? heel[i] : (wordGloss(tw[i]) || [])[0];
+      var m0 = g ? g.m : "?";
+      if (m0 === "?" && !/[A-Za-zÀ-ÿ]/.test(tw[i])) m0 = tw[i].replace(/[¿?¡!.,;:…"“”()]+$/, "");
+      uit.push(m0);
+    }
+    return uit;
+  }
   function camVertaal(zin) {
     var res = null; try { res = esToLang(zin); } catch (e) { res = null; }
     if (res && res.text && !res.unsupported && !res.about) return { tekst: res.text, woord: false };
-    var gl = []; try { gl = wordGloss(zin) || []; } catch (e) { gl = []; }
-    if (gl.length) return { tekst: gl.map(function (g) { return g.m; }).join(" · "), woord: true };
+    var gl = []; try { gl = camGloss(zin); } catch (e) { gl = []; }
+    if (gl.length) return { tekst: gl.join(" · "), woord: true };
     return { tekst: "", woord: false };
   }
   // De automatische vertaling (als die al op de telefoon staat) vult regels zonder eigen vertaling aan
@@ -952,7 +1008,7 @@
   }
 
   // Alleen in de testversie: toegang voor de browsertest
-  window.SP_TI = { S: function () { return S; }, render: function () { render(); }, gids: function () { return TAB_GUIDE; }, L: function (x) { return L(x); }, vertaal: function (t) { return esToLang(t); } };
+  window.SP_TI = { S: function () { return S; }, render: function () { render(); }, gids: function () { return TAB_GUIDE; }, L: function (x) { return L(x); }, vertaal: function (t) { return esToLang(t); }, camCorr: function (t) { return camCorrigeer(t); }, camVertaal: function (t) { return camVertaal(camZin(t)).tekst; }, taal: function (x) { if (x) lang = x; return lang; } };
   // ---- Stap 0: eerst de basis (per onderwerp, voor wie net begint) ----
   function lpHeeftBasis(id) { return typeof LP_BASIS !== "undefined" && !!LP_BASIS[id]; }
   function lpBasisKlaar(id) { var s = store.get("lpBasis", {}); return !!(s && s[id]); }
@@ -4492,7 +4548,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "6.1";
+  var APP_VERSION = "6.2";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];

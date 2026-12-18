@@ -544,3 +544,20 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .camera .cam-tip { margin-top: 16px; }
 .camera .cam-regel .txt { width: 100%; }
 .camera .cam-knoppen-regel { display: flex; gap: 8px; margin-top: 8px; }
+
+/* Testversie: Foto vertalen, lijst en op de foto */
+.camera .cam-res-kop { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.camera .cam-lijst { padding: 6px 12px; }
+.camera .cam-kop { font-weight: 700; margin: 12px 0 4px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.12); cursor: pointer; }
+.camera .cam-kop:first-child { border-top: 0; margin-top: 4px; }
+.camera .cam-kop-tr { font-weight: 400; opacity: .75; }
+.camera .cam-rij { padding: 7px 0; border-bottom: 1px dashed rgba(0,0,0,.1); cursor: pointer; }
+.camera .cam-rij:last-child { border-bottom: 0; }
+.camera .cam-rij.open { background: rgba(255,212,0,.15); margin: 0 -8px; padding: 7px 8px; border-radius: 8px; }
+.camera .cam-boven { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.camera .cam-es { font-weight: 600; }
+.camera .cam-prijs { white-space: nowrap; font-weight: 700; }
+.camera .cam-tr.woord { font-style: italic; opacity: .8; }
+.camera .cam-opfoto-vak { overflow: auto; max-height: 70vh; border-radius: 10px; -webkit-overflow-scrolling: touch; }
+.camera .cam-opfoto-vak canvas { display: block; max-width: none; height: auto; }
+.camera .cam-zoom { margin: 4px 0 6px; }

@@ -1,4 +1,4 @@
-"""Browsertest Foto vertalen in alle vijf apps (versie 6.1), alleen via de knoppen (geen testhaak nodig).
+"""Browsertest Foto vertalen in alle vijf apps (versie 6.2: lijst met kopjes, prijs naast de tekst, op de foto), alleen via de knoppen (geen testhaak nodig).
 Per app: 📷 naast de microfoon, eenmalige download, foto kiezen, Lees tekst, regels in de taal van de app met
 vertaling of uitleg per woord. Ook: knoplabel in de gebruikerstaal, Spaanse gebruikerstaal in de Duitse app,
 geen fouten in de console.
@@ -61,15 +61,19 @@ with sync_playwright() as p:
         pg.set_input_files("#camIn", foto if foto.startswith("/") else os.path.join(SET, foto)); pg.wait_for_timeout(1500)
         pg.evaluate("() => document.querySelector('.cam-lees').click()")
         try:
-            pg.wait_for_selector(".cam-regel, .cam-leeg", timeout=120000)
+            pg.wait_for_selector(".cam-rij, .cam-leeg", timeout=120000)
         except Exception:
             pass
-        regels = pg.evaluate("() => [...document.querySelectorAll('.cam-regel .es')].map(d => d.textContent)")
+        regels = pg.evaluate("() => [...document.querySelectorAll('.cam-rij .cam-es, .cam-kop .cam-kop-es')].map(d => d.textContent)")
         alles = norm(" ".join(regels))
         check(all(" " + w + " " in alles or w in alles for w in woorden), "tekst gelezen: " + ", ".join(woorden), regels[:8])
-        tr = pg.evaluate("() => [...document.querySelectorAll('.cam-regel .cam-tr')].map(d => d.innerText.trim())")
+        tr = pg.evaluate("() => [...document.querySelectorAll('.cam-rij .cam-tr')].map(d => d.innerText.trim())")
         check(sum(1 for x in tr if x and x != "…") >= 1, "vertaling of uitleg per woord", tr[:5])
-        check(pg.evaluate("() => { const k = document.querySelector('.cam-regel'); return !!(k && k.querySelector('.speak') && k.querySelector('.ster') && k.querySelector('.cam-bewerk')); }"), "per regel 🔊, ☆ en ✏️")
+        pg.evaluate("() => document.querySelector('.cam-rij .cam-es').click()"); pg.wait_for_timeout(400)
+        check(pg.evaluate("() => { const k = document.querySelector('.cam-rij.open'); return !!(k && k.querySelector('.speak') && k.querySelector('.ster') && k.querySelector('.cam-bewerk')); }"), "tik op een regel: 🔊, ☆ en ✏️")
+        pg.evaluate("() => document.querySelector('.cam-w-foto').click()"); pg.wait_for_timeout(800)
+        check(pg.evaluate("() => !!document.querySelector('.cam-opfoto canvas')"), "weergave Op de foto")
+        pg.evaluate("() => document.querySelector('.cam-w-lijst').click()"); pg.wait_for_timeout(400)
         if app == "german":
             # Spaanse gebruikerstaal: teksten uit ES_UI
             pg.evaluate("() => { const s = document.getElementById('langSel'); s.value = 'es'; s.dispatchEvent(new Event('change')); }"); pg.wait_for_timeout(800)
