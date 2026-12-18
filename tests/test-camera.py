@@ -63,7 +63,7 @@ with sync_playwright() as p:
         for i in range(max_s * 2):
             if pg.evaluate("() => SP_TI.S().cam && SP_TI.S().cam.regels !== null && SP_TI.S().cam.regels !== undefined && !SP_TI.S().cam.bezig"): break
             pg.wait_for_timeout(500)
-        return pg.evaluate("() => (SP_TI.S().cam.regels || []).map(r => r.tekst)")
+        return pg.evaluate("() => (SP_TI.S().cam.regels || []).map(r => r.tekst + (r.prijs ? ' ' + r.prijs : ''))")
     foto("10_sp_waarschuwingsbord.jpg")
     check(pg.evaluate("() => !!document.querySelector('.cam-foto canvas')"), "foto staat op de pagina")
     # kader slepen met de vinger (muis)
@@ -78,15 +78,27 @@ with sync_playwright() as p:
     t0 = time.time(); r = lees()
     alles = norm(" ".join(r))
     check(all(norm(w).strip() in alles for w in ["prohibido", "acceso", "peligro", "caida"]), "waarschuwing gelezen (%.1f s)" % (time.time() - t0), r)
-    regels = pg.evaluate("() => document.querySelectorAll('.cam-regel').length")
+    regels = pg.evaluate("() => document.querySelectorAll('.cam-rij, .cam-kop').length")
     check(regels >= 3, "regels als kaarten", regels)
-    tr = pg.evaluate("() => [...document.querySelectorAll('.cam-regel .cam-tr')].map(d => d.innerText)")
+    tr = pg.evaluate("() => [...document.querySelectorAll('.cam-rij .cam-tr')].map(d => d.innerText)")
     check(sum(1 for x in tr if x and "Geen vertaling" not in x and x.strip() != "…") >= 3, "regels hebben een vertaling of uitleg per woord", tr)
-    check(pg.evaluate("() => { const k = document.querySelector('.cam-regel'); return !!(k && k.querySelector('.speak') && k.querySelector('.ster') && k.querySelector('.cam-bewerk')); }"), "per regel 🔊, ☆ en ✏️")
+    check(pg.evaluate("() => !document.querySelector('.cam-rij .speak')"), "knoppen pas na een tik op de regel (rustige lijst)")
+    klik(pg, ".cam-rij .cam-es")
+    check(pg.evaluate("() => { const k = document.querySelector('.cam-rij.open'); return !!(k && k.querySelector('.speak') && k.querySelector('.ster') && k.querySelector('.cam-bewerk')); }"), "tik op een regel: 🔊, ☆ en ✏️")
     # verbeteren
-    klik(pg, ".cam-bewerk")
-    pg.fill(".cam-edit", "Peligro"); klik(pg, ".cam-regel .primary")
-    check(pg.evaluate("() => document.querySelector('.cam-regel .es').textContent") == "Peligro" and "gevaar" in tekst(pg, ".cam-regel").lower(), "✏️ verbeteren werkt en de vertaling past zich aan", tekst(pg, ".cam-regel"))
+    klik(pg, ".cam-rij.open .cam-bewerk")
+    pg.fill(".cam-edit", "Peligro"); klik(pg, ".cam-edit-ok")
+    i = pg.evaluate("() => { const e = [...document.querySelectorAll('.cam-rij .cam-es')].find(d => d.textContent === 'Peligro'); return e ? e.closest('.cam-rij').dataset.i : null; }")
+    check(i is not None and "gevaar" in tekst(pg, '.cam-rij[data-i="%s"]' % i).lower(), "✏️ verbeteren werkt en de vertaling past zich aan", tekst(pg, ".cam-lijst")[:200])
+    # C: op de foto
+    klik(pg, ".cam-w-foto"); pg.wait_for_timeout(400)
+    check(pg.evaluate("() => !!document.querySelector('.cam-opfoto-vak canvas')"), "Op de foto: vertaling op de foto")
+    klik(pg, ".cam-zoom button", 1); pg.wait_for_timeout(300)
+    check(pg.evaluate("() => document.querySelector('.cam-opfoto-vak canvas').style.width") == "200%", "inzoomen 2×")
+    pos = pg.evaluate("() => { const S = SP_TI.S(), r = S.cam.regels.find(x => x.soort !== 'kop'), cv = document.querySelector('.cam-opfoto-vak canvas'), b = cv.getBoundingClientRect(), mt = S.cam.beeld; const W = mt.naturalWidth || mt.width, H = mt.naturalHeight || mt.height; cv.scrollIntoView(); return [r.x + r.w / 2, r.y + r.h / 2, W, H]; }")
+    pg.evaluate("([x, y, W, H]) => { const cv = document.querySelector('.cam-opfoto-vak canvas'), b = cv.getBoundingClientRect(); cv.dispatchEvent(new MouseEvent('click', { clientX: b.left + x * b.width / W, clientY: b.top + y * b.height / H, bubbles: true })); }", pos)
+    pg.wait_for_timeout(400)
+    check(pg.evaluate("() => !!document.querySelector('.cam-rij.open')"), "tik op een vertaling op de foto: regel open in de lijst")
 
     # Meting op de testset
     uitslag = {}; heel = {}

@@ -1,0 +1,45 @@
+{
+ "menu": [
+  "Menú del día",
+  "Primeros",
+  "Ensalada mixta 6,50 €",
+  "Sopa de pescado 7,00 €",
+  "Gazpacho andaluz 5,50 €",
+  "Segundos",
+  "Pollo asado con patatas 12,00 €",
+  "Merluza a la plancha 14,50 €",
+  "Albóndigas en salsa 11,00 €",
+  "Postres",
+  "Flan casero 4,00 €",
+  "Tarta de queso 4,50 €",
+  "Pan, bebida y postre incluidos"
+ ],
+ "bord": [
+  "PROHIBIDO APARCAR",
+  "EXCEPTO CARGA Y DESCARGA",
+  "DE 8:00 A 14:00",
+  "SE AVISA GRÚA"
+ ],
+ "bon": [
+  "SUPERMERCADO EL SOL",
+  "Calle Mayor 12, Madrid",
+  "Fecha 18/12/2026",
+  "Leche entera 1,15",
+  "Pan de barra 0,90",
+  "Tomates 2,30",
+  "Aceite de oliva 6,95",
+  "TOTAL 11,30",
+  "Efectivo 20,00",
+  "Cambio 8,70",
+  "Gracias por su visita"
+ ],
+ "etiket": [
+  "Ingredientes:",
+  "harina de trigo, agua, aceite de girasol,",
+  "sal y levadura.",
+  "Contiene gluten.",
+  "Puede contener trazas de sésamo.",
+  "Conservar en lugar fresco y seco.",
+  "Consumir preferentemente antes de: 03/2027"
+ ]
+}

@@ -18,3 +18,5 @@ fi
 grep -q "sp-testindeling-v$NR" sw.js && echo "gebouwd: $DOEL (cache sp-testindeling-v$NR)"
 # Testversie 6: stap 0 Eerst de basis en Oefen dit gesprek (alleen in de testversie)
 python3 /home/claude/werk/basis/patch-basis.py $DOEL
+# Foto vertalen: lijst met kopjes en op de foto (testversie)
+python3 /home/claude/werk/camera2/patch-camera2.py $DOEL
