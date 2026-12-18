@@ -1,0 +1,14 @@
+/* Gespreksonderwerpen: strook rechts naast de chat en de tolkmodus */
+.chat-met-ond { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 6px; align-items: start; }
+.chat-kol { min-width: 0; }
+.gond-strook { position: sticky; top: 8px; z-index: 4; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; }
+.gond-knop { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 1px; border-radius: 10px; border: 2px solid var(--line, #e7e2d9); background: var(--card, #fff); color: var(--ink, #222); font: inherit; cursor: pointer; }
+.gond-knop.actief { border-color: var(--accent, #c2410c); }
+.gond-knop.open { border-color: var(--accent, #c2410c); background: var(--soft, #fff7ed); }
+.gond-ico { font-size: 16px; line-height: 1.1; }
+.gond-naam { font-size: 10px; line-height: 1.1; color: var(--muted, #6b6b6b); max-width: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gond-paneel { margin-top: 8px; }
+.gond-kop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gond-rij { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 8px; }
+.gond-zin.snel { max-width: 100%; }
+.gond-soort { font-size: 11px; color: var(--muted, #6b6b6b); text-transform: uppercase; letter-spacing: .03em; }

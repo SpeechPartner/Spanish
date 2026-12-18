@@ -1205,6 +1205,154 @@
     w.appendChild(k);
     return w;
   }
+
+  // ---- Gespreksonderwerpen (chat en tolkmodus): rechts een strook; een tik geeft drie zinnen om door te praten ----
+  var GOND_T = {
+    kies: { nl: "kies een zin", en: "choose a sentence", de: "wähl einen Satz", fr: "choisis une phrase", es: "elige una frase" },
+    vraag: { nl: "Vraag", en: "Question", de: "Frage", fr: "Question", es: "Pregunta" },
+    over: { nl: "Over jou", en: "About you", de: "Über dich", fr: "Sur toi", es: "Sobre ti" },
+    door: { nl: "Doorvragen", en: "Follow-up", de: "Nachfragen", fr: "Relancer", es: "Seguir preguntando" },
+    verder: { nl: "Praat verder", en: "Keep talking", de: "Sprich weiter", fr: "Continue", es: "Sigue hablando" },
+    strook: { nl: "Gespreksonderwerpen", en: "Conversation topics", de: "Gesprächsthemen", fr: "Sujets de conversation", es: "Temas de conversación" },
+    dicht: { nl: "Sluiten", en: "Close", de: "Schließen", fr: "Fermer", es: "Cerrar" }
+  };
+  function gondDoel() { return typeof DOELTAAL !== "undefined" && DOELTAAL.code ? DOELTAAL.code : "es"; }
+  function gondO(id) { var r = null; GESPREK_ONDERWERPEN.O.forEach(function (o) { if (o.id === id) r = o; }); return r; }
+  function gondBeurten() { return gMode() === "tolk" ? (S.tolk || []).length : S.convo.length; }
+  function gondState() {
+    var st = S.gOnd;
+    // nieuw gesprek (gewist): opnieuw beginnen
+    if (!st || gondBeurten() < st.n) st = S.gOnd = { id: null, open: null, gedaan: {}, wacht: null, n: 0 };
+    return st;
+  }
+  function gondPartner() { return gMode() === "tolk" ? (S.tolk || []).filter(function (e) { return e.who === "partner"; }).map(function (e) { return e.src; }) : S.convo.filter(function (t) { return !t.me; }).map(function (t) { return t.es; }); }
+  // u-vorm als de ander die gebruikt (usted, Sie, vous, u); anders de informele vorm
+  function gondVorm() {
+    var d = gondDoel(), F = GESPREK_ONDERWERPEN.FORMEEL[d], I = GESPREK_ONDERWERPEN.INFORMEEL[d], z = gondPartner();
+    if (S.gOndNu) z = z.concat([S.gOndNu]);   // de beurt die nu binnenkomt (staat nog niet in het gesprek)
+    for (var i = z.length - 1; i >= 0; i--) { if (F && F.test(z[i])) return "u"; if (I && I.test(z[i])) return "t"; }
+    return "t";
+  }
+  function gondZin(p, soort, id) { var v = p[gondVorm()]; return { label: L(GOND_T[soort] || GOND_T.door), es: v[gondDoel()], m: v, gond: { id: id, soort: soort, key: p.t.es } }; }
+  function gondSamen(a, b) {
+    var r = { t: {}, u: {} };
+    ["t", "u"].forEach(function (f) { ["es", "nl", "en", "de", "fr"].forEach(function (l) { r[f][l] = a[f][l] + " " + b[f][l]; }); });
+    return r;
+  }
+  function gondVolgende(o, k) { var st = gondState(), x = o[k]; for (var i = 0; i < x.length; i++) if (!st.gedaan[x[i].t.es]) return x[i]; return null; }
+  function gondOpties(id) {
+    var o = gondO(id), r = [];
+    var v = gondVolgende(o, "vragen"), ov = gondVolgende(o, "over"), d = gondVolgende(o, "door");
+    if (v) r.push(gondZin(v, "vraag", id));
+    if (ov) r.push(gondZin(ov, "over", id));
+    if (d) r.push(gondZin(d, "door", id));
+    if (r.length < 3) o.vragen.concat(o.door).forEach(function (p) { if (r.length < 3 && !r.some(function (x) { return x.gond.key === p.t.es; })) r.push(gondZin(p, "vraag", id)); });
+    return r;
+  }
+  function gondGezegd(g) {
+    var st = gondState();
+    String(g.key).split(" || ").forEach(function (k) { st.gedaan[k] = 1; });
+    st.id = g.id; st.open = null; st.wacht = (g.soort === "vraag" || g.soort === "door") ? g.id : null; st.n = gondBeurten();
+  }
+  // Na het antwoord van de ander: reactie + volgende vraag, iets over jezelf, een doorvraag
+  function gondVervolg(text) {
+    var st = gondState(); if (!st.wacht) return [];
+    var o = gondO(st.wacht), d = gondDoel(), R = GESPREK_ONDERWERPEN.R; st.wacht = null;
+    if (o.afscheid) return [];
+    var nee = GESPREK_ONDERWERPEN.NEE[d] && GESPREK_ONDERWERPEN.NEE[d].test(text);
+    var reactie = nee ? R.neutraal[0] : R.goed[Object.keys(st.gedaan).length % 2];
+    var uit = [], v = gondVolgende(o, "vragen"), ov = gondVolgende(o, "over"), dv = gondVolgende(o, "door");
+    if (v) { var z = gondZin(gondSamen(reactie, v), "vraag", o.id); z.gond.key = v.t.es; uit.push(z); }
+    else uit.push(gondZin(reactie, "door", o.id));
+    if (ov) uit.push(gondZin(ov, "over", o.id));
+    if (dv) uit.push(gondZin(dv, "door", o.id));
+    return uit;
+  }
+  // Een afscheidszin uit een voorstel halen (in elke taal van het voorstel)
+  function gondZonder(s, l) {
+    var A = GESPREK_ONDERWERPEN.AFSCHEID[l]; if (!A || !s) return s;
+    return (String(s).match(/[^.!?]+[.!?]*/g) || []).filter(function (x) { return !A.test(x); }).join(" ").replace(/\s+/g, " ").trim();
+  }
+  // Na elke beurt van de ander: eerst doorpraten over het onderwerp, geen afscheid te vroeg, altijd een vraag erbij
+  function gondNaBeurt(text, opts) {
+    S.gOndNu = text;
+    try {
+      var st = gondState(), d = gondDoel(), A = GESPREK_ONDERWERPEN.AFSCHEID[d], R = GESPREK_ONDERWERPEN.R;
+      var vervolg = gondVervolg(text);
+      var ander = A && A.test(text), afs = st.id && gondO(st.id) && gondO(st.id).afscheid;
+      if (A && !ander && !afs && S.convo.length < 12) {
+        opts = opts.map(function (o) {
+          if (!A.test(o.es)) return o;
+          var es2 = gondZonder(o.es, d); if (!es2) return null;
+          var hoe = R.hoe[gondVorm()], m2 = null;
+          if (o.m) { m2 = {}; Object.keys(o.m).forEach(function (k) { m2[k] = (gondZonder(o.m[k], k) + " " + (hoe[k] || "")).trim(); }); }
+          return { label: o.label, es: es2 + " " + hoe[d], m: m2, sit: o.sit };
+        }).filter(Boolean);
+      }
+      opts = vervolg.concat(opts.filter(function (o) { return !vervolg.some(function (v) { return v.es === o.es; }); }));
+      if (!ander && S.convo.length < 12 && (opts.length < 2 || !opts.some(function (o) { return /[?¿]/.test(o.es); }))) {
+        var o2 = gondO(st.id && !afs ? st.id : "hier"), v2 = gondVolgende(o2, "vragen") || gondVolgende(o2, "door");
+        if (v2) opts.push(gondZin(v2, "vraag", o2.id));
+      }
+    } catch (e) {}
+    S.gOndNu = null;
+    return opts;
+  }
+  function gondKies(o) {
+    if (gMode() === "tolk") {
+      S.tolk = S.tolk || [];
+      S.tolk.push({ who: "ik", src: L(o.m), tr: o.es });
+      S.note = ""; speak(o.es);
+      gondGezegd(o.gond); render(); scrollGesprekEnd();
+    } else gZeg(null, o);
+  }
+  function gondStrook() {
+    var st = gondState(), s = el("div", "gond-strook");
+    s.setAttribute("role", "group"); s.setAttribute("aria-label", L(GOND_T.strook));
+    // blijft in beeld tussen de kop bovenaan en het invoervak onderaan
+    try {
+      var kop = document.querySelector("header.top"), boven = (kop && getComputedStyle(kop).position === "sticky" ? kop.offsetHeight : 0) + 6;
+      var nav = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 66;
+      s.style.top = boven + "px"; s.style.maxHeight = Math.max(180, window.innerHeight - boven - nav - 190) + "px";
+    } catch (e) {}
+    GESPREK_ONDERWERPEN.O.forEach(function (o) {
+      var b = el("button", "gond-knop" + (st.open === o.id ? " open" : (st.id === o.id ? " actief" : "")));
+      b.type = "button"; b.setAttribute("data-gond", o.id);
+      b.setAttribute("aria-pressed", st.open === o.id ? "true" : "false");
+      b.appendChild(el("span", "gond-ico", o.ico)); b.appendChild(el("span", "gond-naam", L(o.naam)));
+      b.addEventListener("click", function () { st.open = st.open === o.id ? null : o.id; render(); var p = document.querySelector(".gond-paneel"); if (p && p.scrollIntoView) p.scrollIntoView({ block: "nearest" }); });
+      s.appendChild(b);
+    });
+    return s;
+  }
+  function gondPaneel() {
+    var st = gondState(), opts = null, kop = "";
+    if (st.open) { var o = gondO(st.open); opts = gondOpties(o.id); kop = o.ico + " " + L(o.naam) + " · " + L(GOND_T.kies); }
+    else if (gMode() === "tolk" && st.wacht) {
+      var log = S.tolk || [], last = log[log.length - 1];
+      if (last && last.who === "partner") {
+        if (!st.vervolg || st.vervolg.n !== log.length) st.vervolg = { n: log.length, opts: gondNaBeurtTolk(last.src) };
+        opts = st.vervolg.opts; kop = "💬 " + L(GOND_T.verder);
+      }
+    }
+    if (!opts || !opts.length) return null;
+    var p = el("div", "chat-snel gond-paneel");
+    var k = el("div", "gond-kop"); k.appendChild(el("div", "sec-title", kop));
+    if (st.open) k.appendChild(btn("✕", "small gond-dicht", function () { st.open = null; render(); })).setAttribute("aria-label", L(GOND_T.dicht));
+    p.appendChild(k);
+    var rij = el("div", "gond-rij");
+    opts.forEach(function (o) {
+      var c = el("button", "snel gond-zin"); c.type = "button";
+      c.appendChild(el("span", "gond-soort", o.label || ""));
+      c.appendChild(el("span", "snel-es", o.es));
+      var tr = o.m ? L(o.m) : ""; if (tr) c.appendChild(el("span", "snel-tr", tr));
+      c.onclick = function () { gondKies(o); };
+      rij.appendChild(c);
+    });
+    p.appendChild(rij);
+    return p;
+  }
+  function gondNaBeurtTolk(text) { return gondVervolg(text); }
   // Vandaag: wat je vandaag doet, op één pagina
   function vandaagTegels() {
     var g = el("div", "tegels");
@@ -4438,6 +4586,7 @@
       // Eigen opgeslagen antwoorden blijven precies zoals de gebruiker ze schreef
       return (o.label === UI["Mijn antwoord"] || o.sit) ? o : { label: o.label, es: genderEs(o.es), m: o.m };
     });
+    opts = gondNaBeurt(text, opts);
     return { es: text.trim(), tr: esToLang(text), options: opts, gen: genDetected };
   }
 
@@ -4548,7 +4697,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "6.3";
+  var APP_VERSION = "6.4";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -5104,6 +5253,7 @@
           m("Heeft de app zelf geen vertaling, dan kan een vertaalmodel op je telefoon er een maken (aanzetten bij Instellingen). Je ziet dan 'automatisch' bij de vertaling.", "If the app has no translation of its own, a translation model on your phone can make one (turn it on in Settings). You then see 'automatic' with the translation.", "Hat die App selbst keine Übersetzung, kann ein Übersetzungsmodell auf deinem Telefon eine erstellen (in den Einstellungen einschalten). Bei der Übersetzung steht dann 'automatisch'.", "Si l'application n'a pas de traduction, un modèle de traduction sur ton téléphone peut en faire une (à activer dans les Réglages). Tu vois alors « automatique » à côté de la traduction."),
           m("Oefengesprek (de vijfde stap bij Leren): antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vloeiend. Je niveau en je voortgang zie je bij Vandaag > Voortgang; daar kun je een gesprek ook resetten.", "Practice conversation (the fifth step in Learn): answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Fluent. Your level and progress are under Today > Progress; you can also reset a conversation there.", "Übungsgespräch (der fünfte Schritt unter Lernen): Antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Fließend. Deine Stufe und deinen Fortschritt findest du unter Heute > Fortschritt; dort kannst du ein Gespräch auch zurücksetzen.", "Conversation d'entraînement (la cinquième étape dans Apprendre) : réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à Courant. Ton niveau et ta progression sont dans Aujourd'hui > Progression ; tu peux aussi y réinitialiser une conversation."),
           m("Na een gesprek tik je bovenaan op Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door op een bericht te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, tap Practise this conversation at the top: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping a message are already in My words and sentences.", "Nach einem Gespräch tippst du oben auf Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Tippen auf eine Nachricht nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, touche S'entraîner sur cette conversation en haut : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en touchant un message sont déjà dans Mes mots et phrases."),
+          m("Rechts naast het gesprek staan onderwerpen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Afscheid). Tik erop voor drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "To the right of the conversation are topics (You, Home, Work, Family, Hobbies, Travel, Food, Here, Goodbye). Tap one for three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Rechts neben dem Gespräch stehen Themen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Abschied). Tippe darauf für drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "À droite de la conversation, il y a des sujets (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Au revoir). Touche-en un pour trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'app propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
       w: m("Oefen je uitspraak met opnemen en vergelijken, met minimale paren en shadowing.", "Practise your pronunciation by recording and comparing, with minimal pairs and shadowing.", "Übe deine Aussprache mit Aufnehmen und Vergleichen, mit Minimalpaaren und Shadowing.", "Entraîne ta prononciation en enregistrant et en comparant, avec paires minimales et shadowing."),
@@ -5404,6 +5554,7 @@
     if (t && t.help) { pickHelp(t, o); return; }
     if (typeof SIT !== "undefined") SIT.zet(o.es, sitDoel());
     S.convo.push({ me: true, es: o.es, m: o.m });
+    if (o.gond) gondGezegd(o.gond);
     S.note = "";
     speak(o.es);
     render();
@@ -6538,7 +6689,9 @@
       b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       list.appendChild(b);
     });
-    w.appendChild(list);
+    var gKol = el("div", "chat-kol"), gRij = el("div", "chat-met-ond");
+    gKol.appendChild(list); gRij.appendChild(gKol); gRij.appendChild(gondStrook());
+    w.appendChild(gRij);
 
     // Snelle antwoorden bij de laatste beurt van je gesprekspartner
     var last = S.convo.length ? S.convo[S.convo.length - 1] : null;
@@ -6556,10 +6709,11 @@
         rij.appendChild(c);
       });
       qa.appendChild(rij);
-      w.appendChild(qa);
+      gKol.appendChild(qa);
     } else if (last && last.me) {
-      w.appendChild(el("div", "chat-wacht", T("Laat je gesprekspartner antwoorden: kies Hij/zij zei en tik op de microfoon.")));
+      gKol.appendChild(el("div", "chat-wacht", T("Laat je gesprekspartner antwoorden: kies Hij/zij zei en tik op de microfoon.")));
     }
+    var gPan = gondPaneel(); if (gPan) gKol.appendChild(gPan);
 
     // Spraakmodel op de iPhone
     if (isIOS()) {
@@ -6825,7 +6979,11 @@
       r.appendChild(tolkVertaalRij(e, li));
       lijst.appendChild(r);
     });
-    w.appendChild(lijst);
+    var tKol = el("div", "chat-kol"), tRij = el("div", "chat-met-ond");
+    tKol.appendChild(lijst);
+    var tPan = gondPaneel(); if (tPan) tKol.appendChild(tPan);
+    tRij.appendChild(tKol); tRij.appendChild(gondStrook());
+    w.appendChild(tRij);
     if (S.note) w.appendChild(el("div", "bad", S.note));
     if (S.note && S.whRapport) w.appendChild(whRapportKnop());
     if (isIOS()) {
