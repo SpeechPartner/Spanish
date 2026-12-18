@@ -569,6 +569,7 @@
   }
   function viewLeerpad() {
     var w = el("div", "leerpad");
+    if (S.lpBasis && OEFEN.scene(S.lpBasis) && lpHeeftBasis(S.lpBasis)) return lpBasisView(OEFEN.scene(S.lpBasis));
     if (S.lpOpen && OEFEN.scene(S.lpOpen)) return lpOnderwerp(OEFEN.scene(S.lpOpen));
     w.appendChild(el("h2", "", "🎓 " + L(m("Leren per onderwerp", "Learn by topic", "Lernen nach Thema", "Apprendre par thème"))));
     w.appendChild(el("div", "note", L(m("Kies een onderwerp. Per onderwerp leer je in vijf stappen: woorden, begrijpen, fouten, woordvolgorde en een oefengesprek. Alles voor dat onderwerp staat hier bij elkaar.", "Choose a topic. Each topic has five steps: words, understanding, mistakes, word order and a practice conversation. Everything for that topic is here together.", "Wähle ein Thema. Jedes Thema hat fünf Schritte: Wörter, Verstehen, Fehler, Wortstellung und ein Übungsgespräch. Alles zu diesem Thema steht hier zusammen.", "Choisis un thème. Chaque thème a cinq étapes : mots, compréhension, erreurs, ordre des mots et une conversation d'entraînement. Tout ce qui concerne ce thème est réuni ici."))));
@@ -596,10 +597,11 @@
   }
   function lpOnderwerp(sc) {
     var w = el("div", "leerpad");
-    w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(m("Alle onderwerpen", "All topics", "Alle Themen", "Tous les thèmes")), "small terug-hub", function () { S.lpOpen = null; render(); }));
+    w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(m("Alle onderwerpen", "All topics", "Alle Themen", "Tous les thèmes")), "small terug-hub", function () { S.lpOpen = null; S.lpBasis = null; render(); }));
     w.appendChild(el("h2", "", L(sc.naam)));
     var so = OEFEN.stand(oefStore(), sc.id);
     w.appendChild(el("div", "oef-niv", oefNivTekst(so.niveau, so.max)));
+    if (lpHeeftBasis(sc.id)) w.appendChild(lpBasisKaart(sc));
     var volgende = null;
     LP_STAPPEN.forEach(function (st, i) {
       var klaar = lpKlaar(sc.id, st);
@@ -1002,6 +1004,203 @@
       w.appendChild(lijst);
     }
     w.appendChild(el("div", "note cam-tip", L(m("Tip voor de iPhone: lukt het lezen niet, open de foto dan in Foto's, houd je vinger op de tekst (Livetekst), kies Kopieer en plak de tekst in het vertaalvak bovenaan.", "Tip for iPhone: if reading doesn't work, open the photo in Photos, press and hold the text (Live Text), choose Copy and paste the text into the translation box at the top.", "Tipp für das iPhone: Klappt das Lesen nicht, öffne das Foto in Fotos, halte den Finger auf den Text (Live Text), wähle Kopieren und füge den Text oben ins Übersetzungsfeld ein.", "Astuce iPhone : si la lecture ne marche pas, ouvre la photo dans Photos, garde le doigt sur le texte (Texte en direct), choisis Copier et colle le texte dans la zone de traduction en haut."))));
+    return w;
+  }
+
+  // ---- Stap 0: eerst de basis (per onderwerp, voor wie net begint) ----
+  function lpHeeftBasis(id) { return typeof LP_BASIS !== "undefined" && !!LP_BASIS[id]; }
+  function lpBasisKlaar(id) { var s = store.get("lpBasis", {}); return !!(s && s[id]); }
+  function lpBasisKaart(sc) {
+    var klaar = lpBasisKlaar(sc.id);
+    var k = el("div", "card lp-stap lp-basis" + (klaar ? " klaar" : ""));
+    k.setAttribute("data-stap", "basis");
+    var kop = el("div", "lp-stap-kop");
+    kop.appendChild(el("span", "lp-nr", klaar ? "✓" : "0"));
+    kop.appendChild(el("span", "sec-title", "🌱 " + L(m("Eerst de basis", "The basics first", "Erst die Grundlagen", "D'abord les bases"))));
+    kop.appendChild(el("span", "lp-min", "± 3 min"));
+    k.appendChild(kop);
+    k.appendChild(el("div", "nl", L(m("Is dit onderwerp nog te moeilijk? Begin hier: de kortste zinnen voor dit gesprek, woord voor woord uitgelegd, met de taalregels die je erbij nodig hebt.", "Is this topic still too hard? Start here: the shortest sentences for this conversation, explained word by word, with the language rules you need.", "Ist dieses Thema noch zu schwer? Fang hier an: die kürzesten Sätze für dieses Gespräch, Wort für Wort erklärt, mit den Sprachregeln, die du dazu brauchst.", "Ce thème est encore trop difficile ? Commence ici : les phrases les plus courtes pour cette conversation, expliquées mot à mot, avec les règles dont tu as besoin."))));
+    k.appendChild(btn((klaar ? L(m("Nog eens", "Again", "Noch einmal", "Encore")) : L(m("Start", "Start", "Start", "Commencer"))) + " →", "small lp-basis-start", function () { S.lpBasis = sc.id; S.lpBasisQ = null; render(); window.scrollTo(0, 0); }));
+    return k;
+  }
+  function lpBasisView(sc) {
+    var b = LP_BASIS[sc.id], w = el("div", "leerpad lp-basis-view");
+    w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(sc.naam), "small terug-basis", function () { S.lpBasis = null; render(); window.scrollTo(0, 0); }));
+    w.appendChild(el("h2", "", "🌱 " + L(m("Eerst de basis", "The basics first", "Erst die Grundlagen", "D'abord les bases")) + ": " + L(sc.naam)));
+    w.appendChild(el("div", "note", L(m("Lees elke zin en tik op 🔊 om hem te horen. Onder de zin zie je wat elk woord betekent. Tik op ☆ om een zin te bewaren; dan komt hij terug bij Vandaag > Herhalen.", "Read each sentence and tap 🔊 to hear it. Below the sentence you see what each word means. Tap ☆ to save a sentence; it then comes back in Today > Review.", "Lies jeden Satz und tippe auf 🔊, um ihn zu hören. Unter dem Satz siehst du, was jedes Wort bedeutet. Tippe auf ☆, um einen Satz zu speichern; er kommt dann unter Heute > Wiederholen zurück.", "Lis chaque phrase et touche 🔊 pour l'entendre. Sous la phrase, tu vois ce que veut dire chaque mot. Touche ☆ pour garder une phrase ; elle revient dans Aujourd'hui > Réviser."))));
+    w.appendChild(el("h3", "", "💬 " + L(m("Zinnen", "Sentences", "Sätze", "Phrases"))));
+    b.z.forEach(function (z) {
+      var c = el("div", "card basis-zin"), line = el("div", "line-row"), tx = el("div", "txt");
+      tx.appendChild(el("div", "es", z[0])); tx.appendChild(el("div", "nl", L(z[1])));
+      line.appendChild(tx); line.appendChild(speakBtn(z[0])); line.appendChild(sterKnop(z[0], L(z[1])));
+      c.appendChild(line);
+      var ul = el("div", "basis-woorden");
+      z[2].split("|").forEach(function (s) {
+        var r = el("div", "basis-woord"), u = LP_BASIS_W[s];
+        r.appendChild(el("b", "", s.replace(/[,.]$/, "")));
+        r.appendChild(document.createTextNode(" = " + (u ? L(u) : L(m("een naam", "a name", "ein Name", "un prénom")))));
+        ul.appendChild(r);
+      });
+      c.appendChild(ul);
+      w.appendChild(c);
+    });
+    if (b.r && b.r.length) {
+      w.appendChild(el("h3", "", "📘 " + L(m("Taalregels voor dit gesprek", "Language rules for this conversation", "Sprachregeln für dieses Gespräch", "Règles pour cette conversation"))));
+      b.r.forEach(function (ri) {
+        var r = RULES[ri]; if (!r) return;
+        var c = el("div", "card basis-regel");
+        c.setAttribute("data-regel", String(ri));
+        c.appendChild(el("div", "sec-title", L(r.titel)));
+        c.appendChild(el("div", "", L(r.uitleg)));
+        (r.voorbeelden || []).forEach(function (v) {
+          var line = el("div", "line-row"), tx = el("div", "txt");
+          tx.appendChild(el("div", "es", v[0])); tx.appendChild(el("div", "nl", L(v[1])));
+          line.appendChild(tx); line.appendChild(speakBtn(v[0].split(" → ").pop()));
+          c.appendChild(line);
+        });
+        w.appendChild(c);
+      });
+      w.appendChild(btn("📘 " + L(m("Alle taalregels bij Naslag", "All language rules in Look up", "Alle Sprachregeln unter Nachschlagen", "Toutes les règles dans Référence")), "small basis-naar-regels", function () { S.lpBasis = null; go("regels"); }));
+    }
+    // Korte check: wat betekent dit woord?
+    w.appendChild(el("h3", "", "✅ " + L(m("Even checken", "Quick check", "Kurz prüfen", "Petite vérification"))));
+    w.appendChild(lpBasisCheck(sc.id));
+    var verder = el("div", "card lp-verder");
+    verder.appendChild(el("div", "", L(m("Klaar? Ga door naar stap 1: de woorden van het gesprek.", "Done? Go on to step 1: the words of the conversation.", "Fertig? Weiter zu Schritt 1: die Wörter des Gesprächs.", "Fini ? Passe à l'étape 1 : les mots de la conversation."))));
+    verder.appendChild(btn(L(m("Naar stap 1", "To step 1", "Zu Schritt 1", "Vers l'étape 1")) + " →", "primary small basis-klaar", function () {
+      var s = store.get("lpBasis", {}); if (!s || typeof s !== "object") s = {}; s[sc.id] = 1; store.set("lpBasis", s);
+      if (typeof dagPunt === "function") dagPunt();
+      S.lpBasis = null; lpStart(sc.id, LP_STAPPEN[0]);
+    }));
+    w.appendChild(verder);
+    return w;
+  }
+  // Drie vragen: een stukje uit de zinnen, kies de goede betekenis uit twee
+  function lpBasisVragen(id) {
+    var st = [], gezien = {};
+    LP_BASIS[id].z.forEach(function (z) { z[2].split("|").forEach(function (s) { if (LP_BASIS_W[s] && !gezien[s.toLowerCase()]) { gezien[s.toLowerCase()] = 1; st.push(s); } }); });
+    var v = [];
+    for (var i = 0; i < st.length && v.length < 3; i += Math.max(1, Math.floor(st.length / 3))) {
+      var fout = st[(i + 1) % st.length];
+      if (L(LP_BASIS_W[fout]) === L(LP_BASIS_W[st[i]])) fout = st[(i + 2) % st.length];
+      v.push({ s: st[i], goed: L(LP_BASIS_W[st[i]]), fout: L(LP_BASIS_W[fout]), om: (i % 2) === 1 });
+    }
+    return v;
+  }
+  function lpBasisCheck(id) {
+    var box = el("div", "basis-check"), vr = lpBasisVragen(id);
+    var q = S.lpBasisQ && S.lpBasisQ.id === id ? S.lpBasisQ : (S.lpBasisQ = { id: id, a: {} });
+    vr.forEach(function (x, i) {
+      var c = el("div", "card basis-vraag");
+      c.appendChild(el("div", "", L(m("Wat betekent", "What does this mean:", "Was bedeutet", "Que veut dire")) + " "));
+      c.lastChild.appendChild(el("b", "", x.s.replace(/[,.]$/, "")));
+      c.lastChild.appendChild(document.createTextNode(" ?"));
+      var opts = x.om ? [x.fout, x.goed] : [x.goed, x.fout], rij = el("div", "chips");
+      opts.forEach(function (o) {
+        var gekozen = q.a[i] === o, cls = "small basis-optie" + (gekozen ? (o === x.goed ? " goed" : " fout") : "");
+        var b = btn(o, cls, function () { q.a[i] = o; mascotte(o === x.goed); render(); });
+        b.setAttribute("data-goed", o === x.goed ? "1" : "0");
+        rij.appendChild(b);
+      });
+      c.appendChild(rij);
+      if (q.a[i] !== undefined) c.appendChild(el("div", q.a[i] === x.goed ? "ok" : "bad", q.a[i] === x.goed ? "✓ " + L(m("Goed!", "Correct!", "Richtig!", "Bien !")) : L(m("Nog niet. Het goede antwoord: ", "Not yet. The right answer: ", "Noch nicht. Die richtige Antwort: ", "Pas encore. La bonne réponse : ")) + x.goed));
+      box.appendChild(c);
+    });
+    return box;
+  }
+
+  // ---- Gesprek -> Leren: oefen de zinnen van een echt gesprek ----
+  var G_SIT_SCENE = { 1: "kennismaken", 2: "kennismaken", 3: "station", 4: "station", 5: "weg", 6: "taxi", 7: "cafe", 8: "restaurant", 9: "betalen", 10: "betalen", 11: "betalen", 12: "hotel", 13: "hotel", 14: "dokter", 15: "dokter", 16: "afspraak", 17: "openingstijden", 23: "wonen", 24: "uitnodiging", 25: "praatjes", 26: "restaurant", 27: "dokter", 28: "toerist", 29: "weg", 30: "betalen", 31: "praatjes", 33: "sollicitatie", 34: "afspraak" };
+  // Alle zinnen van het gesprek (chat of tolkmodus): { es: zin in de doeltaal, tr: betekenis, wie: "partner"/"ik", zocht: opgezocht }
+  function gLeerItems() {
+    var l = [], gezien = {};
+    function voeg(es, tr, wie, zocht) {
+      es = String(es || "").trim(); if (!es || gezien[es]) return; gezien[es] = 1;
+      l.push({ es: es, tr: tr || "", wie: wie, zocht: !!zocht });
+    }
+    var op = S.gOpgezocht || {};
+    if (gMode() === "tolk") (S.tolk || []).forEach(function (e) {
+      if (e.who === "partner") voeg(e.src, e.tr, "partner"); else if (e.tr) voeg(e.tr, e.src, "ik");
+    });
+    else S.convo.forEach(function (t) { voeg(t.es, gVertaling(t), t.me ? "ik" : "partner", op[t.es]); });
+    return l;
+  }
+  function gNorm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]+/g, " "); }
+  // Welk onderwerp bij Leren past bij dit gesprek? Eerst via het situatieboek, anders via gedeelde woorden.
+  function gLeerOnderwerp(items) {
+    var punt = {};
+    if (typeof SIT !== "undefined" && typeof SITUATIES !== "undefined") items.forEach(function (x) {
+      var hits = []; try { hits = SIT.vind(x.es, sitDoel()) || []; } catch (e) {}
+      var per = {};
+      hits.forEach(function (h) { var st = SITUATIES[h.s]; var id = st && G_SIT_SCENE[st.n]; if (id) per[id] = 1; });
+      Object.keys(per).forEach(function (id) { punt[id] = (punt[id] || 0) + 3; });
+    });
+    var woorden = {};
+    items.forEach(function (x) { gNorm(x.es).split(" ").forEach(function (w) { if (w.length >= 4) woorden[w] = 1; }); });
+    OEFEN.SCENES.forEach(function (sc) {
+      var tekst = {};
+      Object.keys(sc.versies || {}).forEach(function (v) { (sc.versies[v] || []).forEach(function (b) {
+        gNorm(b.p).split(" ").forEach(function (w) { tekst[w] = 1; });
+        (b.opts || []).forEach(function (o) { gNorm(o.es).split(" ").forEach(function (w) { tekst[w] = 1; }); });
+      }); });
+      var n = Object.keys(woorden).filter(function (w) { return tekst[w]; }).length;
+      if (n >= 2) punt[sc.id] = (punt[sc.id] || 0) + n;
+    });
+    var best = null, bp = 0;
+    Object.keys(punt).forEach(function (id) { if (punt[id] > bp && OEFEN.scene(id)) { bp = punt[id]; best = id; } });
+    return bp >= 3 ? best : null;
+  }
+  // Opgezocht: tik je op een bericht van je gesprekspartner voor de uitleg, dan komt de zin bij Mijn woorden en zinnen
+  function gOpgezocht(t) {
+    if (!t || t.me || !t.es) return;
+    S.gOpgezocht = S.gOpgezocht || {}; S.gOpgezocht[t.es] = 1;
+    if (isBewaard(t.es)) return;
+    var tr = gVertaling(t), l = mijnZinnen();
+    l.push({ es: t.es, eigen: tr || "", d: vandaagDag(), box: 0, due: vandaagDag(), notitie: L(m("Opgezocht in een gesprek", "Looked up in a conversation", "In einem Gespräch nachgeschlagen", "Cherché pendant une conversation")) });
+    store.set("mijnZinnen", l.slice(-500));
+  }
+  function gLeerKnop() {
+    return btn("📚 " + L(m("Oefen dit gesprek", "Practise this conversation", "Dieses Gespräch üben", "S'entraîner sur cette conversation")), "small g-leer-knop", function () { if (S.listening) stopMic(); S.gLeer = true; S.gDetail = null; render(); window.scrollTo(0, 0); });
+  }
+  function gLeerView() {
+    var w = el("div", "gsp g-leer");
+    w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(m("Terug naar het gesprek", "Back to the conversation", "Zurück zum Gespräch", "Retour à la conversation")), "small terug-gesprek", function () { S.gLeer = false; render(); }));
+    w.appendChild(el("h2", "", "📚 " + L(m("Oefen dit gesprek", "Practise this conversation", "Dieses Gespräch üben", "S'entraîner sur cette conversation"))));
+    var items = gLeerItems();
+    if (!items.length) { w.appendChild(el("div", "note", L(m("Er staat nog niets in het gesprek.", "There is nothing in the conversation yet.", "Im Gespräch steht noch nichts.", "Il n'y a encore rien dans la conversation.")))); return w; }
+    w.appendChild(el("div", "note", L(m("Dit zijn de zinnen uit je gesprek. Tik op ☆ om een zin te bewaren, of bewaar alles in één keer. Bewaarde zinnen komen terug bij Vandaag > Herhalen. Zinnen die je hebt opgezocht, staan er al in.", "These are the sentences from your conversation. Tap ☆ to save a sentence, or save everything at once. Saved sentences come back in Today > Review. Sentences you looked up are already saved.", "Das sind die Sätze aus deinem Gespräch. Tippe auf ☆, um einen Satz zu speichern, oder speichere alles auf einmal. Gespeicherte Sätze kommen unter Heute > Wiederholen zurück. Sätze, die du nachgeschlagen hast, sind schon gespeichert.", "Voici les phrases de ta conversation. Touche ☆ pour garder une phrase, ou garde tout d'un coup. Les phrases gardées reviennent dans Aujourd'hui > Réviser. Les phrases que tu as cherchées y sont déjà."))));
+    var nieuw = items.filter(function (x) { return !isBewaard(x.es); });
+    var alles = btn("☆ " + L(m("Alles naar Herhalen", "Everything to Review", "Alles zum Wiederholen", "Tout vers Réviser")) + " (" + nieuw.length + ")", "primary small g-leer-alles", function () {
+      var l = mijnZinnen();
+      nieuw.forEach(function (x) { l.push({ es: x.es, eigen: x.tr || "", d: vandaagDag(), box: 0, due: vandaagDag() }); });
+      store.set("mijnZinnen", l.slice(-500)); mascotte(true);
+      S.note = L(m("Bewaard. Je vindt de zinnen bij Vandaag > Herhalen en bij Mijn woorden en zinnen.", "Saved. You'll find the sentences in Today > Review and in My words and sentences.", "Gespeichert. Du findest die Sätze unter Heute > Wiederholen und unter Meine Wörter und Sätze.", "Gardé. Tu trouves les phrases dans Aujourd'hui > Réviser et dans Mes mots et phrases."));
+      render();
+    });
+    if (!nieuw.length) alles.disabled = true;
+    w.appendChild(alles);
+    if (S.note) w.appendChild(el("div", "ok g-leer-melding", S.note));
+    S.note = "";
+    items.forEach(function (x) {
+      var c = el("div", "card g-leer-zin" + (x.wie === "ik" ? " ik" : "")), line = el("div", "line-row"), tx = el("div", "txt");
+      tx.appendChild(el("div", "oef-niv", (x.wie === "ik" ? "🙋 " + T("Jij zei") : "👤 " + T("Gesprekspartner zei")) + (x.zocht ? " · 🔍 " + L(m("opgezocht", "looked up", "nachgeschlagen", "cherché")) : "")));
+      tx.appendChild(el("div", "es", x.es)); if (x.tr) tx.appendChild(el("div", "nl", x.tr));
+      line.appendChild(tx); line.appendChild(speakBtn(x.es)); line.appendChild(sterKnop(x.es, x.tr));
+      c.appendChild(line); w.appendChild(c);
+    });
+    var id = gLeerOnderwerp(items);
+    var k = el("div", "card lp-verder g-leer-onderwerp");
+    if (id) {
+      var sc = OEFEN.scene(id);
+      k.setAttribute("data-lp", id);
+      k.appendChild(el("div", "sec-title", "🎓 " + L(m("Past bij dit onderwerp", "Fits this topic", "Passt zu diesem Thema", "Correspond à ce thème"))));
+      k.appendChild(el("div", "", L(sc.naam)));
+      k.appendChild(btn(L(m("Leer dit onderwerp", "Learn this topic", "Dieses Thema lernen", "Apprendre ce thème")) + ": " + L(sc.naam) + " →", "primary small g-leer-lp", function () { S.gLeer = false; S.lpBasis = null; S.lpOpen = id; S.lp = id; go("leerpad"); window.scrollTo(0, 0); }));
+    } else {
+      k.appendChild(el("div", "", L(m("Geen onderwerp gevonden dat precies past. Kies zelf een onderwerp bij Leren.", "No topic found that fits exactly. Choose a topic yourself in Learn.", "Kein passendes Thema gefunden. Wähle selbst ein Thema unter Lernen.", "Aucun thème ne correspond exactement. Choisis toi-même un thème dans Apprendre."))));
+      k.appendChild(btn(L(m("Naar Leren", "To Learn", "Zu Lernen", "Vers Apprendre")) + " →", "small g-leer-lp", function () { S.gLeer = false; S.lpOpen = null; S.lpBasis = null; go("leerpad"); window.scrollTo(0, 0); }));
+    }
+    w.appendChild(k);
     return w;
   }
   // Vandaag: wat je vandaag doet, op één pagina
@@ -3179,7 +3378,7 @@
       var lpSc = d.id === "leren" && S.lp ? OEFEN.scene(S.lp) : null;
       var terug = btn("← " + (lpSc ? L(lpSc.naam) : L(d.naam)), "small terug-hub", function () {
         if (S.listening) stopMic();
-        if (d.id === "leren") { S.lpOpen = S.lp || null; S.oefen = null; }
+        if (d.id === "leren") { S.lpOpen = S.lp || null; S.oefen = null; S.lpBasis = null; }
         go(d.hub);
       });
       var rij = el("div", "terug-rij"); rij.appendChild(terug);
@@ -4347,7 +4546,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "6.2";
+  var APP_VERSION = "6.3";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -4823,7 +5022,8 @@
       w: m("Leren per onderwerp: alles voor één gesprek op één plek, in vijf stappen.", "Learning by topic: everything for one conversation in one place, in five steps.", "Lernen nach Thema: alles für ein Gespräch an einem Ort, in fünf Schritten.", "Apprendre par thème : tout pour une conversation au même endroit, en cinq étapes."),
       k: [m("Kies een onderwerp. Je ziet de vijf stappen en hoe ver je bent.", "Choose a topic. You see the five steps and how far you are.", "Wähle ein Thema. Du siehst die fünf Schritte und wie weit du bist.", "Choisis un thème. Tu vois les cinq étapes et où tu en es."),
           m("De stap met de gekleurde rand is de volgende. Tik op Start.", "The step with the coloured border is next. Tap Start.", "Der Schritt mit dem farbigen Rand ist der nächste. Tippe auf Start.", "L'étape au bord coloré est la suivante. Touche Commencer."),
-          m("Met de knop linksboven ga je terug naar het onderwerp.", "Use the button at the top left to go back to the topic.", "Mit der Taste oben links gehst du zurück zum Thema.", "Le bouton en haut à gauche te ramène au thème.")] },
+          m("Met de knop linksboven ga je terug naar het onderwerp.", "Use the button at the top left to go back to the topic.", "Mit der Taste oben links gehst du zurück zum Thema.", "Le bouton en haut à gauche te ramène au thème."),
+          m("Is een onderwerp nog te moeilijk? Kies boven stap 1 de stap 0 Eerst de basis: korte zinnen zoals ¡Hola! en Soy..., woord voor woord uitgelegd, met de taalregels voor dat gesprek en een korte check.", "Is a topic still too hard? Above step 1, choose step 0 The basics first: short sentences like ¡Hola! and Soy..., explained word by word, with the language rules for that conversation and a quick check.", "Ist ein Thema noch zu schwer? Wähle über Schritt 1 den Schritt 0 Erst die Grundlagen: kurze Sätze wie ¡Hola! und Soy..., Wort für Wort erklärt, mit den Sprachregeln für dieses Gespräch und einer kurzen Prüfung.", "Un thème est encore trop difficile ? Au-dessus de l'étape 1, choisis l'étape 0 D'abord les bases : des phrases courtes comme ¡Hola! et Soy..., expliquées mot à mot, avec les règles pour cette conversation et une petite vérification.")] },
     { n: m("Foto vertalen", "Translate a photo", "Foto übersetzen", "Traduire une photo"),
       w: m("Maak een foto van een menukaart, bord of etiket: de app leest de tekst en vertaalt elke regel.", "Take a photo of a menu, sign or label: the app reads the text and translates every line.", "Mach ein Foto von einer Speisekarte, einem Schild oder Etikett: Die App liest den Text und übersetzt jede Zeile.", "Prends en photo un menu, un panneau ou une étiquette : l'application lit le texte et traduit chaque ligne."),
       k: [m("Tik bovenaan op 📷 naast de microfoon. De eerste keer download je de leesmotor (eenmalig, ongeveer 28 MB voor alle talen); daarna werkt het offline.", "Tap 📷 next to the microphone at the top. The first time you download the reading engine (once, about 28 MB for all languages); after that it works offline.", "Tippe oben auf 📷 neben dem Mikrofon. Beim ersten Mal lädst du die Lese-Engine herunter (einmalig, etwa 28 MB für alle Sprachen); danach geht es offline.", "Touche 📷 à côté du micro en haut. La première fois, tu télécharges le moteur de lecture (une fois, environ 28 Mo pour toutes les langues) ; ensuite, ça marche hors ligne."),
@@ -4901,6 +5101,7 @@
           m("Ligt de telefoon tussen jullie in? Draai in de tolkmodus de bovenkant om, dan kan je gesprekspartner zijn deel van de andere kant lezen. De tolkmodus vind je alleen op de pagina Gesprek.", "Is the phone lying between you? In interpreter mode, turn the top upside down so your partner can read their part from the other side. Interpreter mode is only on the Conversation page.", "Liegt das Telefon zwischen euch? Dreh im Dolmetschmodus den oberen Teil um, dann kann dein Gesprächspartner seinen Teil von der anderen Seite lesen. Den Dolmetschmodus gibt es nur auf der Seite Gespräch.", "Le téléphone est posé entre vous ? En mode interprète, retourne le haut pour que ton interlocuteur lise sa partie de l'autre côté. Le mode interprète se trouve uniquement sur la page Conversation."),
           m("Heeft de app zelf geen vertaling, dan kan een vertaalmodel op je telefoon er een maken (aanzetten bij Instellingen). Je ziet dan 'automatisch' bij de vertaling.", "If the app has no translation of its own, a translation model on your phone can make one (turn it on in Settings). You then see 'automatic' with the translation.", "Hat die App selbst keine Übersetzung, kann ein Übersetzungsmodell auf deinem Telefon eine erstellen (in den Einstellungen einschalten). Bei der Übersetzung steht dann 'automatisch'.", "Si l'application n'a pas de traduction, un modèle de traduction sur ton téléphone peut en faire une (à activer dans les Réglages). Tu vois alors « automatique » à côté de la traduction."),
           m("Oefengesprek (de vijfde stap bij Leren): antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vloeiend. Je niveau en je voortgang zie je bij Vandaag > Voortgang; daar kun je een gesprek ook resetten.", "Practice conversation (the fifth step in Learn): answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Fluent. Your level and progress are under Today > Progress; you can also reset a conversation there.", "Übungsgespräch (der fünfte Schritt unter Lernen): Antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Fließend. Deine Stufe und deinen Fortschritt findest du unter Heute > Fortschritt; dort kannst du ein Gespräch auch zurücksetzen.", "Conversation d'entraînement (la cinquième étape dans Apprendre) : réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à Courant. Ton niveau et ta progression sont dans Aujourd'hui > Progression ; tu peux aussi y réinitialiser une conversation."),
+          m("Na een gesprek tik je bovenaan op Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door op een bericht te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, tap Practise this conversation at the top: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping a message are already in My words and sentences.", "Nach einem Gespräch tippst du oben auf Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Tippen auf eine Nachricht nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, touche S'entraîner sur cette conversation en haut : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en touchant un message sont déjà dans Mes mots et phrases."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
       w: m("Oefen je uitspraak met opnemen en vergelijken, met minimale paren en shadowing.", "Practise your pronunciation by recording and comparing, with minimal pairs and shadowing.", "Übe deine Aussprache mit Aufnehmen und Vergleichen, mit Minimalpaaren und Shadowing.", "Entraîne ta prononciation en enregistrant et en comparant, avec paires minimales et shadowing."),
@@ -5219,6 +5420,7 @@
   }
 
   function viewGesprek() {
+    if (S.gLeer && gMode() !== "oefen") return gLeerView();
     var out = el("div", "gsp");
     // Keuze tussen chat en tolkmodus: alleen hier, op de pagina Gesprek
     var seg = el("div", "gsp-seg");
@@ -6298,6 +6500,7 @@
     var w = el("div", "chat");
     var top = el("div", "chips chat-top");
     if (S.convo.length) top.appendChild(btn(T("Wis gesprek"), "small", function () { S.convo = []; if (typeof SIT !== "undefined") SIT.wis(); S.chatStartTurn = null; S.note = ""; S.gDetail = null; render(); }));
+    if (S.convo.length >= 2) top.appendChild(gLeerKnop());
     if (top.childNodes.length) w.appendChild(top);
 
     var list = el("div", "chat-list");
@@ -6328,7 +6531,7 @@
       }
       else if (!mine) b.appendChild(el("div", "chat-tr geen", T("Nog geen volledige zinsvertaling. Tik op Verbeter vertaling om er een toe te voegen.")));
       b.appendChild(el("div", "chat-meer", T("Tik voor uitleg")));
-      var open = function () { S.gDetail = ti; S.teach = null; render(); };
+      var open = function () { gOpgezocht(t); S.gDetail = ti; S.teach = null; render(); };
       b.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".speak")) return; open(); });
       b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       list.appendChild(b);
@@ -6650,6 +6853,7 @@
     var opt = el("div", "chips tolk-opties");
     opt.appendChild(btn((S.tolkFlip ? "✓ " : "") + T("Bovenkant omdraaien voor je gesprekspartner"), "small", function () { S.tolkFlip = !S.tolkFlip; render(); }));
     if (log.length) opt.appendChild(btn(T("Wis gesprek"), "small", function () { S.tolk = []; S.note = ""; render(); }));
+    if (log.length >= 2) opt.appendChild(gLeerKnop());
     w.appendChild(opt);
     return w;
   }

@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "gespreksgids-v6.2";
+const CACHE_VERSION = "gespreksgids-v6.3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -40,6 +40,7 @@ const ASSETS = [
   "./js/betekenis.js",
   "./js/nood.js",
   "./js/oefenen.js",
+  "./js/lp-basis.js",
   "./js/woorden-vooraf.js",
   "./js/woordscore.js",
   "./js/zin-herstel.js",

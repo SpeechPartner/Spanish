@@ -12,11 +12,22 @@ def vervang(pad, oud, nieuw, n=1):
         sys.exit("patch-basis: %s: %d keer gevonden (verwacht %d): %r" % (pad, k, n, oud[:70]))
     open(pad, "w", encoding="utf8").write(t.replace(oud, nieuw))
 
-shutil.copy(os.path.join(HIER, "lp-basis.js"), os.path.join(D, "js", "lp-basis.js"))
-vervang(os.path.join(D, "index.html"), '<script src="js/oefenen.js"></script>', '<script src="js/oefenen.js"></script>\n<script src="js/lp-basis.js"></script>')
-vervang(os.path.join(D, "sw.js"), '  "./js/oefenen.js",', '  "./js/oefenen.js",\n  "./js/lp-basis.js",')
-
 A = os.path.join(D, "js", "app.js")
+SW = open(os.path.join(D, "sw.js"), encoding="utf8").read()
+TEST = "sp-testindeling-v" in SW
+SPAANS = TEST or "gespreksgids-v" in SW
+HOOK = """  // Alleen in de testversie: toegang voor de browsertest
+  window.SP_TI = { S: function () { return S; }, render: function () { render(); }, gids: function () { return TAB_GUIDE; }, L: function (x) { return L(x); }, vertaal: function (t) { return esToLang(t); } };
+"""
+# Sinds 6.3 zit dit in de echte apps: dan alleen nog de testhaak (testversie)
+if "function lpBasisView" in open(A, encoding="utf8").read():
+    if TEST: vervang(A, "  // ---- Stap 0: eerst de basis", HOOK + "  // ---- Stap 0: eerst de basis")
+    print("patch-basis: al aanwezig" + (" (testhaak toegevoegd)" if TEST else "")); sys.exit(0)
+# De zinnen van stap 0 zijn Spaans: alleen in de Spaanse app (zonder LP_BASIS is er geen stap 0)
+if SPAANS:
+    shutil.copy(os.path.join(HIER, "lp-basis.js"), os.path.join(D, "js", "lp-basis.js"))
+    vervang(os.path.join(D, "index.html"), '<script src="js/oefenen.js"></script>', '<script src="js/oefenen.js"></script>\n<script src="js/lp-basis.js"></script>')
+    vervang(os.path.join(D, "sw.js"), '  "./js/oefenen.js",', '  "./js/oefenen.js",\n  "./js/lp-basis.js",')
 # --- Leren: stap 0 boven de vijf stappen ---
 vervang(A, '''    if (S.lpOpen && OEFEN.scene(S.lpOpen)) return lpOnderwerp(OEFEN.scene(S.lpOpen));''',
 '''    if (S.lpBasis && OEFEN.scene(S.lpBasis) && lpHeeftBasis(S.lpBasis)) return lpBasisView(OEFEN.scene(S.lpBasis));
@@ -32,8 +43,6 @@ vervang(A, '''"small terug-hub", function () { S.lpOpen = null; render(); }));''
 '''"small terug-hub", function () { S.lpOpen = null; S.lpBasis = null; render(); }));''')
 
 FUNCS = r'''
-  // Alleen in de testversie: toegang voor de browsertest
-  window.SP_TI = { S: function () { return S; }, render: function () { render(); }, gids: function () { return TAB_GUIDE; }, L: function (x) { return L(x); }, vertaal: function (t) { return esToLang(t); } };
   // ---- Stap 0: eerst de basis (per onderwerp, voor wie net begint) ----
   function lpHeeftBasis(id) { return typeof LP_BASIS !== "undefined" && !!LP_BASIS[id]; }
   function lpBasisKlaar(id) { var s = store.get("lpBasis", {}); return !!(s && s[id]); }
@@ -231,7 +240,7 @@ FUNCS = r'''
     return w;
   }
 '''
-vervang(A, '''  // Vandaag: wat je vandaag doet, op één pagina''', FUNCS + '''  // Vandaag: wat je vandaag doet, op één pagina''')
+vervang(A, '''  // Vandaag: wat je vandaag doet, op één pagina''', (HOOK if TEST else "") + FUNCS + '''  // Vandaag: wat je vandaag doet, op één pagina''')
 
 # --- Gesprek: knop, weergave en opgezochte zinnen ---
 vervang(A, '''  function viewGesprek() {
@@ -247,7 +256,12 @@ vervang(A, '''    if (log.length) opt.appendChild(btn(T("Wis gesprek"), "small",
 vervang(A, '''      var open = function () { S.gDetail = ti; S.teach = null; render(); };''',
 '''      var open = function () { gOpgezocht(t); S.gDetail = ti; S.teach = null; render(); };''')
 
-# --- Hulpteksten ---
+# --- Hulpteksten --- (stap 0 alleen in de Spaanse app)
+_vervang = vervang
+def vervang(pad, oud, nieuw, n=1):
+    if not SPAANS and "Eerst de basis" in nieuw and "Oefen dit gesprek" not in nieuw: return
+    _vervang(pad, oud, nieuw, n)
+
 vervang(A, '''          m("Met de knop linksboven ga je terug naar het onderwerp.", "Use the button at the top left to go back to the topic.", "Mit der Taste oben links gehst du zurück zum Thema.", "Le bouton en haut à gauche te ramène au thème.")] },''',
 '''          m("Met de knop linksboven ga je terug naar het onderwerp.", "Use the button at the top left to go back to the topic.", "Mit der Taste oben links gehst du zurück zum Thema.", "Le bouton en haut à gauche te ramène au thème."),
           m("Is een onderwerp nog te moeilijk? Kies boven stap 1 de stap 0 Eerst de basis: korte zinnen zoals ¡Hola! en Soy..., woord voor woord uitgelegd, met de taalregels voor dat gesprek en een korte check.", "Is a topic still too hard? Above step 1, choose step 0 The basics first: short sentences like ¡Hola! and Soy..., explained word by word, with the language rules for that conversation and a quick check.", "Ist ein Thema noch zu schwer? Wähle über Schritt 1 den Schritt 0 Erst die Grundlagen: kurze Sätze wie ¡Hola! und Soy..., Wort für Wort erklärt, mit den Sprachregeln für dieses Gespräch und einer kurzen Prüfung.", "Un thème est encore trop difficile ? Au-dessus de l'étape 1, choisis l'étape 0 D'abord les bases : des phrases courtes comme ¡Hola! et Soy..., expliquées mot à mot, avec les règles pour cette conversation et une petite vérification.")] },''')
@@ -264,4 +278,13 @@ vervang(C, '''    m("Met 'Wis gesprek' begin je het gesprek opnieuw.", ''',
     m("Met 'Wis gesprek' begin je het gesprek opnieuw.", ''')
 with open(os.path.join(D, "css", "app.css"), "a", encoding="utf8") as f:
     f.write("\n" + open(os.path.join(HIER, "basis.css"), encoding="utf8").read())
-print("patch-basis: klaar")
+# Spaanse gebruikerstaal in de apps Duits, Frans, Engels en Nederlands
+ES = os.path.join(D, "js", "i18n-es.js")
+if os.path.exists(ES):
+    import json
+    bestaand = open(ES, encoding="utf8").read(); regels = []
+    for nl, es in json.load(open(os.path.join(HIER, "es-ui-basis.json"), encoding="utf8")).items():
+        sleutel = "ES_UI[" + json.dumps(nl, ensure_ascii=False) + "]"
+        if sleutel not in bestaand: regels.append(sleutel + " = " + json.dumps(es, ensure_ascii=False) + ";")
+    with open(ES, "a", encoding="utf8") as f: f.write("\n// Eerst de basis en Oefen dit gesprek\n" + "\n".join(regels) + "\n")
+print("patch-basis: klaar" + ("" if SPAANS else " (zonder stap 0: die is er alleen in de Spaanse app)"))
