@@ -23,3 +23,5 @@ python3 /home/claude/werk/basis/patch-basis.py $DOEL
 grep -q "function camRij" js/app.js || python3 /home/claude/werk/camera2/patch-camera2.py $DOEL
 # Foto vertalen: woorden van menukaarten, bonnen en etiketten, en herstel van leesfouten (testversie)
 python3 /home/claude/werk/fotowoorden/patch-fotowoorden.py $DOEL
+# Leestekens bij herkende spraak: zinsoort (testversie)
+python3 /home/claude/werk/zinsoort/patch-zinsoort.py $DOEL

@@ -44,6 +44,30 @@ FIX = {
 for (i, r, l), (oud, nieuw) in FIX.items():
     assert Z[i][r][l] == oud, (i, r, l, Z[i][r][l]); Z[i][r][l] = nieuw
 
+# Vrouwelijke vormen. Zinnen over jezelf (jij zegt ze) en zinnen waarin de ander jou aanspreekt: de app kiest de vorm
+# met de instelling "Mijn geslacht" (zelf.js). Sleutel: (ID, register, taal) -> (mannelijk stukje, vrouwelijk stukje)
+VROUW = {
+    (1, "S", "es"): ("cansado", "cansada"), (1, "P", "es"): ("cansado", "cansada"), (1, "S", "fr"): ("fatigué", "fatiguée"), (1, "P", "fr"): ("fatigué", "fatiguée"),
+    (2, "S", "es"): ("cansado", "cansada"), (2, "P", "es"): ("cansado", "cansada"), (2, "S", "fr"): ("fatigué", "fatiguée"), (2, "P", "fr"): ("fatigué", "fatiguée"),
+    (16, "S", "es"): ("Encantado", "Encantada"), (16, "P", "es"): ("¡Encantado!", "¡Encantada!"), (16, "S", "fr"): ("Enchanté", "Enchantée"), (16, "P", "fr"): ("Enchanté !", "Enchantée !"),
+    (18, "S", "es"): ("curioso", "curiosa"), (18, "P", "es"): ("curioso", "curiosa"), (18, "S", "fr"): ("curieux", "curieuse"), (18, "P", "fr"): ("curieux", "curieuse"),
+    (21, "S", "es"): ("solo", "sola"), (21, "P", "es"): ("solo", "sola"), (21, "S", "fr"): ("seul", "seule"), (21, "P", "fr"): ("tout seul", "toute seule"),
+    (22, "S", "es"): ("hijo único", "hija única"), (22, "P", "es"): ("hijo único", "hija única"),
+    (26, "S", "es"): ("soltero", "soltera"), (26, "P", "es"): ("soltero", "soltera"),
+    (58, "S", "nl"): ("buurman", "buurvrouw"), (58, "P", "nl"): ("buurman", "buurvrouw"), (58, "S", "es"): ("su nuevo vecino", "su nueva vecina"), (58, "P", "es"): ("vuestro nuevo vecino", "vuestra nueva vecina"),
+    (58, "S", "de"): ("Ihr neuer Nachbar", "Ihre neue Nachbarin"), (58, "P", "de"): ("euer neuer Nachbar", "eure neue Nachbarin"), (58, "S", "fr"): ("votre nouveau voisin", "votre nouvelle voisine"), (58, "P", "fr"): ("votre nouveau voisin", "votre nouvelle voisine"),
+    (59, "S", "es"): ("¡Bienvenido", "¡Bienvenida"), (59, "P", "es"): ("¡Bienvenido", "¡Bienvenida"),
+    (65, "S", "es"): ("autónomo", "autónoma"), (65, "S", "de"): ("Selbstständiger", "Selbstständige"), (65, "S", "fr"): ("indépendant", "indépendante"),
+    (71, "S", "fr"): ("informé", "informée"),
+    (93, "P", "es"): ("mareado", "mareada"),
+    (94, "S", "fr"): ("piqué", "piquée"),
+    (95, "S", "fr"): ("reçu", "reçue"),
+}
+ZELF_EXTRA = {}
+for (i, r, l), (m, v) in VROUW.items():
+    t = Z[i][r][l]; assert t.count(m) == 1, (i, r, l, t)
+    ZELF_EXTRA[t] = t.replace(m, v)
+
 # Wie stelt de vraag, en welke antwoorden passen erbij. a = de ander, j = jij.
 # (vraag-ID, wie vraagt, [antwoord-ID's])
 PAREN = [
@@ -126,8 +150,12 @@ if fout: sys.exit("maak-taalgids: controle niet gehaald:\n  " + "\n  ".join(fout
 js = ("// Taalgids: 101 zinnen in vijf talen (standaard en spreektaal) als korte situaties in het situatieboek.\n"
       "// Gemaakt met tests/indeling/taalgids/maak-taalgids.py uit de drie csv-bestanden; niet met de hand aanpassen.\n"
       "// Laden na situaties.js en vóór sit.js: sit.js maakt de index voor vertalen en antwoordvoorstellen.\n"
-      "(function () {\n  if (typeof SITUATIES === \"undefined\") return;\n  var T = %s;\n  T.forEach(function (s) { SITUATIES.push(s); });\n})();\n") % json.dumps(sits, ensure_ascii=False, indent=0)
+      "// ZELF_EXTRA: mannelijke zin -> vrouwelijke zin; zelf.js zet ze om als \"Mijn geslacht\" vrouw is (zinnen over jezelf\n"
+      "// en zinnen waarin de ander jou aanspreekt).\n"
+      "var ZELF_EXTRA = %s;\n"
+      "(function () {\n  if (typeof SITUATIES === \"undefined\") return;\n  var T = %s;\n  T.forEach(function (s) { SITUATIES.push(s); });\n})();\n") % (json.dumps(ZELF_EXTRA, ensure_ascii=False, indent=0), json.dumps(sits, ensure_ascii=False, indent=0))
 open(UIT, "w", encoding="utf8").write(js)
+print("maak-taalgids: %d vrouwelijke vormen" % len(ZELF_EXTRA))
 print("maak-taalgids: %d situaties, %d zinnen (x2 registers, 5 talen), %d correcties, %d cellen met een zin van meer dan 12 woorden" % (len(sits), len(Z), len(FIX), len(opm)))
 if RAP:
     with open(RAP, "w", encoding="utf8") as f:

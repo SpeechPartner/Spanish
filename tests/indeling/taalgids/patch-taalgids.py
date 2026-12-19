@@ -9,6 +9,24 @@ def vervang(pad, oud, nieuw, n=1):
     if k != n: sys.exit("patch-taalgids: %s: %d keer gevonden (verwacht %d): %r" % (pad, k, n, oud[:70]))
     open(pad, "w", encoding="utf8").write(t.replace(oud, nieuw))
 subprocess.check_call([sys.executable, os.path.join(HIER, "maak-taalgids.py"), os.path.join(D, "js", "situaties-taalgids.js")])
+# zelf.js: ook de vrouwelijke vormen van de taalgids, en de zinnen waarin de ander jou aanspreekt
+ZJ = os.path.join(D, "js", "zelf.js")
+if "ZELF_EXTRA" not in open(ZJ, encoding="utf8").read():
+    vervang(ZJ, """  var V2M = {};""", """  // Taalgids (situaties-taalgids.js): extra zinnen met een vrouwelijke vorm
+  if (typeof ZELF_EXTRA !== "undefined") Object.keys(ZELF_EXTRA).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(M2V, k)) M2V[k] = ZELF_EXTRA[k]; });
+  var V2M = {};""")
+    vervang(ZJ, """      (s.r || []).forEach(function (r) { if (r[0] === "j") l.push(r); });
+      Object.keys(s.v || {}).forEach(function (i) { var r = (s.r || [])[+i]; if (r && r[0] === "j") l.push(s.v[i]); });""",
+    """      // jouw zinnen; in de taalgids ook die van de ander, want die spreekt jou aan ("¿Estás aquí sola?")
+      (s.r || []).forEach(function (r) { if (r[0] === "j" || s.taalgids) l.push(r); });
+      Object.keys(s.v || {}).forEach(function (i) { var r = (s.r || [])[+i]; if (r && (r[0] === "j" || s.taalgids)) l.push(s.v[i]); });""")
+    vervang(ZJ, "// Alleen exacte zinnen uit deze lijst veranderen; zinnen van de ander blijven zoals ze zijn.", "// Alleen exacte zinnen uit deze lijst veranderen; zinnen van de ander blijven zoals ze zijn (behalve in de taalgids,\n// waar de ander jou aanspreekt: \"¿Estás aquí sola?\").")
+# sit.js: ook de vrouwelijke vorm van een zin vinden (bijv. "Ik ben uw nieuwe buurvrouw.")
+SJ = os.path.join(D, "js", "sit.js")
+if "ZELF_EXTRA" not in open(SJ, encoding="utf8").read():
+    vervang(SJ, """          voeg(l, sleutel(t), { s: si, i: ri, v: v, z: -1 });""", """          voeg(l, sleutel(t), { s: si, i: ri, v: v, z: -1 });
+          // de vrouwelijke vorm (zelf.js zet de zin om als "Mijn geslacht" vrouw is) wijst naar dezelfde beurt
+          if (typeof ZELF_EXTRA !== "undefined" && Object.prototype.hasOwnProperty.call(ZELF_EXTRA, t)) voeg(l, sleutel(ZELF_EXTRA[t]), { s: si, i: ri, v: v, z: -1 });""")
 A = os.path.join(D, "js", "app.js")
 if "function gondSitTolk" in open(A, encoding="utf8").read():
     print("patch-taalgids: code al aanwezig, alleen de zinnen bijgewerkt"); sys.exit(0)

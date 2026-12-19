@@ -1,0 +1,8 @@
+es|Tienes un perro
+de|Du kommst morgen
+fr|Tu viens samedi
+en|You live here
+nl|Je komt morgen
+es|Vives cerca de la playa
+fr|Tu habites dans le centre
+nl|Je werkt in het ziekenhuis
