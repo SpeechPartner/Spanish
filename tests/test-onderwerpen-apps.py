@@ -16,6 +16,7 @@ APPS = {  # map, opslag, gebruikerstaal, antwoord, volgende vraag (je-vorm), for
     "english": ("English", "spen_", "nl", "Yes, I live in the centre.", "Have you lived here long?", "Nice to see you.", "Do you live around here?", r"goodbye|bye|see you"),
     "dutch": ("Dutch", "spnl_", "en", "Ja, ik woon in het centrum.", "Woon je hier al lang?", "Fijn u te zien.", "Woont u hier in de buurt?", r"tot ziens|doei|tot straks"),
 }
+TAALGIDS = {'spanish': ('¿Qué te gusta hacer en tu tiempo libre?', 'Me gusta mucho hacer senderismo en la naturaleza y hacer fotografías.'), 'german': ('Was machst du gerne in deiner Freizeit?', 'Ich wandere sehr gerne in der Natur und fotografiere.'), 'french': ("Qu'aimes-tu faire pendant ton temps libre ?", "J'aime beaucoup faire de la randonnée dans la nature et prendre des photographies."), 'english': ('What do you enjoy doing in your free time?', 'I greatly enjoy hiking in nature and taking photographs.'), 'dutch': ('Wat doe je graag in je vrije tijd?', 'Ik houd er erg van om in de natuur te wandelen en te fotograferen.')}  # vraag uit de taalgids en het eerste antwoord
 kies = sys.argv[2].split(",") if len(sys.argv) > 2 else list(APPS)
 fouten = []
 def check(ok, wat, info=""):
@@ -79,8 +80,18 @@ with sync_playwright() as p:
         pg.fill("#tIn", antw); pg.evaluate("() => { const b = [...document.querySelectorAll('.tolk-typ button')][1]; b && b.click(); }"); pg.wait_for_timeout(700)
         z2 = zinnen()
         check(len(z2) >= 2, "tolkmodus: na het antwoord Praat verder met zinnen", z2)
+        # taalgids: in de tolkmodus antwoorden na een vraag van de ander
+        tq, ta = TAALGIDS[app]
+        pg.evaluate("() => { const b = [...document.querySelectorAll('.tolk-opties button')].find(x => /Wis|Clear|Lösch|Effac|Borr/.test(x.textContent)); b && b.click(); }"); pg.wait_for_timeout(400)
+        pg.fill("#tIn", tq); pg.evaluate("() => { const b = [...document.querySelectorAll('.tolk-typ button')][1]; b && b.click(); }"); pg.wait_for_timeout(700)
+        z3 = zinnen()
+        check(any(x[0] == ta for x in z3), "taalgids: tolkmodus stelt antwoorden voor na een vraag van de ander", z3[:3])
+        # en in de chat
+        pg.evaluate("() => { const b = [...document.querySelectorAll('button')].find(x => /^\\s*(💬\\s*)?Chat\\s*$/.test(x.textContent)); b && b.click(); }"); pg.wait_for_timeout(400)
+        wis(); zeg_partner(tq)
+        check(ta in snel(), "taalgids: chat stelt het antwoord uit de taalgids voor", snel()[:4])
         h = pg.evaluate("() => JSON.stringify(HELP_GUIDE)")
-        check("Gespreksonderwerpen" in h, "hulptekst noemt de gespreksonderwerpen")
+        check("Gespreksonderwerpen" in h and "Praat verder" in h, "hulptekst noemt de gespreksonderwerpen en de antwoorden in de tolkmodus")
         if app == "german":
             pg.evaluate("() => { const s = document.getElementById('langSel'); s.value = 'es'; s.dispatchEvent(new Event('change')); }"); pg.wait_for_timeout(800)
             nm = pg.evaluate("() => [...document.querySelectorAll('.gond-naam')].map(x => x.textContent)")

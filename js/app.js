@@ -1301,7 +1301,8 @@
       S.tolk = S.tolk || [];
       S.tolk.push({ who: "ik", src: L(o.m), tr: o.es });
       S.note = ""; speak(o.es);
-      gondGezegd(o.gond); render(); scrollGesprekEnd();
+      if (o.gond) gondGezegd(o.gond); else { var st = gondState(); st.wacht = null; st.n = gondBeurten(); }
+      render(); scrollGesprekEnd();
     } else gZeg(null, o);
   }
   function gondStrook() {
@@ -1326,10 +1327,10 @@
   function gondPaneel() {
     var st = gondState(), opts = null, kop = "";
     if (st.open) { var o = gondO(st.open); opts = gondOpties(o.id); kop = o.ico + " " + L(o.naam) + " · " + L(GOND_T.kies); }
-    else if (gMode() === "tolk" && st.wacht) {
+    else if (gMode() === "tolk") {
       var log = S.tolk || [], last = log[log.length - 1];
       if (last && last.who === "partner") {
-        if (!st.vervolg || st.vervolg.n !== log.length) st.vervolg = { n: log.length, opts: gondNaBeurtTolk(last.src) };
+        if (!st.vervolg || st.vervolg.n !== log.length) { var vo = st.wacht ? gondNaBeurtTolk(last.src) : []; st.vervolg = { n: log.length, opts: vo.length ? vo : gondSitTolk(last.src) }; }
         opts = st.vervolg.opts; kop = "💬 " + L(GOND_T.verder);
       }
     }
@@ -1351,6 +1352,13 @@
     return p;
   }
   function gondNaBeurtTolk(text) { return gondVervolg(text); }
+  // Antwoorden uit het situatieboek op wat de ander zei (tolkmodus), hoogstens vier
+  function gondSitTolk(text) {
+    if (typeof SIT === "undefined") return [];
+    var a = []; try { a = SIT.antwoorden(text, sitDoel()) || []; } catch (e) { a = []; }
+    var lb = { nl: "Antwoord", en: "Answer", de: "Antwort", fr: "Réponse", es: "Respuesta" };
+    return a.slice(0, 4).map(function (x) { return { label: L(lb), es: x.doel, m: x.m }; });
+  }
   // Vandaag: wat je vandaag doet, op één pagina
   function vandaagTegels() {
     var g = el("div", "tegels");
@@ -4695,7 +4703,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "6.5";
+  var APP_VERSION = "6.6";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -5252,6 +5260,7 @@
           m("Oefengesprek (de vijfde stap bij Leren): antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vloeiend. Je niveau en je voortgang zie je bij Vandaag > Voortgang; daar kun je een gesprek ook resetten.", "Practice conversation (the fifth step in Learn): answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Fluent. Your level and progress are under Today > Progress; you can also reset a conversation there.", "Übungsgespräch (der fünfte Schritt unter Lernen): Antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Fließend. Deine Stufe und deinen Fortschritt findest du unter Heute > Fortschritt; dort kannst du ein Gespräch auch zurücksetzen.", "Conversation d'entraînement (la cinquième étape dans Apprendre) : réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à Courant. Ton niveau et ta progression sont dans Aujourd'hui > Progression ; tu peux aussi y réinitialiser une conversation."),
           m("Na een gesprek tik je bovenaan op Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door op een bericht te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, tap Practise this conversation at the top: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping a message are already in My words and sentences.", "Nach einem Gespräch tippst du oben auf Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Tippen auf eine Nachricht nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, touche S'entraîner sur cette conversation en haut : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en touchant un message sont déjà dans Mes mots et phrases."),
           m("Rechts naast het gesprek staan onderwerpen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Bedanken, Afscheid). Tik erop voor drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "To the right of the conversation are topics (You, Home, Work, Family, Hobbies, Travel, Food, Here, Thanks, Goodbye). Tap one for three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Rechts neben dem Gespräch stehen Themen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Danken, Abschied). Tippe darauf für drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "À droite de la conversation, il y a des sujets (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Merci, Au revoir). Touche-en un pour trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'app propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
+          m("In de tolkmodus stelt de app na een zin van de ander ook antwoorden voor (onder Praat verder), net als in de chat. Tik erop: de app zegt het antwoord in de taal van de ander.", "In interpreter mode, the app also suggests answers after the other person speaks (under Keep talking), just like in the chat. Tap one: the app says the answer in the other person's language.", "Im Dolmetschmodus schlägt die App nach einem Satz des anderen auch Antworten vor (unter Sprich weiter), wie im Chat. Tippe darauf: Die App sagt die Antwort in der Sprache des anderen.", "En mode interprète, l'app propose aussi des réponses après une phrase de l'autre (sous Continue), comme dans le chat. Touche-en une : l'app dit la réponse dans la langue de l'autre."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
       w: m("Oefen je uitspraak met opnemen en vergelijken, met minimale paren en shadowing.", "Practise your pronunciation by recording and comparing, with minimal pairs and shadowing.", "Übe deine Aussprache mit Aufnehmen und Vergleichen, mit Minimalpaaren und Shadowing.", "Entraîne ta prononciation en enregistrant et en comparant, avec paires minimales et shadowing."),
