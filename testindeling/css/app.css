@@ -532,7 +532,8 @@ nav#nav { gap: 5px !important; }
 .set-kop .note { font-weight: 400; display: block; margin: 6px 0 0; }
 /* Een uitlegvak (.note) midden in een regel breekt anders in losse stukjes af: houd het vak heel */
 span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
-.info-tegels { margin-top: 0; }
+.info-tegels { margin-top: 0; grid-template-columns: repeat(3, 1fr); }
+.info-tegels .btn.tegel { font-size: 14px; padding-left: 6px; padding-right: 6px; }
 
 /* Testversie: Foto vertalen */
 .transbar .btn.cam { padding-left: 10px; padding-right: 10px; }

@@ -3800,13 +3800,13 @@
 
   // ---- Klaar voor offline: alle downloads in één stap (spraak verstaan, vertaalmodel, natuurlijke stem) ----
   function heeftSpraakmodelNodig() { var SR = window.SpeechRecognition || window.webkitSpeechRecognition; return !SR || isIOS(); }
-  function offlineDelen() {
+  function offlineDelen(zonderStem) {
     var d = [];
     if (heeftSpraakmodelNodig()) d.push({ id: "spraak", naam: L(m("Spraak verstaan", "Speech recognition", "Spracherkennung", "Reconnaissance vocale")), mb: 40, aan: true,
       klaar: function () { return !!WH.ready; }, start: function () { if (!store.get("whModel", null)) store.set("whModel", "tiny"); return whLoad(); } });
     if (typeof BERG !== "undefined" && BERG.aan(lang, BERG_DOEL)) d.push({ id: "vertaal", naam: L(m("Automatische vertaling", "Automatic translation", "Automatische Übersetzung", "Traduction automatique")), mb: BERG.staat().totaal ? BERG.mb(BERG.staat().totaal) : 90, aan: true,
       klaar: function () { return BERG.staat().status === "klaar"; }, start: function () { store.set("bergOk", true); var c = document.getElementById("bergOk"); if (c) c.checked = true; return BERG.download(); } });
-    if (window.PiperTTS && PiperTTS.prepare) d.push({ id: "stem", naam: L(m("Natuurlijke stem", "Natural voice", "Natürliche Stimme", "Voix naturelle")), mb: 60, aan: false,
+    if (!zonderStem && window.PiperTTS && PiperTTS.prepare) d.push({ id: "stem", naam: L(m("Natuurlijke stem", "Natural voice", "Natürliche Stimme", "Voix naturelle")), mb: 60, aan: false,
       klaar: function () { return PiperTTS.isReady && PiperTTS.isReady("es"); },
       start: function () {
         store.set("piperOk", true); if (PiperTTS.setAllowed) PiperTTS.setAllowed(true); var c = document.getElementById("piperOk"); if (c) c.checked = true;
@@ -3816,7 +3816,7 @@
   }
   // Blok met vinkjes per onderdeel, de totale grootte en één knop; werkt in de introductie en bij Instellingen
   function offlineBlok(naKlaar, inIntro) {
-    var w = el("div", "offline-blok"), delen = offlineDelen(), keuze = {};
+    var w = el("div", "offline-blok"), delen = offlineDelen(!inIntro), keuze = {};   // bij Instellingen staat de stem al als eigen vinkje
     if (!delen.length) { w.appendChild(el("div", "note", L(m("Alles staat al klaar.", "Everything is ready.", "Alles ist bereit.", "Tout est prêt.")))); return w; }
     var lijst = el("div", "offline-lijst"), status = {};
     function totaal() { return delen.reduce(function (s, d) { return s + (keuze[d.id] && !d.klaar() ? d.mb : 0); }, 0); }
@@ -4703,7 +4703,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "6.8";
+  var APP_VERSION = "6.9";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -5360,7 +5360,7 @@
       { h: m("Je gegevens", "Your data", "Deine Daten", "Tes données"),
         k: [m("Exporteer mijn gegevens: bewaar alles wat de app over jou opslaat in een bestand.", "Export my data: save everything the app stores about you in a file.", "Meine Daten exportieren: speichere alles, was die App über dich speichert, in einer Datei.", "Exporter mes données : enregistre dans un fichier tout ce que l'application garde sur toi."),
             m("Wis alle gegevens: wist alles van deze app op je toestel. Tik twee keer om het te bevestigen.", "Delete all data: erases everything from this app on your device. Tap twice to confirm.", "Alle Daten löschen: löscht alles von dieser App auf deinem Gerät. Zweimal tippen zum Bestätigen.", "Effacer toutes les données : efface tout de cette application sur ton appareil. Touche deux fois pour confirmer."),
-            m("Klaar voor offline: zet in één keer alles klaar om zonder internet te werken (spraak verstaan, automatische vertaling en eventueel de natuurlijke stem). Je ziet per onderdeel de grootte. De onderdelen komen één voor één binnen; mislukt er een, dan probeert de app het nog een keer en anders zie je Opnieuw proberen.", "Ready for offline: set up everything at once to work without internet (speech recognition, automatic translation and optionally the natural voice). You see the size of each part. The parts come in one by one; if one fails, the app tries again, and otherwise you see Try again.", "Bereit für offline: Richte alles auf einmal ein, um ohne Internet zu arbeiten (Spracherkennung, automatische Übersetzung und auf Wunsch die natürliche Stimme). Du siehst die Größe jedes Teils. Die Teile kommen nacheinander; klappt einer nicht, versucht die App es noch einmal, sonst siehst du Erneut versuchen.", "Prêt pour le hors-ligne : prépare tout en une fois pour travailler sans internet (reconnaissance vocale, traduction automatique et, si tu veux, la voix naturelle). Tu vois la taille de chaque partie. Les parties arrivent une par une ; si l'une échoue, l'appli réessaie, sinon tu vois Réessayer."),
+            m("Klaar voor offline: zet in één keer alles klaar om zonder internet te werken (spraak verstaan en automatische vertaling). De natuurlijke stem zet je aan met het eigen vinkje erboven. Je ziet per onderdeel de grootte. De onderdelen komen één voor één binnen; mislukt er een, dan probeert de app het nog een keer en anders zie je Opnieuw proberen.", "Ready for offline: set up everything at once to work without internet (speech recognition and automatic translation). You turn on the natural voice with its own checkbox above. You see the size of each part. The parts come in one by one; if one fails, the app tries again, and otherwise you see Try again.", "Bereit für offline: Richte alles auf einmal ein, um ohne Internet zu arbeiten (Spracherkennung und automatische Übersetzung). Die natürliche Stimme schaltest du mit ihrem eigenen Häkchen darüber ein. Du siehst die Größe jedes Teils. Die Teile kommen nacheinander; klappt einer nicht, versucht die App es noch einmal, sonst siehst du Erneut versuchen.", "Prêt pour le hors-ligne : prépare tout en une fois pour travailler sans internet (reconnaissance vocale et traduction automatique). Tu actives la voix naturelle avec sa propre case juste au-dessus. Tu vois la taille de chaque partie. Les parties arrivent une par une ; si l'une échoue, l'appli réessaie, sinon tu vois Réessayer."),
             m("Foutmeldingen: zie hoeveel meldingen klaarstaan, verstuur ze of wis ze.", "Error reports: see how many reports are waiting, send them or delete them.", "Fehlermeldungen: sieh, wie viele Meldungen bereitliegen, verschicke oder lösche sie.", "Signalements d'erreur : vois combien sont en attente, envoie-les ou efface-les."),
             m("'Begrepen items resetten' zet de begrepen items terug. 'Voortgang resetten' wist je voortgang.", "'Reset understood items' brings back the understood items. 'Reset progress' clears your progress.", "'Verstandene zurücksetzen' holt die verstandenen Elemente zurück. 'Fortschritt zurücksetzen' löscht deinen Fortschritt.", "« Réinitialiser les éléments compris » remet les éléments compris. « Réinitialiser la progression » efface ta progression.")] },
       { h: m("Handig om te weten", "Good to know", "Gut zu wissen", "Bon à savoir"),
@@ -5400,6 +5400,7 @@
     var ir = el("div", "tegels info-tegels");
     ir.appendChild(btn("🛍 " + T("Webshop"), "tegel", function () { go("shop"); }));
     ir.appendChild(btn("⚙ " + L(m("Instellingen", "Settings", "Einstellungen", "Réglages")), "tegel", function (e) { e.stopPropagation(); var sb = document.getElementById("setBtn"); if (sb) sb.click(); }));
+    ir.appendChild(btn("🌍 " + L(m("Alle talen", "All languages", "Alle Sprachen", "Toutes les langues")), "tegel hub-terug info-alletalen", function () { location.href = HUB_URL; }));
     w.appendChild(ir);
     w.appendChild(el("div", "note", L(m("Hier staat alles over de app: uitleg per onderdeel, spraak, offline en privacy. Wat je zelf instelt (taal, thema, stem) staat bij ⚙ Instellingen.", "Everything about the app is here: help per part, speech, offline and privacy. What you set yourself (language, theme, voice) is under ⚙ Settings.", "Hier steht alles über die App: Hilfe pro Teil, Sprache, offline und Datenschutz. Was du selbst einstellst (Sprache, Thema, Stimme), findest du unter ⚙ Einstellungen.", "Tout sur l'appli est ici : aide par partie, voix, hors ligne et confidentialité. Ce que tu règles toi-même (langue, thème, voix) est dans ⚙ Réglages."))));
     // 1. Buiten de losse app (bijv. in Safari): eerst de stappen om de pagina op het beginscherm te zetten.
@@ -5519,11 +5520,9 @@
     bk.appendChild(dots);
     w.appendChild(bk);
 
-    // Introductie opnieuw en de webshop
+    // Introductie opnieuw (webshop en Alle talen staan bovenaan)
     var ex = el("div", "card");
     ex.appendChild(btn(L(m("Introductie opnieuw bekijken", "Watch the introduction again", "Einführung noch einmal ansehen", "Revoir l'introduction")), "small", function () { introStart(); }));
-    ex.appendChild(btn("🌍 " + L(m("Alle talen", "All languages", "Alle Sprachen", "Toutes les langues")), "small hub-terug", function () { location.href = HUB_URL; }));
-    ex.appendChild(btn("🛍 " + T("Webshop"), "small", function () { go("shop"); }));
     w.appendChild(ex);
     // Noodgegevens: het formulier en de overdrachtskaart (alleen op dit toestel bewaard), ingeklapt
     var nd = document.createElement("details"); nd.className = "card nood-details"; nd.id = "noodDetails";
