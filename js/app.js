@@ -4703,7 +4703,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "6.7";
+  var APP_VERSION = "6.8";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -5027,6 +5027,7 @@
       var secs = Math.round(n / 1600) / 10;
       whLog(secs + " s, volume " + Math.round(peak * 100) + "%; naar model");
       var info = " (" + T("opname") + " " + secs + " s, " + T("volume") + " " + Math.round(peak * 100) + "%";
+      try { WH.toon = window.ZINSOORT ? ZINSOORT.toon(out, 16000) : null; } catch (e) { WH.toon = null; }
       return whRun(out).then(function (res) {
         var text = String(res || "").trim();
         whLog("model antwoord: \"" + text.slice(0, 60) + "\"");
@@ -5062,8 +5063,19 @@
   // en de tolkmodus geven een andere taal en een eigen verwerking mee.
   var micDoel = null;
   function micResult(t) {
+    t = zinLeestekens(t);
     if (micDoel && micDoel.onText) micDoel.onText(t);
     else S.convo.push(makeTurn(herstelZin(t)));
+  }
+  // Leestekens afleiden (zinsoort.js): bekende zin, de woorden, de toon en het gesprek. Alleen in chat en tolkmodus.
+  function zinLeestekens(t) {
+    var zt = micDoel ? micDoel.zin : "doel";
+    if (!zt || typeof ZINSOORT === "undefined") return t;
+    var doel = zt === "doel", l = doel ? gDoelCode() : lang, vorige = null, i;
+    if (gMode() === "tolk") { var lg = S.tolk || []; for (i = lg.length - 1; i >= 0; i--) if ((lg[i].who === "partner") !== doel) { vorige = lg[i].who === "partner" ? lg[i].src : lg[i].tr; break; } }
+    else for (i = S.convo.length - 1; i >= 0; i--) if (!!S.convo[i].me === doel) { vorige = S.convo[i].es; break; }
+    var toon = WH.toon || null; WH.toon = null;
+    try { return ZINSOORT.zet(doel ? herstelZin(t) : t, l, { toon: toon, vorigeVraag: !!(vorige && /[?¿]/.test(vorige)) }); } catch (e) { return t; }
   }
   // Voorlezen stoppen voordat de microfoon aangaat (op de iPhone verstoort geluid dat nog speelt de opname)
   function stilVoorOpname() {
@@ -5077,6 +5089,7 @@
     stilVoorOpname();
     S.whRapport = false;
     micDoel = opts && opts.onText ? opts : null;
+    WH.toon = null;
     if (typeof prRelease === "function") prRelease();
     if (isIOS() && (window.AudioContext || window.webkitAudioContext) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) { whStart(); return; }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -5085,13 +5098,18 @@
       go("gesprek"); scrollGesprekEnd();
       return;
     }
-    var heard = [], errored = false, ended = false, userStop = false, cur = null, restarts = 0, lastStart = 0;
+    var heard = [], errored = false, ended = false, userStop = false, cur = null, restarts = 0, lastStart = 0, tijden = [], toonOpn = null;
     function finish() {
       if (ended) return; ended = true;
       S.listening = false; S.rec = null; micStop = null;
+      // niets gehoord terwijl de eigen opname liep: misschien hinderde die de herkenning, dus voortaan zonder
+      if (toonOpn && !heard.length && !errored) store.set("toonUit", true);
       if (heard.length) {
-        heard.forEach(function (t) { micResult(t); });
+        heard.forEach(function (t, hi) { if (toonOpn) WH.toon = toonOpn.toon(hi ? tijden[hi - 1] : 0, tijden[hi]); micResult(t); });
         S.note = "";
+      }
+      if (toonOpn) { toonOpn.stop(); toonOpn = null; }
+      if (heard.length) {
       } else if (!errored) {
         S.note = T("Geen spraak gehoord. Probeer het opnieuw.");
       }
@@ -5109,7 +5127,7 @@
         for (var i = ev.resultIndex; i < ev.results.length; i++) {
           if (ev.results[i].isFinal) {
             var t = (ev.results[i][0].transcript || "").trim();
-            if (t) heard.push(t);
+            if (t) { heard.push(t); tijden.push(Date.now()); }
           }
         }
       };
@@ -5117,6 +5135,8 @@
         var code = ev && ev.error;
         // "no-speech" en "aborted" zijn geen fouten: de herkenning start dan gewoon opnieuw
         if (code === "aborted" || code === "no-speech") return;
+        // de microfoon is bezet door de eigen opname voor de toon: die stoppen, voortaan zonder, en gewoon doorgaan
+        if (code === "audio-capture" && toonOpn) { toonOpn.stop(); toonOpn = null; store.set("toonUit", true); return; }
         errored = true; S.note = errorText(code);
       };
       rec.onend = function () {
@@ -5139,7 +5159,44 @@
       setTimeout(function () { if (!ended) finish(); }, 3000);
     };
     begin();
+    if (isAndroid() && !store.get("toonUit", false) && window.ZINSOORT && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) toonOpn = toonOpname();
   }
+  function isAndroid() { return /Android/i.test(navigator.userAgent || ""); }
+  // Android: eigen opname naast de herkenning van de browser (die geeft zelf geen geluid door), alleen om de toon te meten.
+  // Geeft { toon(van, tot), stop() }; van en tot zijn tijdstippen (Date.now()) waarop zinnen klaar waren; 0 = vanaf het begin.
+  function toonOpname() {
+    var o = { stukken: [], rate: 48000, uit: false, stream: null, ac: null, proc: null };
+    o.stop = function () {
+      o.uit = true;
+      try { if (o.proc) { o.proc.onaudioprocess = null; o.proc.disconnect(); } } catch (e) {}
+      try { if (o.stream) o.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      try { if (o.ac) o.ac.close(); } catch (e) {}
+    };
+    o.toon = function (van, tot) {
+      var sel = o.stukken.filter(function (s) { return (!van || s.t > van) && s.t <= tot + 300; });
+      if (!sel.length) return null;
+      var len = 0; sel.forEach(function (s) { len += s.d.length; });
+      var flat = new Float32Array(len), p = 0; sel.forEach(function (s) { flat.set(s.d, p); p += s.d.length; });
+      try { return ZINSOORT.toon(whTo16k(flat, o.rate), 16000); } catch (e) { return null; }
+    };
+    try {
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } }).then(function (st) {
+        if (o.uit || !S.listening) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+        var AC = window.AudioContext || window.webkitAudioContext;
+        o.stream = st; o.ac = new AC(); o.rate = o.ac.sampleRate;
+        var src = o.ac.createMediaStreamSource(st);
+        o.proc = o.ac.createScriptProcessor(4096, 1, 1);
+        o.proc.onaudioprocess = function (ev) {
+          if (o.uit) return;
+          o.stukken.push({ t: Date.now(), d: new Float32Array(ev.inputBuffer.getChannelData(0)) });
+          if (o.stukken.length > Math.ceil(60 * o.rate / 4096)) o.stukken.shift();
+        };
+        src.connect(o.proc); o.proc.connect(o.ac.destination);
+      }, function () { o.uit = true; });
+    } catch (e) { o.uit = true; }
+    return o;
+  }
+
   function stopMic() {
     if (S.wrec) { whStop(); return; }
     if (micStop) micStop();
@@ -5261,6 +5318,7 @@
           m("Na een gesprek tik je bovenaan op Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door op een bericht te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, tap Practise this conversation at the top: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping a message are already in My words and sentences.", "Nach einem Gespräch tippst du oben auf Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Tippen auf eine Nachricht nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, touche S'entraîner sur cette conversation en haut : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en touchant un message sont déjà dans Mes mots et phrases."),
           m("Rechts naast het gesprek staan onderwerpen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Bedanken, Afscheid). Tik erop voor drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "To the right of the conversation are topics (You, Home, Work, Family, Hobbies, Travel, Food, Here, Thanks, Goodbye). Tap one for three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Rechts neben dem Gespräch stehen Themen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Danken, Abschied). Tippe darauf für drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "À droite de la conversation, il y a des sujets (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Merci, Au revoir). Touche-en un pour trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'app propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
           m("In de tolkmodus stelt de app na een zin van de ander ook antwoorden voor (onder Praat verder), net als in de chat. Tik erop: de app zegt het antwoord in de taal van de ander.", "In interpreter mode, the app also suggests answers after the other person speaks (under Keep talking), just like in the chat. Tap one: the app says the answer in the other person's language.", "Im Dolmetschmodus schlägt die App nach einem Satz des anderen auch Antworten vor (unter Sprich weiter), wie im Chat. Tippe darauf: Die App sagt die Antwort in der Sprache des anderen.", "En mode interprète, l'app propose aussi des réponses après une phrase de l'autre (sous Continue), comme dans le chat. Touche-en une : l'app dit la réponse dans la langue de l'autre."),
+          m("Leestekens bij wat de microfoon hoort: de app leidt ze af uit de zin (een vraagwoord of werkwoord vooraan maakt een vraag), uit bekende zinnen en uit het gesprek. Op de iPhone en Android luistert de app ook naar de toon: stijgt je stem aan het eind, dan wordt het een vraag (ook in het Spaans: ¿Tienes un perro?).", "Punctuation for what the microphone hears: the app works it out from the sentence (a question word or verb at the start makes a question), from known sentences and from the conversation. On iPhone and Android the app also listens to your tone: if your voice goes up at the end, it becomes a question (also in Spanish: ¿Tienes un perro?).", "Satzzeichen bei dem, was das Mikrofon hört: Die App leitet sie aus dem Satz ab (ein Fragewort oder Verb am Anfang macht eine Frage), aus bekannten Sätzen und aus dem Gespräch. Auf dem iPhone und Android hört die App auch auf den Ton: Steigt deine Stimme am Ende, wird es eine Frage (auch im Spanischen: ¿Tienes un perro?).", "La ponctuation de ce que le micro entend : l'app la déduit de la phrase (un mot interrogatif ou un verbe au début fait une question), des phrases connues et de la conversation. Sur iPhone et Android, l'app écoute aussi le ton : si ta voix monte à la fin, ça devient une question (aussi en espagnol : ¿Tienes un perro?)."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
       w: m("Oefen je uitspraak met opnemen en vergelijken, met minimale paren en shadowing.", "Practise your pronunciation by recording and comparing, with minimal pairs and shadowing.", "Übe deine Aussprache mit Aufnehmen und Vergleichen, mit Minimalpaaren und Shadowing.", "Entraîne ta prononciation en enregistrant et en comparant, avec paires minimales et shadowing."),
@@ -6779,7 +6837,7 @@
     irij.appendChild(sb);
     var mb = btn(S.listening ? "⏹" : "🎤", "mic-btn" + (S.listening ? " rec" : ""), function () {
       if (S.listening) { stopMic(); return; }
-      if (who === "ik") startMic({ bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gIkZegt(t); } });
+      if (who === "ik") startMic({ zin: "eigen", bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gIkZegt(t); } });
       else startMic();
     });
     mb.title = S.listening ? T("Stop") : T("Opnemen");
@@ -6955,8 +7013,8 @@
       var b = btn(lbl, "tolk-mic " + who + (bezig ? " rec" : ""), function () {
         if (S.listening) { stopMic(); return; }
         S.tolkWie = who;
-        if (who === "partner") startMic({ bcp: (typeof DOELTAAL !== "undefined" ? DOELTAAL.cfg.bcp : "es-ES"), wh: G_WH[doel], onText: function (t) { gTolkZeg("partner", herstelZin(t)); } });
-        else startMic({ bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gTolkZeg("ik", t); } });
+        if (who === "partner") startMic({ zin: "doel", bcp: (typeof DOELTAAL !== "undefined" ? DOELTAAL.cfg.bcp : "es-ES"), wh: G_WH[doel], onText: function (t) { gTolkZeg("partner", herstelZin(t)); } });
+        else startMic({ zin: "eigen", bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gTolkZeg("ik", t); } });
       });
       b.setAttribute("aria-label", lbl);
       return b;

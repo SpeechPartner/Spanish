@@ -12,8 +12,13 @@ def vervang(pad, oud, nieuw, n=1):
     open(pad, "w", encoding="utf8").write(t.replace(oud, nieuw))
 A = os.path.join(D, "js", "app.js")
 shutil.copy(os.path.join(HIER, "zinsoort.js"), os.path.join(D, "js", "zinsoort.js"))
+def testhaak():
+    # Alleen in de testversie (daar bestaat SP_TI): een herkende zin doorgeven alsof de microfoon hem hoorde
+    t = open(A, encoding="utf8").read()
+    if "gehoord: function" not in t and "taal: function (x) { if (x) lang = x; return lang; } };" in t:
+        vervang(A, "taal: function (x) { if (x) lang = x; return lang; } };", "taal: function (x) { if (x) lang = x; return lang; }, gehoord: function (t, opts, toon) { micDoel = opts || null; WH.toon = toon || null; micResult(t); micDoel = null; render(); } };")
 if "function zinLeestekens" in open(A, encoding="utf8").read():
-    print("patch-zinsoort: code al aanwezig, alleen zinsoort.js bijgewerkt"); sys.exit(0)
+    testhaak(); print("patch-zinsoort: code al aanwezig, alleen zinsoort.js (en testhaak) bijgewerkt"); sys.exit(0)
 vervang(os.path.join(D, "index.html"), '<script src="js/sit.js"></script>', '<script src="js/sit.js"></script>\n<script src="js/zinsoort.js"></script>')
 vervang(os.path.join(D, "sw.js"), '  "./js/sit.js",', '  "./js/sit.js", "./js/zinsoort.js",')
 # Toon meten in de eigen opname, vlak voor het spraakmodel
@@ -45,10 +50,7 @@ vervang(A, '''  // Voorlezen stoppen voordat de microfoon aangaat''', '''  // Le
 vervang(A, '''startMic({ bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gIkZegt(t); } });''', '''startMic({ zin: "eigen", bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gIkZegt(t); } });''')
 vervang(A, '''if (who === "partner") startMic({ bcp:''', '''if (who === "partner") startMic({ zin: "doel", bcp:''')
 vervang(A, '''else startMic({ bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gTolkZeg("ik", t); } });''', '''else startMic({ zin: "eigen", bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gTolkZeg("ik", t); } });''')
-# Testhaak (alleen in de testversie): een herkende zin doorgeven alsof de microfoon hem hoorde
-t = open(A, encoding="utf8").read()
-if "taal: function (x) { if (x) lang = x; return lang; } };" in t:
-    vervang(A, "taal: function (x) { if (x) lang = x; return lang; } };", "taal: function (x) { if (x) lang = x; return lang; }, gehoord: function (t, opts, toon) { micDoel = opts || null; WH.toon = toon || null; micResult(t); micDoel = null; render(); } };")
+testhaak()
 # Hulpteksten
 UT = 'm("Leestekens bij wat de microfoon hoort: de app leidt ze af uit de zin (een vraagwoord of werkwoord vooraan maakt een vraag), uit bekende zinnen en uit het gesprek. Op de iPhone en Android luistert de app ook naar de toon: stijgt je stem aan het eind, dan wordt het een vraag (ook in het Spaans: ¿Tienes un perro?).", "Punctuation for what the microphone hears: the app works it out from the sentence (a question word or verb at the start makes a question), from known sentences and from the conversation. On iPhone and Android the app also listens to your tone: if your voice goes up at the end, it becomes a question (also in Spanish: ¿Tienes un perro?).", "Satzzeichen bei dem, was das Mikrofon hört: Die App leitet sie aus dem Satz ab (ein Fragewort oder Verb am Anfang macht eine Frage), aus bekannten Sätzen und aus dem Gespräch. Auf dem iPhone und Android hört die App auch auf den Ton: Steigt deine Stimme am Ende, wird es eine Frage (auch im Spanischen: ¿Tienes un perro?).", "La ponctuation de ce que le micro entend : l\'app la déduit de la phrase (un mot interrogatif ou un verbe au début fait une question), des phrases connues et de la conversation. Sur iPhone et Android, l\'app écoute aussi le ton : si ta voix monte à la fin, ça devient une question (aussi en espagnol : ¿Tienes un perro?)."),'
 vervang(A, '''          m("Met 'Wis gesprek' begin je opnieuw.''', '''          ''' + UT + '''
