@@ -1,6 +1,49 @@
 // Taalgids: 101 zinnen in vijf talen (standaard en spreektaal) als korte situaties in het situatieboek.
 // Gemaakt met tests/indeling/taalgids/maak-taalgids.py uit de drie csv-bestanden; niet met de hand aanpassen.
 // Laden na situaties.js en vóór sit.js: sit.js maakt de index voor vertalen en antwoordvoorstellen.
+// ZELF_EXTRA: mannelijke zin -> vrouwelijke zin; zelf.js zet ze om als "Mijn geslacht" vrouw is (zinnen over jezelf
+// en zinnen waarin de ander jou aanspreekt).
+var ZELF_EXTRA = {
+"Hola, entiendo que estás cansado. ¿Puedo hacer algo por ti?": "Hola, entiendo que estás cansada. ¿Puedo hacer algo por ti?",
+"Hola, veo que estás cansado. ¿Puedo hacer algo por ti?": "Hola, veo que estás cansada. ¿Puedo hacer algo por ti?",
+"Bonjour, je comprends que tu es fatigué. Puis-je faire quelque chose pour toi ?": "Bonjour, je comprends que tu es fatiguée. Puis-je faire quelque chose pour toi ?",
+"Salut, je vois que t'es fatigué. Je peux faire quelque chose pour toi ?": "Salut, je vois que t'es fatiguée. Je peux faire quelque chose pour toi ?",
+"Se le ve muy cansado. ¿Puedo ayudarle con algo?": "Se le ve muy cansada. ¿Puedo ayudarle con algo?",
+"Se le ve muy cansado. ¿Le puedo echar una mano con algo?": "Se le ve muy cansada. ¿Le puedo echar una mano con algo?",
+"Vous avez l'air très fatigué. Puis-je vous aider en quoi que ce soit ?": "Vous avez l'air très fatiguée. Puis-je vous aider en quoi que ce soit ?",
+"Vous avez l'air vraiment fatigué. Je peux vous donner un coup de main ?": "Vous avez l'air vraiment fatiguée. Je peux vous donner un coup de main ?",
+"Encantado de conocerle. Acabo de mudarme aquí para empezar de nuevo.": "Encantada de conocerle. Acabo de mudarme aquí para empezar de nuevo.",
+"¡Encantado! Me acabo de mudar aquí para empezar de cero.": "¡Encantada! Me acabo de mudar aquí para empezar de cero.",
+"Enchanté de vous rencontrer. Je viens tout juste de m'installer ici pour un nouveau départ.": "Enchantée de vous rencontrer. Je viens tout juste de m'installer ici pour un nouveau départ.",
+"Enchanté ! Je viens juste d'emménager ici pour prendre un nouveau départ.": "Enchantée ! Je viens juste d'emménager ici pour prendre un nouveau départ.",
+"Soy bastante curioso y me gusta conocer a gente nueva.": "Soy bastante curiosa y me gusta conocer a gente nueva.",
+"Soy bastante curioso y me encanta conocer gente nueva.": "Soy bastante curiosa y me encanta conocer gente nueva.",
+"Je suis assez curieux et j'aime rencontrer de nouvelles personnes.": "Je suis assez curieuse et j'aime rencontrer de nouvelles personnes.",
+"Je suis plutôt curieux et j'adore rencontrer de nouvelles personnes.": "Je suis plutôt curieuse et j'adore rencontrer de nouvelles personnes.",
+"¿Estás aquí solo o con tu familia?": "¿Estás aquí sola o con tu familia?",
+"Es-tu ici seul ou avec ta famille ?": "Es-tu ici seule ou avec ta famille ?",
+"T'es ici tout seul ou avec ta famille ?": "T'es ici toute seule ou avec ta famille ?",
+"¿Tienes hermanos o eres hijo único?": "¿Tienes hermanos o eres hija única?",
+"Estoy soltero y mis padres aún viven en mi país de origen.": "Estoy soltera y mis padres aún viven en mi país de origen.",
+"Estoy soltero y mis padres siguen viviendo en mi país.": "Estoy soltera y mis padres siguen viviendo en mi país.",
+"Goedendag, ik ben uw nieuwe buurman. Gaat alles goed?": "Goedendag, ik ben uw nieuwe buurvrouw. Gaat alles goed?",
+"Hoi, ik ben jullie nieuwe buurman. Alles goed?": "Hoi, ik ben jullie nieuwe buurvrouw. Alles goed?",
+"Buenos días, soy su nuevo vecino. ¿Va todo bien?": "Buenos días, soy su nueva vecina. ¿Va todo bien?",
+"Hola, soy vuestro nuevo vecino. ¿Qué tal?": "Hola, soy vuestra nueva vecina. ¿Qué tal?",
+"Guten Tag, ich bin Ihr neuer Nachbar. Geht es Ihnen gut?": "Guten Tag, ich bin Ihre neue Nachbarin. Geht es Ihnen gut?",
+"Hallo, ich bin euer neuer Nachbar. Alles gut?": "Hallo, ich bin eure neue Nachbarin. Alles gut?",
+"Bonjour, je suis votre nouveau voisin. Tout va bien ?": "Bonjour, je suis votre nouvelle voisine. Tout va bien ?",
+"Bonjour, je suis votre nouveau voisin. Ça va bien ?": "Bonjour, je suis votre nouvelle voisine. Ça va bien ?",
+"¡Bienvenido a la calle! Llame a la puerta con confianza si necesita algo.": "¡Bienvenida a la calle! Llame a la puerta con confianza si necesita algo.",
+"¡Bienvenido a la calle! Llama sin problema si necesitas algo.": "¡Bienvenida a la calle! Llama sin problema si necesitas algo.",
+"Trabajo como autónomo, así que puedo organizar mis propios horarios.": "Trabajo como autónoma, así que puedo organizar mis propios horarios.",
+"Ich arbeite als Selbstständiger, daher kann ich meine Arbeitszeiten frei einteilen.": "Ich arbeite als Selbstständige, daher kann ich meine Arbeitszeiten frei einteilen.",
+"Je travaille en tant qu'indépendant, je peux donc organiser mes propres horaires.": "Je travaille en tant qu'indépendante, je peux donc organiser mes propres horaires.",
+"Merci beaucoup pour cet agréable entretien, nous vous tiendrons informé avant vendredi.": "Merci beaucoup pour cet agréable entretien, nous vous tiendrons informée avant vendredi.",
+"Desde ayer tengo fiebre alta, dolor de barriga y estoy muy mareado.": "Desde ayer tengo fiebre alta, dolor de barriga y estoy muy mareada.",
+"J'ai été piqué par un insecte et la zone est enflée et rouge ; avez-vous une pommade pour cela ?": "J'ai été piquée par un insecte et la zone est enflée et rouge ; avez-vous une pommade pour cela ?",
+"J'ai mal aux dents et un plombage est tombé ; puis-je être reçu aujourd'hui ?": "J'ai mal aux dents et un plombage est tombé ; puis-je être reçue aujourd'hui ?"
+};
 (function () {
   if (typeof SITUATIES === "undefined") return;
   var T = [

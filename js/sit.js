@@ -29,6 +29,8 @@ var SIT = (function () {
         TALEN.forEach(function (l) {
           var t = cel(s, ri, v, l);
           voeg(l, sleutel(t), { s: si, i: ri, v: v, z: -1 });
+          // de vrouwelijke vorm (zelf.js zet de zin om als "Mijn geslacht" vrouw is) wijst naar dezelfde beurt
+          if (typeof ZELF_EXTRA !== "undefined" && Object.prototype.hasOwnProperty.call(ZELF_EXTRA, t)) voeg(l, sleutel(ZELF_EXTRA[t]), { s: si, i: ri, v: v, z: -1 });
           if (gelijk) zinnen(t).forEach(function (z, zi) { voeg(l, sleutel(z), { s: si, i: ri, v: v, z: zi }); });
         });
       });
