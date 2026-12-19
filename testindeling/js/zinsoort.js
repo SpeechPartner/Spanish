@@ -157,6 +157,20 @@ var ZINSOORT = (function () {
 
   // ---- Toon: stijgt of daalt de stem aan het eind? (opname als Float32Array, 16 kHz) ----
   function toon(x, sr) {
+    var halt = toonMaat(x, sr);
+    if (halt === null) return null;
+    // Gemeten met echte stemmen (video's in vijf talen, 85 uitingen) en espeak-ng:
+    // - vragen: +7,5 (Frans, "est-ce que tu veux de la salade"), +8,9 en +3,7 (Engels);
+    // - mededelingen eindigen meestal lager; opsommingen en "en…"-zinnen stijgen soms 1 tot 2,5 halve tonen.
+    // Stijgend vanaf +3 halve tonen, en alleen bij een korte uiting (vragen aan de ander zijn kort):
+    // zo werden 2 van de 61 korte mededelingen (3%) een vraag ("…und", midden in een zin), en de duidelijke vragen wel.
+    if (halt >= 3 && laatsteDuur <= 3.5) return "stijgend";
+    if (halt <= -2.0) return "dalend";
+    return null;
+  }
+  var laatsteDuur = 0;   // seconden tussen de eerste en de laatste stemhebbende klank van de laatste meting
+  // Hoeveel halve tonen het eind van de zin hoger (+) of lager (-) ligt dan de rest; null = te weinig stem
+  function toonMaat(x, sr) {
     sr = sr || 16000;
     if (!x || x.length < sr * 0.4) return null;
     var N = Math.round(sr * 0.032), hop = Math.round(sr * 0.01), lagMin = Math.floor(sr / 450), lagMax = Math.ceil(sr / 70);
@@ -166,7 +180,7 @@ var ZINSOORT = (function () {
       var rms = Math.sqrt(e / N); fr.push({ i: i, rms: rms }); if (rms > rmsMax) rmsMax = rms;
     }
     if (!rmsMax) return null;
-    var f0 = [];
+    var f0 = [], eerste = -1, laatste = -1;
     fr.forEach(function (f) {
       if (f.rms < rmsMax * 0.12) return;
       var beste = 0, lag = 0, c, a, b, k;
@@ -176,8 +190,9 @@ var ZINSOORT = (function () {
         var r = c / Math.sqrt(a * b + 1e-12);
         if (r > beste) { beste = r; lag = L; }
       }
-      if (beste > 0.6 && lag > lagMin) f0.push(sr / lag);
+      if (beste > 0.6 && lag > lagMin) { f0.push(sr / lag); if (eerste < 0) eerste = f.i; laatste = f.i; }
     });
+    laatsteDuur = (laatste - eerste) / sr;
     if (f0.length < 20) return null;
     // uitschieters (octaafsprongen) weg ten opzichte van de mediaan
     var med = mediaan(f0);
@@ -186,13 +201,8 @@ var ZINSOORT = (function () {
     var n = f0.length, staart = Math.max(6, Math.min(25, Math.round(n * 0.2)));
     var eind = mediaan(f0.slice(n - Math.round(staart / 2))), ref = mediaan(f0.slice(0, n - staart));
     var halt = 12 * Math.log(eind / ref) / Math.LN2;
-    // Gemeten met espeak-ng (vijf talen): mededelingen eindigen 3,8 tot 5,5 halve tonen lager dan de rest van
-    // de zin, vragen tussen -2,3 en +2,0. Stijgend vanaf +0,8 halve toon: geen mededeling werd een vraag.
-    // (Echte stemmen stijgen bij een ja/nee-vraag meestal 3 of meer halve tonen.)
-    if (halt >= 0.8) return "stijgend";
-    if (halt <= -2.0) return "dalend";
-    return null;
+    return halt;
   }
   function mediaan(a) { var s = a.slice().sort(function (p, q) { return p - q; }); return s[Math.floor(s.length / 2)]; }
-  return { zet: zet, toon: toon, soort: soortUitWoorden };
+  return { zet: zet, toon: toon, toonMaat: toonMaat, soort: soortUitWoorden };
 })();

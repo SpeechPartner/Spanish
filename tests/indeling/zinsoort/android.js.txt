@@ -1,0 +1,80 @@
+@@OUD1@@
+    var heard = [], errored = false, ended = false, userStop = false, cur = null, restarts = 0, lastStart = 0;
+    function finish() {
+      if (ended) return; ended = true;
+      S.listening = false; S.rec = null; micStop = null;
+      if (heard.length) {
+        heard.forEach(function (t) { micResult(t); });
+        S.note = "";
+@@NIEUW1@@
+    var heard = [], errored = false, ended = false, userStop = false, cur = null, restarts = 0, lastStart = 0, tijden = [], toonOpn = null;
+    function finish() {
+      if (ended) return; ended = true;
+      S.listening = false; S.rec = null; micStop = null;
+      // niets gehoord terwijl de eigen opname liep: misschien hinderde die de herkenning, dus voortaan zonder
+      if (toonOpn && !heard.length && !errored) store.set("toonUit", true);
+      if (heard.length) {
+        heard.forEach(function (t, hi) { if (toonOpn) WH.toon = toonOpn.toon(hi ? tijden[hi - 1] : 0, tijden[hi]); micResult(t); });
+        S.note = "";
+      }
+      if (toonOpn) { toonOpn.stop(); toonOpn = null; }
+      if (heard.length) {
+@@OUD2@@
+            if (t) heard.push(t);
+@@NIEUW2@@
+            if (t) { heard.push(t); tijden.push(Date.now()); }
+@@OUD3@@
+        if (code === "aborted" || code === "no-speech") return;
+        errored = true; S.note = errorText(code);
+@@NIEUW3@@
+        if (code === "aborted" || code === "no-speech") return;
+        // de microfoon is bezet door de eigen opname voor de toon: die stoppen, voortaan zonder, en gewoon doorgaan
+        if (code === "audio-capture" && toonOpn) { toonOpn.stop(); toonOpn = null; store.set("toonUit", true); return; }
+        errored = true; S.note = errorText(code);
+@@OUD4@@
+      setTimeout(function () { if (!ended) finish(); }, 3000);
+    };
+    begin();
+  }
+@@NIEUW4@@
+      setTimeout(function () { if (!ended) finish(); }, 3000);
+    };
+    begin();
+    if (isAndroid() && !store.get("toonUit", false) && window.ZINSOORT && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) toonOpn = toonOpname();
+  }
+  function isAndroid() { return /Android/i.test(navigator.userAgent || ""); }
+  // Android: eigen opname naast de herkenning van de browser (die geeft zelf geen geluid door), alleen om de toon te meten.
+  // Geeft { toon(van, tot), stop() }; van en tot zijn tijdstippen (Date.now()) waarop zinnen klaar waren; 0 = vanaf het begin.
+  function toonOpname() {
+    var o = { stukken: [], rate: 48000, uit: false, stream: null, ac: null, proc: null };
+    o.stop = function () {
+      o.uit = true;
+      try { if (o.proc) { o.proc.onaudioprocess = null; o.proc.disconnect(); } } catch (e) {}
+      try { if (o.stream) o.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      try { if (o.ac) o.ac.close(); } catch (e) {}
+    };
+    o.toon = function (van, tot) {
+      var sel = o.stukken.filter(function (s) { return (!van || s.t > van) && s.t <= tot + 300; });
+      if (!sel.length) return null;
+      var len = 0; sel.forEach(function (s) { len += s.d.length; });
+      var flat = new Float32Array(len), p = 0; sel.forEach(function (s) { flat.set(s.d, p); p += s.d.length; });
+      try { return ZINSOORT.toon(whTo16k(flat, o.rate), 16000); } catch (e) { return null; }
+    };
+    try {
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } }).then(function (st) {
+        if (o.uit || !S.listening) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+        var AC = window.AudioContext || window.webkitAudioContext;
+        o.stream = st; o.ac = new AC(); o.rate = o.ac.sampleRate;
+        var src = o.ac.createMediaStreamSource(st);
+        o.proc = o.ac.createScriptProcessor(4096, 1, 1);
+        o.proc.onaudioprocess = function (ev) {
+          if (o.uit) return;
+          o.stukken.push({ t: Date.now(), d: new Float32Array(ev.inputBuffer.getChannelData(0)) });
+          if (o.stukken.length > Math.ceil(60 * o.rate / 4096)) o.stukken.shift();
+        };
+        src.connect(o.proc); o.proc.connect(o.ac.destination);
+      }, function () { o.uit = true; });
+    } catch (e) { o.uit = true; }
+    return o;
+  }
+@@EIND@@
