@@ -506,7 +506,8 @@
   }
   function viewZinnenLijst() {
     var w = el("div");
-    var row = el("div", "chips");
+    // Versie 6.11 (testversie): de categorieën zijn één rij die je opzij schuift, niet vier rijen knoppen
+    var row = el("div", "chips cat-chips");
     Object.keys(PHRASES).forEach(function (cat) {
       row.appendChild(btn(T(cat), S.cat === cat ? "primary small" : "small", function () { S.cat = cat; S.zinVast = false; render(); }));
     });
