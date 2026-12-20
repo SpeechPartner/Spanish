@@ -78,10 +78,12 @@ main { padding: 12px 14px 20px; max-width: 720px; margin: 0 auto; }
 .row.space { justify-content: space-between; }
 .grow-cell { flex: 1; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
-/* Testversie 6.11: categorieën van Zinnen in één schuifbare rij */
-.cat-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 4px 8px; margin-left: -4px; margin-right: -4px; scrollbar-width: none; }
-.cat-chips::-webkit-scrollbar { display: none; }
-.cat-chips > * { flex: 0 0 auto; }
+/* Testversie 6.11: op een telefoon zijn de categorieën van Zinnen één schuifbare rij; op een breed scherm blijven ze wrappen */
+@media (max-width: 600px) {
+  .cat-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 4px 8px; margin-left: -4px; margin-right: -4px; scrollbar-width: none; }
+  .cat-chips::-webkit-scrollbar { display: none; }
+  .cat-chips > * { flex: 0 0 auto; }
+}
 .note { font-size: 14px; color: var(--soft-ink); background: var(--soft); border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; margin: 6px 0 10px; }
 .ok { color: var(--ok); font-weight: 600; }
 .bad { color: var(--bad); font-weight: 600; }
