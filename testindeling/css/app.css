@@ -590,3 +590,6 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .gond-rij { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 8px; }
 .gond-zin.snel { max-width: 100%; }
 .gond-soort { font-size: 11px; color: var(--muted, #6b6b6b); text-transform: uppercase; letter-spacing: .03em; }
+
+/* Testversie 6.11: vertalen gaat met de Enter-toets (dat werkt al), dus de knop Vertaal is weg. */
+#vbtn { display: none; }
