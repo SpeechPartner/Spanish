@@ -1388,7 +1388,7 @@
     var l = [];
     Object.keys(PHRASES).forEach(function (cat) { PHRASES[cat].forEach(function (it) { l.push({ soort: "zin", es: it.es, tr: L(it.m), cat: cat }); }); });
     if (sitOk()) SITUATIES.forEach(function (st, i) {
-      l.push({ soort: "sit", titel: st.n + ". " + sitTitel(st), i: i, tekst: st.r.map(function (r) { return sitDoelTx(r) + " " + sitEigenTx(r); }).join(" ") });
+      l.push({ soort: "sit", titel: sitNr(st) + ". " + sitTitel(st), i: i, tekst: st.r.map(function (r) { return sitDoelTx(r) + " " + sitEigenTx(r); }).join(" ") });
     });
     RULES.forEach(function (r, i) { l.push({ soort: "regel", titel: L(r.titel), i: i, tekst: L(r.uitleg) }); });
     OEFEN.SCENES.forEach(function (sc) { l.push({ soort: "onderwerp", titel: L(sc.naam), id: sc.id, tekst: "" }); });
@@ -1474,6 +1474,22 @@
   function sitOk() { return typeof SITUATIES !== "undefined" && SITUATIES.length > 0; }
   var SIT_KOL = { de: 1, nl: 2, en: 3, fr: 4, es: 5 };
   function sitTitel(s) { return (s.tt && (s.tt[lang] || s.tt.nl)) || s.t; }
+  // Zichtbaar nummer: het situatieboek houdt zijn eigen nummers; de taalgids (n >= 1000) telt door per onderwerp:
+  // 37, 37.1, 37.2, 38, 38.1 ...
+  var SIT_NR = null;
+  function sitNr(s) {
+    if (!SIT_NR) {
+      SIT_NR = {}; var max = 0, hoofd = {}, sub = {};
+      SITUATIES.forEach(function (x) { if (x.n < 1000 && x.n > max) max = x.n; });
+      SITUATIES.forEach(function (x) {
+        if (x.n < 1000) return;
+        var k = x.t || x.n;
+        if (!(k in hoofd)) { hoofd[k] = ++max; sub[k] = 0; SIT_NR[x.n] = String(hoofd[k]); }
+        else SIT_NR[x.n] = hoofd[k] + "." + (++sub[k]);
+      });
+    }
+    return SIT_NR[s.n] || String(s.n);
+  }
   function sitDoelTx(r) { return r[SIT_KOL[sitDoel()]]; }
   function sitEigenTx(r) { return r[SIT_KOL[lang]] || r[SIT_KOL.nl]; }
   function sitHuidig() { var i = S.sitSel || 0; if (i < 0 || i >= SITUATIES.length) i = 0; S.sitSel = i; return SITUATIES[i]; }
@@ -1502,7 +1518,7 @@
     sel.setAttribute("aria-label", T("Situatie"));
     SITUATIES.forEach(function (s, k) {
       var o = document.createElement("option");
-      o.value = String(k); o.textContent = s.n + ". " + sitTitel(s);
+      o.value = String(k); o.textContent = sitNr(s) + ". " + sitTitel(s);
       if (k === i) o.selected = true;
       sel.appendChild(o);
     });
@@ -1534,7 +1550,7 @@
     w.appendChild(el("div", "note", T("Kies een situatie. Lees het gesprek en luister naar elke zin.")));
     w.appendChild(sitKiezer());
     var s = sitHuidig();
-    w.appendChild(el("h2", "", s.n + ". " + sitTitel(s)));
+    w.appendChild(el("h2", "", sitNr(s) + ". " + sitTitel(s)));
     var lijst = el("div", "sit-gesprek");
     s.r.forEach(function (r, i) {
       var b = sitZin(r, r[0] === "j" ? "me" : "partner", r[0] === "j" ? T("Jij") : T("De ander"));
@@ -4705,7 +4721,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "6.9";
+  var APP_VERSION = "6.10";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
