@@ -3164,6 +3164,9 @@
     var vt = document.getElementById("vtxt");
     var raw = vt.value.trim();
     if (!raw) { S.note = T("Typ eerst iets."); render(); return; }
+    if (samenKan() && gIkZegt(raw)) {
+      S.chatStartTurn = S.convo[S.convo.length - 1]; vt.value = ""; document.getElementById("transOut").hidden = true; render(); scrollGesprekEnd(); return;
+    }
     var r = translateText(raw);
     if (!r || !r.text) {
       S.note = (r && r.missing && r.missing.length)
@@ -3270,6 +3273,57 @@
       d.innerHTML = ""; d.appendChild(el("div", "bad", T("Automatische vertaling mislukt.")));
     });
   }
+  // ---- Samen vertalen: eigen vertaler en vertaalmodel vergelijken (js/samen.js) ----
+  function samenKan() { return typeof SAMEN !== "undefined" && BERG_DOEL === "es" && bergAan() && BERG.staat().status === "klaar"; }
+  function samenNodig(r) { return !!(r && r.text && !r.whole && !r.bank && !r.learned && !r.sit && !r.sentences); }
+  // Geeft { staat, eerst, tekst, terug, andere: { tekst, terug } }; eigen mag leeg zijn (dan alleen het model, met terugvertaling)
+  function samenVraag(bron, eigen, warn) {
+    var wt = function (s) { return typeof BETEKENIS !== "undefined" ? BETEKENIS.woorden(s, lang) : norm(s).split(" "); };
+    return BERG.vertaal(bron, lang, BERG_DOEL).then(function (mod) {
+      return Promise.all([BERG.vertaal(mod.text, BERG_DOEL, lang), eigen ? BERG.vertaal(eigen, BERG_DOEL, lang) : null]).then(function (tt) {
+        var me = { tekst: mod.text, terug: tt[0].text, model: true }, ei = eigen ? { tekst: eigen, terug: tt[1].text } : null;
+        var k = ei ? SAMEN.kies({ bron: bron, eigen: eigen, warn: warn, terugEigen: ei.terug, model: me.tekst, terugModel: me.terug, woorden: wt, vorm: !!mod.vorm })
+          : { staat: "alleen", eerst: "model", onzeker: SAMEN.kapot(me.tekst) || SAMEN.score(bron, me.terug, wt) < ZEKER_GRENS };
+        var een = k.eerst === "model" ? me : ei;
+        return { staat: k.staat, eerst: k.eerst, tekst: een.tekst, terug: een.terug, onzeker: !!k.onzeker, res: mod, andere: k.kapot ? null : k.staat === "verschil" || k.staat === "zelfde" ? (een === me ? ei : me) : null };
+      });
+    });
+  }
+  // Duurt het vergelijken te lang (trage telefoon), dan gaat de app door met de eigen vertaling
+  function metTijd(p, ms) { return Promise.race([p, new Promise(function (_, nee) { setTimeout(function () { nee(new Error("te lang")); }, ms); })]); }
+  function samenLet() { return L(m("Let op: deze vertaling past misschien niet. Kijk naar de terugvertaling.", "Note: this translation may not fit. Check the back-translation.", "Achtung: Diese Übersetzung passt vielleicht nicht. Sieh dir die Rückübersetzung an.", "Attention : cette traduction ne convient peut-être pas. Regarde la retraduction.")); }
+  function samenTerug(t) { return el("div", "nl samen-terug", L(m("Terugvertaald: ", "Translated back: ", "Zurückübersetzt: ", "Retraduit : ")) + "“" + t + "”"); }
+  function samenAndere(a, bron) {
+    var d = el("div", "samen-andere"), rij = el("div", "line-row"), tx = el("div", "txt");
+    tx.appendChild(el("div", "samen-of", L(m("Of:", "Or:", "Oder:", "Ou :"))));
+    tx.appendChild(el("div", "es", a.tekst)); tx.appendChild(samenTerug(a.terug)); rij.appendChild(tx);
+    rij.appendChild(speakBtn(a.tekst)); rij.appendChild(toonKnop(a.tekst, bron, true)); d.appendChild(rij);
+    return d;
+  }
+  // Eén zin in Vertalen: w bevat de vertaling en de opmerkingen; bij een andere eerste keus krijgt gekozen() de tekst
+  function samenIn(w, bron, eigen, gekozen) {
+    if (!samenKan()) return;
+    var bezig = el("div", "nl samen-bezig", L(m("Vertalingen vergelijken…", "Comparing translations…", "Übersetzungen werden verglichen…", "Comparaison des traductions…")));
+    w.appendChild(bezig);
+    metTijd(samenVraag(bron, eigen, !!w.querySelector(".onzeker")), 15000).then(function (k) {
+      if (!w.isConnected) return;
+      bezig.remove(); w.dataset.samen = k.staat;
+      if (k.staat === "eens") {
+        Array.prototype.forEach.call(w.querySelectorAll(".onzeker"), function (n) { n.remove(); });
+        w.appendChild(el("div", "nl samen-eens", "✓ " + L(m("Twee vertalers komen op hetzelfde uit.", "Two translators agree.", "Zwei Übersetzer kommen zum selben Ergebnis.", "Deux traducteurs sont d'accord."))));
+      } else if (k.staat === "zelfde") {
+        if (k.tekst !== eigen) { w.innerHTML = ""; w.appendChild(el("div", "es", k.tekst)); w.appendChild(samenTerug(k.terug)); gekozen(k.tekst); }
+        if (k.onzeker) w.appendChild(el("div", "note onzeker", samenLet()));
+        if (k.andere) { var de = document.createElement("details"), su = document.createElement("summary"); de.className = "uitleg-meer";
+        su.textContent = L(m("Andere vertaling", "Another translation", "Andere Übersetzung", "Autre traduction")); de.appendChild(su); de.appendChild(samenAndere(k.andere, bron)); w.appendChild(de); }
+      } else {
+        w.innerHTML = "";
+        w.appendChild(el("div", "es", k.tekst)); w.appendChild(samenTerug(k.terug)); w.appendChild(samenAndere(k.andere, bron));
+        w.appendChild(el("div", "note onzeker", L(m("De twee vertalers zijn het niet eens. Kies de zin waarvan de terugvertaling het best past.", "The two translators disagree. Choose the sentence whose back-translation fits best.", "Die zwei Übersetzer sind sich nicht einig. Wähle den Satz, dessen Rückübersetzung am besten passt.", "Les deux traducteurs ne sont pas d'accord. Choisis la phrase dont la retraduction convient le mieux."))));
+        if (k.tekst !== eigen) gekozen(k.tekst);
+      }
+    }, function () { bezig.remove(); });
+  }
   // Blok in Vertalen en in de uitleg van een bericht
   function bergBlok(tekst, van, naar) {
     var d = el("div", "berg");
@@ -3278,7 +3332,12 @@
       d.appendChild(el("div", naar === BERG_DOEL ? "es" : "sentence-tr", res.text));
       d.appendChild(bergLabel(res));
       var n = bergNoot(res); if (n) d.appendChild(el("div", "note onzeker", n));
-      var row = el("div", "row"); row.appendChild(naar === BERG_DOEL ? speakBtn(res.text) : speakEigenBtn(res.text));
+      if (naar === BERG_DOEL && samenKan()) samenVraag(tekst, "", false).then(function (k) {
+        var na = d.querySelector(".berg-label") || d.firstChild; if (!d.isConnected || !na) return;
+        var t = samenTerug(k.terug); na.parentNode.insertBefore(t, na.nextSibling);
+        if (k.onzeker) t.parentNode.insertBefore(el("div", "note onzeker", samenLet()), t.nextSibling);
+      }, function () {});
+      var row = el("div", "row"); if (naar === BERG_DOEL) row.appendChild(toonKnop(res.text, tekst, true)); row.appendChild(naar === BERG_DOEL ? speakBtn(res.text) : speakEigenBtn(res.text));
       row.appendChild(naar === BERG_DOEL ? sterKnop(res.text, tekst) : sterKnop(tekst, res.text)); d.appendChild(row);
       d.appendChild(meldBlok({ zin: tekst, vert: res.text, van: van, naar: naar, bron: "automatisch" }));
     }, function () {
@@ -4227,7 +4286,7 @@
   function toonKnop(es, eigen, onzeker) {
     var b = el("button", "speak toon-knop", "⤢"); b.type = "button";
     b.title = L(m("Laat groot zien", "Show large", "Groß zeigen", "Afficher en grand")); b.setAttribute("aria-label", b.title);
-    b.onclick = function (e) { e.stopPropagation(); toonGroot(es, eigen || "", onzeker); };
+    b.onclick = function (e) { e.stopPropagation(); toonGroot(es, eigen || "", typeof onzeker === "function" ? onzeker() : onzeker); };
     return b;
   }
   function showTranslation() {
@@ -4248,32 +4307,45 @@
     var invoerT = document.getElementById("vtxt").value;
     if (r.sentences) {
       r.sentences.forEach(function (x) {
-        if (x.text) { box.appendChild(el("div", "es", x.text)); if (!x.vast) zekerNoot(box, x.src, x.text); if (!x.reis) valseHint(box, x.src); return; }
+        if (x.text) {
+          var zw = el("div", "zin-blok"); box.appendChild(zw); zw.appendChild(el("div", "es", x.text));
+          if (!x.vast) zekerNoot(zw, x.src, x.text); if (!x.reis) valseHint(box, x.src);
+          if (!x.vast) samenIn(zw, x.src, x.text, function (t) { x.text = t; vulZinnen(); });
+          return;
+        }
         box.appendChild(el("div", "nl", "“" + x.src + "”: " + T("Deze zin kan ik nog niet grammaticaal vertalen. Woord voor woord:")));
         if (bergAan()) box.appendChild(bergBlok(x.src, lang, BERG_DOEL));
         if (x.parts.length) box.appendChild(el("div", "nl", x.parts.join(" · ")));
         if (x.missing.length) box.appendChild(el("div", "bad", T("Niet in de lijst:") + " " + x.missing.join(", ")));
       });
-      var okt = r.sentences.filter(function (x) { return x.text; }).map(function (x) { return x.text; }).join(" ");
-      if (okt) {
-        var rw = el("div", "row"); rw.appendChild(speakBtn(okt)); rw.appendChild(toonKnop(okt, invoerT, !!box.querySelector(".onzeker"))); rw.appendChild(sterKnop(okt, invoerT)); box.appendChild(rw);
-        var okz = r.sentences.filter(function (x) { return x.text; }).map(function (x) { return x.src; }).join(" ");
-        box.appendChild(meldBlok({ zin: okz, vert: okt, van: lang, naar: BERG_DOEL, bron: "app" }));
+      var onderZ = el("div"); box.appendChild(onderZ); vulZinnen();
+      function vulZinnen() {
+        if (!onderZ) return;
+        var ok = r.sentences.filter(function (x) { return x.text; }), okt = ok.map(function (x) { return x.text; }).join(" ");
+        onderZ.innerHTML = ""; if (!okt) return;
+        var rw = el("div", "row"); rw.appendChild(speakBtn(okt)); rw.appendChild(toonKnop(okt, invoerT, function () { return !!box.querySelector(".onzeker"); })); rw.appendChild(sterKnop(okt, invoerT)); onderZ.appendChild(rw);
+        onderZ.appendChild(meldBlok({ zin: ok.map(function (x) { return x.src; }).join(" "), vert: okt, van: lang, naar: BERG_DOEL, bron: "app" }));
       }
       return;
     }
     if (r.text) {
       delete box.dataset.zeker;
-      box.appendChild(el("div", "es", r.text));
-      if (!r.whole && !r.bank && !r.learned) { var zs = zekerNoot(box, invoerT, r.nzOrig || r.text); if (zs !== null) box.dataset.zeker = String(zs); }
+      var zw = el("div", "zin-blok"), nu = r.text; box.appendChild(zw);
+      zw.appendChild(el("div", "es", r.text));
+      if (!r.whole && !r.bank && !r.learned) { var zs = zekerNoot(zw, invoerT, r.nzOrig || r.text); if (zs !== null) box.dataset.zeker = String(zs); }
       if (r.whole) box.appendChild(el("div", "nl", T("Dit is een vaste zin uit de gids.")));
       if (!r.reis) valseHint(box, invoerT);
-      var row = el("div", "row");
-      row.appendChild(speakBtn(r.text));
-      row.appendChild(toonKnop(r.text, invoerT, !!box.querySelector(".onzeker")));
-      row.appendChild(sterKnop(r.text, invoerT));
-      box.appendChild(row);
-      box.appendChild(meldBlok({ zin: invoerT, vert: r.text, van: lang, naar: BERG_DOEL, bron: "app" }));
+      var onder = el("div"); box.appendChild(onder);
+      var vulOnder = function () {
+        onder.innerHTML = ""; var row = el("div", "row");
+        row.appendChild(speakBtn(nu));
+        row.appendChild(toonKnop(nu, invoerT, function () { return !!box.querySelector(".onzeker"); }));
+        row.appendChild(sterKnop(nu, invoerT));
+        onder.appendChild(row);
+        onder.appendChild(meldBlok({ zin: invoerT, vert: nu, van: lang, naar: BERG_DOEL, bron: nu === r.text ? "app" : "automatisch" }));
+      };
+      vulOnder();
+      if (samenNodig(r)) samenIn(zw, invoerT, r.text, function (t) { nu = t; vulOnder(); });
     } else {
       // Geen grammaticaal correcte zin: alleen de woorden, met de betekenis per woord
       box.appendChild(el("div", "nl", T("Deze zin kan ik nog niet grammaticaal vertalen. Woord voor woord:")));
@@ -5465,7 +5537,7 @@
         k: [m("Taal: via het logo of het tandwiel (Nederlands, Engels, Duits, Frans).", "Language: via the logo or the gear icon (Dutch, English, German, French).", "Sprache: über das Logo oder das Zahnrad (Niederländisch, Englisch, Deutsch, Französisch).", "Langue : via le logo ou la roue crantée (néerlandais, anglais, allemand, français)."),
             m("Andere taal leren: tik bij Info op 🌍 Alle talen. Op de hoofdpagina tik je op het logo van de taal die je wilt spreken; je eigen taal gaat mee. Elke taal is een eigen app met een eigen voortgang.", "Learn another language: in Info, tap 🌍 All languages. On the main page, tap the logo of the language you want to speak; your own language comes along. Each language is a separate app with its own progress.", "Eine andere Sprache lernen: Tippe in Info auf 🌍 Alle Sprachen. Tippe auf der Startseite auf das Logo der Sprache, die du sprechen möchtest; deine eigene Sprache wird übernommen. Jede Sprache ist eine eigene App mit eigenem Fortschritt.", "Apprendre une autre langue : dans Info, touche 🌍 Toutes les langues. Sur la page d'accueil, touche le logo de la langue que tu veux parler ; ta propre langue est conservée. Chaque langue est une appli à part, avec sa propre progression."),
             m("Thema: Standaard, Systeem (donker als je telefoon dat is), Café, IJs, Jungle of Ruimte.", "Theme: Standard, System (dark when your phone is), Café, Ice, Jungle or Outer space.", "Design: Standard, System (dunkel, wenn dein Telefon es ist), Café, Eis, Dschungel oder Weltraum.", "Thème : Standard, Système (sombre si ton téléphone l'est), Café, Glace, Jungle ou Espace."),
-            m("Vertaalbalk bovenaan: typ Nederlands en druk op Enter (de blauwe toets op je toetsenbord). Met ⤢ laat je de vertaling groot zien, om je telefoon aan iemand te geven.", "Translation bar at the top: type English and press Enter (the blue key on your keyboard). ⤢ shows the translation large, to hand your phone to someone.", "Übersetzungsleiste oben: Gib einen deutschen Satz ein und drücke Enter (die blaue Taste auf deiner Tastatur). ⤢ zeigt die Übersetzung groß, um jemandem dein Handy zu geben.", "Barre de traduction en haut : écris en français et appuie sur Entrée (la touche bleue du clavier). ⤢ affiche la traduction en grand, pour tendre ton téléphone à quelqu'un."),
+            m("Vertaalbalk bovenaan: typ Nederlands en druk op Enter (de blauwe toets op je toetsenbord). Met ⤢ laat je de vertaling groot zien, om je telefoon aan iemand te geven. Heb je de automatische vertaling gedownload (Instellingen), dan vergelijkt de app twee vertalingen. Verschillen ze, dan zie je ze allebei, met wat er terugvertaald staat.", "Translation bar at the top: type English and press Enter (the blue key on your keyboard). ⤢ shows the translation large, to hand your phone to someone. If you have downloaded automatic translation (Settings), the app compares two translations. If they differ you see both, with what they say translated back.", "Übersetzungsleiste oben: Gib einen deutschen Satz ein und drücke Enter (die blaue Taste auf deiner Tastatur). ⤢ zeigt die Übersetzung groß, um jemandem dein Handy zu geben. Hast du die automatische Übersetzung heruntergeladen (Einstellungen), vergleicht die App zwei Übersetzungen. Sind sie verschieden, siehst du beide, mit der Rückübersetzung.", "Barre de traduction en haut : écris en français et appuie sur Entrée (la touche bleue du clavier). ⤢ affiche la traduction en grand, pour tendre ton téléphone à quelqu'un. Si tu as téléchargé la traduction automatique (Réglages), l'application compare deux traductions. Si elles diffèrent, tu vois les deux, avec leur retraduction."),
             m("Automatische vertaling: een vertaalmodel op je telefoon vertaalt zinnen waar de app zelf geen vertaling voor heeft. Eenmalig 50 tot 100 MB van de eigen site, daarna ook offline. De andere Speech Partner-apps gebruiken hetzelfde model.", "Automatic translation: a translation model on your phone translates sentences the app has no translation for. Once 50 to 100 MB from our own site, then also offline. The other Speech Partner apps use the same model.", "Automatische Übersetzung: Ein Übersetzungsmodell auf deinem Telefon übersetzt Sätze, für die die App selbst keine Übersetzung hat. Einmalig 50 bis 100 MB von der eigenen Website, danach auch offline. Die anderen Speech-Partner-Apps nutzen dasselbe Modell.", "Traduction automatique : un modèle de traduction sur ton téléphone traduit les phrases que l'application ne sait pas traduire. Une fois 50 à 100 Mo depuis notre propre site, ensuite aussi hors ligne. Les autres applications Speech Partner utilisent le même modèle.")] },
       { h: m("Voorlezen en spreken", "Reading aloud and speaking", "Vorlesen und Sprechen", "Lecture et parole"),
         k: [m("Gesprekspartner: automatisch, neutraal (o/a), man (hij) of vrouw (zij). Automatisch leidt het alleen af uit een zin die de partner over zichzelf zegt.", "Conversation partner: automatic, neutral (o/a), man (he) or woman (she). Automatic only uses a sentence in which the partner describes themselves.", "Gesprächspartner: automatisch, neutral (o/a), Mann (er) oder Frau (sie). Automatisch leitet nur aus einem Satz ab, in dem der Partner sich selbst beschreibt.", "Partenaire : automatique, neutre (o/a), homme (il) ou femme (elle). Automatique ne se base que sur une phrase où le partenaire se décrit lui-même."),
@@ -5696,6 +5768,19 @@
     return b;
   }
   // Wat jij zegt (in je eigen taal) wordt naar de doeltaal vertaald en is jouw beurt rechts
+  function samenWarn(bron, r) { var z = zekerheid(bron, r.nzOrig || r.text); return !!z && z.score < ZEKER_GRENS; }
+  // Regel onder een vertaling in chat en tolkmodus: vergelijken, terugvertaling en de andere mogelijkheid
+  function samenRegel(x, bron) {
+    var d = el("div", "samen-regel");
+    if (x.wacht) d.appendChild(el("div", "nl", L(m("Vertalingen vergelijken…", "Comparing translations…", "Übersetzungen werden verglichen…", "Comparaison des traductions…"))));
+    else if (x.terug && (x.andere || x.auto)) {
+      d.appendChild(samenTerug(x.terug));
+      if (x.onzeker) d.appendChild(el("div", "note onzeker", samenLet()));
+      if (x.andere) d.appendChild(samenAndere(x.andere, bron));
+    }
+    d.onclick = function (e) { e.stopPropagation(); };
+    return d;
+  }
   function gIkZegt(raw) {
     raw = String(raw || "").trim();
     if (!raw) return false;
@@ -5719,6 +5804,22 @@
     }
     if (bijOptie(false)) return true;
     var r = translateText(raw);
+    if (samenKan() && (!r || !r.text || samenNodig(r))) {
+      var beurt = { me: true, es: r && r.text ? r.text : "…", src: raw, missing: [], wacht: true };
+      S.convo.push(beurt); S.note = "";
+      var klaar = function () { beurt.wacht = false; render(); scrollGesprekEnd(); };
+      metTijd(samenVraag(raw, r && r.text ? r.text : "", !!(r && r.text && samenWarn(raw, r))), r && r.text ? 5000 : 15000).then(function (k) {
+        if (S.convo.indexOf(beurt) < 0) return;
+        beurt.es = k.tekst; beurt.terug = k.terug; beurt.auto = k.eerst === "model"; beurt.onzeker = k.onzeker; if (k.staat === "verschil") beurt.andere = k.andere;
+        speak(beurt.es); klaar();
+      }, function () {
+        if (S.convo.indexOf(beurt) < 0) return;
+        if (r && r.text) speak(beurt.es);
+        else { S.convo.splice(S.convo.indexOf(beurt), 1); S.note = T("Deze zin kan ik nog niet grammaticaal vertalen. Probeer een eenvoudiger zin."); }
+        klaar();
+      });
+      return true;
+    }
     if (!r || !r.text) {
       S.note = (r && r.missing && r.missing.length)
         ? T("Niet in de lijst:") + " " + r.missing.join(", ")
@@ -6854,8 +6955,9 @@
       var head = el("div", "chat-line");
       head.appendChild(el("div", "chat-es", t.es));
       head.appendChild(speakBtn(t.es));
-      if (mine) head.appendChild(toonKnop(t.es, gVertaling(t) || ""));
+      if (mine) head.appendChild(toonKnop(t.es, gVertaling(t) || "", !!(t.andere || t.auto)));
       b.appendChild(head);
+      if (mine && (t.wacht || t.terug)) b.appendChild(samenRegel(t, t.src));
       var tr = gVertaling(t);
       if (tr) { b.appendChild(el("div", "chat-tr", tr)); vlagOp(b, [[t.es, tr]], "gesprek"); }
       else if (!mine && bergAan()) {
@@ -7087,6 +7189,15 @@
     S.tolk = S.tolk || [];
     var e = { who: who, src: text, tr: tr };
     S.tolk.push(e);
+    if (who === "ik" && samenKan() && (!tr || samenNodig(r2))) {
+      var eigenTr = tr; e.wacht = true; e.bezig = !tr; S.note = "";
+      metTijd(samenVraag(text, eigenTr || "", !!eigenTr && samenWarn(text, r2)), eigenTr ? 5000 : 15000).then(function (k) {
+        e.wacht = false; e.bezig = false; e.tr = k.tekst; e.terug = k.terug; e.auto = k.eerst === "model"; e.onzeker = k.onzeker; if (k.staat === "verschil") e.andere = k.andere;
+        if (e.auto) e.berg = k.res;
+        speak(e.tr); bergTolkVul(e);
+      }, function () { e.wacht = false; e.bezig = false; if (eigenTr) speak(eigenTr); bergTolkVul(e); });
+      return;
+    }
     if (!tr && bergAan() && BERG.staat().status === "klaar") {
       // De eigen vertaler heeft niets: het vertaalmodel op het toestel vult in en leest voor
       e.bezig = true; S.note = "";
@@ -7120,7 +7231,8 @@
     }
     bb.appendChild(bt2);
     if (e.tr) bb.appendChild(e.who === "partner" ? speakEigenBtn(e.tr) : speakBtn(e.tr));
-    if (e.tr && e.who !== "partner") bb.appendChild(toonKnop(e.tr, e.src));
+    if (e.tr && e.who !== "partner") bb.appendChild(toonKnop(e.tr, e.src, !!(e.andere || e.auto)));
+    if (e.wacht || e.terug) bt2.appendChild(samenRegel(e, e.src));
     return bb;
   }
   function viewTolk() {

@@ -216,6 +216,9 @@
       var en = van === "en" ? tekst : await stap(van, "en", tekst);
       var ruw = naar === "en" ? en : await stap("en", naar, en);
       var res = { text: herstel(ruw, tekst, naar), viaEn: van !== "en" && naar !== "en", vorm: null };
+      var vb = vorm(tekst, van);
+      if (naar === "es" && root.SAMEN) res.text = root.SAMEN.netjes(res.text);
+      if (naar === "es" && vb && (vb.soort === "u" || vb.soort === "u/jullie") && root.SAMEN) res.text = root.SAMEN.beleefd(res.text);
       res.vorm = aanspreek(tekst, res.text, van, naar);
       if (res.text) bewaar(k, res);
       return res;

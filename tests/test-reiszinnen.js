@@ -2,7 +2,16 @@
 // Gebruik: node tests/test-reiszinnen.js [pad naar reiszinnen.js]
 require(require("path").resolve(process.argv[2] || __dirname + "/../testindeling/js/reiszinnen.js"));
 var fout = 0, n = 0; function c(l, z, w) { n++; var r = REISZIN.vertaal(z, l); if (r !== w) { fout++; console.log("  FOUT", l, z, "=>", r, "| verwacht:", w); } }
-[["Quiero un billete a Madrid, por favor.", "ik wil graag een kaartje naar Madrid", "I'd like a ticket to Madrid", "Ich möchte eine Fahrkarte nach Madrid", "Je voudrais un billet pour Madrid"],
+[["No puedo respirar.", "ik krijg geen lucht", "I can't breathe", "Ich bekomme keine Luft", "Je n'arrive pas à respirer"],
+ ["¿Dónde tengo que firmar?", "waar moet ik tekenen?", "Where do I sign?", "Wo muss ich unterschreiben?", "Où dois-je signer ?"],
+ ["¿Cuándo me dan el resultado?", "wanneer krijg ik de uitslag?", "When will I get my results?", "Wann bekomme ich das Ergebnis?", "Quand est-ce que j'aurai les résultats ?"],
+ ["¿Tengo que venir en ayunas?", "moet ik nuchter zijn voor het onderzoek?", "Do I have to fast?", "Muss ich nüchtern sein?", "Dois-je être à jeun ?"],
+ ["Se me ha pinchado una rueda.", "ik heb een lekke band", "I have a flat tire", "Ich habe einen Platten", "J'ai crevé"],
+ ["El váter está atascado.", "de wc is verstopt", "The toilet is blocked", "Die Toilette ist verstopft", "Les toilettes sont bouchées"],
+ ["Mi pasaporte ha caducado.", "mijn paspoort is verlopen", "My passport has expired", "Mein Reisepass ist abgelaufen", "Mon passeport est périmé"],
+ ["¿Alguien puede traducirme esto?", "kan iemand dit voor mij vertalen?", "Can someone translate this for me?", "Kann jemand das für mich übersetzen?", "Quelqu'un peut me traduire ça ?"],
+ ["Perdona, no te he entendido.", "sorry, ik heb je niet verstaan", "Sorry, I didn't understand you", "Entschuldigung, ich habe dich nicht verstanden", "Pardon, je ne t'ai pas compris"],
+ ["Quiero un billete a Madrid, por favor.", "ik wil graag een kaartje naar Madrid", "I'd like a ticket to Madrid", "Ich möchte eine Fahrkarte nach Madrid", "Je voudrais un billet pour Madrid"],
  ["Quiero dos billetes al centro, por favor.", "ik wil twee kaartjes naar het centrum", "I would like two tickets to the city center", "Ich möchte zwei Fahrkarten ins Zentrum", "je voudrais deux billets pour le centre-ville"],
  ["Quiero un café, por favor.", "Ik wil graag een kop koffie", "Can I have a cup of coffee, please?", "Ich hätte gern einen Kaffee", "Je voudrais un café, s'il vous plaît"],
  ["Queremos dos pizzas, por favor.", "wij willen graag twee pizza's", "We'd like two pizzas", "Wir möchten zwei Pizzen", "Nous voudrions deux pizzas"],
@@ -36,6 +45,55 @@ var fout = 0, n = 0; function c(l, z, w) { n++; var r = REISZIN.vertaal(z, l); i
  ["Quiero pedir una cita.", "ik wil een afspraak maken", "I'd like to make an appointment", "Ich möchte einen Termin vereinbaren", "Je voudrais prendre rendez-vous"]
 ].forEach(function (r) { ["nl", "en", "de", "fr"].forEach(function (l, i) { c(l, r[i + 1], r[0]); }); });
 c("nl", "twee kaartjes naar het centrum", "Dos billetes al centro, por favor."); c("nl", "drie koffie, alstublieft", "Tres cafés, por favor."); c("nl", "kunt u een taxi bellen, alstublieft?", "¿Puede llamar a un taxi, por favor?");
+// thema's: [Spaans, nl, en, de, fr]; null = niet getest in die taal
+[["¿Me pone otra cerveza, por favor?", "mag ik nog een biertje?", "Can I have another beer?", "Kann ich noch ein Bier haben?", "Je peux avoir encore une bière ?"],
+ ["Quiero una servilleta, por favor.", "mag ik een servet?", "can i have a napkin", "kann ich eine Serviette haben", "je peux avoir une serviette"],
+ ["Quiero un tenedor y un cuchillo, por favor.", "mag ik een vork en een mes?", "can I have a fork and a knife", "ich möchte eine Gabel und ein Messer", "je voudrais une fourchette et un couteau"],
+ ["¿Me da otra toalla, por favor?", "mag ik een extra handdoek?", "Can I have an extra towel?", "Kann ich ein zusätzliches Handtuch haben?", "Je voudrais une serviette de bain supplémentaire"],
+ ["¿Tiene una tirita?", "heeft u een pleister?", "Do you have a plaster?", "Haben Sie ein Pflaster?", "Avez-vous un pansement ?"],
+ ["No he pedido esto.", "dit heb ik niet besteld", "I didn't order this", "Das habe ich nicht bestellt", "Je n'ai pas commandé ça"],
+ ["¿Podemos sentarnos fuera?", "kunnen we buiten zitten?", "Can we sit outside?", "Können wir draußen sitzen?", "On peut s'asseoir dehors ?"],
+ ["¿Está incluida la propina?", "is de fooi inbegrepen?", "Is the tip included?", "Ist das Trinkgeld inbegriffen?", "Le pourboire est compris ?"],
+ ["¿Está incluido el desayuno?", "is het ontbijt inbegrepen?", "Is breakfast included?", "Ist das Frühstück inklusive?", "Est-ce que le petit déjeuner est inclus ?"],
+ ["La sopa está fría.", "de soep is koud", "The soup is cold", "Die Suppe ist kalt", "La soupe est froide"],
+ ["El café está frío.", "de koffie is koud", "the coffee is cold", "der Kaffee ist kalt", "le café est froid"],
+ ["La cama está sucia.", "het bed is niet schoon", "The bed is dirty", "Das Bett ist schmutzig", "Le lit est sale"],
+ ["La calefacción no funciona.", "de verwarming doet het niet", "The heating doesn't work", "Die Heizung funktioniert nicht", "Le chauffage ne marche pas"],
+ ["El coche no funciona.", "mijn auto start niet", "my car won't start", "mein Auto springt nicht an", "ma voiture ne démarre pas"],
+ ["Quiero quedarme una noche más.", "ik wil graag een nacht langer blijven", "I'd like to stay one more night", "Ich möchte noch eine Nacht bleiben", "Je voudrais rester une nuit de plus"],
+ ["¿Puede despertarme mañana a las siete?", "kunt u mij morgen om zeven uur wekken?", "Can you wake me up tomorrow at seven?", "Können Sie mich morgen um sieben Uhr wecken?", "Pouvez-vous me réveiller demain à sept heures ?"],
+ ["¿Este es el tren a Barcelona?", "is dit de trein naar Barcelona?", "Is this the train to Barcelona?", "Ist das der Zug nach Barcelona?", "C'est le train pour Barcelona ?"],
+ ["¿Cuándo sale el próximo autobús?", "wanneer komt de volgende bus?", "When is the next bus?", "Wann kommt der nächste Bus?", "Quand passe le prochain bus ?"],
+ ["¿Tengo que hacer transbordo?", "moet ik overstappen?", "Do I have to change trains?", "Muss ich umsteigen?", "Je dois changer de train ?"],
+ ["¿Cuánto dura el viaje?", "hoe lang duurt de rit?", "How long does the trip take?", "Wie lange dauert die Fahrt?", "Combien de temps dure le trajet ?"],
+ ["¿Puedo cambiar esto?", "kan ik dit ruilen?", "Can I exchange this?", "Kann ich das umtauschen?", "Je peux échanger ça ?"],
+ ["Quiero devolver esto.", "ik wil dit graag terugbrengen", "I'd like to return this", "Ich möchte das zurückgeben", "Je voudrais rendre ceci"],
+ ["¿Tiene esto en negro?", "heeft u deze schoenen in het zwart?", "Do you have these shoes in black?", "Haben Sie die Schuhe in Schwarz?", "Vous avez ces chaussures en noir ?"],
+ ["Busco un pantalón de la talla 40.", "ik zoek een broek in maat veertig", "I'm looking for trousers size 40", "Ich suche eine Hose in Größe 40", "Je cherche un pantalon taille 40"],
+ ["Mi marido está enfermo.", "mijn man is ziek", "My husband is ill", "Mein Mann ist krank", "Mon mari est malade"],
+ ["Mi hija está enferma.", "mijn dochter is ziek", "my daughter is sick", "meine Tochter ist krank", "ma fille est malade"],
+ ["Mi mujer se ha desmayado.", "mijn vrouw is flauwgevallen", "My wife fainted", "Meine Frau ist ohnmächtig geworden", "Ma femme s'est évanouie"],
+ ["He perdido a mi hijo.", "ik ben mijn kind kwijt", "I've lost my child", "Ich finde mein Kind nicht", "Je ne trouve plus mon enfant"],
+ ["Me ha picado una avispa.", "ik ben gestoken door een wesp", "I was stung by a wasp", "Ich wurde von einer Wespe gestochen", "J'ai été piqué par une guêpe"],
+ ["Tengo diabetes.", "ik heb suikerziekte", "I'm diabetic", "Ich habe Diabetes", "Je suis diabétique"],
+ ["Quiero poner una denuncia.", "ik wil aangifte doen", "I want to report a crime", "Ich möchte Anzeige erstatten", "Je veux porter plainte"],
+ ["Hay un incendio.", "er is brand", "There's a fire", "Es brennt", "Il y a le feu"],
+ ["Quiero enviar un paquete a los Países Bajos.", "ik wil een pakje versturen naar Nederland", "I want to send a parcel to the Netherlands", "Ich möchte ein Paket in die Niederlande schicken", "Je voudrais envoyer un colis aux Pays-Bas"],
+ ["¿Tengo que coger número?", "moet ik een nummer trekken?", "Do I need to take a number?", "Muss ich eine Nummer ziehen?", "Je dois prendre un numéro ?"],
+ ["¿Cuál es el horario?", "wat zijn de openingstijden?", "What are the opening hours?", "Wie sind die Öffnungszeiten?", "Quels sont les horaires d'ouverture ?"],
+ ["Le llamo mañana.", "ik bel u morgen terug", "I'll call you back tomorrow", "Ich rufe Sie morgen zurück", "Je vous rappelle demain"],
+ ["Busco trabajo de cocinero.", "ik ben op zoek naar een baan als kok", "I'm looking for a job as a cook", "Ich suche Arbeit als Koch", "Je cherche un travail comme cuisinier"],
+ ["¿Cuándo recogen la basura?", "wanneer wordt het vuilnis opgehaald?", "When is the rubbish collected?", "Wann wird der Müll abgeholt?", "Quand passent les poubelles ?"],
+ ["Acabo de mudarme aquí.", "ik ben hier net komen wonen", "I've just moved here", "Ich bin gerade hierher gezogen", "Je viens d'emménager ici"],
+ ["Hoy es el cumpleaños de mi hija.", "mijn dochter is jarig vandaag", "It's my daughter's birthday today", "Meine Tochter hat heute Geburtstag", "C'est l'anniversaire de ma fille"],
+ ["Mi hijo tiene cinco años.", "mijn zoon is vijf jaar oud", "My son is five years old", "Mein Sohn ist fünf Jahre alt", "Mon fils a cinq ans"],
+ ["Mi madre tiene 72 años.", "mijn moeder is 72 jaar", "my mother is 72", "meine Mutter ist 72", "ma mère a 72 ans"],
+ ["¿Tomamos algo mañana?", "zullen we morgen iets gaan drinken?", "Shall we have a drink tomorrow?", "Wollen wir morgen etwas trinken gehen?", "On va boire un verre demain ?"],
+ ["Soy de los Países Bajos.", "ik kom uit Nederland", "I'm from the Netherlands", null, "Je viens des Pays-Bas"],
+ ["Somos de Alemania.", "wij komen uit Duitsland", "we are from Germany", "Wir kommen aus Deutschland", "nous venons d'Allemagne"],
+ ["Quiero cortarme el pelo.", "ik wil graag mijn haar laten knippen", "I'd like a haircut", "Ich möchte mir die Haare schneiden lassen", "Je voudrais me faire couper les cheveux"]
+].forEach(function (r) { ["nl", "en", "de", "fr"].forEach(function (l, i) { if (r[i + 1]) c(l, r[i + 1], r[0]); }); });
+[["nl", "mag ik nog even blijven"], ["nl", "de film is koud"], ["nl", "mijn buurvrouw is ziek"], ["nl", "ik kom uit bed"], ["nl", "mijn zoon is groot"], ["nl", "ik ben mijn geduld kwijt"], ["en", "my son is tall"], ["de", "ich komme aus dem Haus"], ["fr", "je viens de manger"]].forEach(function (x) { c(x[0], x[1], null); });
 // mag niet passen: de gewone vertaler blijft aan zet
 [["nl", "koffie"], ["nl", "koffie en thee"], ["nl", "ik wil een koffie en een olifant"], ["nl", "ik woon hier sinds een ruzie"], ["nl", "kamer"], ["nl", "ik wil graag naar het strand"], ["nl", "ik wil graag een kaartje voor het museum"], ["nl", "ik wil een kaartje naar mijn moeder"], ["nl", "ik wil geen koffie"], ["nl", "kan ik een biertje krijgen van jou"], ["nl", "ik heb een kamer"], ["en", "room"], ["en", "I want a ticket to my mother"], ["de", "Ich möchte schlafen"], ["fr", "je voudrais dormir"], ["es", "un café"]].forEach(function (x) { c(x[0], x[1], null); });
 console.log(fout ? fout + " van " + n + " fout" : n + " controles. Alles geslaagd."); process.exit(fout ? 1 : 0);

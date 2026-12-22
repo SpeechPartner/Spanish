@@ -27,3 +27,5 @@ python3 /home/claude/werk/fotowoorden/patch-fotowoorden.py $DOEL
 python3 /home/claude/werk/zinsoort/patch-zinsoort.py $DOEL
 # Teamreview 22-12-2026: overzicht, tikvlakken, nood, leren, taal (alleen testversie)
 python3 /home/claude/werk/teamreview/patch-teamreview.py $DOEL
+# Samen vertalen (eigen vertaler en vertaalmodel vergelijken)
+python3 /home/claude/werk/samen/patch-samen.py $DOEL
