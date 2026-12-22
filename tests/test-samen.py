@@ -35,7 +35,7 @@ with sync_playwright() as p:
     # verschil: eerste keus, terugvertaling, andere mogelijkheid en knoppen op de gekozen zin
     zin = "de muren zijn vochtig en de vloer is nat"
     gev = None
-    for z in ("wat lees je?", "mijn zoon heeft keelpijn", "neem je regenjas mee", zin):
+    for z in ("wat lees je?", "mijn neef heeft keelpijn", "neem je regenjas mee", zin):
         t = vertaal(z)
         if pg.locator("[data-samen=verschil]").count(): gev = z; break
     check(gev, "er is een zin waarbij ze verschillen", t)
@@ -51,16 +51,16 @@ with sync_playwright() as p:
     # chat
     pg.evaluate(ZET, "S.tab='gesprek';S.gMode='chat';S.convo=[];S.gWie='ik'")
     pg.locator("button", has_text="Ik zeg").click()
-    for z in ("mijn zoon heeft keelpijn", "kunnen we de bedden verschuiven?"):
+    for z in ("mijn neef heeft keelpijn", "kunnen we de bedden verschuiven?"):
         n = pg.locator(".chat-b.me").count(); pg.fill("#gIn", z); pg.press("#gIn", "Enter"); pg.wait_for_timeout(100)
         pg.wait_for_function("() => { const c = SP_TI.S().convo; return c.length && !c[c.length-1].wacht; }", timeout=30000); pg.wait_for_timeout(200)
         t = pg.locator(".chat-b.me").last.inner_text(); check(pg.locator(".chat-b.me").count() == n + 1 and "Terugvertaald" in t and "…" not in t.split("\n")[0], "chat: " + z, t)
     # tolk
     pg.evaluate(ZET, "S.gMode='tolk';S.tolk=[]"); 
-    pg.fill("input[placeholder='Of typ een zin'], textarea[placeholder='Of typ een zin']", "mijn zoon heeft keelpijn"); pg.locator("button", has_text="Verstuur als ik").click()
+    pg.fill("input[placeholder='Of typ een zin'], textarea[placeholder='Of typ een zin']", "mijn neef heeft keelpijn"); pg.locator("button", has_text="Verstuur als ik").click()
     pg.wait_for_function("() => { const t = SP_TI.S().tolk; return t.length && !t[t.length-1].wacht; }", timeout=30000); pg.wait_for_timeout(300)
     t = pg.locator(".tolk-r.ik").last.inner_text(); check("Terugvertaald" in t and "Of:" in t, "tolkmodus: beide mogelijkheden", t)
     pg.screenshot(path="/tmp/samen_tolk.png")
-    pg.evaluate(ZET, "S.tab='zinnen'"); vertaal("mijn zoon heeft keelpijn"); pg.screenshot(path="/tmp/samen_vertaal.png")
+    pg.evaluate(ZET, "S.tab='zinnen'"); vertaal("mijn neef heeft keelpijn"); pg.screenshot(path="/tmp/samen_vertaal.png")
     check(not pe, "geen fouten", pe[:3]); b.close()
 print("\nAlles geslaagd." if not fouten else "\n%d fout(en): %s" % (len(fouten), fouten)); sys.exit(1 if fouten else 0)

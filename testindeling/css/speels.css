@@ -793,6 +793,10 @@ body.speels nav.bottomnav#nav .btn.deel-btn.active::before, body.speels nav.bott
 .samen-andere .line-row { flex-wrap: wrap; }
 .samen-andere .txt { flex: 1 1 170px; min-width: 0; }
 .samen-andere { margin-top: 10px; padding-top: 10px; border-top: 1px dashed currentColor; }
+.bedoel:empty { display: none; }
+.bedoel.boven { margin-top: 0; padding-top: 0; border-top: 0; border-bottom: 1px dashed currentColor; padding-bottom: 10px; margin-bottom: 10px; }
+.bedoel .line-row { flex-wrap: wrap; margin-top: 6px; }
+.bedoel .txt { flex: 1 1 170px; min-width: 0; }
 .samen-of { font-size: 14px; font-weight: 700; opacity: .8; }
 .samen-terug, .samen-bezig, .samen-eens { font-size: 14px; margin-top: 4px; }
 .samen-regel { cursor: default; }

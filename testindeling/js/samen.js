@@ -43,7 +43,7 @@
   // achteraan, of steeds dezelfde woorden (dan is het model de draad kwijt).
   function kapot(es) { return !/\.\.\.|…/.test(es) && String(es).split(/[.!?]+(?=\s|$)/).some(function (z) { return z.trim() && kapotZin(z); }); }
   function kapotZin(es) {
-    var t = " " + kaal(es.replace(/(^|\s)[Éé]l(?=\s)/g, "$1ella")) + " ";
+    var t = " " + kaal(es.replace(/(^|\s)[Éé]l(?=\s)/g, "$1ella").replace(/(^|[\s¿¡])[Tt]ú(?=\s)/g, "$1usted")) + " ";
     if (/ (puedo|puedes|puede|podemos|pueden) (?!(usted|ustedes|no|yo|tu|a|tambien) )(?!\S*[aei]r([mtsln]\S{1,6})? )\S/.test(t)) return true;
     if (/ (un|la|los|las|su|de|en|con|para) $/.test(t) || / (?!que |soy |y |ni |o |como |tambien |tampoco |solo |entre )\S+ yo $/.test(t)) return true;
     if (/ (mi|tu|su|un|una) (le|me|se|el|la) /.test(t) || / el (esta|es|son) /.test(t)) return true;
@@ -51,6 +51,11 @@
     if (/ (el|un|una) (dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) \S+s /.test(t)) return true;
     if (/ (para|a|de|por|sin|en|con) (me|te|yo) (?!\S)/.test(t) && !/ a te /.test(t)) return true;
     if (/ (tengo|tienes|tiene|tenemos|tienen) (mi|tu|su) \S+[aei]r /.test(t) || / (nuestro|vuestro) \S+a /.test(t) && !/ (nuestro|vuestro) (dia|idioma|problema|mapa|programa|tema|sistema) /.test(t)) return true;
+    // volgorde: "una extra cama", "tomar española clase"; kleur, nationaliteit en soort staan achter het zelfstandig naamwoord
+    if (/ (un|una|el|la|los|las|tomar|quiero|tengo|dos|tres) (extra|español|española|espanola?|inglesa?|francesa?|alemana?|holandesa?|italiana?|vegetarian[oa]|vegan[oa]|roj[oa]|azul|negr[oa]|blanc[oa]|verde|amarill[oa]|caliente|electric[oa]) (?!(?:muy|mas|por|para|con|en|de|que|es|esta|son|no|sin|como|y|o|a|al|del|tambien|aqui|hoy|manana|gracias|me|le|te|se|lo|la) )[a-zñ]{4,} /.test(t)) return true;
+    // "hace dolor", "he vivido todavía nunca", "dos café"
+    if (/ (hace|hacen) dolor /.test(t) || / (he|has|ha|hemos|han) \S+[ai]do (todavia|aun) (nunca|ning\S+|nada|no) /.test(t)) return true;
+    if (!/ (a|de|desde|hasta) las? (dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) /.test(t) && / (dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) (?!mil |y |o |de |en |para |por |a |con )[a-zñ]*[aeo] (por favor )?$/.test(t)) return true;
     return /( \S+ \S+)\1\1/.test(t);
   }
   // Het model schrijft het vraagwoord vaak zonder accent: "¿Donde debo firmar?" -> "¿Dónde debo firmar?"
@@ -74,12 +79,19 @@
       var goed = score(o.bron, ve ? o.terugModel : o.terugEigen, o.woorden);
       return { staat: goed >= 0.6 ? "zelfde" : "verschil", eerst: ve ? "model" : "eigen", se: goed, sm: goed, onzeker: goed < 0.6 };
     }
+    // verdwijnt er een kernwoord (pijn, niet, een getal), dan gaat die zin achteraan (js/kernwoorden.js)
+    var me = o.mistEigen || 0, mm = o.mistModel || 0;
+    if (ke === km && me !== mm) {
+      var win = score(o.bron, me > mm ? o.terugModel : o.terugEigen, o.woorden);
+      return { staat: win >= 0.45 ? "zelfde" : "verschil", eerst: me > mm ? "model" : "eigen", se: win, sm: win, onzeker: win < 0.45 };
+    }
     // een zin die in het Spaans niet kan, valt af; is de andere ook onzeker, dan komt er een waarschuwing bij
     if (ke !== km) { var over = score(o.bron, ke ? o.terugModel : o.terugEigen, o.woorden); return { staat: "zelfde", eerst: ke ? "model" : "eigen", kapot: ke ? "eigen" : "model", se: over, sm: over, onzeker: over < 0.6 }; }
     // alleen man/vrouw verschilt (aburrida/aburrido): het model raakt dat vaak kwijt, de eigen vertaler niet
     if (x[0].length === 1 && x[1].length === 1 && x[0][0].length > 3 && x[0][0].replace(/[oa](s?)$/, "$1") === x[1][0].replace(/[oa](s?)$/, "$1")) return { staat: "eens", eerst: "eigen" };
     var se = score(o.bron, o.terugEigen, o.woorden), sm = score(o.bron, o.terugModel, o.woorden);
     if (serEstar(o.eigen, o.model)) return { staat: "zelfde", eerst: "model", se: se, sm: sm, onzeker: sm < 0.5 };
+    // Het model altijd voor laten gaan is geprobeerd (22-12-2026, 290 zinnen): ongeveer evenveel beter als slechter, dus niet gedaan.
     var straf = o.vorm ? 0.2 : 0, eerst = (sm - straf > se + 0.15) || (o.warn && sm - straf > se) ? "model" : "eigen";
     if (sm < 0.5) eerst = "eigen";
     return { staat: !o.warn && eerst === "eigen" && se >= 0.8 ? "zelfde" : "verschil", eerst: eerst, se: se, sm: sm };
