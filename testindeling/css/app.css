@@ -78,12 +78,6 @@ main { padding: 12px 14px 20px; max-width: 720px; margin: 0 auto; }
 .row.space { justify-content: space-between; }
 .grow-cell { flex: 1; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
-/* Testversie 6.11: op een telefoon zijn de categorieën van Zinnen één schuifbare rij; op een breed scherm blijven ze wrappen */
-@media (max-width: 600px) {
-  .cat-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 4px 8px; margin-left: -4px; margin-right: -4px; scrollbar-width: none; }
-  .cat-chips::-webkit-scrollbar { display: none; }
-  .cat-chips > * { flex: 0 0 auto; }
-}
 .note { font-size: 14px; color: var(--soft-ink); background: var(--soft); border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; margin: 6px 0 10px; }
 .ok { color: var(--ok); font-weight: 600; }
 .bad { color: var(--bad); font-weight: 600; }
@@ -592,6 +586,3 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .gond-rij { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 8px; }
 .gond-zin.snel { max-width: 100%; }
 .gond-soort { font-size: 11px; color: var(--muted, #6b6b6b); text-transform: uppercase; letter-spacing: .03em; }
-
-/* Testversie 6.11: vertalen gaat met de Enter-toets (dat werkt al), dus de knop Vertaal is weg. */
-#vbtn { display: none; }

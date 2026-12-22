@@ -25,3 +25,5 @@ grep -q "function camRij" js/app.js || python3 /home/claude/werk/camera2/patch-c
 python3 /home/claude/werk/fotowoorden/patch-fotowoorden.py $DOEL
 # Leestekens bij herkende spraak: zinsoort (testversie)
 python3 /home/claude/werk/zinsoort/patch-zinsoort.py $DOEL
+# Teamreview 22-12-2026: overzicht, tikvlakken, nood, leren, taal (alleen testversie)
+python3 /home/claude/werk/teamreview/patch-teamreview.py $DOEL

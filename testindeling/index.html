@@ -46,7 +46,7 @@
     <button id="setBtn" class="iconbtn" type="button" aria-label="Instellingen" data-i18n-aria="Instellingen">⚙</button>
   </div>
   <div class="transbar">
-    <input id="vtxt" type="text" autocomplete="off" autocapitalize="sentences" data-ph="Vertaal Nederlands naar Spaans" aria-label="Vertaal">
+    <input id="vtxt" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" data-ph="Vertaal naar Spaans" data-i18n-aria="Vertaal Nederlands naar Spaans" aria-label="Vertaal Nederlands naar Spaans">
     <button id="vbtn" class="btn primary" type="button" data-i18n="Vertaal">Vertaal</button>
     <button id="mbtn" class="btn mic" type="button" aria-label="Laat de ander iets in het Spaans zeggen" data-i18n-aria="Laat de ander iets in het Spaans zeggen">🎤<span class="mic-taal">ES</span></button>
     <button id="cbtn" class="btn mic cam" type="button" aria-label="Foto vertalen" data-i18n-aria="Foto vertalen">📷</button>
@@ -55,6 +55,7 @@
   <div id="transOut" class="transout" hidden></div>
   <div id="settings" class="settings" aria-hidden="true">
     <div class="set-kop">⚙ <span data-i18n="Instellingen">Instellingen</span> <span class="note" data-i18n="Wat je zelf instelt. Uitleg en webshop staan bij i.">Wat je zelf instelt. Uitleg en webshop staan bij i.</span></div>
+    <div class="set-groep" data-i18n="Taal en uiterlijk">Taal en uiterlijk</div>
     <div class="setrow">
       <label><span data-i18n="Taal">Taal</span>
         <select id="langSel">
@@ -93,6 +94,7 @@
         </select>
       </label>
     </div>
+    <div class="set-groep" data-i18n="Voorlezen">Voorlezen</div>
     <div class="setrow">
       <label class="grow"><span data-i18n="Snelheid van voorlezen">Snelheid van voorlezen</span>
         <span class="speedwrap"><input id="rate" type="range" min="0.5" max="1.2" step="0.1" value="0.9"><b id="rateVal">0.9</b>x</span>
@@ -107,6 +109,7 @@
       <label class="grow chk"><input id="piperOk" type="checkbox"> <span data-i18n="Natuurlijke stem gebruiken (eenmalige download van ongeveer 60 MB bij Hugging Face)">Natuurlijke stem gebruiken (eenmalige download van ongeveer 60 MB bij Hugging Face)</span></label>
       <p id="piperStatus" class="note" role="status" aria-live="polite" hidden></p>
     </div>
+    <div class="set-groep" data-i18n="Zonder internet">Zonder internet</div>
     <div class="setrow">
       <button id="offlineAlles" class="btn primary" type="button" data-i18n="Klaar voor offline: alles in één keer downloaden">Klaar voor offline: alles in één keer downloaden</button>
     </div>
@@ -114,6 +117,7 @@
       <label class="grow chk"><input id="bergOk" type="checkbox"> <span data-i18n="Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)">Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)</span></label>
       <p id="bergStatus" class="note" role="status" aria-live="polite" hidden></p>
     </div>
+    <div class="set-groep" data-i18n="Gebaren en papegaai">Gebaren en papegaai</div>
     <div class="setrow">
       <label class="grow chk"><input id="tikGebaren" type="checkbox"> <span data-i18n="Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen">Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen</span></label>
     </div>
@@ -123,6 +127,7 @@
     <div class="setrow">
       <label class="grow chk"><input id="papPraat" type="checkbox"> <span data-i18n="Papegaai zegt iets in een tekstwolkje als je lang weg was, lang niet hebt geoefend of op reis bent">Papegaai zegt iets in een tekstwolkje als je lang weg was, lang niet hebt geoefend of op reis bent</span></label>
     </div>
+    <div class="set-groep" data-i18n="Meldingen en gegevens">Meldingen en gegevens</div>
     <div class="setrow">
       <p id="meldStatus" class="grow note" role="status" aria-live="polite">Foutmeldingen klaar om te versturen: 0</p>
       <button id="meldVerstuur" class="btn" type="button" data-i18n="Verstuur foutmeldingen" hidden>Verstuur foutmeldingen</button>
@@ -173,6 +178,7 @@
 <script src="js/zin-in.js"></script>
 <script src="js/situaties.js"></script>
 <script src="js/situaties-taalgids.js"></script>
+<script src="js/reiszinnen.js"></script>
 <script src="js/sit.js"></script>
 <script src="js/zinsoort.js"></script>
   <script src="js/sit-ww.js"></script>

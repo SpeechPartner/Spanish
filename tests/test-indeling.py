@@ -42,7 +42,7 @@ with sync_playwright() as p:
     # 1. Zinnen met drie filters
     klik(pg, ".deel-tabs [data-tab=zinnen]")
     fl = pg.evaluate("() => [...document.querySelectorAll('.z-filter .sub-tab')].map(b => b.innerText)")
-    check(fl == ["Per onderwerp", "Per situatie", "Wat zeg ik terug?"], "Zinnen: drie filters", fl)
+    check(fl == ["Per situatie", "Per onderwerp", "Wat zeg ik terug?"], "Zinnen: drie filters", fl)
     shot(pg, "1b-zinnen.png")
     klik(pg, ".z-filter .sub-tab", 1)
     check(pg.evaluate("() => document.querySelectorAll('#view .heeft-vlag').length") > 0 and pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "praten", "filter Per situatie: situaties met vlaggetjes, binnen Praten")
@@ -113,20 +113,20 @@ with sync_playwright() as p:
     # Vandaag
     deel(pg, "vandaag")
     tegels = pg.evaluate("() => [...document.querySelectorAll('.tegel')].map(b => b.innerText)")
-    check(len(tegels) == 5, "Vandaag: vijf tegels", tegels)
+    check(len(tegels) == 0, "Vandaag: geen tegels (sinds v24 bij Leren)", tegels)
     check(pg.evaluate("() => !!document.querySelector('.lp-verder-knop')"), "Vandaag: Verder met leren")
     shot(pg, "6-vandaag.png")
     for i, verwacht in [(0, "Kaarten"), (1, "Quiz"), (3, None), (4, "Voortgang")]:
-        deel(pg, "vandaag"); klik(pg, ".tegel", i)
-        check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "vandaag" and pg.evaluate("() => !!document.querySelector('.terug-hub')"), "Vandaag-tegel %d: blijft bij Vandaag met terugknop" % i)
+        deel(pg, "leren"); klik(pg, ".tegel", i)
+        check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren" and pg.evaluate("() => !!document.querySelector('.terug-hub')"), "Leren-tegel %d: blijft bij Leren met terugknop" % i)
         if verwacht:
             chips = pg.evaluate("() => [...document.querySelectorAll('#view .chips > .btn')].map(b => b.innerText)")
-            check(any(verwacht in c for c in chips) and not any("Grammatica" in c for c in chips), "Vandaag-tegel %s: juiste chips" % verwacht, chips)
-    deel(pg, "vandaag"); klik(pg, ".tegel", 2)
-    check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "vandaag", "Situaties oefenen hoort bij Vandaag")
+            check(any(verwacht in c for c in chips) and not any("Grammatica" in c for c in chips), "Leren-tegel %s: juiste chips" % verwacht, chips)
+    deel(pg, "leren"); klik(pg, ".tegel", 2)
+    check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren", "Situaties oefenen hoort bij Leren")
     check(pg.evaluate("() => !document.querySelector('.sub-seg:not(.deel-tabs)')"), "Situaties oefenen: geen Vragen/Situaties-keuze")
     klik(pg, ".terug-hub")
-    check(pg.evaluate("() => document.querySelectorAll('.tegel').length") == 5, "terug naar Vandaag")
+    check(pg.evaluate("() => document.querySelectorAll('.tegel').length") == 5, "terug naar Leren")
     deel(pg, "vandaag"); klik(pg, ".lp-verder-knop")
     check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren", "Verder met leren: opent Leren")
 
@@ -134,7 +134,7 @@ with sync_playwright() as p:
     deel(pg, "naslag")
     check(pg.evaluate("() => !!document.querySelector('.ns-zoek')"), "Naslag: zoekveld")
     tegels = pg.evaluate("() => document.querySelectorAll('.tegel').length")
-    check(tegels == 5, "Naslag: vijf tegels", tegels)
+    check(tegels == 4, "Naslag: vier tegels", tegels)
     shot(pg, "7-naslag.png")
     pg.fill(".ns-zoek", "gracias"); pg.wait_for_timeout(300)
     kop = pg.evaluate("() => [...document.querySelectorAll('.ns-kop')].map(k => k.innerText)")
@@ -152,14 +152,14 @@ with sync_playwright() as p:
     deel(pg, "naslag"); pg.fill(".ns-zoek", "restaurant"); pg.wait_for_timeout(300)
     if klik(pg, ".ns-hit[data-soort=sit]"):
         check(pg.evaluate("() => (document.querySelector('.z-filter .active') || {}).innerText") == "Per situatie" and pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "praten", "situatie uit zoeken opent Praten > Zinnen > Per situatie")
-    for i in range(5):
+    for i in range(4):
         deel(pg, "naslag"); klik(pg, ".tegel", i)
         check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "naslag" and pg.evaluate("() => !!document.querySelector('.terug-hub')"), "Naslag-tegel %d: blijft bij Naslag met terugknop" % i)
     deel(pg, "naslag"); klik(pg, ".tegel", 2)
     check("Gespreksvragen" in tekst(pg) and pg.evaluate("() => !document.querySelector('.sub-seg:not(.deel-tabs)')"), "Gespreksvragen: zonder subtabjes")
     # 2. Mijn woorden en zinnen: bewaarde zin met notitie, en eigen woorden op dezelfde pagina
     deel(pg, "praten"); klik(pg, ".deel-tabs [data-tab=zinnen]"); klik(pg, ".z-filter .sub-tab", 0)
-    klik(pg, "#view .card .ster, #view .card [aria-label*='ewaar']")
+    klik(pg, "#view .ster")
     deel(pg, "naslag"); klik(pg, ".tegel", 3)
     check("Mijn woorden en zinnen" in tekst(pg) or "Bewaarde zinnen" in tekst(pg), "Mijn woorden en zinnen opent")
     check(pg.evaluate("() => !!document.querySelector('.mz-eigen .not-form')"), "eigen woorden (notities) op dezelfde pagina")
@@ -172,8 +172,8 @@ with sync_playwright() as p:
         check(any("Mijn" in k for k in kk), "zoeken vindt je eigen notitie", [kk, tekst(pg, ".ns-res")[:200], pg.evaluate("() => localStorage.getItem('ti_mijnZinnen')")])
         pg.fill(".ns-zoek", "")
     else: check(False, "zin bewaren met ster lukte niet in de test")
-    deel(pg, "naslag"); klik(pg, ".tegel", 4)
-    chips = pg.evaluate("() => [...document.querySelectorAll('#view .chips > .btn')].map(b => b.innerText)")
+    deel(pg, "naslag"); klik(pg, ".tegel", 0)
+    chips = pg.evaluate("() => [...document.querySelectorAll('#view .sub-seg .sub-tab')].map(b => b.innerText)")
     check(any("Grammatica" in c for c in chips) and not any("Quiz" in c for c in chips) and not any("Notities" in c for c in chips), "Grammatica: chips Grammatica en Patronen", chips)
     # 3. tikgebaren standaard uit
     deel(pg, "praten"); klik(pg, ".deel-tabs [data-tab=zinnen]")
@@ -186,7 +186,7 @@ with sync_playwright() as p:
     # 6. Info met Webshop en Instellingen
     klik(pg, "#infoBtn")
     it = pg.evaluate("() => [...document.querySelectorAll('.info-tegels .tegel')].map(b => b.innerText)")
-    check(len(it) == 2 and "Webshop" in it[0], "Info: tegels Webshop en Instellingen", it)
+    check(len(it) == 3 and "Webshop" in it[0], "Info: tegels Webshop, Instellingen en Alle talen", it)
     klik(pg, ".info-tegels .tegel", 1)
     check(pg.evaluate("() => document.getElementById('settings').classList.contains('open')"), "tegel Instellingen opent Instellingen")
     klik(pg, "#setBtn")
@@ -199,7 +199,7 @@ with sync_playwright() as p:
     check(pg.evaluate("() => !!document.querySelector('.z-filter')"), "i na de webshop: terug naar Zinnen (de pagina van vóór Info)")
     # 10. dagdoel
     deel(pg, "vandaag")
-    check("Woorden, Begrijpen en Fouten" in tekst(pg), "dagdoel: wat telt, met voorbeeld")
+    klik(pg, ".dag-kaart summary"); check("Woorden, Begrijpen en Fouten" in tekst(pg), "dagdoel: wat telt, met voorbeeld (uitklappen)")
 
     deel(pg, "leren"); check(pg.evaluate("() => !!document.querySelector('.pagina-hulp')"), "Leren: vraagteken met uitleg")
     deel(pg, "naslag"); check(pg.evaluate("() => !!document.querySelector('.pagina-hulp')"), "Naslag: vraagteken met uitleg")
