@@ -27,6 +27,11 @@ with sync_playwright() as p:
     t = vertaal("ik begrijp het niet"); check(pg.locator("[data-samen]").count() == 0, "vaste zin wordt niet vergeleken", t)
     t = vertaal("kunnen we de bedden verschuiven?"); check("Terugvertaald" in t or pg.locator("[data-samen]").count(), "zin zonder eigen vertaling: model met terugvertaling", t)
     t = vertaal("waar kan ik een cursus koken volgen?"); print("     ", t.replace("\n", " | ")[:300])
+    # verzonnen woorden (js/spaans-woorden.js)
+    t = vertaal("De marsepein speelt gitaar."); check( "ken ik niet" in t and pg.locator("#transOut .vreemd").count() == 1, "verzonnen woord van het model: waarschuwing met het woord erbij", t); pg.screenshot(path="/tmp/samen_vreemd.png")
+    t = vertaal("mijn vriend woont in utrecht en werkt in een hotel"); check(pg.locator("#transOut .vreemd").count() == 0, "plaatsnaam zonder hoofdletter: geen waarschuwing", t)
+    t = vertaal("de marsepein speelt gitaar"); check("Marzipan" not in t or "ken ik niet" in t, "onvertaald woord met hoofdletter: waarschuwing", t)
+    k = pg.evaluate("() => SAMEN.kies({bron:'de wasbak is verstopt',eigen:'El lavabo está atascado.',model:'El lavabo está obtado',terugEigen:'De wastafel zit vast.',terugModel:'De wasbak is verstopt',woorden:s=>s.toLowerCase().split(/[ .]+/),vreemdEigen:[],vreemdModel:['obtado']})"); check(k["eerst"] == "eigen", "bestaat een woord niet, dan komt de andere vertaling bovenaan", k)
     # verschil: eerste keus, terugvertaling, andere mogelijkheid en knoppen op de gekozen zin
     zin = "de muren zijn vochtig en de vloer is nat"
     gev = None

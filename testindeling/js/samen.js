@@ -68,6 +68,12 @@
   function kies(o) {
     var x = verschil(kern(o.eigen), kern(o.model)), ke = kapot(o.eigen), km = kapot(o.model);
     if (!x[0].length && !x[1].length) return { staat: "eens", eerst: "eigen" };
+    // een zin met een woord dat niet bestaat ("neré") gaat achteraan; de andere vertaling komt bovenaan
+    var ve = (o.vreemdEigen || []).length, vm = (o.vreemdModel || []).length;
+    if (ke === km && !ve !== !vm) {
+      var goed = score(o.bron, ve ? o.terugModel : o.terugEigen, o.woorden);
+      return { staat: goed >= 0.6 ? "zelfde" : "verschil", eerst: ve ? "model" : "eigen", se: goed, sm: goed, onzeker: goed < 0.6 };
+    }
     // een zin die in het Spaans niet kan, valt af; is de andere ook onzeker, dan komt er een waarschuwing bij
     if (ke !== km) { var over = score(o.bron, ke ? o.terugModel : o.terugEigen, o.woorden); return { staat: "zelfde", eerst: ke ? "model" : "eigen", kapot: ke ? "eigen" : "model", se: over, sm: over, onzeker: over < 0.6 }; }
     // alleen man/vrouw verschilt (aburrida/aburrido): het model raakt dat vaak kwijt, de eigen vertaler niet
