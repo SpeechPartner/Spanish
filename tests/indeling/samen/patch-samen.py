@@ -13,9 +13,9 @@ def v(p, a, b, n=1):
     k = T[p].count(a)
     if k != n: sys.exit("patch-samen: %s: %d keer (verwacht %d): %r" % (os.path.basename(p), k, n, a[:90]))
     T[p] = T[p].replace(a, b)
-v(H, '<script src="js/reiszinnen.js"></script>', '<script src="js/reiszinnen.js"></script>\n<script src="js/spaans-woorden.js"></script>\n<script src="js/kernwoorden.js"></script>\n<script src="js/bedoel-zinnen.js"></script>\n<script src="js/bedoel.js"></script>\n<script src="js/samen.js"></script>')
-v(SW, '  "./js/reiszinnen.js",\n', '  "./js/reiszinnen.js",\n  "./js/spaans-woorden.js",\n  "./js/kernwoorden.js",\n  "./js/bedoel-zinnen.js",\n  "./js/bedoel.js",\n  "./js/samen.js",\n')
-for f in ("samen.js", "spaans-woorden.js", "kernwoorden.js", "bedoel-zinnen.js", "bedoel.js"): schrijf(P("js", f), lees(os.path.join(HIER, f)))
+v(H, '<script src="js/reiszinnen.js"></script>', '<script src="js/reiszinnen.js"></script>\n<script src="js/spaans-woorden.js"></script>\n<script src="js/openplek.js"></script>\n<script src="js/kernwoorden.js"></script>\n<script src="js/bedoel-zinnen.js"></script>\n<script src="js/bedoel.js"></script>\n<script src="js/samen.js"></script>')
+v(SW, '  "./js/reiszinnen.js",\n', '  "./js/reiszinnen.js",\n  "./js/spaans-woorden.js",\n  "./js/openplek.js",\n  "./js/kernwoorden.js",\n  "./js/bedoel-zinnen.js",\n  "./js/bedoel.js",\n  "./js/samen.js",\n')
+for f in ("samen.js", "spaans-woorden.js", "openplek.js", "kernwoorden.js", "bedoel-zinnen.js", "bedoel.js"): schrijf(P("js", f), lees(os.path.join(HIER, f)))
 # Zegt de bron u, dan zet de app de jij-vorm van het model om naar de u-vorm (de omweg via het Engels kent geen u)
 v(B, "      res.vorm = aanspreek(tekst, res.text, van, naar);", """      var vb = vorm(tekst, van);
       if (naar === "es" && root.SAMEN) res.text = root.SAMEN.netjes(res.text);

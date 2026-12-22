@@ -1,5 +1,9 @@
 // Extra reiszinnen voor "Bedoel je deze zin?": [Spaans, nl, en, de, fr]. Nagekeken door Claude, nog niet door een moedertaalspreker.
 var BEDOEL_ZINNEN = [
+  ["Me he perdido.", "Ik ben de weg kwijt.", "I am lost.", "Ich habe mich verlaufen.", "Je me suis perdu."],
+  ["La lavadora pierde agua.", "De wasmachine lekt.", "The washing machine is leaking.", "Die Waschmaschine ist undicht.", "La machine à laver fuit."],
+  ["Quiero cambiar mi billete.", "Ik wil mijn ticket omboeken.", "I want to change my ticket.", "Ich möchte mein Ticket umbuchen.", "Je voudrais changer mon billet."],
+  ["Tengo dolor.", "Ik heb pijn.", "I am in pain.", "Ich habe Schmerzen.", "J'ai mal."],
   ["No puedo respirar.", "Ik krijg geen lucht.", "I can't breathe.", "Ich bekomme keine Luft.", "Je n'arrive pas à respirer."],
   ["¿Dónde tengo que firmar?", "Waar moet ik tekenen?", "Where do I sign?", "Wo muss ich unterschreiben?", "Où dois-je signer ?"],
   ["¿Cuándo me dan el resultado?", "Wanneer krijg ik de uitslag?", "When will I get my results?", "Wann bekomme ich das Ergebnis?", "Quand est-ce que j'aurai les résultats ?"],
