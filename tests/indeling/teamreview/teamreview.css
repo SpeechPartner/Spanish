@@ -70,3 +70,7 @@ body .nood .btn.nood-uit { width: calc(100% - 56px) !important; }
 .toon-groot-nl { font-size: 18px; color: #444; }
 .toon-groot-knoppen { display: flex; gap: 8px; }
 body .toon-groot-knoppen .btn { flex: 1; min-height: 54px; margin: 0; padding: 8px 4px; font-size: 16px; background: #fff; color: #111; border: 2px solid #111; box-shadow: none; }
+/* Onderste balk: de gekozen knop goed leesbaar (bijna zwart op effen wit, rand in de themakleur), in elk thema */
+body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn.active, body.speels nav.bottomnav#nav .btn.deel-btn.active {
+  background: #fff !important; color: #1b1b1b !important; text-shadow: none !important; -webkit-text-fill-color: #1b1b1b; opacity: 1; }
+body.speels nav.bottomnav#nav .btn.deel-btn.active::before, body.speels nav.bottomnav#nav .btn.deel-btn.active::after { display: none !important; }
