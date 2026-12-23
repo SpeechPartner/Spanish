@@ -47,7 +47,11 @@
   }
   // Zinsbouw die in het Spaans nooit kan: na poder geen heel werkwoord ("¿Puedo una servilleta?"), een lidwoord of "yo"
   // achteraan, of steeds dezelfde woorden (dan is het model de draad kwijt).
-  function kapot(es, doel) { if ((doel || DOEL) !== "es") return /(\S+ \S+ )\1\1/i.test(es + " "); return !/\.\.\.|…/.test(es) && String(es).split(/[.!?]+(?=\s|$)/).some(function (z) { return z.trim() && kapotZin(z); }); }
+  // Andere doeltalen: woordcombinaties die daar nooit kunnen ("catch medicines", "does the lessons")
+  var KAPOT_T = { en: /\bcatch(?:ing)? (?:the |my |some |any )?(?:medic|pill|tablet|antibio)|\bdoes the (?!news|series|business|gymnastics)\w+(?:ons|sses|ings|ers) (?:start|begin|open|close|leave|arrive|cost)\b|\bi has\b|\b(?:has|have) (?:fell|went|came|took|saw|ate|did)\b|\b(?:plus|more) late\b|\bi (?:looking|going|working|waiting)\b|\b(?:the|a|an|my)[.?!]*$/i, nl: /\bnaar (?:niemand|persoon)\b|\bnodig (?!om |voor |in |bij |op |van |met |en |of |tegen |maar |als )[a-z]+en[.?!]*$|\b(?:een|mijn)[.?!]*$|\b(?:moet|wil|kan|mag) (?:nemen|hebben|doen)[.?!]*$/i, de: /(?:^|\s)(?!ein |das |dieses |mein |ihr |kein )\S+ Medikament (?:ein)?nehmen/i, fr: /\b(?:à|de) le |\ba (?:tombé|allé|venu|arrivé|parti)\b|\b(?:que|la|un|une|des)\s*[.?!]*$|\battraper (?:des|le|les|mes) médic/i };
+  // "Die Suppe zu salzig", "Die Straße gesperrt": het werkwoord is weg
+  var ZONDER_WW = /^(?:Der|Die|Das|Mein\w*|Unser\w*) [A-ZÄÖÜ][a-zäöüß]+ (?:(?:zu|sehr|bereits|schon|leider) [a-zäöüß]+|ge[a-zäöüß]+t)[.!]?$/;
+  function kapot(es, doel) { doel = doel || DOEL; if (doel === "de" && ZONDER_WW.test(es)) return true; if (doel === "es" && /rellam|\ba (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b/i.test(es)) return true; if (/\bcoger (?:l[ao]s |mis )?(?:medic|pastill)/i.test(es) && doel === "es") return true; if (doel !== "es") return !!(KAPOT_T[doel] && KAPOT_T[doel].test(es)) || /(\S+ \S+ )\1\1/i.test(es + " "); return !/\.\.\.|…/.test(es) && String(es).split(/[.!?]+(?=\s|$)/).some(function (z) { return z.trim() && kapotZin(z); }); }
   function kapotZin(es) {
     var t = " " + kaal(es.replace(/(^|\s)[Éé]l(?=\s)/g, "$1ella").replace(/(^|[\s¿¡])[Tt]ú(?=\s)/g, "$1usted")) + " ";
     if (/ (puedo|puedes|puede|podemos|pueden) (?!(usted|ustedes|no|yo|tu|a|tambien) )(?!\S*[aei]r([mtsln]\S{1,6})? )\S/.test(t)) return true;
@@ -100,6 +104,8 @@
     if (serEstar(o.eigen, o.model)) return { staat: "zelfde", eerst: "model", se: se, sm: sm, onzeker: sm < 0.5 };
     // Het model altijd voor laten gaan is geprobeerd (22-12-2026, 290 zinnen): ongeveer evenveel beter als slechter, dus niet gedaan.
     var straf = o.vorm ? 0.2 : 0, eerst = (sm - straf > se + 0.15) || (o.warn && sm - straf > se) ? "model" : "eigen";
+    // Ook geprobeerd (23-12-2026, 20 richtingen): het model voor laten gaan omdat de terugvertaling fouten verbergt. Op zinnen die de
+    // regel niet kende 11 beter en 9 slechter, dus niet gedaan. Alleen aantoonbare fouten tellen (kapot, kernwoorden, aanspreekvorm).
     if (sm < 0.5) eerst = "eigen";
     return { staat: !o.warn && eerst === "eigen" && se >= 0.8 ? "zelfde" : "verschil", eerst: eerst, se: se, sm: sm };
   }

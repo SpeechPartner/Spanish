@@ -46,7 +46,7 @@ No puedo comer {niet_eten}.|Ik mag geen {niet_eten} eten.|I can't eat {niet_eten
 ¿Alguien habla {taal}?|Spreekt hier iemand {taal}?|Does anyone here speak {taal}?|Spricht hier jemand {taal}?|Est-ce que quelqu'un parle {taal} ici ?
 Hablo un poco de {taal}.|Ik spreek een beetje {taal}.|I speak a little {taal}.|Ich spreche ein bisschen {taal}.|Je parle un peu {taal}.
 No hablo {taal}.|Ik spreek geen {taal}.|I don't speak {taal}.|Ich spreche kein {taal}.|Je ne parle pas {taal}.
-Estoy aprendiendo {taal}.|Ik leer {taal}.|I'm learning {taal}.|Ich lerne {taal}.|J'apprends {letaal}.
+Estoy aprendiendo {taal}{sinds}.|Ik leer{sinds} {taal}.|I'm learning {taal}.##I've been learning {taal}{sinds}.|Ich lerne{sinds} {taal}.|J'apprends {letaal}{sinds}.
 ¿Cuánto se tarda en llegar {al:plek}?|Hoe lang duurt het naar {plek}?|How long does it take to get to the {plek}?|Wie lange dauert es {zu:plek}?|Combien de temps faut-il pour aller {a:plek} ?
 ¿Cuánto cuesta un taxi {al:plek}?|Hoeveel kost een taxi naar {plek}?|How much is a taxi to the {plek}?|Wie viel kostet ein Taxi {zu:plek}?|Combien coûte un taxi pour aller {a:plek} ?
 ¿A qué hora empieza {maaltijd}{dag}?|Hoe laat begint {maaltijd}{dag}?|What time does {maaltijd} start{dag}?|Um wie viel Uhr beginnt {maaltijd}{dag}?|À quelle heure commence {maaltijd}{dag} ?
@@ -92,3 +92,33 @@ Soy {L}.|Ik kom {L}.|I'm {L}.|Ich komme {L}.|Je viens {L}.
 Somos {L}.|Wij komen {L}.|We're {L}.|Wir kommen {L}.|Nous venons {L}.
 Vivo aquí desde hace {T}.|Ik woon hier al {T}.|I've lived here for {T}.|Ich wohne seit {T} hier.|J'habite ici depuis {T}.
 Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.|A table for {n}, please.|Einen Tisch für {n} Personen, bitte.|Une table pour {n} personnes, s'il vous plaît.
+Tengo que tomar {medicijn} {vaak}.|Ik moet {vaak} {medicijn} nemen.|I have to take {medicijn} {vaak}.|Ich muss {vaak} {medicijn} nehmen.|Je dois prendre {medicijn} {vaak}.
+Tengo que tomar {medicijn}.|Ik moet {medicijn} nemen.|I have to take {medicijn}.|Ich muss {medicijn} nehmen.|Je dois prendre {medicijn}.
+Tomo {medicijn} {vaak}.|Ik neem {vaak} {medicijn}.|I take {medicijn} {vaak}.|Ich nehme {vaak} {medicijn}.|Je prends {medicijn} {vaak}.
+Tomo {medicijn}.|Ik gebruik {medicijn}.|I'm taking {medicijn}.|Ich nehme {medicijn}.|Je prends {medicijn}.
+Es {graad} {eig} para mí.|Het is {graad} {eig} voor mij.|It's {graad} {eig} for me.|Das ist {graad} {eig} für mich.|C'est {graad} {eig} pour moi.
+Es {graad} {eig}.|Het is {graad} {eig}.|It's {graad} {eig}.|Das ist {graad} {eig}.|C'est {graad} {eig}.
+No es {eig}.|Het is niet {eig}.|It's not {eig}.|Das ist nicht {eig}.|Ce n'est pas {eig}.
+Es {eig}.|Het is {eig}.|It's {eig}.|Das ist {eig}.|C'est {eig}.
+¿Tiene algo sin {zonder}?|Heeft u iets zonder {zonder}?|Do you have anything without {zonder}?|Haben Sie etwas ohne {zonder}?|Avez-vous quelque chose sans {zonder} ?
+Sin {zonder}.|Zonder {zonder}.|No {zonder}.|Ohne {zonder}.|Sans {zonder}.
+Tengo que hacer transbordo en{PP}.|Ik moet overstappen in{PP}.|I have to change trains in{PP}.|Ich muss in{PP} umsteigen.|Je dois changer de train à{PP}.
+Hay un error en {fout}.|Er staat een fout in {fout}.|There is a mistake in {fout}.|In {fout} ist ein Fehler.|Il y a une erreur dans {fout}.
+[[w:Me quedo|Nos quedamos]] {n} noches.|[[w:Ik blijf|We blijven]] {n} nachten.|[[w:I'm|We're]] staying for {n} nights.|[[w:Ich bleibe|Wir bleiben]] {n} Nächte.|[[w:Je reste|Nous restons]] {n} nuits.
+[[w:Me quedo|Nos quedamos]] {n} días.|[[w:Ik blijf|We blijven]] {n} dagen.|[[w:I'm|We're]] staying for {n} days.|[[w:Ich bleibe|Wir bleiben]] {n} Tage.|[[w:Je reste|Nous restons]] {n} jours.
+[[w:Me quedo|Nos quedamos]] {n} semanas.|[[w:Ik blijf|We blijven]] {n} weken.|[[w:I'm|We're]] staying for {n} weeks.|[[w:Ich bleibe|Wir bleiben]] {n} Wochen.|[[w:Je reste|Nous restons]] {n} semaines.
+{fam} está {waar}.|{fam} is {waar}.|{fam} is {waar}.|{fam} ist {waar}.|{fam} est {waar}.
+Estoy {waar}.|Ik ben {waar}.|I'm {waar}.|Ich bin {waar}.|Je suis {waar}.
+¿[[o:Me|Nos]] puede llevar a esta dirección?|Kunt u [[o:mij|ons]] naar dit adres brengen?|Could you take [[o:me|us]] to this address?|Können Sie [[o:mich|uns]] zu dieser Adresse bringen?|Pouvez-vous [[o:m'|nous ]]emmener à cette adresse ?
+¿Tengo que hacer transbordo en{PP}?|Moet ik in{PP} overstappen?|Do I have to change trains in{PP}?|Muss ich in{PP} umsteigen?|Est-ce que je dois changer de train à{PP} ?
+{drank} sin {zonder}.|{drank} zonder {zonder}.|{drank} without {zonder}.|{drank} ohne {zonder}.|{drank} sans {zonder}.
+{drank} con {zonder}.|{drank} met {zonder}.|{drank} with {zonder}.|{drank} mit {zonder}.|{drank} avec {du:zonder}.
+Hace {weer}.|Het is {weer}.|It's {weer}.|Es ist {weer}.|Il fait {weer}.
+Aquí hace {weer}.|Het is hier {weer}.|It's {weer} here.|Es ist hier {weer}.|Il fait {weer} ici.
+¿Quedan {nog}?|Zijn er nog {nog}?|Are there any {nog} left?|Gibt es noch {nog}?|Est-ce qu'il reste {nog} ?
+Me quedo hasta {tot}.|Ik blijf tot {tot}.|I'm staying until {tot}.|Ich bleibe bis {tot}.|Je reste jusqu'à {tot}.
+Llevamos esperando {wacht}.|We wachten al {wacht}.|We've been waiting for {wacht}.|Wir warten schon seit {wacht}.|Nous attendons depuis {wacht}.
+Llevo esperando {wacht}.|Ik wacht al {wacht}.|I've been waiting for {wacht}.|Ich warte schon seit {wacht}.|J'attends depuis {wacht}.
+Me he dejado {jas}.|Ik heb {jas} laten liggen.|I left {jas} behind.|Ich habe {jas} vergessen.|J'ai oublié {jas}.
+{fam} va {gaat}.|{fam} gaat {gaat}.|{fam} goes {gaat}.|{fam} geht {gaat}.|{fam} va {gaat}.
+{naam} está mal escrito.|{naam} is verkeerd gespeld.|{naam} is misspelled.|{naam} ist falsch geschrieben.|{naam} est mal écrit.

@@ -30,3 +30,21 @@ Hasta la semana que viene.|Tot volgende week.|See you next week.|Bis nächste Wo
 ¿Cómo se dice eso en francés?|Hoe zeg je dat in het Frans?|How do you say that in French?|Wie sagt man das auf Französisch?|Comment on dit ça en français ?
 ¿Cómo se dice eso en inglés?|Hoe zeg je dat in het Engels?|How do you say that in English?|Wie sagt man das auf Englisch?|Comment on dit ça en anglais ?
 ¿Cómo se dice eso en neerlandés?|Hoe zeg je dat in het Nederlands?|How do you say that in Dutch?|Wie sagt man das auf Niederländisch?|Comment on dit ça en néerlandais ?
+¿Con qué frecuencia tengo que tomar esto?|Hoe vaak moet ik dit innemen?|How often should I take this?|Wie oft muss ich das einnehmen?|Combien de fois par jour dois-je prendre ça ?
+¿Dónde tengo que hacer transbordo?|Waar moet ik overstappen?|Where do I have to change trains?|Wo muss ich umsteigen?|Où est-ce que je dois changer de train ?
+¿Está ocupado este asiento?|Is deze plaats bezet?|Is this seat taken?|Ist dieser Platz besetzt?|Est-ce que cette place est prise ?
+¿Cómo se escribe eso?|Hoe schrijf je dat?|How do you spell that?|Wie schreibt man das?|Comment ça s'écrit ?
+¿Cómo se escribe?|Hoe schrijf je dat?|How do you spell that?|Wie schreibt man das?|Comment ça s'écrit ?
+Quiero poner una reclamación.|Ik wil een klacht indienen.|I'd like to make a complaint.|Ich möchte mich beschweren.|Je voudrais faire une réclamation.
+Llego tarde a mi cita.|Ik ben te laat voor mijn afspraak.|I'm late for my appointment.|Ich komme zu spät zu meinem Termin.|Je suis en retard pour mon rendez-vous.
+¿Quiere firmar aquí?|Wilt u hier tekenen?|Could you sign here?|Würden Sie hier unterschreiben?|Voulez-vous signer ici ?
+¿Puede firmar aquí?|Kunt u hier tekenen?|Could you sign here?|Können Sie hier unterschreiben?|Pouvez-vous signer ici ?
+¿Dónde tengo que firmar?|Waar moet ik tekenen?|Where do I sign?|Wo muss ich unterschreiben?|Où est-ce que je dois signer ?
+La puerta no se cierra con llave.|De deur gaat niet op slot.|The door doesn't lock.|Die Tür lässt sich nicht abschließen.|La porte ne ferme pas à clé.
+No tengo efectivo.|Ik heb geen contant geld.|I don't have any cash.|Ich habe kein Bargeld.|Je n'ai pas d'espèces.
+¿Puedo ver la carta?|Mag ik de menukaart zien?|Can I see the menu?|Kann ich die Speisekarte sehen?|Est-ce que je peux voir la carte ?
+¿Nos puede hacer una foto?|Kunt u een foto van ons maken?|Could you take a photo of us?|Können Sie ein Foto von uns machen?|Pouvez-vous nous prendre en photo ?
+Me llevo este.|Ik neem deze.|I'll take this one.|Ich nehme diesen.|Je prends celui-ci.
+Quiero llamar a mi familia.|Ik wil mijn familie bellen.|I'd like to call my family.|Ich möchte meine Familie anrufen.|Je voudrais appeler ma famille.
+Mañana no puedo venir.|Ik kan morgen niet komen.|I can't come tomorrow.|Ich kann morgen nicht kommen.|Je ne peux pas venir demain.
+¿Cuándo recibiré una respuesta?|Wanneer krijg ik antwoord?|When will I get an answer?|Wann bekomme ich eine Antwort?|Quand est-ce que j'aurai une réponse ?

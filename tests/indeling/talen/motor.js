@@ -87,6 +87,7 @@
     // Frans
     un: function (d) { return d.pl ? d.s.replace(/^les /, "des ") : (d.g === "f" ? "une " : "un ") + d.s.replace(/^(le|la) |^l'/, ""); },
     ce: function (d) { var k = d.s.replace(/^(le|la) |^l'/, ""); return (d.g === "f" ? "cette " : KLINKER.test(k) ? "cet " : "ce ") + k; },
+    du: function (d) { return { viande: "de la viande", mayonnaise: "de la mayonnaise", chantilly: "de la chantilly", sauce: "de la sauce", concombre: "du concombre", tomate: "de la tomate", "oignons": "des oignons", "glaçons": "des glaçons", noix: "des noix", "œuf": "un œuf", ail: "de l'ail", alcool: "de l'alcool" }[d.s] || "du " + d.s; },
     de: function (d) { return (KLINKER.test(d.s) ? "d'" : "de ") + d.s; },
     e: function (d) { return (d.g === "f" ? "e" : "") + (d.pl ? "s" : ""); },
     art: function (d) { return d.pl ? "les" : d.g === "f" ? "la" : "le"; }
@@ -104,7 +105,7 @@
     s = s.replace(/\{(?:(al|een|kaal):)?(\w+)\}/g, function (_, h, n) {
       if (n === "P") { namen.push("P"); return vast ? "(a[l]? .+?)" : "( a[l]? .+?)?"; }
       if (SOORT[n]) { namen.push(n); return SOORT[n]; }
-      namen.push(n); var w = L[n].map(function (x) { return n === "D" || n === "O" ? kaal(x.es).toLowerCase().replace(/^un(a?) /, n === "O" ? "(?:un|otr)[oa]? " : "un$1 ") : n === "F" || n === "fam" ? x.k : /^(nodig|huur|woon|W)$/.test(n) ? kaal(x.es).toLowerCase() : x.k; }).sort(function (a, b) { return b.length - a.length; }).join("|");
+      namen.push(n); var w = L[n].map(function (x) { return n === "D" || n === "O" ? kaal(x.es).toLowerCase().replace(/^un(a?) /, n === "O" ? "(?:un|otr)[oa]? " : "un$1 ") : n === "F" || n === "fam" ? x.k : /^(nodig|huur|woon|W|graad|vaak|drank|weer|wacht)$/.test(n) ? kaal(x.es).toLowerCase() : x.k; }).sort(function (a, b) { return b.length - a.length; }).join("|");
       return h === "al" ? "(?:al |a la |a los |a las |a |para )(" + w + ")" : h === "een" ? "una? (" + w + ")" : h === "kaal" ? "(" + w + ")" : "(?:el |la |los |las )?(" + w + ")";
     });
     return { re: new RegExp("^" + s + "$", "i"), namen: namen };
@@ -145,7 +146,7 @@
       if (n === "hisher") return fam.v ? "her" : "his";
       if (n === "pijnik" || n === "pijnfam") { var k = VORM.kaal(deel(w.lichaam, "nl")), p = NLPIJN[k]; if (n === "pijnfam") return p || "pijn aan " + (fam.v ? "haar " : "zijn ") + k; u = w.sinds ? " " + vul("x {sinds}", { sinds: w.sinds }, t).slice(2) : ""; return p ? "ik heb" + u + " " + p : "mijn " + k + (deel(w.lichaam, "nl").pl ? " doen" : " doet") + u + " pijn"; }
       if (n === "plekadj") { u = deel(w.plek, "nl").s; return u.replace(/^(de|het) /, "$1 dichtstbijzijnde "); }
-      if (n === "letaal") { u = w.taal.t[3]; return (KLINKER.test(u) ? "l'" : "le ") + u; }
+      if (n === "letaal") { u = w.taal.t[3]; return u === "langue" ? "la langue" : (KLINKER.test(u) ? "l'" : "le ") + u; }
       if (n === "D" && !v) v = w.O;
       if (!v || !v.t) { mis = true; return ""; }
       var d = deel(v, t); if (v.es2) d = { s: d.s.split(";")[0], g: d.g, pl: false };
@@ -176,13 +177,15 @@
     return { nl: (wij ? "Wij willen graag " : "Ik wil graag ") + w + ", alstublieft.", en: (wij ? "We'd like " : "I'd like ") + w + ", please.", de: (wij ? "Wir möchten " : "Ich möchte ") + w + ", bitte.", fr: (wij ? "Nous voudrions " : "Je voudrais ") + w + ", s'il vous plaît." }[t];
   }
   // Andere manieren om in het Spaans hetzelfde te zeggen, naar de vaste vorm
-  var ANDERS = [[/^(?:quisiera|me gustaria|querria|quiero|deseo) /i, "Quiero "], [/^(?:quisieramos|nos gustaria|querriamos) /i, "Queremos "], [/^(?:me pone|me da|ponme|pongame|deme|dame) (?=(?:un|una|dos|tres|cuatro|cinco) )/i, "Quiero "], [/^tengo dolor de (?=cabeza|garganta|espalda|barriga|estomago)/i, "Me duele la "], [/^tengo dolor de muelas$/i, "Me duele la muela"], [/^tengo dolor de oidos?$/i, "Me duele el oído"], [/^me duele la estomago/i, "Me duele el estómago"],
+  var ANDERS = [[/^(mi nombre|mi apellido) esta mal$/i, "$1 está mal escrito"], [/^llevamos (.+?) esperando$/i, "Llevamos esperando $1"], [/^llevo (.+?) esperando$/i, "Llevo esperando $1"], [/^(?:estamos esperando|esperamos) desde hace /i, "Llevamos esperando "], [/^hace (.+?) aqui$/i, "Aquí hace $1"], [/^(?:puede hacernos|nos hace) una foto$/i, "Nos puede hacer una foto"], [/^tengo que cambiar en /i, "Tengo que hacer transbordo en "], [/ ?(?:cambiar de tren|transbordar|hacer trasbordo)/i, " hacer transbordo"], [/^hace (.+?) que aprendo (.+)$/i, "Estoy aprendiendo $2 desde hace $1"], [/^(?:llevo) (.+?) aprendiendo (.+)$/i, "Estoy aprendiendo $2 desde hace $1"], [/^aprendo /i, "Estoy aprendiendo "], [/^(?:debo) tomar /i, "Tengo que tomar "], [/^(?:puede|podria) llevar(me|nos) a esta/i, "$1 puede llevar a esta"], [/^es ((?:demasiado|muy|un poco|bastante) )?(car|barat|pequen|peligros|rar|aburrid|bonit)a( para mi)?$/i, "Es $1$2o$3"],
+    [/^(?:quisiera|me gustaria|querria|quiero|deseo) /i, "Quiero "], [/^(?:quisieramos|nos gustaria|querriamos) /i, "Queremos "], [/^(?:me pone|me da|ponme|pongame|deme|dame) (?=(?:un|una|dos|tres|cuatro|cinco) )/i, "Quiero "], [/^tengo dolor de (?=cabeza|garganta|espalda|barriga|estomago)/i, "Me duele la "], [/^tengo dolor de muelas$/i, "Me duele la muela"], [/^tengo dolor de oidos?$/i, "Me duele el oído"], [/^me duele la estomago/i, "Me duele el estómago"],
     [/^(?:soy|estoy) alergic[oa] /i, "Tengo alergia "], [/^estoy buscando /i, "Busco "], [/^estamos buscando /i, "Buscamos "], [/ (?:esta|estan) (?:estropead[oa]|rot[oa]|averiad[oa])s?$/i, " no funciona"], [/^cuando (sale|llega|abre|cierra|empieza) /i, "A qué hora $1 "], [/^como (?:puedo llegar|se llega|se va|voy) a/i, "Cómo llego a"], [/^(?:hay|donde hay) (una? .+?)(?: cerca| por aqui| cerca de aqui)$/i, "Hay $1 por aquí cerca"], [/^(?:me puede|puede|podria|me podria) llevar(?:me)? a/i, "Me puede llevar a"],
     [/^(?:se puede|puedo) (.+) aqui$/i, "Puedo $1 aquí"], [/^donde se puede /i, "Dónde puedo "], [/^mi (tren|vuelo|avion|autobus) (?:tiene|lleva) retraso$/i, "El $1 lleva retraso"], [/^mi (vuelo|tren) (?:esta|ha sido) cancelado$/i, "El $1 está cancelado"], [/^cuanto (?:vale|es) (?=un billete|un taxi)/i, "Cuánto cuesta "], [/^me han robado mi /i, "Me han robado la "], [/^necesito ir /i, "Tengo que ir "], [/^no como (la|el) /i, "No como "]];
   function lees(s, t) {
     var k = sl(s), r = rijen().es[k]; if (r) return r[RIJ[t]];
     var z = s.trim().replace(/^[¿¡]+|[.!?]+$/g, "").trim(), kz = kaal(z), R = regels();
     for (var i = 0; i < R.length; i++) {
+      if (/\?\s*$/.test(s) && !/\?/.test(R[i].t[0])) continue;                   // een vraag blijft een vraag
       var m = R[i].p.re.exec(kz); if (!m) continue;
       var w = {}, mis = false, pos = 0;
       R[i].p.namen.forEach(function (n, q) {
@@ -200,7 +203,7 @@
     var b = /,? por favor(?=[.?!]*$)/i.test(s), z = b ? s.replace(/,? por favor(?=[.?!]*$)/i, "") : s, k;
     if (b) { u = lees(z, t); if (u) return u.replace(/ ?([.?])$/, function (x) { return { nl: ", alstublieft", en: ", please", de: ", bitte", fr: ", s'il vous plaît" }[t] + x; }); }
     k = z.trim().replace(/^[¿¡]+|[.!?]+$/g, "").trim();
-    for (var i = 0; i < ANDERS.length; i++) if (ANDERS[i][0].test(kaal(k))) { var m = ANDERS[i][0].exec(kaal(k)), n = k.slice(0, m.index) + ANDERS[i][1].replace(/\$1/g, m[1] ? k.substr(kaal(k).indexOf(m[1], m.index), m[1].length) : "") + k.slice(m.index + m[0].length); u = lees(n, t); if (u) return u; }
+    for (var i = 0; i < ANDERS.length; i++) if (ANDERS[i][0].test(kaal(k))) { var m = ANDERS[i][0].exec(kaal(k)), n = k.slice(0, m.index) + ANDERS[i][1].replace(/\$(\d)/g, function (_, g) { return m[g] ? k.substr(kaal(k).indexOf(m[g], m.index), m[g].length) : ""; }) + k.slice(m.index + m[0].length); u = lees(n, t); if (u) return u; }
     return null;
   }
   // van: taal van de zin; naar: nl, en, de of fr
@@ -210,6 +213,7 @@
     var r = rijen()[van] && rijen()[van][sl(tekst)]; if (r) return r[RIJ[naarT]];
     var s = van === "es" ? tekst : root.REISZIN ? root.REISZIN.vertaal(tekst, van) : null;
     var u = s ? spaans(s, naarT) : null;
+    if (u && /\?\s*$/.test(tekst) && !/\?/.test(u)) return null;                 // een vraag blijft een vraag
     // "een huis met drie kamers" zijn niet per se drie slaapkamers
     if (u && van !== "es" && !/slaapkamer|bedroom|schlafzimmer|chambre/i.test(tekst)) u = u.replace(/slaapkamers\b/, "kamers").replace(/bedrooms\b/, "rooms").replace(/Schlafzimmern\b/, "Zimmern").replace(/avec (\S+) chambres\b/, "avec $1 pièces");
     return u;

@@ -72,11 +72,13 @@
     var h1 = halfUur(bron, taal), h2 = h1.length ? halfUur(es, doel) : [];
     if (h1.length && h1.some(function (x) { return h2.indexOf(x) < 0; })) uit.push("kloktijd");
     // "heeft u een tafel" mag geen "heeft hij een tafel" worden
-    if (AAN[taal] && AAN[taal].test(b) && HIJ[doel] && HIJ[doel].test(s)) uit.push("aanspreekvorm");
+    if (AAN[taal] && (taal !== "es" || /\?/.test(bron)) && AAN[taal].test(b) && HIJ[doel] && HIJ[doel].test(s)) uit.push("aanspreekvorm");
+    // Spaans zonder onderwerp: "es demasiado caro" is meestal "het is", niet "hij is"; het model mag dan voorgaan
+    if (taal === "es" && /^ (?:no )?(?:es|esta|era|fue) (?!(?:mi|tu|su|un|una|el|la|nuestro|nuestra) )/.test(b) && { nl: /^ hij (?:is|was) /, en: /^ he (?:is|s|was) /, de: /^ er (?:ist|war) /, fr: /^(?! il est (?:tard|tot|possible|important|interdit|necessaire|\w+ heures?) ) il (?:est|etait) / }[doel].test(s)) uit.push("aanspreekvorm");
     return uit;
   }
-  var AAN = { nl: /^ \S+ (?:u|je|jij) /, en: /^ (?:do|did|can|could|have|are|will|would) you /, de: /^ \S+ (?:du|sie) /, fr: /^ (?:est ce que (?:vous|tu)|\S+ (?:vous|tu)) / };
-  var HIJ = { nl: /^ \S+ hij /, en: /^ (?:do|does|did|can|could|has|have|is|will|would) he /, de: /^ \S+ er /, fr: /^ (?:est ce qu il a |a t il )/ };
+  var AAN = { es: /^ (?:me |nos |le |lo |la )?(?:puede|podria|tiene|quiere|sabe|habla|necesita|viene|vive|acepta|vende) (?!(?:el|ella|mi|su|un|una|la|este|esta|alguien) )/, nl: /^ \S+ (?:u|je|jij) /, en: /^ (?:do|did|can|could|have|are|will|would) you /, de: /^ \S+ (?:du|sie) /, fr: /^ (?:est ce que (?:vous|tu)|\S+ (?:vous|tu)) / };
+  var HIJ = { nl: /^ \S+ hij /, en: /^ (?:do|does|did|can|could|has|have|is|will|would) he /, de: /^ \S+ er /, fr: /^ (?:est ce qu il |\S+ t il )/ };
   // Halve uren: "half drie", "half past two", "halb drei", "deux heures et demie", "las dos y media", 2:30 en 14 h 30 zijn allemaal 2
   function halfUur(z, l) {
     var t = kaal(z, l), g = GETAL[l].split("|"), uit = [], x = "(" + g.slice(1, 13).join("|") + "|une|una|un|midi|\\d{1,2})";

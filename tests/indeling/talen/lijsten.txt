@@ -253,6 +253,7 @@ ruso|Russisch|Russian|Russisch|russe
 portugués|Portugees|Portuguese|Portugiesisch|portugais
 italiano|Italiaans|Italian|Italienisch|italien
 chino|Chinees|Chinese|Chinesisch|chinois
+el idioma|de taal|the language|die Sprache|langue
 #maaltijd
 el desayuno|het ontbijt|breakfast|das Frühstück|le petit déjeuner
 la comida|de lunch|lunch|das Mittagessen|le déjeuner
@@ -516,3 +517,134 @@ de Líbano|uit Libanon|from Lebanon|aus dem Libanon|du Liban
 de Croacia|uit Kroatië|from Croatia|aus Kroatien|de Croatie
 de Serbia|uit Servië|from Serbia|aus Serbien|de Serbie
 de Albania|uit Albanië|from Albania|aus Albanien|d'Albanie
+#medicijn
+estas pastillas|deze pillen|these pills|diese Tabletten|ces comprimés
+este medicamento|dit medicijn|this medicine|dieses Medikament|ce médicament
+medicamentos|medicijnen|medicine|Medikamente|des médicaments
+pastillas|pillen|pills|Tabletten|des comprimés
+antibióticos|antibiotica|antibiotics|Antibiotika|des antibiotiques
+insulina|insuline|insulin|Insulin|de l'insuline
+#vaak
+después de comer|na het eten|after meals|nach dem Essen|après le repas
+antes de comer|voor het eten|before meals|vor dem Essen|avant le repas
+antes de dormir|voor het slapen|before bed|vor dem Schlafen|avant de dormir
+todos los días|elke dag|every day|jeden Tag|tous les jours
+una vez al día|een keer per dag|once a day|einmal am Tag|une fois par jour
+dos veces al día|twee keer per dag|twice a day|zweimal am Tag|deux fois par jour
+tres veces al día|drie keer per dag|three times a day|dreimal am Tag|trois fois par jour
+por la mañana|'s ochtends|in the morning|morgens|le matin
+por la noche|'s avonds|in the evening|abends|le soir
+#graad
+demasiado|te|too|zu|trop
+muy|heel|very|sehr|très
+un poco|een beetje|a bit|ein bisschen|un peu
+bastante|best|quite|ziemlich|assez
+#eig
+caro|duur|expensive|teuer|cher
+barato|goedkoop|cheap|billig|bon marché
+grande|groot|big|groß|grand
+pequeño|klein|small|klein|petit
+difícil|moeilijk|difficult|schwierig|difficile
+fácil|makkelijk|easy|einfach|facile
+importante|belangrijk|important|wichtig|important
+peligroso|gevaarlijk|dangerous|gefährlich|dangereux
+urgente|dringend|urgent|dringend|urgent
+picante|pittig|spicy|scharf|épicé
+raro|raar|strange|seltsam|bizarre
+aburrido|saai|boring|langweilig|ennuyeux
+interesante|interessant|interesting|interessant|intéressant
+bonito|mooi|beautiful|schön|beau
+posible|mogelijk|possible|möglich|possible
+normal|normaal|normal|normal|normal
+#zonder
+hielo|ijs|ice|Eis|glaçons
+azúcar|suiker|sugar|Zucker|sucre
+leche|melk|milk|Milch|lait
+cebolla|ui|onion|Zwiebeln|oignons
+ajo|knoflook|garlic|Knoblauch|ail
+sal|zout|salt|Salz|sel
+salsa|saus|sauce|Soße|sauce
+mayonesa|mayonaise|mayonnaise|Mayonnaise|mayonnaise
+queso|kaas|cheese|Käse|fromage
+carne|vlees|meat|Fleisch|viande
+cerdo|varkensvlees|pork|Schweinefleisch|porc
+pescado|vis|fish|Fisch|poisson
+gluten|gluten|gluten|Gluten|gluten
+tomate|tomaat|tomato|Tomate|tomate
+pepino|komkommer|cucumber|Gurke|concombre
+nata|slagroom|cream|Sahne|chantilly
+alcohol|alcohol|alcohol|Alkohol|alcool
+huevo|ei|egg|Ei|œuf
+frutos secos|noten|nuts|Nüsse|noix
+#fout
+mi apellido|mijn achternaam|my surname|meinem Nachnamen|mon nom de famille
+mi nombre|mijn naam|my name|meinem Namen|mon nom
+mi dirección|mijn adres|my address|meiner Adresse|mon adresse
+mi fecha de nacimiento|mijn geboortedatum|my date of birth|meinem Geburtsdatum|ma date de naissance
+mi pedido|mijn bestelling|my order|meiner Bestellung|ma commande
+la factura|de factuur|the invoice|der Rechnung|la facture
+la cuenta|de rekening|the bill|der Rechnung|l'addition
+el contrato|het contract|the contract|dem Vertrag|le contrat
+el formulario|het formulier|the form|dem Formular|le formulaire
+la fecha|de datum|the date|dem Datum|la date
+la reserva|de reservering|the booking|der Reservierung|la réservation
+#waar
+en el hospital|in het ziekenhuis|in hospital|im Krankenhaus|à l'hôpital
+en casa|thuis|at home|zu Hause|à la maison
+en el trabajo|op het werk|at work|bei der Arbeit|au travail
+en el colegio|op school|at school|in der Schule|à l'école
+de vacaciones|op vakantie|on holiday|im Urlaub|en vacances
+#drank
+un café|een koffie|a coffee|einen Kaffee|un café
+un té|een thee|a tea|einen Tee|un thé
+una cola|een cola|a coke|eine Cola|un coca
+un zumo|een sapje|a juice|einen Saft|un jus
+agua|water|water|Wasser|de l'eau
+una hamburguesa|een hamburger|a burger|einen Hamburger|un hamburger
+una pizza|een pizza|a pizza|eine Pizza|une pizza
+una ensalada|een salade|a salad|einen Salat|une salade
+un bocadillo|een broodje|a sandwich|ein Sandwich|un sandwich
+#weer
+mucho calor|erg warm|very hot|sehr heiß|très chaud
+mucho frío|erg koud|very cold|sehr kalt|très froid
+calor|warm|hot|warm|chaud
+frío|koud|cold|kalt|froid
+demasiado calor|te warm|too hot|zu heiß|trop chaud
+#nog
+entradas|kaartjes|tickets|Karten|des billets
+habitaciones|kamers|rooms|Zimmer|des chambres
+mesas|tafels|tables|Tische|des tables
+plazas|plaatsen|places|Plätze|des places
+#tot
+mañana|morgen|tomorrow|morgen|demain
+el lunes|maandag|Monday|Montag|lundi
+el martes|dinsdag|Tuesday|Dienstag|mardi
+el miércoles|woensdag|Wednesday|Mittwoch|mercredi
+el jueves|donderdag|Thursday|Donnerstag|jeudi
+el viernes|vrijdag|Friday|Freitag|vendredi
+el sábado|zaterdag|Saturday|Samstag|samedi
+el domingo|zondag|Sunday|Sonntag|dimanche
+la semana que viene|volgende week|next week|nächste Woche|la semaine prochaine
+#wacht
+una hora|een uur|an hour|einer Stunde|une heure
+media hora|een half uur|half an hour|einer halben Stunde|une demi-heure
+dos horas|twee uur|two hours|zwei Stunden|deux heures
+mucho tiempo|lang|a long time|langem|longtemps
+veinte minutos|twintig minuten|twenty minutes|zwanzig Minuten|vingt minutes
+diez minutos|tien minuten|ten minutes|zehn Minuten|dix minutes
+#jas
+la chaqueta|mijn jas|my jacket|meine Jacke|ma veste
+el abrigo|mijn mantel|my coat|meinen Mantel|mon manteau
+el bolso|mijn tas|my bag|meine Tasche|mon sac
+el móvil|mijn telefoon|my phone|mein Handy|mon téléphone
+las gafas|mijn bril|my glasses|meine Brille|mes lunettes
+las llaves|mijn sleutels|my keys|meine Schlüssel|mes clés
+el paraguas|mijn paraplu|my umbrella|meinen Regenschirm|mon parapluie
+la cartera|mijn portemonnee|my wallet|mein Portemonnaie|mon portefeuille
+#gaat
+al colegio|naar school|to school|zur Schule|à l'école
+al trabajo|naar het werk|to work|zur Arbeit|au travail
+a la universidad|naar de universiteit|to university|zur Universität|à l'université
+#naam
+mi nombre|mijn naam|my name|mein Name|mon nom
+mi apellido|mijn achternaam|my surname|mein Nachname|mon nom de famille

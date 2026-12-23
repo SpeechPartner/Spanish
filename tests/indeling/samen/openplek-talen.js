@@ -259,6 +259,7 @@ ruso|Russisch|Russian|Russisch|russe
 portugués|Portugees|Portuguese|Portugiesisch|portugais
 italiano|Italiaans|Italian|Italienisch|italien
 chino|Chinees|Chinese|Chinesisch|chinois
+el idioma|de taal|the language|die Sprache|langue
 #maaltijd
 el desayuno|het ontbijt|breakfast|das Frühstück|le petit déjeuner
 la comida|de lunch|lunch|das Mittagessen|le déjeuner
@@ -521,7 +522,138 @@ de Palestina|uit Palestina|from Palestine|aus Palästina|de Palestine
 de Líbano|uit Libanon|from Lebanon|aus dem Libanon|du Liban
 de Croacia|uit Kroatië|from Croatia|aus Kroatien|de Croatie
 de Serbia|uit Servië|from Serbia|aus Serbien|de Serbie
-de Albania|uit Albanië|from Albania|aus Albanien|d'Albanie`;
+de Albania|uit Albanië|from Albania|aus Albanien|d'Albanie
+#medicijn
+estas pastillas|deze pillen|these pills|diese Tabletten|ces comprimés
+este medicamento|dit medicijn|this medicine|dieses Medikament|ce médicament
+medicamentos|medicijnen|medicine|Medikamente|des médicaments
+pastillas|pillen|pills|Tabletten|des comprimés
+antibióticos|antibiotica|antibiotics|Antibiotika|des antibiotiques
+insulina|insuline|insulin|Insulin|de l'insuline
+#vaak
+después de comer|na het eten|after meals|nach dem Essen|après le repas
+antes de comer|voor het eten|before meals|vor dem Essen|avant le repas
+antes de dormir|voor het slapen|before bed|vor dem Schlafen|avant de dormir
+todos los días|elke dag|every day|jeden Tag|tous les jours
+una vez al día|een keer per dag|once a day|einmal am Tag|une fois par jour
+dos veces al día|twee keer per dag|twice a day|zweimal am Tag|deux fois par jour
+tres veces al día|drie keer per dag|three times a day|dreimal am Tag|trois fois par jour
+por la mañana|'s ochtends|in the morning|morgens|le matin
+por la noche|'s avonds|in the evening|abends|le soir
+#graad
+demasiado|te|too|zu|trop
+muy|heel|very|sehr|très
+un poco|een beetje|a bit|ein bisschen|un peu
+bastante|best|quite|ziemlich|assez
+#eig
+caro|duur|expensive|teuer|cher
+barato|goedkoop|cheap|billig|bon marché
+grande|groot|big|groß|grand
+pequeño|klein|small|klein|petit
+difícil|moeilijk|difficult|schwierig|difficile
+fácil|makkelijk|easy|einfach|facile
+importante|belangrijk|important|wichtig|important
+peligroso|gevaarlijk|dangerous|gefährlich|dangereux
+urgente|dringend|urgent|dringend|urgent
+picante|pittig|spicy|scharf|épicé
+raro|raar|strange|seltsam|bizarre
+aburrido|saai|boring|langweilig|ennuyeux
+interesante|interessant|interesting|interessant|intéressant
+bonito|mooi|beautiful|schön|beau
+posible|mogelijk|possible|möglich|possible
+normal|normaal|normal|normal|normal
+#zonder
+hielo|ijs|ice|Eis|glaçons
+azúcar|suiker|sugar|Zucker|sucre
+leche|melk|milk|Milch|lait
+cebolla|ui|onion|Zwiebeln|oignons
+ajo|knoflook|garlic|Knoblauch|ail
+sal|zout|salt|Salz|sel
+salsa|saus|sauce|Soße|sauce
+mayonesa|mayonaise|mayonnaise|Mayonnaise|mayonnaise
+queso|kaas|cheese|Käse|fromage
+carne|vlees|meat|Fleisch|viande
+cerdo|varkensvlees|pork|Schweinefleisch|porc
+pescado|vis|fish|Fisch|poisson
+gluten|gluten|gluten|Gluten|gluten
+tomate|tomaat|tomato|Tomate|tomate
+pepino|komkommer|cucumber|Gurke|concombre
+nata|slagroom|cream|Sahne|chantilly
+alcohol|alcohol|alcohol|Alkohol|alcool
+huevo|ei|egg|Ei|œuf
+frutos secos|noten|nuts|Nüsse|noix
+#fout
+mi apellido|mijn achternaam|my surname|meinem Nachnamen|mon nom de famille
+mi nombre|mijn naam|my name|meinem Namen|mon nom
+mi dirección|mijn adres|my address|meiner Adresse|mon adresse
+mi fecha de nacimiento|mijn geboortedatum|my date of birth|meinem Geburtsdatum|ma date de naissance
+mi pedido|mijn bestelling|my order|meiner Bestellung|ma commande
+la factura|de factuur|the invoice|der Rechnung|la facture
+la cuenta|de rekening|the bill|der Rechnung|l'addition
+el contrato|het contract|the contract|dem Vertrag|le contrat
+el formulario|het formulier|the form|dem Formular|le formulaire
+la fecha|de datum|the date|dem Datum|la date
+la reserva|de reservering|the booking|der Reservierung|la réservation
+#waar
+en el hospital|in het ziekenhuis|in hospital|im Krankenhaus|à l'hôpital
+en casa|thuis|at home|zu Hause|à la maison
+en el trabajo|op het werk|at work|bei der Arbeit|au travail
+en el colegio|op school|at school|in der Schule|à l'école
+de vacaciones|op vakantie|on holiday|im Urlaub|en vacances
+#drank
+un café|een koffie|a coffee|einen Kaffee|un café
+un té|een thee|a tea|einen Tee|un thé
+una cola|een cola|a coke|eine Cola|un coca
+un zumo|een sapje|a juice|einen Saft|un jus
+agua|water|water|Wasser|de l'eau
+una hamburguesa|een hamburger|a burger|einen Hamburger|un hamburger
+una pizza|een pizza|a pizza|eine Pizza|une pizza
+una ensalada|een salade|a salad|einen Salat|une salade
+un bocadillo|een broodje|a sandwich|ein Sandwich|un sandwich
+#weer
+mucho calor|erg warm|very hot|sehr heiß|très chaud
+mucho frío|erg koud|very cold|sehr kalt|très froid
+calor|warm|hot|warm|chaud
+frío|koud|cold|kalt|froid
+demasiado calor|te warm|too hot|zu heiß|trop chaud
+#nog
+entradas|kaartjes|tickets|Karten|des billets
+habitaciones|kamers|rooms|Zimmer|des chambres
+mesas|tafels|tables|Tische|des tables
+plazas|plaatsen|places|Plätze|des places
+#tot
+mañana|morgen|tomorrow|morgen|demain
+el lunes|maandag|Monday|Montag|lundi
+el martes|dinsdag|Tuesday|Dienstag|mardi
+el miércoles|woensdag|Wednesday|Mittwoch|mercredi
+el jueves|donderdag|Thursday|Donnerstag|jeudi
+el viernes|vrijdag|Friday|Freitag|vendredi
+el sábado|zaterdag|Saturday|Samstag|samedi
+el domingo|zondag|Sunday|Sonntag|dimanche
+la semana que viene|volgende week|next week|nächste Woche|la semaine prochaine
+#wacht
+una hora|een uur|an hour|einer Stunde|une heure
+media hora|een half uur|half an hour|einer halben Stunde|une demi-heure
+dos horas|twee uur|two hours|zwei Stunden|deux heures
+mucho tiempo|lang|a long time|langem|longtemps
+veinte minutos|twintig minuten|twenty minutes|zwanzig Minuten|vingt minutes
+diez minutos|tien minuten|ten minutes|zehn Minuten|dix minutes
+#jas
+la chaqueta|mijn jas|my jacket|meine Jacke|ma veste
+el abrigo|mijn mantel|my coat|meinen Mantel|mon manteau
+el bolso|mijn tas|my bag|meine Tasche|mon sac
+el móvil|mijn telefoon|my phone|mein Handy|mon téléphone
+las gafas|mijn bril|my glasses|meine Brille|mes lunettes
+las llaves|mijn sleutels|my keys|meine Schlüssel|mes clés
+el paraguas|mijn paraplu|my umbrella|meinen Regenschirm|mon parapluie
+la cartera|mijn portemonnee|my wallet|mein Portemonnaie|mon portefeuille
+#gaat
+al colegio|naar school|to school|zur Schule|à l'école
+al trabajo|naar het werk|to work|zur Arbeit|au travail
+a la universidad|naar de universiteit|to university|zur Universität|à l'université
+#naam
+mi nombre|mijn naam|my name|mein Name|mon nom
+mi apellido|mijn achternaam|my surname|mein Nachname|mon nom de famille`;
   // Per vorm: Spaans | Nederlands | Engels | Duits | Frans. ## = vorm als er een "sinds" bij staat (Engels)
   var ZINNEN = `Me [[duele|duelen]] {lichaam}{sinds}.|{pijnik}.|My {lichaam} [[hurts|hurt]].##My {lichaam} [[has|have]] been hurting{sinds}.|{Mein:lichaam} [[tut|tun]]{sinds} weh.|J'ai mal {a:lichaam}{sinds}.
 A {fam} le [[duele|duelen]] {lichaam}{sinds}.|{fam} heeft{sinds} {pijnfam}.|{gen:fam} {lichaam} [[hurts|hurt]].##{gen:fam} {lichaam} [[has|have]] been hurting{sinds}.|{dat:fam} [[tut|tun]]{sinds} {nom:lichaam} weh.|{fam} a mal {a:lichaam}{sinds}.
@@ -571,7 +703,7 @@ No puedo comer {niet_eten}.|Ik mag geen {niet_eten} eten.|I can't eat {niet_eten
 ¿Alguien habla {taal}?|Spreekt hier iemand {taal}?|Does anyone here speak {taal}?|Spricht hier jemand {taal}?|Est-ce que quelqu'un parle {taal} ici ?
 Hablo un poco de {taal}.|Ik spreek een beetje {taal}.|I speak a little {taal}.|Ich spreche ein bisschen {taal}.|Je parle un peu {taal}.
 No hablo {taal}.|Ik spreek geen {taal}.|I don't speak {taal}.|Ich spreche kein {taal}.|Je ne parle pas {taal}.
-Estoy aprendiendo {taal}.|Ik leer {taal}.|I'm learning {taal}.|Ich lerne {taal}.|J'apprends {letaal}.
+Estoy aprendiendo {taal}{sinds}.|Ik leer{sinds} {taal}.|I'm learning {taal}.##I've been learning {taal}{sinds}.|Ich lerne{sinds} {taal}.|J'apprends {letaal}{sinds}.
 ¿Cuánto se tarda en llegar {al:plek}?|Hoe lang duurt het naar {plek}?|How long does it take to get to the {plek}?|Wie lange dauert es {zu:plek}?|Combien de temps faut-il pour aller {a:plek} ?
 ¿Cuánto cuesta un taxi {al:plek}?|Hoeveel kost een taxi naar {plek}?|How much is a taxi to the {plek}?|Wie viel kostet ein Taxi {zu:plek}?|Combien coûte un taxi pour aller {a:plek} ?
 ¿A qué hora empieza {maaltijd}{dag}?|Hoe laat begint {maaltijd}{dag}?|What time does {maaltijd} start{dag}?|Um wie viel Uhr beginnt {maaltijd}{dag}?|À quelle heure commence {maaltijd}{dag} ?
@@ -616,7 +748,37 @@ Hoy es el cumpleaños de {F}.|{F} is vandaag jarig.|It's {gen:F} birthday today.
 Soy {L}.|Ik kom {L}.|I'm {L}.|Ich komme {L}.|Je viens {L}.
 Somos {L}.|Wij komen {L}.|We're {L}.|Wir kommen {L}.|Nous venons {L}.
 Vivo aquí desde hace {T}.|Ik woon hier al {T}.|I've lived here for {T}.|Ich wohne seit {T} hier.|J'habite ici depuis {T}.
-Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.|A table for {n}, please.|Einen Tisch für {n} Personen, bitte.|Une table pour {n} personnes, s'il vous plaît.`;
+Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.|A table for {n}, please.|Einen Tisch für {n} Personen, bitte.|Une table pour {n} personnes, s'il vous plaît.
+Tengo que tomar {medicijn} {vaak}.|Ik moet {vaak} {medicijn} nemen.|I have to take {medicijn} {vaak}.|Ich muss {vaak} {medicijn} nehmen.|Je dois prendre {medicijn} {vaak}.
+Tengo que tomar {medicijn}.|Ik moet {medicijn} nemen.|I have to take {medicijn}.|Ich muss {medicijn} nehmen.|Je dois prendre {medicijn}.
+Tomo {medicijn} {vaak}.|Ik neem {vaak} {medicijn}.|I take {medicijn} {vaak}.|Ich nehme {vaak} {medicijn}.|Je prends {medicijn} {vaak}.
+Tomo {medicijn}.|Ik gebruik {medicijn}.|I'm taking {medicijn}.|Ich nehme {medicijn}.|Je prends {medicijn}.
+Es {graad} {eig} para mí.|Het is {graad} {eig} voor mij.|It's {graad} {eig} for me.|Das ist {graad} {eig} für mich.|C'est {graad} {eig} pour moi.
+Es {graad} {eig}.|Het is {graad} {eig}.|It's {graad} {eig}.|Das ist {graad} {eig}.|C'est {graad} {eig}.
+No es {eig}.|Het is niet {eig}.|It's not {eig}.|Das ist nicht {eig}.|Ce n'est pas {eig}.
+Es {eig}.|Het is {eig}.|It's {eig}.|Das ist {eig}.|C'est {eig}.
+¿Tiene algo sin {zonder}?|Heeft u iets zonder {zonder}?|Do you have anything without {zonder}?|Haben Sie etwas ohne {zonder}?|Avez-vous quelque chose sans {zonder} ?
+Sin {zonder}.|Zonder {zonder}.|No {zonder}.|Ohne {zonder}.|Sans {zonder}.
+Tengo que hacer transbordo en{PP}.|Ik moet overstappen in{PP}.|I have to change trains in{PP}.|Ich muss in{PP} umsteigen.|Je dois changer de train à{PP}.
+Hay un error en {fout}.|Er staat een fout in {fout}.|There is a mistake in {fout}.|In {fout} ist ein Fehler.|Il y a une erreur dans {fout}.
+[[w:Me quedo|Nos quedamos]] {n} noches.|[[w:Ik blijf|We blijven]] {n} nachten.|[[w:I'm|We're]] staying for {n} nights.|[[w:Ich bleibe|Wir bleiben]] {n} Nächte.|[[w:Je reste|Nous restons]] {n} nuits.
+[[w:Me quedo|Nos quedamos]] {n} días.|[[w:Ik blijf|We blijven]] {n} dagen.|[[w:I'm|We're]] staying for {n} days.|[[w:Ich bleibe|Wir bleiben]] {n} Tage.|[[w:Je reste|Nous restons]] {n} jours.
+[[w:Me quedo|Nos quedamos]] {n} semanas.|[[w:Ik blijf|We blijven]] {n} weken.|[[w:I'm|We're]] staying for {n} weeks.|[[w:Ich bleibe|Wir bleiben]] {n} Wochen.|[[w:Je reste|Nous restons]] {n} semaines.
+{fam} está {waar}.|{fam} is {waar}.|{fam} is {waar}.|{fam} ist {waar}.|{fam} est {waar}.
+Estoy {waar}.|Ik ben {waar}.|I'm {waar}.|Ich bin {waar}.|Je suis {waar}.
+¿[[o:Me|Nos]] puede llevar a esta dirección?|Kunt u [[o:mij|ons]] naar dit adres brengen?|Could you take [[o:me|us]] to this address?|Können Sie [[o:mich|uns]] zu dieser Adresse bringen?|Pouvez-vous [[o:m'|nous ]]emmener à cette adresse ?
+¿Tengo que hacer transbordo en{PP}?|Moet ik in{PP} overstappen?|Do I have to change trains in{PP}?|Muss ich in{PP} umsteigen?|Est-ce que je dois changer de train à{PP} ?
+{drank} sin {zonder}.|{drank} zonder {zonder}.|{drank} without {zonder}.|{drank} ohne {zonder}.|{drank} sans {zonder}.
+{drank} con {zonder}.|{drank} met {zonder}.|{drank} with {zonder}.|{drank} mit {zonder}.|{drank} avec {du:zonder}.
+Hace {weer}.|Het is {weer}.|It's {weer}.|Es ist {weer}.|Il fait {weer}.
+Aquí hace {weer}.|Het is hier {weer}.|It's {weer} here.|Es ist hier {weer}.|Il fait {weer} ici.
+¿Quedan {nog}?|Zijn er nog {nog}?|Are there any {nog} left?|Gibt es noch {nog}?|Est-ce qu'il reste {nog} ?
+Me quedo hasta {tot}.|Ik blijf tot {tot}.|I'm staying until {tot}.|Ich bleibe bis {tot}.|Je reste jusqu'à {tot}.
+Llevamos esperando {wacht}.|We wachten al {wacht}.|We've been waiting for {wacht}.|Wir warten schon seit {wacht}.|Nous attendons depuis {wacht}.
+Llevo esperando {wacht}.|Ik wacht al {wacht}.|I've been waiting for {wacht}.|Ich warte schon seit {wacht}.|J'attends depuis {wacht}.
+Me he dejado {jas}.|Ik heb {jas} laten liggen.|I left {jas} behind.|Ich habe {jas} vergessen.|J'ai oublié {jas}.
+{fam} va {gaat}.|{fam} gaat {gaat}.|{fam} goes {gaat}.|{fam} geht {gaat}.|{fam} va {gaat}.
+{naam} está mal escrito.|{naam} is verkeerd gespeld.|{naam} is misspelled.|{naam} ist falsch geschrieben.|{naam} est mal écrit.`;
   var VASTE = [
     ["Casi no me queda gasolina.", "Mijn benzine is bijna op.", "I'm almost out of petrol.", "Ich habe fast kein Benzin mehr.", "Je n'ai presque plus d'essence."],
     ["El lavabo está atascado.", "De wastafel is verstopt.", "The sink is blocked.", "Das Waschbecken ist verstopft.", "Le lavabo est bouché."],
@@ -649,7 +811,25 @@ Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.
     ["¿Cómo se dice eso en alemán?", "Hoe zeg je dat in het Duits?", "How do you say that in German?", "Wie sagt man das auf Deutsch?", "Comment on dit ça en allemand ?"],
     ["¿Cómo se dice eso en francés?", "Hoe zeg je dat in het Frans?", "How do you say that in French?", "Wie sagt man das auf Französisch?", "Comment on dit ça en français ?"],
     ["¿Cómo se dice eso en inglés?", "Hoe zeg je dat in het Engels?", "How do you say that in English?", "Wie sagt man das auf Englisch?", "Comment on dit ça en anglais ?"],
-    ["¿Cómo se dice eso en neerlandés?", "Hoe zeg je dat in het Nederlands?", "How do you say that in Dutch?", "Wie sagt man das auf Niederländisch?", "Comment on dit ça en néerlandais ?"]
+    ["¿Cómo se dice eso en neerlandés?", "Hoe zeg je dat in het Nederlands?", "How do you say that in Dutch?", "Wie sagt man das auf Niederländisch?", "Comment on dit ça en néerlandais ?"],
+    ["¿Con qué frecuencia tengo que tomar esto?", "Hoe vaak moet ik dit innemen?", "How often should I take this?", "Wie oft muss ich das einnehmen?", "Combien de fois par jour dois-je prendre ça ?"],
+    ["¿Dónde tengo que hacer transbordo?", "Waar moet ik overstappen?", "Where do I have to change trains?", "Wo muss ich umsteigen?", "Où est-ce que je dois changer de train ?"],
+    ["¿Está ocupado este asiento?", "Is deze plaats bezet?", "Is this seat taken?", "Ist dieser Platz besetzt?", "Est-ce que cette place est prise ?"],
+    ["¿Cómo se escribe eso?", "Hoe schrijf je dat?", "How do you spell that?", "Wie schreibt man das?", "Comment ça s'écrit ?"],
+    ["¿Cómo se escribe?", "Hoe schrijf je dat?", "How do you spell that?", "Wie schreibt man das?", "Comment ça s'écrit ?"],
+    ["Quiero poner una reclamación.", "Ik wil een klacht indienen.", "I'd like to make a complaint.", "Ich möchte mich beschweren.", "Je voudrais faire une réclamation."],
+    ["Llego tarde a mi cita.", "Ik ben te laat voor mijn afspraak.", "I'm late for my appointment.", "Ich komme zu spät zu meinem Termin.", "Je suis en retard pour mon rendez-vous."],
+    ["¿Quiere firmar aquí?", "Wilt u hier tekenen?", "Could you sign here?", "Würden Sie hier unterschreiben?", "Voulez-vous signer ici ?"],
+    ["¿Puede firmar aquí?", "Kunt u hier tekenen?", "Could you sign here?", "Können Sie hier unterschreiben?", "Pouvez-vous signer ici ?"],
+    ["¿Dónde tengo que firmar?", "Waar moet ik tekenen?", "Where do I sign?", "Wo muss ich unterschreiben?", "Où est-ce que je dois signer ?"],
+    ["La puerta no se cierra con llave.", "De deur gaat niet op slot.", "The door doesn't lock.", "Die Tür lässt sich nicht abschließen.", "La porte ne ferme pas à clé."],
+    ["No tengo efectivo.", "Ik heb geen contant geld.", "I don't have any cash.", "Ich habe kein Bargeld.", "Je n'ai pas d'espèces."],
+    ["¿Puedo ver la carta?", "Mag ik de menukaart zien?", "Can I see the menu?", "Kann ich die Speisekarte sehen?", "Est-ce que je peux voir la carte ?"],
+    ["¿Nos puede hacer una foto?", "Kunt u een foto van ons maken?", "Could you take a photo of us?", "Können Sie ein Foto von uns machen?", "Pouvez-vous nous prendre en photo ?"],
+    ["Me llevo este.", "Ik neem deze.", "I'll take this one.", "Ich nehme diesen.", "Je prends celui-ci."],
+    ["Quiero llamar a mi familia.", "Ik wil mijn familie bellen.", "I'd like to call my family.", "Ich möchte meine Familie anrufen.", "Je voudrais appeler ma famille."],
+    ["Mañana no puedo venir.", "Ik kan morgen niet komen.", "I can't come tomorrow.", "Ich kann morgen nicht kommen.", "Je ne peux pas venir demain."],
+    ["¿Cuándo recibiré una respuesta?", "Wanneer krijg ik antwoord?", "When will I get an answer?", "Wann bekomme ich eine Antwort?", "Quand est-ce que j'aurai une réponse ?"]
   ];
   var KOL = { nl: 1, en: 2, de: 3, fr: 4 }, RIJ = { es: 0, nl: 1, en: 2, de: 3, fr: 4 };
   function kaal(s) { return String(s || "").replace(/[’`]/g, "'").replace(/[áàâä]/g, "a").replace(/[ÁÀÂÄ]/g, "A").replace(/[éèêë]/g, "e").replace(/[ÉÈÊË]/g, "E").replace(/[íìîï]/g, "i").replace(/[ÍÌÎÏ]/g, "I").replace(/[óòôö]/g, "o").replace(/[ÓÒÔÖ]/g, "O").replace(/[úùûü]/g, "u").replace(/[ÚÙÛÜ]/g, "U"); }   // even lang als de bron
@@ -733,6 +913,7 @@ Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.
     // Frans
     un: function (d) { return d.pl ? d.s.replace(/^les /, "des ") : (d.g === "f" ? "une " : "un ") + d.s.replace(/^(le|la) |^l'/, ""); },
     ce: function (d) { var k = d.s.replace(/^(le|la) |^l'/, ""); return (d.g === "f" ? "cette " : KLINKER.test(k) ? "cet " : "ce ") + k; },
+    du: function (d) { return { viande: "de la viande", mayonnaise: "de la mayonnaise", chantilly: "de la chantilly", sauce: "de la sauce", concombre: "du concombre", tomate: "de la tomate", "oignons": "des oignons", "glaçons": "des glaçons", noix: "des noix", "œuf": "un œuf", ail: "de l'ail", alcool: "de l'alcool" }[d.s] || "du " + d.s; },
     de: function (d) { return (KLINKER.test(d.s) ? "d'" : "de ") + d.s; },
     e: function (d) { return (d.g === "f" ? "e" : "") + (d.pl ? "s" : ""); },
     art: function (d) { return d.pl ? "les" : d.g === "f" ? "la" : "le"; }
@@ -750,7 +931,7 @@ Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.
     s = s.replace(/\{(?:(al|een|kaal):)?(\w+)\}/g, function (_, h, n) {
       if (n === "P") { namen.push("P"); return vast ? "(a[l]? .+?)" : "( a[l]? .+?)?"; }
       if (SOORT[n]) { namen.push(n); return SOORT[n]; }
-      namen.push(n); var w = L[n].map(function (x) { return n === "D" || n === "O" ? kaal(x.es).toLowerCase().replace(/^un(a?) /, n === "O" ? "(?:un|otr)[oa]? " : "un$1 ") : n === "F" || n === "fam" ? x.k : /^(nodig|huur|woon|W)$/.test(n) ? kaal(x.es).toLowerCase() : x.k; }).sort(function (a, b) { return b.length - a.length; }).join("|");
+      namen.push(n); var w = L[n].map(function (x) { return n === "D" || n === "O" ? kaal(x.es).toLowerCase().replace(/^un(a?) /, n === "O" ? "(?:un|otr)[oa]? " : "un$1 ") : n === "F" || n === "fam" ? x.k : /^(nodig|huur|woon|W|graad|vaak|drank|weer|wacht)$/.test(n) ? kaal(x.es).toLowerCase() : x.k; }).sort(function (a, b) { return b.length - a.length; }).join("|");
       return h === "al" ? "(?:al |a la |a los |a las |a |para )(" + w + ")" : h === "een" ? "una? (" + w + ")" : h === "kaal" ? "(" + w + ")" : "(?:el |la |los |las )?(" + w + ")";
     });
     return { re: new RegExp("^" + s + "$", "i"), namen: namen };
@@ -791,7 +972,7 @@ Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.
       if (n === "hisher") return fam.v ? "her" : "his";
       if (n === "pijnik" || n === "pijnfam") { var k = VORM.kaal(deel(w.lichaam, "nl")), p = NLPIJN[k]; if (n === "pijnfam") return p || "pijn aan " + (fam.v ? "haar " : "zijn ") + k; u = w.sinds ? " " + vul("x {sinds}", { sinds: w.sinds }, t).slice(2) : ""; return p ? "ik heb" + u + " " + p : "mijn " + k + (deel(w.lichaam, "nl").pl ? " doen" : " doet") + u + " pijn"; }
       if (n === "plekadj") { u = deel(w.plek, "nl").s; return u.replace(/^(de|het) /, "$1 dichtstbijzijnde "); }
-      if (n === "letaal") { u = w.taal.t[3]; return (KLINKER.test(u) ? "l'" : "le ") + u; }
+      if (n === "letaal") { u = w.taal.t[3]; return u === "langue" ? "la langue" : (KLINKER.test(u) ? "l'" : "le ") + u; }
       if (n === "D" && !v) v = w.O;
       if (!v || !v.t) { mis = true; return ""; }
       var d = deel(v, t); if (v.es2) d = { s: d.s.split(";")[0], g: d.g, pl: false };
@@ -822,13 +1003,15 @@ Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.
     return { nl: (wij ? "Wij willen graag " : "Ik wil graag ") + w + ", alstublieft.", en: (wij ? "We'd like " : "I'd like ") + w + ", please.", de: (wij ? "Wir möchten " : "Ich möchte ") + w + ", bitte.", fr: (wij ? "Nous voudrions " : "Je voudrais ") + w + ", s'il vous plaît." }[t];
   }
   // Andere manieren om in het Spaans hetzelfde te zeggen, naar de vaste vorm
-  var ANDERS = [[/^(?:quisiera|me gustaria|querria|quiero|deseo) /i, "Quiero "], [/^(?:quisieramos|nos gustaria|querriamos) /i, "Queremos "], [/^(?:me pone|me da|ponme|pongame|deme|dame) (?=(?:un|una|dos|tres|cuatro|cinco) )/i, "Quiero "], [/^tengo dolor de (?=cabeza|garganta|espalda|barriga|estomago)/i, "Me duele la "], [/^tengo dolor de muelas$/i, "Me duele la muela"], [/^tengo dolor de oidos?$/i, "Me duele el oído"], [/^me duele la estomago/i, "Me duele el estómago"],
+  var ANDERS = [[/^(mi nombre|mi apellido) esta mal$/i, "$1 está mal escrito"], [/^llevamos (.+?) esperando$/i, "Llevamos esperando $1"], [/^llevo (.+?) esperando$/i, "Llevo esperando $1"], [/^(?:estamos esperando|esperamos) desde hace /i, "Llevamos esperando "], [/^hace (.+?) aqui$/i, "Aquí hace $1"], [/^(?:puede hacernos|nos hace) una foto$/i, "Nos puede hacer una foto"], [/^tengo que cambiar en /i, "Tengo que hacer transbordo en "], [/ ?(?:cambiar de tren|transbordar|hacer trasbordo)/i, " hacer transbordo"], [/^hace (.+?) que aprendo (.+)$/i, "Estoy aprendiendo $2 desde hace $1"], [/^(?:llevo) (.+?) aprendiendo (.+)$/i, "Estoy aprendiendo $2 desde hace $1"], [/^aprendo /i, "Estoy aprendiendo "], [/^(?:debo) tomar /i, "Tengo que tomar "], [/^(?:puede|podria) llevar(me|nos) a esta/i, "$1 puede llevar a esta"], [/^es ((?:demasiado|muy|un poco|bastante) )?(car|barat|pequen|peligros|rar|aburrid|bonit)a( para mi)?$/i, "Es $1$2o$3"],
+    [/^(?:quisiera|me gustaria|querria|quiero|deseo) /i, "Quiero "], [/^(?:quisieramos|nos gustaria|querriamos) /i, "Queremos "], [/^(?:me pone|me da|ponme|pongame|deme|dame) (?=(?:un|una|dos|tres|cuatro|cinco) )/i, "Quiero "], [/^tengo dolor de (?=cabeza|garganta|espalda|barriga|estomago)/i, "Me duele la "], [/^tengo dolor de muelas$/i, "Me duele la muela"], [/^tengo dolor de oidos?$/i, "Me duele el oído"], [/^me duele la estomago/i, "Me duele el estómago"],
     [/^(?:soy|estoy) alergic[oa] /i, "Tengo alergia "], [/^estoy buscando /i, "Busco "], [/^estamos buscando /i, "Buscamos "], [/ (?:esta|estan) (?:estropead[oa]|rot[oa]|averiad[oa])s?$/i, " no funciona"], [/^cuando (sale|llega|abre|cierra|empieza) /i, "A qué hora $1 "], [/^como (?:puedo llegar|se llega|se va|voy) a/i, "Cómo llego a"], [/^(?:hay|donde hay) (una? .+?)(?: cerca| por aqui| cerca de aqui)$/i, "Hay $1 por aquí cerca"], [/^(?:me puede|puede|podria|me podria) llevar(?:me)? a/i, "Me puede llevar a"],
     [/^(?:se puede|puedo) (.+) aqui$/i, "Puedo $1 aquí"], [/^donde se puede /i, "Dónde puedo "], [/^mi (tren|vuelo|avion|autobus) (?:tiene|lleva) retraso$/i, "El $1 lleva retraso"], [/^mi (vuelo|tren) (?:esta|ha sido) cancelado$/i, "El $1 está cancelado"], [/^cuanto (?:vale|es) (?=un billete|un taxi)/i, "Cuánto cuesta "], [/^me han robado mi /i, "Me han robado la "], [/^necesito ir /i, "Tengo que ir "], [/^no como (la|el) /i, "No como "]];
   function lees(s, t) {
     var k = sl(s), r = rijen().es[k]; if (r) return r[RIJ[t]];
     var z = s.trim().replace(/^[¿¡]+|[.!?]+$/g, "").trim(), kz = kaal(z), R = regels();
     for (var i = 0; i < R.length; i++) {
+      if (/\?\s*$/.test(s) && !/\?/.test(R[i].t[0])) continue;                   // een vraag blijft een vraag
       var m = R[i].p.re.exec(kz); if (!m) continue;
       var w = {}, mis = false, pos = 0;
       R[i].p.namen.forEach(function (n, q) {
@@ -846,7 +1029,7 @@ Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.
     var b = /,? por favor(?=[.?!]*$)/i.test(s), z = b ? s.replace(/,? por favor(?=[.?!]*$)/i, "") : s, k;
     if (b) { u = lees(z, t); if (u) return u.replace(/ ?([.?])$/, function (x) { return { nl: ", alstublieft", en: ", please", de: ", bitte", fr: ", s'il vous plaît" }[t] + x; }); }
     k = z.trim().replace(/^[¿¡]+|[.!?]+$/g, "").trim();
-    for (var i = 0; i < ANDERS.length; i++) if (ANDERS[i][0].test(kaal(k))) { var m = ANDERS[i][0].exec(kaal(k)), n = k.slice(0, m.index) + ANDERS[i][1].replace(/\$1/g, m[1] ? k.substr(kaal(k).indexOf(m[1], m.index), m[1].length) : "") + k.slice(m.index + m[0].length); u = lees(n, t); if (u) return u; }
+    for (var i = 0; i < ANDERS.length; i++) if (ANDERS[i][0].test(kaal(k))) { var m = ANDERS[i][0].exec(kaal(k)), n = k.slice(0, m.index) + ANDERS[i][1].replace(/\$(\d)/g, function (_, g) { return m[g] ? k.substr(kaal(k).indexOf(m[g], m.index), m[g].length) : ""; }) + k.slice(m.index + m[0].length); u = lees(n, t); if (u) return u; }
     return null;
   }
   // van: taal van de zin; naar: nl, en, de of fr
@@ -856,6 +1039,7 @@ Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.
     var r = rijen()[van] && rijen()[van][sl(tekst)]; if (r) return r[RIJ[naarT]];
     var s = van === "es" ? tekst : root.REISZIN ? root.REISZIN.vertaal(tekst, van) : null;
     var u = s ? spaans(s, naarT) : null;
+    if (u && /\?\s*$/.test(tekst) && !/\?/.test(u)) return null;                 // een vraag blijft een vraag
     // "een huis met drie kamers" zijn niet per se drie slaapkamers
     if (u && van !== "es" && !/slaapkamer|bedroom|schlafzimmer|chambre/i.test(tekst)) u = u.replace(/slaapkamers\b/, "kamers").replace(/bedrooms\b/, "rooms").replace(/Schlafzimmern\b/, "Zimmern").replace(/avec (\S+) chambres\b/, "avec $1 pièces");
     return u;
