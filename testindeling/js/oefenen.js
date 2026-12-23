@@ -2945,7 +2945,7 @@ var OEFEN = (function () {
   function stand(opslag, id) {
     var r = opslag && opslag[id], max = aantal(id), st = { niveau: MIN_VERS, max: max, voltooid: false, keer: 0 }, k;
     for (k = 1; k <= max; k++) st["n" + k] = leeg();
-    if (!r) return st;
+    if (!r) { st.niveau = Math.min(START, max); return st; }
     if (r.n1 || r.n2) {
       for (k = 1; k <= max; k++) if (r["n" + k]) st["n" + k] = r["n" + k];
     } else {
@@ -2963,6 +2963,9 @@ var OEFEN = (function () {
   }
   // Niveau dat je nu krijgt
   function versie(opslag, id) { return stand(opslag, id).niveau; }
+  // Startniveau volgens de keuze van de gebruiker (js/app.js, nivKeuze); geldt alleen voor gesprekken zonder resultaat
+  var START = 1;
+  function zetStart(n) { START = Math.max(1, Math.min(4, n || 1)); }
 
   // Resultaat van een gesprek: afgerond = je bent tot het eind gekomen op het goede pad
   function resultaat(goed, totaal, afgerond) {
@@ -2998,7 +3001,7 @@ var OEFEN = (function () {
       for (var k = 1; k <= st.max; k++) if (st["n" + k].gehaald) v.stappen++;
       if (st.voltooid) v.voltooid++;
       if (st.keer) v.gestart++;
-      if (st.niveau > MIN_VERS) v.verdieping++;
+      if (st.keer && st.niveau > MIN_VERS) v.verdieping++;
     });
     return v;
   }
@@ -3059,7 +3062,7 @@ var OEFEN = (function () {
 
   return {
     SCENES: SCENES, SLUIT_FOUT: SLUIT_FOUT, SLUIT_FOUT_U: SLUIT_FOUT_U, DREMPEL: DREMPEL,
-    scene: scene, volgendeScene: volgendeScene, versie: versie, resultaat: resultaat, bijwerken: bijwerken,
+    scene: scene, volgendeScene: volgendeScene, versie: versie, zetStart: zetStart, resultaat: resultaat, bijwerken: bijwerken,
     MAX_FOUT: MAX_FOUT, MAX_MATIG: MAX_MATIG, HERSTEL: HERSTEL, EMOTIE: EMOTIE, EMOTIE_U: EMOTIE_U, NIVEAUS: NIVEAUS, aantal: aantal, stand: stand, voortgang: voortgang, reset: reset, vertaling: vertaling, VERTALING: VERTALING,
     reactie: reactie, vertraging: vertraging, schud: schud, GEBRUIKER: GEBRUIKER, maakFout: maakFout, foutUitleg: foutUitleg, herhaal: herhaal, TAAL: TAAL,
     FOUTSOORT: FOUTSOORT, GRADEN: GRADEN, REGEL: REGEL, foutRegel: foutRegel, venster: venster, doelGraad: doelGraad, fouten: fouten, FOUT_REGELS: FOUT_REGELS, SCHRIFT: SCHRIFT, alleenSchrift: alleenSchrift, REGEL_LINK: REGEL_LINK, regelLink: regelLink, FOUT_TIP: FOUT_TIP, vraagNog: vraagNog

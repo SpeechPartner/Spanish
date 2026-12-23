@@ -31,3 +31,6 @@ python3 /home/claude/werk/teamreview/patch-teamreview.py $DOEL
 python3 /home/claude/werk/samen/patch-samen.py $DOEL
 # Titel in twee regels
 python3 /home/claude/werk/titel/patch-titel.py $DOEL
+# Rustige knoppen in de banner en eigen niveau (alleen testversie)
+python3 /home/claude/werk/banner/patch-banner.py $DOEL
+python3 /home/claude/werk/niveau/patch-niveau.py $DOEL

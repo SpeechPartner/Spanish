@@ -800,3 +800,20 @@ body.speels nav.bottomnav#nav .btn.deel-btn.active::before, body.speels nav.bott
 .samen-of { font-size: 14px; font-weight: 700; opacity: .8; }
 .samen-terug, .samen-bezig, .samen-eens { font-size: 14px; margin-top: 4px; }
 .samen-regel { cursor: default; }
+
+/* Titel: naam boven, taal groot eronder; past zich aan de ruimte tussen de ara en de i-knop aan */
+body .brand h1 .t-naam, body .brand h1 .t-taal { display: block; line-height: 1.08; white-space: nowrap; }
+body .brand h1 .t-naam { font-size: clamp(9px, calc((100vw - 264px) / 7.28), 20px); }
+body .brand h1 .t-taal { font-size: clamp(15px, calc((100vw - 264px) / 4.05), 27px); }
+
+/* Rustige banner: i en tandwiel zonder vak, microfoon en camera in het invoerveld; tikvlakken blijven 44 px */
+body.speels:not(.cafe) header.top .brand .iconbtn { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--head-ink, #fff) !important; font-size: 25px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; }
+body.speels:not(.cafe) header.top .brand .iconbtn.on, body.speels:not(.cafe) header.top .brand .iconbtn:active { background: rgba(127, 127, 127, .35) !important; }
+body.speels:not(.cafe) header.top #infoBtn .info-i { font-size: 16px; width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; box-sizing: border-box; padding-right: 1px; }
+body.speels:not(.cafe) header.top .transbar { gap: 0; align-items: center; background: var(--card); border: 3px solid var(--ink-k); border-radius: 14px; padding: 0 2px 0 0; }
+body.speels.th-donker:not(.cafe) header.top .transbar, body.speels.th-nacht:not(.cafe) header.top .transbar { border: 2px solid #4a3f7d; background: #120f24; padding: 1px 3px 1px 1px; }
+body.speels:not(.cafe) header.top .transbar:focus-within { outline: 3px solid var(--s, #ffd400); outline-offset: 1px; }
+body.speels:not(.cafe)[data-lang] header.top .transbar input#vtxt { border: 0; box-shadow: none; background: transparent; outline: 0; }
+body.speels:not(.cafe) header.top .transbar .btn.mic:not(.rec) { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ink-k) !important; }
+body.speels:not(.cafe) header.top .transbar .btn.mic { flex: 0 0 auto; min-width: 44px; min-height: 44px; margin: 0; padding: 0 6px; }
+body.speels:not(.cafe) header.top .transbar .btn.mic.rec { border: 0 !important; box-shadow: none !important; border-radius: 10px; }
