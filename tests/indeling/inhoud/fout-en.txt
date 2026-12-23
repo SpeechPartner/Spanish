@@ -1,0 +1,45 @@
+kennismaken/1/1|My name is Anna|My name are Anna|werkwoord|1|en-is2
+kennismaken/2/1|Nice to meet you|Nice to meet your|zinsbouw|3|en-pron
+kennismaken/2/4|I'd love to|I'd love it to|zinsbouw|3|en-love
+station/1/1|A ticket to Oxford|A ticket at Oxford|zinsbouw|2|en-voorzetsel
+weg/1/1|Where is the|Where are the|werkwoord|2|en-is2
+taxi/1/1|on Oxford Street|at the Oxford Street|zinsbouw|2|en-voorzetsel
+taxi/1/3|Keep the change|Keep the rest|zinsbouw|2|en-change
+taxi/2/1|on Oxford Street|in the Oxford Street|zinsbouw|3|en-voorzetsel
+taxi/2/4|Say hello to your|Say hello at your|zinsbouw|3|en-voorzetsel
+cafe/1/1|A white coffee|A coffee white|volgorde|2|en-adj
+cafe/1/3|a cheese scone|a scone cheese|volgorde|2|en-adj
+cafe/2/1|I'd like|I like|werkwoord|3|en-idlike
+cafe/2/3|sounds delicious|sounds deliciously|bijvoeglijk|4|en-sound
+restaurant/1/1|two people|two peoples|zinsbouw|2|en-people2
+restaurant/1/3|Sounds great|Sound great|werkwoord|2|en-3s
+restaurant/2/1|We really liked it|We really have liked it|werkwoord|3|en-past
+restaurant/2/2|to try the|trying the|werkwoord|3|en-towant
+restaurant/2/3|a bottle of that|a bottle that|zinsbouw|3|en-of
+betalen/1/1|How much is it|How many is it|zinsbouw|2|en-many
+betalen/1/3|a bag|an bag|lidwoord|2|en-an
+hotel/1/2|my passport|mine passport|zinsbouw|2|en-my
+dokter/1/1|I have a very sore throat|I am a very sore throat|werkwoord|2|en-have
+dokter/1/2|not taking anything|not take anything|werkwoord|2|en-ing
+afspraak/1/1|to make an appointment|to do an appointment|werkwoord|2|en-make
+wonen/1/2|is internet included|internet is included|volgorde|2|en-vraag
+wonen/1/3|On the first|In the first|zinsbouw|2|en-voorzetsel
+uitnodiging/1/1|What time|What hour|zinsbouw|2|en-time
+uitnodiging/2/3|I've never tried|I've never try|werkwoord|3|en-part
+uitnodiging/2/4|Shall I bring|Shall I to bring|werkwoord|3|en-to
+uitnodiging/3/1|The food was|The food were|werkwoord|3|en-was
+uitnodiging/3/2|helped me choose|helped me choosing|werkwoord|4|en-help
+uitnodiging/3/3|haven't played|didn't played|werkwoord|4|en-didnt
+toerist/1/1|behind you|behind your|zinsbouw|2|en-pron
+toerist/1/3|is beautiful|is beautifully|bijvoeglijk|2|en-sound
+toerist/2/1|behind you|behind of you|zinsbouw|3|en-voorzetsel
+toerist/2/4|does it start|it starts|volgorde|3|en-wh
+praatjes/1/1|it's very hot|it makes very hot|werkwoord|2|en-weather
+praatjes/4/1|Are you OK|Is you OK|werkwoord|3|en-is2
+praatjes/4/2|you'll be well looked after|you'll be good looked after|bijvoeglijk|4|en-ly
+praatjes/4/4|thanks to you|thanks from you|zinsbouw|4|en-voorzetsel
+sollicitatie/1/1|for inviting me|for invite me|werkwoord|2|en-ing2
+sollicitatie/2/3|listened to him|listened him|zinsbouw|4|en-voorzetsel
+sollicitatie/2/4|What is a normal day like|How is a normal day like|zinsbouw|4|en-like
+sollicitatie/3/2|as long as you let me know|as long as you will let me know|werkwoord|5|en-tijdzin
+sollicitatie/3/3|I've seen that|I've saw that|werkwoord|4|en-part

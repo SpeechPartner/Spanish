@@ -1,0 +1,49 @@
+kennismaken/1/1|Ik heet Anna|Ik heten Anna|werkwoord|1|nl-ikstam
+kennismaken/1/3|ik kook graag|ik graag kook|volgorde|2|nl-graag
+station/1/1|Een kaartje naar|Een kaartje aan|zinsbouw|2|nl-voorzetsel
+weg/1/1|het Rijksmuseum|de Rijksmuseum|lidwoord|2|nl-dehet
+taxi/1/1|in de Kalverstraat|in het Kalverstraat|lidwoord|2|nl-dehet
+taxi/1/3|het wisselgeld|de wisselgeld|lidwoord|2|nl-dehet
+taxi/2/3|Dat moet moeilijk zijn|Dat moet moeilijk is|werkwoord|3|nl-inf
+taxi/2/4|het wisselgeld|de wisselgeld|lidwoord|3|nl-dehet
+cafe/1/1|Een koffie met melk|Een koffie bij melk|zinsbouw|2|nl-voorzetsel
+cafe/1/2|Ik blijf hier|Ik blijven hier|werkwoord|1|nl-ikstam
+cafe/1/3|een stuk kersenvlaai|een stuk van kersenvlaai|zinsbouw|2|nl-stuk
+restaurant/1/2|twee glazen|twee glas|zinsbouw|2|nl-meervoud
+restaurant/1/3|Twee keer|Twee keren|zinsbouw|2|nl-keer
+restaurant/2/1|voor twee|van twee|zinsbouw|3|nl-voorzetsel
+restaurant/2/2|Dan nemen we|Dan we nemen|volgorde|3|nl-inversie
+restaurant/3/3|raad je ons dan in plaats daarvan aan|aanraad je ons dan in plaats daarvan|volgorde|4|nl-scheid
+restaurant/3/4|Zeg hem|Zeg hij|zinsbouw|4|nl-hem
+betalen/1/2|telefoon betalen|telefoon te betalen|zinsbouw|2|nl-te
+betalen/1/3|een tasje, als dat kan|een tasje, als kan dat|volgorde|2|nl-bijzin
+betalen/2/1|En jij|En je|zinsbouw|3|nl-jijje
+betalen/2/2|dat neem ik mee|dat meeneem ik|volgorde|3|nl-scheid
+betalen/2/3|ik betaal contant|ik betalen contant|werkwoord|2|nl-ikstam
+hotel/1/2|mijn paspoort|mij paspoort|zinsbouw|2|nl-mijn
+dokter/1/3|Drie keer per dag|Drie keer voor dag|zinsbouw|2|nl-voorzetsel
+dokter/2/1|nu hoest ik|nu ik hoest|volgorde|3|nl-inversie
+dokter/2/2|er niet van slapen|niet er van slapen|volgorde|4|nl-er
+afspraak/1/3|Hartelijk dank|Harte dank|zinsbouw|2|nl-dank
+openingstijden/1/1|gaat u morgen open|u gaat morgen open|volgorde|2|nl-vraag
+openingstijden/3/1|van twaalf personen|van twaalf persoon|zinsbouw|3|nl-meervoud
+openingstijden/3/4|Hartelijk dank|Harte dank|zinsbouw|3|nl-dank
+wonen/1/1|de kamer|het kamer|lidwoord|2|nl-dehet
+wonen/1/2|is internet ook|internet is ook|volgorde|2|nl-vraag
+wonen/1/3|Op één maart|In één maart|zinsbouw|2|nl-voorzetsel
+uitnodiging/1/1|Hoe laat|Welk uur|zinsbouw|2|nl-laat
+uitnodiging/2/1|Natuurlijk kom ik|Natuurlijk ik kom|volgorde|3|nl-inversie
+uitnodiging/2/4|Zal ik iets meenemen|Zal ik meenemen iets|volgorde|3|nl-inf
+toerist/1/1|de kerk|het kerk|lidwoord|2|nl-dehet
+toerist/2/1|de kerk|het kerk|lidwoord|3|nl-dehet
+toerist/2/4|Hoe laat begint het|Hoe laat het begint|volgorde|3|nl-vraag
+praatjes/1/1|het is erg warm|het maakt erg warm|werkwoord|2|nl-weer
+praatjes/1/3|Tot straks|Naar straks|zinsbouw|2|nl-tot
+praatjes/2/2|is net met pensioen|heeft net met pensioen|werkwoord|3|nl-ben
+praatjes/2/3|Je bent een schat|Je is een schat|werkwoord|2|nl-ben
+praatjes/3/1|Maak je ze zelf|Maakt je ze zelf|werkwoord|3|nl-jij
+praatjes/3/2|Hoe was het|Hoe waren het|werkwoord|3|nl-ben
+praatjes/4/1|Gaat het goed met je|Gaat het goed bij je|zinsbouw|4|nl-voorzetsel
+praatjes/4/2|bij je dochter word je|bij je dochter je wordt|volgorde|4|nl-inversie
+praatjes/4/3|zo voor zorgen|zo van zorgen|zinsbouw|4|nl-voorzetsel
+sollicitatie/1/1|voor de uitnodiging|voor het uitnodiging|lidwoord|2|nl-dehet

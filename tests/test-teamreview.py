@@ -80,8 +80,8 @@ with sync_playwright() as p:
     # Naslag
     pg.evaluate(ZET, "S.tab='naslag'"); check(pg.locator("main .tegel").count() == 4, "Naslag: vier tegels")
     pg.locator("main .tegel", has_text="Regels en grammatica").click(); pg.wait_for_timeout(700)
-    r = pg.evaluate("() => [document.querySelectorAll('.vouw').length, document.querySelectorAll('.vouw.dicht').length]"); check(r == [11, 10], "Regels: elf kaarten, alleen de eerste open", r)
-    pg.locator(".vouw-kop").nth(7).click(); check("Madrid está en España." in pg.inner_text("main"), "regel 8 opent, met de plaatsregel")
+    r = pg.evaluate("() => [document.querySelectorAll('.vouw').length, document.querySelectorAll('.vouw.dicht').length]"); check(r == [16, 15], "Regels: zestien kaarten, alleen de eerste open", r)
+    pg.locator(".vouw-kop").nth(4).click(); check("Madrid está en España." in pg.inner_text("main"), "regel 5 (ser of estar) opent, met de plaatsregel")
     for tab in ("Grammatica", "Patronen", "Regels"):
         pg.locator("main .sub-tab", has_text=tab).click(); pg.wait_for_timeout(300); check(pg.locator("main .sub-tab.active", has_text=tab).count() == 1 and pg.locator(".deel-btn.active").get_attribute("data-deel") == "naslag", "tabje " + tab)
     pg.evaluate(ZET, "S.tab='naslag';S.nsQ=''"); pg.fill(".ns-zoek", "gusta"); pg.wait_for_timeout(500)

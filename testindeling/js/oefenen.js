@@ -1220,7 +1220,7 @@ var OEFEN = (function () {
         o("Me encuentro dentro de un cajón.", "fout", g("Ik bevind me in een la.", "I find myself inside a drawer.", "Ich befinde mich in einer Schublade.", "Je me trouve dans un tiroir."))
       ] },
       { p: "¿Desde cuándo duerme mal? ¿Le preocupa algo?", opts: [
-        o("Desde hace un mes. Tengo mucho trabajo y me cuesta desconectar por la noche.", "goed", g("Al een maand. Ik heb veel werk en het lukt me 's avonds moeilijk om los te laten.", "For a month. I have a lot of work and I find it hard to switch off at night.", "Seit einem Monat. Ich habe viel Arbeit und kann abends schlecht abschalten.", "Depuis un mois. J'ai beaucoup de travail et j'ai du mal à décrocher le soir."), ["Es muy común. ¿Mira el móvil antes de dormir?"]),
+        o("Desde hace un mes. Tengo mucho trabajo y me cuesta desconectar por la noche.", "goed", g("Al een maand. Ik heb veel werk en ik kan 's avonds moeilijk loslaten.", "For a month. I have a lot of work and I find it hard to switch off at night.", "Seit einem Monat. Ich habe viel Arbeit und kann abends schlecht abschalten.", "Depuis un mois. J'ai beaucoup de travail et j'ai du mal à décrocher le soir."), ["Es muy común. ¿Mira el móvil antes de dormir?"]),
         o("Un poco.", "matig", g("Een beetje.", "A little.", "Ein bisschen.", "Un peu."), ["Bueno, si empeora, vuelva. Cuídese."]),
         o("Me preocupa el color del lunes.", "fout", g("Ik maak me zorgen over de kleur van maandag.", "I'm worried about the colour of Monday.", "Mich beunruhigt die Farbe des Montags.", "La couleur du lundi m'inquiète."))
       ] },
@@ -2609,11 +2609,12 @@ var OEFEN = (function () {
   };
   // 5.4: bij welke regel (tabblad Regels, index in RULES van deze app) een fout hoort, voor de knop 📖 Regel
   var REGEL_LINK = {
-    "es-usted": 8, "es-gustar": 6, "es-gustan": 6, "es-serestar": 7, "es-estaen": 7, "es-ser": 7, "es-yo": 4, "es-genus": 0, "es-del": 0, "es-genirr": 0, "es-adj": 10, "es-vraag": 2, "es-accent": 2,
+    "es-usted": 8, "es-gustar": 6, "es-gustan": 6, "es-serestar": 7, "es-estaen": 7, "es-ser": 7, "es-yo": 4, "es-genus": 0, "es-del": 13, "es-genirr": 0, "es-adj": 10, "es-vraag": 2, "es-accent": 2,
     "de-genus": 0, "de-v2": 2, "de-bijzin": 3, "de-ichbin": 4, "de-kein": 6,
     "en-is": 0, "en-3s": 0, "en-iam": 1, "en-weare": 1, "en-was": 1, "en-meervoud": 2, "en-an": 3, "en-do": 4, "en-does": 4, "en-wh": 4, "en-doesnt": 5, "en-didnt": 5, "en-ing": 6, "en-irr": 7, "en-past": 7,
-    "fr-genre": 0, "fr-du": 0, "fr-pluriel": 1, "fr-je": 2, "fr-nepas": 4, "fr-etre": 6, "fr-adj": 7, "fr-plaats": 7, "fr-genirr": 0,
-    "nl-dehet": 0, "nl-ons": 0, "nl-meervoud": 1, "nl-inversie": 2, "nl-bijzin": 3, "nl-ikben": 4, "nl-zijn": 4, "nl-geen": 5, "nl-sterk": 6
+    "fr-genre": 0, "fr-du": 12, "fr-pluriel": 1, "fr-je": 2, "fr-nepas": 4, "fr-etre": 6, "fr-adj": 7, "fr-plaats": 7, "fr-genirr": 0,
+    "nl-dehet": 0, "nl-ons": 0, "nl-meervoud": 1, "nl-inversie": 2, "nl-bijzin": 3, "nl-ikben": 4, "nl-zijn": 14, "nl-geen": 5, "nl-sterk": 6,
+    "es-tener": 11, "es-tenerque": 11, "es-hay": 12, "es-estahay": 12, "es-ira": 14, "es-pron": 15, "es-pronvolg": 15, "es-inflo": 15, "es-pers": 4, "es-hace": 11, "de-sie": 9, "de-modaal": 10, "de-zu": 10, "de-dativ": 11, "de-dat2": 11, "de-wo": 11, "de-trenn": 12, "de-part": 13, "de-akk": 5, "de-frage": 7, "de-verb": 4, "de-getal": 1, "fr-vous": 9, "fr-vousez": 9, "fr-pasde": 10, "fr-beaucoup": 10, "fr-au": 12, "fr-inf": 11, "fr-avoir": 6, "fr-partirr": 6, "fr-verb": 3, "en-idlike": 9, "en-to": 9, "en-towant": 9, "en-there": 10, "en-thereare": 10, "en-voorzetsel": 11, "en-will": 12, "en-perfect": 13, "en-since": 13, "en-part": 13, "en-is2": 1, "en-vraag": 4, "nl-ikstam": 9, "nl-jij": 9, "nl-u": 10, "nl-jijje": 10, "nl-te": 11, "nl-inf": 11, "nl-scheid": 12, "nl-scheidbaar": 12, "nl-adje": 13, "nl-deelwoord": 14, "nl-vraag": 7, "nl-ben": 4
   };
   function regelLink(info) { var i = info && REGEL_LINK[info.regel]; return typeof i === "number" && String(info.regel).slice(0, 2) === TAAL ? i : null; }
   // 5.4: een korte tip (zonder het antwoord) als je eerst zelf mag zoeken
@@ -2889,6 +2890,10 @@ var OEFEN = (function () {
             if (o.k !== "fout" || o.echt) return;
             var f = maakFout(goed.es, TAAL, !!sc.u, bi + n, doel);
             o.onzin = o.es; o.onzinGl = o.gl;
+            var h = FOUT_HAND[sc.id + "/" + v + "/" + (bi + 1)];
+            if (h && goed.es.indexOf(h[0]) >= 0) {
+              var hz = goed.es.replace(h[0], h[1]); o.es = hz; o.gl = goed.gl; o.echt = { soort: h[2], graad: h[3], regel: h[4], juist: h[0], fout: h[1], goed: goed.es }; return;
+            }
             if (f) { o.es = f.es; o.gl = goed.gl; o.echt = { soort: f.soort, graad: f.graad, regel: f.regel, juist: f.juist, fout: f.fout, goed: goed.es }; return; }
             // geen regel past (of alleen een veel te moeilijke op een laag niveau): een echt antwoord dat bij een andere
             // vraag in dit gesprek hoort (je hebt de vraag verkeerd begrepen)
@@ -3177,6 +3182,75 @@ var OEFEN = (function () {
   });
   KORT.forEach(function (x) { var op = optie(beurtVan(x[0], x[1], x[2]), "matig"); op.es = x[3]; op.gl = x[4]; op.r = x[5]; op.ok = true; });
   var NU = zinnen(); Object.keys(VOORAF).forEach(function (z) { if (!NU[z]) delete VERTALING[z]; });   // zinnen die niet meer voorkomen
+  // ---------- Handgeschreven fouten: plek -> [goed stuk, fout stuk, soort, moeilijkheid, regel] ----------
+  var FOUT_HAND = {
+    "kennismaken/1/2": ["Soy de Utrecht","Estoy de Utrecht","werkwoord",2,"es-ser"],
+    "kennismaken/2/2": ["Soy de Utrecht","Estoy de Utrecht","werkwoord",3,"es-ser"],
+    "kennismaken/2/4": ["¿A qué hora","¿En qué hora","zinsbouw",3,"es-hora"],
+    "station/1/3": ["Del andén","De la andén","lidwoord",2,"es-del"],
+    "taxi/2/2": ["te gusta vivir","te gusta vives","werkwoord",3,"es-inf"],
+    "taxi/2/3": ["¿Hablas mucho","¿Hablan mucho","werkwoord",3,"es-pers"],
+    "cafe/2/2": ["me recomiendas","me recomiendo","werkwoord",3,"es-pers"],
+    "cafe/2/4": ["Ojalá pueda","Ojalá puedo","werkwoord",3,"es-subj"],
+    "restaurant/1/1": ["dos personas","dos persona","zinsbouw",2,"es-getal"],
+    "restaurant/1/3": ["Dos paellas","Dos paella","zinsbouw",2,"es-getal"],
+    "restaurant/2/1": ["gustó mucho","gustó muy","zinsbouw",3,"es-muy"],
+    "restaurant/2/4": ["nuestro aniversario","nuestra aniversario","lidwoord",3,"es-genus"],
+    "restaurant/3/1": ["hemos vuelto","hemos volvido","werkwoord",4,"es-part"],
+    "restaurant/3/2": ["puede comer","puede come","werkwoord",3,"es-inf"],
+    "restaurant/3/3": ["qué nos recomiendas","qué nosotros recomiendas","zinsbouw",4,"es-pron"],
+    "restaurant/4/2": ["orgulloso de","orgulloso con","zinsbouw",4,"es-prep"],
+    "restaurant/4/3": ["Admiro mucho a tu padre","Admiro mucho tu padre","zinsbouw",5,"es-apersonal"],
+    "restaurant/4/4": ["muchos años","muchas años","bijvoeglijk",4,"es-adj"],
+    "betalen/1/1": ["¿Cuánto es?","¿Cómo mucho es?","zinsbouw",2,"es-cuanto"],
+    "hotel/1/2": ["mi pasaporte","me pasaporte","zinsbouw",2,"es-me"],
+    "hotel/2/2": ["qué estudia su","qué estudias su","werkwoord",3,"es-pers"],
+    "hotel/2/4": ["buenas noches","buenos noches","bijvoeglijk",3,"es-adj"],
+    "openingstijden/1/1": ["¿A qué hora","¿En qué hora","zinsbouw",2,"es-hora"],
+    "openingstijden/1/2": ["cierran","cierramos","werkwoord",2,"es-pers"],
+    "wonen/1/2": ["está incluido","es incluido","werkwoord",2,"es-serestar"],
+    "uitnodiging/1/1": ["¿A qué hora?","¿En qué hora?","zinsbouw",2,"es-hora"],
+    "toerist/2/2": ["su casa","sus casa","lidwoord",3,"es-su"],
+    "toerist/2/4": ["¿A qué hora","¿En qué hora","zinsbouw",3,"es-hora"],
+    "toerist/3/1": ["¡Hay muchísima","¡Está muchísima","werkwoord",4,"es-hay"],
+    "toerist/3/3": ["con nosotros","con nos","zinsbouw",4,"es-pron"],
+    "toerist/4/2": ["orgullosa de ti","orgullosa de tú","zinsbouw",4,"es-pron"],
+    "toerist/4/3": ["¿Cómo era ella","¿Cómo estaba ella","werkwoord",5,"es-ser"],
+    "toerist/4/4": ["soñado con","soñado de","zinsbouw",5,"es-prep"],
+    "toerist/4/5": ["cuando llegues","cuando llegas","werkwoord",5,"es-cuando"],
+    "praatjes/1/1": ["hace mucho calor","es mucho calor","werkwoord",2,"es-hace"],
+    "praatjes/3/2": ["encantaría saberlo","encantaría lo saber","volgorde",4,"es-inflo"],
+    "praatjes/3/3": ["yo lo limpio","yo limpio lo","volgorde",3,"es-pron"],
+    "sollicitatie/1/1": ["por invitarme","para invitarme","zinsbouw",2,"es-gracias"]
+  };
+  REGEL["es-inf"] = RG("Na gustar, poder, querer en necesitar komt het hele werkwoord: me gusta vivir aquí, no puede comer.", "After gustar, poder, querer and necesitar comes the infinitive: me gusta vivir aquí, no puede comer.", "Nach gustar, poder, querer und necesitar steht der Infinitiv: me gusta vivir aquí, no puede comer.", "Après gustar, poder, querer et necesitar, on met l'infinitif : me gusta vivir aquí, no puede comer.", "Después de gustar, poder, querer y necesitar va el infinitivo: me gusta vivir aquí, no puede comer.");
+  REGEL["es-pers"] = RG("De uitgang van het werkwoord zegt wie iets doet: hablo (ik), hablas (jij), habla (hij, zij, u), hablan (zij).", "The verb ending tells you who does it: hablo (I), hablas (you), habla (he, she, formal you), hablan (they).", "Die Endung des Verbs zeigt, wer etwas tut: hablo (ich), hablas (du), habla (er, sie, Sie), hablan (sie).", "La terminaison du verbe indique qui fait l'action : hablo (je), hablas (tu), habla (il, elle, vous), hablan (ils).", "La terminación del verbo dice quién hace la acción: hablo, hablas, habla, hablan.");
+  REGEL["es-getal"] = RG("Na een getal groter dan één staat het woord in het meervoud: dos personas, tres noches.", "After a number above one the noun is plural: dos personas, tres noches.", "Nach einer Zahl über eins steht das Wort im Plural: dos personas, tres noches.", "Après un nombre supérieur à un, le mot est au pluriel : dos personas, tres noches.", "Después de un número mayor que uno, la palabra va en plural: dos personas, tres noches.");
+  REGEL["es-part"] = RG("Sommige werkwoorden hebben een eigen voltooid deelwoord: vuelto (volver), hecho (hacer), visto (ver), dicho (decir).", "Some verbs have their own past participle: vuelto (volver), hecho (hacer), visto (ver), dicho (decir).", "Einige Verben haben ein eigenes Partizip: vuelto (volver), hecho (hacer), visto (ver), dicho (decir).", "Certains verbes ont un participe passé irrégulier : vuelto (volver), hecho (hacer), visto (ver), dicho (decir).", "Algunos verbos tienen un participio irregular: vuelto (volver), hecho (hacer), visto (ver), dicho (decir).");
+  REGEL["es-pron"] = RG("Me, te, nos en lo staan vóór het werkwoord: ¿qué nos recomiendas? Na een voorzetsel zeg je mí, ti of nosotros: de ti, con nosotros.", "Me, te, nos and lo go before the verb: ¿qué nos recomiendas? After a preposition say mí, ti or nosotros: de ti, con nosotros.", "Me, te, nos und lo stehen vor dem Verb: ¿qué nos recomiendas? Nach einer Präposition sagst du mí, ti oder nosotros: de ti, con nosotros.", "Me, te, nos et lo se placent avant le verbe : ¿qué nos recomiendas? Après une préposition, on dit mí, ti ou nosotros : de ti, con nosotros.", "Me, te, nos y lo van delante del verbo: ¿qué nos recomiendas? Después de una preposición se dice mí, ti o nosotros: de ti, con nosotros.");
+  REGEL["es-prep"] = RG("Voorzetsels zijn vaste combinaties: soñar con (dromen van), orgulloso de (trots op). Leer ze samen.", "Prepositions come in fixed pairs: soñar con (dream of), orgulloso de (proud of). Learn them together.", "Präpositionen sind feste Verbindungen: soñar con (träumen von), orgulloso de (stolz auf). Lerne sie zusammen.", "Les prépositions forment des combinaisons fixes : soñar con (rêver de), orgulloso de (fier de). Apprends-les ensemble.", "Las preposiciones forman combinaciones fijas: soñar con, orgulloso de. Apréndelas juntas.");
+  REGEL["es-cuanto"] = RG("Naar de prijs vraag je met ¿Cuánto es? (alles samen) of ¿Cuánto cuesta? (één ding).", "Ask for the price with ¿Cuánto es? (the total) or ¿Cuánto cuesta? (one item).", "Nach dem Preis fragst du mit ¿Cuánto es? (alles zusammen) oder ¿Cuánto cuesta? (eine Sache).", "Pour demander le prix : ¿Cuánto es? (le total) ou ¿Cuánto cuesta? (un article).", "Para preguntar el precio: ¿Cuánto es? (el total) o ¿Cuánto cuesta? (una cosa).");
+  REGEL["es-su"] = RG("Su past zich aan het ding aan, niet aan de persoon: su casa (één huis), sus casas (meer huizen).", "Su agrees with the thing, not the owner: su casa (one house), sus casas (several houses).", "Su richtet sich nach der Sache, nicht nach der Person: su casa (ein Haus), sus casas (mehrere Häuser).", "Su s'accorde avec la chose, pas avec la personne : su casa (une maison), sus casas (plusieurs maisons).", "Su concuerda con la cosa, no con la persona: su casa, sus casas.");
+  REGEL["es-hay"] = RG("Hay betekent er is of er zijn: hay mucha gente. Está gebruik je voor waar iets bekends is.", "Hay means there is or there are: hay mucha gente. Use está for where something known is.", "Hay heißt es gibt: hay mucha gente. Está sagt, wo etwas Bekanntes ist.", "Hay veut dire il y a : hay mucha gente. Está indique où se trouve quelque chose de connu.", "Hay sirve para decir que algo existe: hay mucha gente. Está dice dónde se encuentra algo conocido.");
+  REGEL["es-cuando"] = RG("Gaat cuando over later, dan komt de aanvoegende wijs: cuando llegues a casa. Niet: cuando llegas.", "When cuando is about the future, use the subjunctive: cuando llegues a casa. Not: cuando llegas.", "Geht es bei cuando um die Zukunft, steht der Subjuntivo: cuando llegues a casa. Nicht: cuando llegas.", "Quand cuando parle du futur, on met le subjonctif : cuando llegues a casa. Pas : cuando llegas.", "Si cuando habla del futuro, lleva subjuntivo: cuando llegues a casa. No: cuando llegas.");
+  REGEL["es-hace"] = RG("Het weer zeg je met hace: hace calor, hace frío, hace sol.", "Talk about the weather with hace: hace calor, hace frío, hace sol.", "Über das Wetter sprichst du mit hace: hace calor, hace frío, hace sol.", "Le temps se dit avec hace : hace calor, hace frío, hace sol.", "El tiempo se dice con hace: hace calor, hace frío, hace sol.");
+  REGEL["es-inflo"] = RG("Bij een heel werkwoord plak je lo, la of me erachter: saberlo, comprarla, llamarme.", "With an infinitive, attach lo, la or me to the end: saberlo, comprarla, llamarme.", "Beim Infinitiv hängst du lo, la oder me hinten an: saberlo, comprarla, llamarme.", "À l'infinitif, lo, la ou me se collent à la fin : saberlo, comprarla, llamarme.", "Con el infinitivo, lo, la o me van pegados al final: saberlo, comprarla, llamarme.");
+  // Niveau 2: een lange beurt van de ander komt in losse, korte berichten. Alleen als elke taal evenveel zinnen heeft.
+  function zinDelen(t) { return String(t).replace(/([.!?])\s+(?=[A-ZÀ-ÝÄÖÜ¿¡'’])/g, "$1\u0001").split("\u0001"); }
+  SCENES.forEach(function (sc) {
+    (sc.versies[2] || []).forEach(function (b) {
+      var d = zinDelen(b.p), gl = VERTALING[b.p]; if (!gl || d.length < 2) return;
+      var per = {}, ok = Object.keys(gl).every(function (l) { per[l] = zinDelen(gl[l]); return per[l].length === d.length; }); if (!ok) return;
+      // een groet of uitroep van één of twee woorden hoort bij de zin erna (of ervoor)
+      for (var i = 0; i < d.length && d.length > 1; i++) {
+        if (d[i].split(/\s+/).length > 2) continue;
+        var bij = i < d.length - 1 ? i : i - 1; [d].concat(Object.keys(per).map(function (l) { return per[l]; })).forEach(function (r) { r.splice(bij, 2, r[bij] + " " + r[bij + 1]); }); i = bij - 1;
+      }
+      if (d.length < 2) return;
+      d.forEach(function (z, i) { if (!VERTALING[z]) { var o = {}; Object.keys(per).forEach(function (l) { o[l] = per[l][i]; }); VERTALING[z] = o; } });
+      b.stuk = d;
+    });
+  });
   echteFouten();
 
   return {

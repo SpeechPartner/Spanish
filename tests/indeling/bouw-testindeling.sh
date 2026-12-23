@@ -40,3 +40,9 @@ python3 /home/claude/werk/leerlijn/patch-leerlijn.py $DOEL
 python3 /home/claude/werk/niveau1/patch-niveau1.py $DOEL
 # Instellingen als menu (alleen testversie)
 python3 /home/claude/werk/instellingen/patch-instellingen.py $DOEL
+# Startblok en icoon Ik loop vast (alleen testversie)
+python3 /home/claude/werk/startblok/patch-startblok.py $DOEL
+# Inhoud: handgeschreven fouten, losse berichten op niveau 2, woorden (alleen testversie)
+python3 /home/claude/werk/inhoud/patch-inhoud.py $DOEL
+# Taalregels in leervolgorde met nieuwe regels (alleen testversie)
+python3 /home/claude/werk/regels/patch-regels.py $DOEL

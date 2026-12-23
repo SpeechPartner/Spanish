@@ -1,0 +1,55 @@
+kennismaken/1/1|Je m'appelle Anna|Je suis appelle Anna|werkwoord|1|fr-appelle
+kennismaken/2/1|Je m'appelle Anna|Je suis appelle Anna|werkwoord|2|fr-appelle
+kennismaken/2/4|À quelle heure|À quel heure|bijvoeglijk|3|fr-quel
+station/1/3|Du quai trois|De la quai trois|lidwoord|2|fr-du
+weg/1/2|C'est loin|Il est loin|zinsbouw|2|fr-cest
+weg/1/3|il fait beau|il est beau|werkwoord|2|fr-fait
+taxi/1/2|combien de temps|combien du temps|lidwoord|2|fr-beaucoup
+taxi/4/1|Ma mère a pleuré|Ma mère est pleuré|werkwoord|4|fr-avoir
+taxi/4/2|Après tant d'années|Après tant des années|lidwoord|4|fr-beaucoup
+taxi/4/4|connaîtra déjà quelqu'un|saura déjà quelqu'un|werkwoord|5|fr-savoir
+cafe/1/2|Je reste ici|Je rester ici|werkwoord|1|fr-verb
+restaurant/1/1|Pour deux personnes|Par deux personnes|zinsbouw|2|fr-prep
+restaurant/1/3|Ça a l'air|Ça est l'air|werkwoord|2|fr-air
+restaurant/4/1|Merci de nous avoir invités|Merci de nous être invités|werkwoord|5|fr-avoir
+restaurant/4/2|fier de ce|fier à ce|zinsbouw|4|fr-prep
+restaurant/4/4|beaucoup d'années|beaucoup des années|lidwoord|4|fr-beaucoup
+betalen/1/1|Ça fait combien|Ça est combien|werkwoord|2|fr-combien
+betalen/2/1|Beaucoup de travail|Beaucoup du travail|lidwoord|3|fr-beaucoup
+betalen/2/2|Il sent très bon|Il sent très bien|bijvoeglijk|4|fr-bon
+betalen/2/3|en espèces|avec espèces|zinsbouw|3|fr-prep
+hotel/1/2|mon passeport|ma passeport|lidwoord|2|fr-genre
+hotel/2/2|votre fille étudie|votre fille étudiez|werkwoord|3|fr-verb
+hotel/2/3|très gentille|très gentil|bijvoeglijk|3|fr-adj
+hotel/2/4|bonne nuit|bon nuit|bijvoeglijk|3|fr-adj
+dokter/1/3|Trois fois par jour|Trois fois pour jour|zinsbouw|2|fr-prep
+afspraak/1/2|je ne peux pas|je ne pouvoir pas|werkwoord|1|fr-verb
+afspraak/1/3|Merci beaucoup|Merci très|zinsbouw|2|fr-tres
+afspraak/2/2|vendredi après-midi|sur vendredi après-midi|zinsbouw|3|fr-jour
+afspraak/2/4|À vendredi|Jusqu'à vendredi|zinsbouw|3|fr-aplus
+openingstijden/1/1|À quelle heure|À quel heure|bijvoeglijk|2|fr-quel
+openingstijden/1/2|fermez-vous|ferme-vous|werkwoord|2|fr-vousez
+openingstijden/2/1|demain matin|demain le matin|zinsbouw|3|fr-jour
+openingstijden/2/3|lui faire très plaisir|la faire très plaisir|zinsbouw|4|fr-lui
+openingstijden/2/4|Vous avez été|Vous êtes été|werkwoord|4|fr-avoir
+openingstijden/3/3|ce sont des élèves|ils sont des élèves|zinsbouw|4|fr-cest
+openingstijden/3/4|Merci beaucoup|Merci très|zinsbouw|3|fr-tres
+wonen/1/2|internet est compris|internet est comprendre|werkwoord|2|fr-partirr
+wonen/1/3|Le premier mars|Le un mars|zinsbouw|2|fr-premier
+uitnodiging/1/1|À quelle heure|À quel heure|bijvoeglijk|2|fr-quel
+uitnodiging/3/1|ta famille est|ton famille est|lidwoord|3|fr-genre
+uitnodiging/3/3|je m'en souviens|je me le souviens|zinsbouw|5|fr-en
+uitnodiging/3/4|pensé à moi|pensé de moi|zinsbouw|4|fr-prep
+toerist/2/2|Tu as déjà trouvé|Tu es déjà trouvé|werkwoord|3|fr-avoir
+toerist/2/4|à quelle heure|à quel heure|bijvoeglijk|3|fr-quel
+toerist/4/2|très fière de toi|très fière de tu|zinsbouw|4|fr-toi
+toerist/4/3|Comment était-elle|Comment elle était-elle|volgorde|4|fr-vraag
+toerist/4/5|chez toi|chez tu|zinsbouw|4|fr-toi
+praatjes/1/1|il fait très chaud|il est très chaud|werkwoord|2|fr-fait
+praatjes/1/3|Toi aussi|Tu aussi|zinsbouw|2|fr-toi
+praatjes/3/1|Ça sent|Ça sens|werkwoord|3|fr-verb
+praatjes/3/2|le savoir|savoir le|volgorde|4|fr-pron
+praatjes/3/3|Assieds-toi|Assieds-tu|zinsbouw|4|fr-toi
+sollicitatie/1/1|Merci à vous pour|Merci à vous par|zinsbouw|2|fr-prep
+sollicitatie/3/1|être de nouveau ici|suis de nouveau ici|werkwoord|4|fr-inf
+sollicitatie/3/2|aucun problème|aucune problème|lidwoord|4|fr-genirr

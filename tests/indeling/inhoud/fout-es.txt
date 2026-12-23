@@ -1,0 +1,38 @@
+kennismaken/1/2|Soy de Utrecht|Estoy de Utrecht|werkwoord|2|es-ser
+kennismaken/2/2|Soy de Utrecht|Estoy de Utrecht|werkwoord|3|es-ser
+kennismaken/2/4|¿A qué hora|¿En qué hora|zinsbouw|3|es-hora
+station/1/3|Del andén|De la andén|lidwoord|2|es-del
+taxi/2/2|te gusta vivir|te gusta vives|werkwoord|3|es-inf
+taxi/2/3|¿Hablas mucho|¿Hablan mucho|werkwoord|3|es-pers
+cafe/2/2|me recomiendas|me recomiendo|werkwoord|3|es-pers
+cafe/2/4|Ojalá pueda|Ojalá puedo|werkwoord|3|es-subj
+restaurant/1/1|dos personas|dos persona|zinsbouw|2|es-getal
+restaurant/1/3|Dos paellas|Dos paella|zinsbouw|2|es-getal
+restaurant/2/1|gustó mucho|gustó muy|zinsbouw|3|es-muy
+restaurant/2/4|nuestro aniversario|nuestra aniversario|lidwoord|3|es-genus
+restaurant/3/1|hemos vuelto|hemos volvido|werkwoord|4|es-part
+restaurant/3/2|puede comer|puede come|werkwoord|3|es-inf
+restaurant/3/3|qué nos recomiendas|qué nosotros recomiendas|zinsbouw|4|es-pron
+restaurant/4/2|orgulloso de|orgulloso con|zinsbouw|4|es-prep
+restaurant/4/3|Admiro mucho a tu padre|Admiro mucho tu padre|zinsbouw|5|es-apersonal
+restaurant/4/4|muchos años|muchas años|bijvoeglijk|4|es-adj
+betalen/1/1|¿Cuánto es?|¿Cómo mucho es?|zinsbouw|2|es-cuanto
+hotel/1/2|mi pasaporte|me pasaporte|zinsbouw|2|es-me
+hotel/2/2|qué estudia su|qué estudias su|werkwoord|3|es-pers
+hotel/2/4|buenas noches|buenos noches|bijvoeglijk|3|es-adj
+openingstijden/1/1|¿A qué hora|¿En qué hora|zinsbouw|2|es-hora
+openingstijden/1/2|cierran|cierramos|werkwoord|2|es-pers
+wonen/1/2|está incluido|es incluido|werkwoord|2|es-serestar
+uitnodiging/1/1|¿A qué hora?|¿En qué hora?|zinsbouw|2|es-hora
+toerist/2/2|su casa|sus casa|lidwoord|3|es-su
+toerist/2/4|¿A qué hora|¿En qué hora|zinsbouw|3|es-hora
+toerist/3/1|¡Hay muchísima|¡Está muchísima|werkwoord|4|es-hay
+toerist/3/3|con nosotros|con nos|zinsbouw|4|es-pron
+toerist/4/2|orgullosa de ti|orgullosa de tú|zinsbouw|4|es-pron
+toerist/4/3|¿Cómo era ella|¿Cómo estaba ella|werkwoord|5|es-ser
+toerist/4/4|soñado con|soñado de|zinsbouw|5|es-prep
+toerist/4/5|cuando llegues|cuando llegas|werkwoord|5|es-cuando
+praatjes/1/1|hace mucho calor|es mucho calor|werkwoord|2|es-hace
+praatjes/3/2|encantaría saberlo|encantaría lo saber|volgorde|4|es-inflo
+praatjes/3/3|yo lo limpio|yo limpio lo|volgorde|3|es-pron
+sollicitatie/1/1|por invitarme|para invitarme|zinsbouw|2|es-gracias

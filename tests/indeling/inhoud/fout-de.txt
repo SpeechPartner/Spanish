@@ -1,0 +1,37 @@
+station/1/3|Von Gleis drei|Aus Gleis drei|zinsbouw|2|de-prep
+taxi/1/3|Hier sind zwanzig|Hier ist zwanzig|werkwoord|2|de-verb
+taxi/2/3|Sprechen Sie oft mit ihnen|Sprechen Sie oft zu sie|zinsbouw|3|de-prep
+taxi/2/4|Ihre Mutter|Ihr Mutter|lidwoord|3|de-ihr
+restaurant/1/1|zwei Personen|zwei Person|zinsbouw|2|de-getal
+restaurant/1/3|Das klingt|Das klingen|werkwoord|2|de-verb
+restaurant/2/2|möchten wir den Zander probieren|möchten wir probieren den Zander|volgorde|3|de-modaal
+restaurant/2/4|unseren Jahrestag|unsere Jahrestag|lidwoord|4|de-akk
+restaurant/3/1|wiedergekommen|wiedergekommt|werkwoord|4|de-part
+restaurant/3/4|Sag ihm|Sag ihn|zinsbouw|4|de-dat2
+betalen/1/1|Wie viel kostet es|Wie viel kosten es|werkwoord|2|de-verb
+betalen/1/2|Mit Karte|Bei Karte|zinsbouw|2|de-prep
+betalen/2/1|Und Ihnen|Und Sie|zinsbouw|4|de-dat2
+betalen/2/2|Es riecht sehr gut|Es riecht sehr gute|bijvoeglijk|3|de-adjpred
+hotel/1/2|hier ist mein Pass|hier ist meine Pass|lidwoord|2|de-genus
+hotel/1/3|im Zimmer|in der Zimmer|lidwoord|2|de-genus
+hotel/2/3|Sie sind sehr freundlich|Sie ist sehr freundlich|werkwoord|2|de-sie
+hotel/2/4|gute Nacht|guten Nacht|bijvoeglijk|3|de-gruss
+dokter/1/1|Halsschmerzen|Halsschmerz|zinsbouw|2|de-schmerzen
+dokter/1/3|Dreimal am Tag|Dreimal im Tag|zinsbouw|2|de-prep
+afspraak/1/3|Vielen Dank|Vieler Dank|bijvoeglijk|2|de-gruss
+openingstijden/1/1|Wann öffnen Sie|Wann Sie öffnen|volgorde|2|de-v2
+openingstijden/1/2|wann schließen Sie|wann schließt Sie|werkwoord|2|de-sie
+openingstijden/1/3|Dann komme ich|Dann ich komme|volgorde|2|de-v2
+openingstijden/2/3|sie sich sehr freuen|sie sehr freuen|zinsbouw|4|de-sich
+openingstijden/2/4|Sie waren sehr|Sie war sehr|werkwoord|3|de-sie
+wonen/1/2|ist Internet auch|Internet ist auch|volgorde|2|de-frage
+wonen/1/3|Am ersten März|Im ersten März|zinsbouw|2|de-amim
+wonen/3/2|Rufen wir den Vermieter an|Anrufen wir den Vermieter|volgorde|4|de-trenn
+wonen/3/4|bringe ich den Nachtisch|bringe ich der Nachtisch|lidwoord|4|de-akk
+uitnodiging/1/1|Um wie viel Uhr|Um wie viele Uhr|zinsbouw|2|de-uhr
+toerist/2/2|Hast du ihr Haus schon gefunden|Hast du ihr Haus schon gefindet|werkwoord|3|de-part
+toerist/2/4|fängt es an|anfängt es|volgorde|4|de-trenn
+toerist/3/1|Hier sind unglaublich viele|Hier ist unglaublich viele|werkwoord|3|de-verb
+toerist/3/4|auf dem Platz|auf den Platz|lidwoord|5|de-wo
+praatjes/1/1|es ist sehr heiß|es macht sehr heiß|werkwoord|2|de-wetter
+praatjes/1/3|Bis später|Bis spät|zinsbouw|2|de-gruss

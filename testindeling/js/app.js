@@ -498,7 +498,7 @@
   function viewZinnen() {
     var top = el("div");
     if (S.zinVast) {
-      top.appendChild(el("h2", "", "🆘 " + L(m("Ik loop vast", "I'm stuck", "Ich hänge fest", "Je bloque"))));
+      top.appendChild(el("h2", "", "🤔 " + L(m("Ik loop vast", "I'm stuck", "Ich hänge fest", "Je bloque"))));
       top.appendChild(viewVastlopen());
       return top;
     }
@@ -637,7 +637,100 @@
     if (st.gesprek) { S.gMode = "oefen"; oefStart(id, v); go("gesprek"); return; }
     S.lMode = "opdrachten"; opdStart(id, OPD_STAPPEN.indexOf(st.van), v); go("leren");
   }
+  // ---- Startblok: getallen, dagen en tijd (js/startblok.js) ----
+  // Vijf korte lessen: lezen en luisteren, een tip, en acht vragen die elke keer anders zijn. Klaar = zes van de acht goed.
+  var SB = typeof STARTBLOK !== "undefined" ? STARTBLOK.maak(opdDoel()) : null, SB_VRAGEN = 8, SB_GOED = 6;
+  function sbStand() { var s = store.get("startblok", {}); return s && typeof s === "object" ? s : {}; }
+  function sbAantal() { var s = sbStand(), n = 0; for (var i = 0; i < SB.aantal; i++) if (s[i]) n++; return n; }
+  function sbVolgende() { var s = sbStand(); for (var i = 0; i < SB.aantal; i++) if (!s[i]) return i; return 0; }
+  function sbNaam() { return L(m("Getallen, dagen en tijd", "Numbers, days and time", "Zahlen, Tage und Uhrzeit", "Nombres, jours et heure")); }
+  function sbNaar(x) { S.sb = x; render(); window.scrollTo(0, 0); }
+  function sbKaart() {
+    var n = sbAantal(), b = el("button", "card sb-kaart" + (n === SB.aantal ? " klaar" : "")); b.type = "button";
+    b.appendChild(el("div", "sec-title", "🔢 " + sbNaam() + (n === SB.aantal ? " ✓" : "")));
+    b.appendChild(el("div", "nl", L(m("Vijf korte lessen die je in bijna elk gesprek nodig hebt.", "Five short lessons you need in almost every conversation.", "Fünf kurze Lektionen, die du in fast jedem Gespräch brauchst.", "Cinq courtes leçons utiles dans presque toutes les conversations."))));
+    b.appendChild(el("div", "oef-niv", n + " " + T("van") + " " + SB.aantal + " " + L(m("lessen", "lessons", "Lektionen", "leçons"))));
+    b.addEventListener("click", function () { sbNaar({ les: null }); });
+    return b;
+  }
+  function sbView() {
+    var o = S.sb, w = el("div", "leerpad sb"), terug = el("div", "terug-rij");
+    if (o.les === null) {
+      terug.appendChild(btn("← " + L(m("Leren", "Learn", "Lernen", "Apprendre")), "small terug-sb", function () { sbNaar(null); })); w.appendChild(terug);
+      w.appendChild(el("h2", "", "🔢 " + sbNaam()));
+      var s = sbStand(), vlg = sbVolgende();
+      for (var i = 0; i < SB.aantal; i++) (function (i) {
+        var k = el("div", "card lp-stap" + (s[i] ? " klaar" : "") + (i === vlg && !s[i] ? " nu" : "")), kop = el("div", "lp-stap-kop"); k.setAttribute("data-les", i);
+        kop.appendChild(el("span", "lp-nr", s[i] ? "✓" : String(i + 1))); kop.appendChild(el("span", "sec-title", L(SB.naam(i)))); kop.appendChild(el("span", "lp-min", "± 4 min")); k.appendChild(kop);
+        k.appendChild(btn(s[i] ? L(m("Nog eens", "Again", "Noch einmal", "Encore")) : L(m("Start", "Start", "Start", "Commencer")) + " →", (i === vlg && !s[i] ? "primary " : "") + "small sb-start", function () { sbNaar({ les: i }); }));
+        w.appendChild(k);
+      })(i);
+      return w;
+    }
+    terug.appendChild(btn("← " + sbNaam(), "small terug-sb", function () { sbNaar({ les: null }); })); w.appendChild(terug);
+    w.appendChild(el("h2", "", L(SB.naam(o.les))));
+    if (o.q) { w.appendChild(sbQuiz(o)); return w; }
+    w.appendChild(el("div", "note", L(m("Tik op een vakje om het te horen en zeg het hardop na.", "Tap a box to hear it and repeat it aloud.", "Tippe auf ein Feld, um es zu hören, und sprich es laut nach.", "Touche une case pour l'écouter et répète à voix haute."))));
+    var g = el("div", "sb-tabel" + (o.les === 0 ? " smal" : ""));
+    SB.tabel(o.les, lang).forEach(function (r) {
+      var c = el("button", "sb-vak"); c.type = "button"; c.appendChild(el("span", "sb-teken", r[0])); c.appendChild(el("b", "", r[1]));
+      c.addEventListener("click", function () { speak(r[1]); }); g.appendChild(c);
+    });
+    w.appendChild(g);
+    var t = el("div", "card sb-tip"); t.appendChild(el("div", "", "💡 " + L(SB.tip(o.les)))); w.appendChild(t);
+    w.appendChild(el("h3", "", "💬 " + L(m("In een zin", "In a sentence", "In einem Satz", "Dans une phrase"))));
+    SB.zinnen(o.les).forEach(function (z) {
+      var c = el("div", "card"), r = el("div", "line-row"), tx = el("div", "txt"), d = z[opdDoel()];
+      tx.appendChild(el("div", "es", d)); tx.appendChild(el("div", "nl", L(z))); r.appendChild(tx); r.appendChild(speakBtn(d)); r.appendChild(sterKnop(d, L(z))); c.appendChild(r); w.appendChild(c);
+    });
+    w.appendChild(btn(L(m("Oefenen", "Practise", "Üben", "S'entraîner")) + " →", "primary sb-oefen", function () { o.q = { nr: 0, goed: 0, start: Math.floor(Math.random() * 6) * 6, v: null, keuze: null }; sbNaar(o); }));
+    return w;
+  }
+  function sbQuiz(o) {
+    var q = o.q, w = el("div", "sb-quiz");
+    if (q.nr >= SB_VRAGEN) {
+      var ok = q.goed >= SB_GOED, k = el("div", "card");
+      k.appendChild(el("div", ok ? "ok" : "bad", q.goed + " " + T("van") + " " + SB_VRAGEN + " " + L(m("goed", "correct", "richtig", "justes")) + (ok ? " ✓" : "")));
+      k.appendChild(el("div", "", ok ? L(m("Deze les is klaar.", "This lesson is done.", "Diese Lektion ist geschafft.", "Cette leçon est terminée.")) : L(m("Nog niet genoeg: zes goed is klaar. Bekijk de les nog eens of probeer het opnieuw.", "Not quite: six correct is enough. Look at the lesson again or try once more.", "Noch nicht genug: Mit sechs richtigen bist du fertig. Sieh dir die Lektion noch einmal an oder versuch es erneut.", "Pas encore : il faut six bonnes réponses. Revois la leçon ou réessaie."))));
+      var r0 = el("div", "row"); r0.appendChild(btn(L(m("Nog eens", "Again", "Noch einmal", "Encore")), ok ? "" : "primary", function () { o.q = { nr: 0, goed: 0, start: q.start + 6, v: null, keuze: null }; sbNaar(o); }));
+      r0.appendChild(btn(ok ? L(m("Verder", "Go on", "Weiter", "Continuer")) + " →" : L(m("Bekijk de les", "Look at the lesson", "Lektion ansehen", "Revoir la leçon")), ok ? "primary sb-verder" : "sb-verder", function () { sbNaar(ok ? (sbAantal() < SB.aantal ? { les: sbVolgende() } : { les: null }) : { les: o.les }); }));
+      k.appendChild(r0); w.appendChild(k); return w;
+    }
+    var v = q.v || (q.v = SB.vraag(o.les, lang, q.start + q.nr));
+    w.appendChild(el("div", "oef-niv", L(m("Vraag", "Question", "Frage", "Question")) + " " + (q.nr + 1) + " " + T("van") + " " + SB_VRAGEN));
+    var kaart = el("div", "card big sb-vraag");
+    if (v.soort === "hoor") {
+      kaart.appendChild(el("div", "", L(m("Luister. Wat hoor je?", "Listen. What do you hear?", "Hör zu. Was hörst du?", "Écoute. Qu'entends-tu ?"))));
+      var r = el("div", "row"); r.appendChild(btn("🔊 " + L(m("Luister", "Listen", "Anhören", "Écouter")), "primary sb-luister", function () { speak(v.zeg); }));
+      if (q.toon || q.keuze !== null) kaart.appendChild(el("div", "es", v.zeg)); else r.appendChild(btn(L(m("Toon tekst", "Show text", "Text zeigen", "Afficher le texte")), "small sb-toon", function () { q.toon = true; render(); }));
+      kaart.appendChild(r);
+    } else {
+      kaart.appendChild(el("div", "", v.soort === "na" ? L(m("Wat komt hierna?", "What comes next?", "Was kommt danach?", "Qu'est-ce qui vient après ?")) : L(m("Hoe zeg je dit?", "How do you say this?", "Wie sagst du das?", "Comment dit-on ?"))));
+      kaart.appendChild(el("div", "es sb-groot", v.toon));
+    }
+    w.appendChild(kaart);
+    var lijst = el("div", "quiz-list");
+    v.opts.forEach(function (x) {
+      var b = btn(x, q.keuze === null ? "" : (x === v.goed ? "primary" : ""), function () {
+        if (q.keuze !== null) return; q.keuze = x; var ok = x === v.goed; if (ok) q.goed++; mascotte(ok); if (v.soort !== "hoor") speak(v.goed); render();
+      });
+      b.disabled = q.keuze !== null; b.setAttribute("data-goed", x === v.goed ? "1" : "0"); lijst.appendChild(b);
+    });
+    w.appendChild(lijst);
+    if (q.keuze !== null) {
+      var f = el("div", "card"), goed = q.keuze === v.goed;
+      f.appendChild(el("div", goed ? "ok" : "bad", goed ? T("Goed!") : L(m("Nog niet. Het goede antwoord: ", "Not yet. The right answer: ", "Noch nicht. Die richtige Antwort: ", "Pas encore. La bonne réponse : ")) + v.goed));
+      f.appendChild(btn(L(m("Volgende", "Next", "Weiter", "Suivant")) + " →", "primary sb-volgende", function () {
+        q.nr++; q.v = null; q.keuze = null; q.toon = false; dagPunt();
+        if (q.nr === SB_VRAGEN && q.goed >= SB_GOED) { var s = sbStand(); s[o.les] = 1; store.set("startblok", s); }
+        render();
+      }));
+      w.appendChild(f);
+    }
+    return w;
+  }
   function viewLeerpad() {
+    if (SB && S.sb) return sbView();
     var w = el("div", "leerpad");
     if (S.lpBasis && OEFEN.scene(S.lpBasis) && lpHeeftBasis(S.lpBasis)) return lpBasisView(OEFEN.scene(S.lpBasis));
     if (S.lpOpen && OEFEN.scene(S.lpOpen)) return lpOnderwerp(OEFEN.scene(S.lpOpen));
@@ -659,6 +752,7 @@
       vk.appendChild(btn(L(m("Verder", "Go on", "Weiter", "Continuer")) + " →", "primary small lp-verder-knop", function () { lpStart(vg.id, vg.st, vg.v); }));
       w.appendChild(vk);
     }
+    if (SB) w.appendChild(sbKaart());
     var lijst = el("div", "lp-lijst");
     w.appendChild(el("h2", "", "🏋️ " + L(m("Los oefenen", "Quick practice", "Einzeln üben", "Exercices rapides"))));
     w.appendChild(vandaagTegels());
@@ -2922,7 +3016,9 @@
       w.appendChild(tr);
     }
     w.appendChild(el("div", "note", T("Lees een regel, bekijk de voorbeelden en doe de korte test. Tik op het luidsprekertje om een voorbeeld te horen.")));
-    RULES.forEach(function (r, i) {
+    (REGEL_VOLGORDE || RULES.map(function (r, i) { return i; })).forEach(function (i, plek) {
+      var r = RULES[i];
+      if (REGEL_VOLGORDE && (plek === 0 || plek === REGEL_A1)) w.appendChild(el("h3", "regel-kop", plek === 0 ? "🌱 " + L(m("Begin hier", "Start here", "Fang hier an", "Commence ici")) + " (A1)" : "🌿 " + L(m("Daarna", "Next", "Danach", "Ensuite")) + " (A2)"));
       var c = el("div", "card");
       c.id = "regel-" + i;
       c.appendChild(el("div", "sec-title", L(r.titel)));
@@ -2955,7 +3051,7 @@
         else c.appendChild(el("div", "bad", T("Niet helemaal. Het juiste antwoord is:") + " " + L(r.test.opties[r.test.juist])));
       }
       if (S.regelFocus === i) (S.vouw = S.vouw || {})["r" + i] = true;
-      w.appendChild(vouwKaart(c, "r" + i, i === 0));
+      w.appendChild(vouwKaart(c, "r" + i, plek === 0));
     });
     w.appendChild(btn(T("Opnieuw beginnen"), "", function () { S.rAns = {}; render(); }));
     return w;
@@ -3809,7 +3905,7 @@
       seg.appendChild(b);
     });
     if (d.id === "praten") {
-      var vast = btn("🆘 " + L(m("Ik loop vast", "I'm stuck", "Ich hänge fest", "Je bloque")), "sub-tab vast-knop" + (S.zinVast && S.tab === "zinnen" ? " active" : ""), function () { if (S.listening) stopMic(); S.zinVast = true; if (S.tab === "zinnen") render(); else go("zinnen"); window.scrollTo(0, 0); });
+      var vast = btn("🤔 " + L(m("Ik loop vast", "I'm stuck", "Ich hänge fest", "Je bloque")), "sub-tab vast-knop" + (S.zinVast && S.tab === "zinnen" ? " active" : ""), function () { if (S.listening) stopMic(); S.zinVast = true; if (S.tab === "zinnen") render(); else go("zinnen"); window.scrollTo(0, 0); });
       vast.setAttribute("data-tab", "vastlopen");
       seg.appendChild(vast);
     }
@@ -5554,6 +5650,7 @@
       k: [m("Kies een onderwerp. Je ziet de vijf stappen en hoe ver je bent.", "Choose a topic. You see the five steps and how far you are.", "Wähle ein Thema. Du siehst die fünf Schritte und wie weit du bist.", "Choisis un thème. Tu vois les cinq étapes et où tu en es."),
           m("Kies bovenaan je niveau, van nog nooit gesproken tot gevorderd. Dat bepaalt waar je begint; alles blijft beschikbaar. Wijzigen kan altijd, ook bij Instellingen.", "Choose your level at the top, from never spoken to advanced. It decides where you start; everything stays available. You can always change it, also in Settings.", "Wähle oben dein Niveau, von noch nie gesprochen bis fortgeschritten. Es bestimmt, wo du anfängst; alles bleibt verfügbar. Ändern geht immer, auch in den Einstellungen.", "Choisis ton niveau en haut, de jamais parlé à avancé. Il décide où tu commences ; tout reste disponible. Tu peux toujours le modifier, aussi dans les Réglages."),
           m("Het leerpad gaat in rondes: eerst alle onderwerpen op niveau 1, daarna op niveau 2, 3 en soms 4. Elke stap gebruikt zinnen van dat niveau. Met de knoppen 1, 2, 3 boven de stappen kies je zelf een ander niveau.", "The learning path goes in rounds: first all topics at level 1, then at level 2, 3 and sometimes 4. Each step uses sentences of that level. With the buttons 1, 2, 3 above the steps you can choose another level yourself.", "Der Lernpfad geht in Runden: zuerst alle Themen auf Stufe 1, dann auf Stufe 2, 3 und manchmal 4. Jeder Schritt nutzt Sätze dieser Stufe. Mit den Tasten 1, 2, 3 über den Schritten wählst du selbst eine andere Stufe.", "Le parcours avance par tours : d'abord tous les thèmes au niveau 1, puis au niveau 2, 3 et parfois 4. Chaque étape utilise des phrases de ce niveau. Avec les boutons 1, 2, 3 au-dessus des étapes, tu choisis toi-même un autre niveau."),
+          m("Bij Getallen, dagen en tijd leer je in vijf korte lessen tellen, prijzen verstaan, de dagen, de klok en de maanden. Een les is klaar met zes van de acht vragen goed; de vragen zijn elke keer anders.", "In Numbers, days and time you learn in five short lessons to count, understand prices, the days, the clock and the months. A lesson is done with six of eight questions correct; the questions are different every time.", "Unter Zahlen, Tage und Uhrzeit lernst du in fünf kurzen Lektionen zählen, Preise verstehen, die Tage, die Uhr und die Monate. Eine Lektion ist mit sechs von acht richtigen Antworten geschafft; die Fragen sind jedes Mal anders.", "Dans Nombres, jours et heure, tu apprends en cinq courtes leçons à compter, à comprendre les prix, les jours, l'heure et les mois. Une leçon est terminée avec six bonnes réponses sur huit ; les questions changent à chaque fois."),
           m("De stap met de gekleurde rand is de volgende. Tik op Start.", "The step with the coloured border is next. Tap Start.", "Der Schritt mit dem farbigen Rand ist der nächste. Tippe auf Start.", "L'étape au bord coloré est la suivante. Touche Commencer."),
           m("Met de knop linksboven ga je terug naar het onderwerp.", "Use the button at the top left to go back to the topic.", "Mit der Taste oben links gehst du zurück zum Thema.", "Le bouton en haut à gauche te ramène au thème."),
           m("Is een onderwerp nog te moeilijk? Kies boven stap 1 de stap 0 Eerst de basis: korte zinnen zoals ¡Hola! en Soy..., woord voor woord uitgelegd, met de taalregels voor dat gesprek en een korte check.", "Is a topic still too hard? Above step 1, choose step 0 The basics first: short sentences like ¡Hola! and Soy..., explained word by word, with the language rules for that conversation and a quick check.", "Ist ein Thema noch zu schwer? Wähle über Schritt 1 den Schritt 0 Erst die Grundlagen: kurze Sätze wie ¡Hola! und Soy..., Wort für Wort erklärt, mit den Sprachregeln für dieses Gespräch und einer kurzen Prüfung.", "Un thème est encore trop difficile ? Au-dessus de l'étape 1, choisis l'étape 0 D'abord les bases : des phrases courtes comme ¡Hola! et Soy..., expliquées mot à mot, avec les règles pour cette conversation et une petite vérification.")] },
@@ -5574,7 +5671,7 @@
            "Fertige Sätze pro Situation, zum Beispiel Begrüßen, Essen, Arbeit und Urlaub, mit Übersetzung und Erklärung.",
            "Phrases toutes prêtes par situation, comme saluer, manger, le travail et les vacances, avec traduction et explication."),
       k: [m("Kies bovenaan: Per onderwerp, Per situatie of Wat zeg ik terug?", "Choose at the top: By topic, By situation or What do I say back?", "Wähle oben: Nach Thema, Nach Situation oder Was sage ich zurück?", "Choisis en haut : Par thème, Par situation ou Que répondre ?"),
-          m("Weet je even niets? Tik op 🆘 Ik loop vast, naast de tabjes van Praten.", "Lost for words? Tap 🆘 I'm stuck, next to the Talk tabs.", "Fällt dir nichts ein? Tippe auf 🆘 Ich hänge fest, neben den Tabs von Sprechen.", "Plus d'idée ? Touche 🆘 Je bloque, à côté des onglets de Parler."),
+          m("Weet je even niets? Tik op 🤔 Ik loop vast, naast de tabjes van Praten.", "Lost for words? Tap 🤔 I'm stuck, next to the Talk tabs.", "Fällt dir nichts ein? Tippe auf 🤔 Ich hänge fest, neben den Tabs von Sprechen.", "Plus d'idée ? Touche 🤔 Je bloque, à côté des onglets de Parler."),
           m("Bij Per onderwerp kies je een groep.", "With By topic you choose a group.", "Bei Nach Thema wählst du eine Gruppe.", "Avec Par thème, tu choisis un groupe."),
           m("Tik op het luidsprekertje om een zin te horen.", "Tap the speaker icon to hear a sentence.", "Tippe auf das Lautsprechersymbol, um einen Satz zu hören.", "Touche le haut-parleur pour entendre une phrase."),
           m("Zinnen die je begrijpt verdwijnen. Zet ze terug via Instellingen.", "Sentences you understand disappear. Bring them back via Settings.", "Verstandene Sätze verschwinden. Hol sie über die Einstellungen zurück.", "Les phrases que tu comprends disparaissent. Remets-les via les réglages."),
@@ -5591,7 +5688,7 @@
     { n: m("Vastlopen", "Stuck", "Hänger", "Bloqué"),
       w: m("Wat je zegt als je even niets weet.", "What to say when you don't know what to say.", "Was du sagst, wenn dir nichts einfällt.", "Que dire quand tu ne sais plus quoi dire."),
       k: [m("Een grote zin met luisterknop.", "A large sentence with a listen button.", "Ein großer Satz mit Hörknopf.", "Une grande phrase avec bouton d'écoute."),
-          m("Je vindt 🆘 Ik loop vast als vaste knop bij Praten, naast de tabjes.", "You'll find 🆘 I'm stuck as a fixed button in Talk, next to the tabs.", "Du findest 🆘 Ich hänge fest als festen Knopf bei Sprechen, neben den Reitern.", "Tu trouves 🆘 Je bloque comme bouton fixe dans Parler, à côté des onglets."),
+          m("Je vindt 🤔 Ik loop vast als vaste knop bij Praten, naast de tabjes.", "You'll find 🤔 I'm stuck as a fixed button in Talk, next to the tabs.", "Du findest 🤔 Ich hänge fest als festen Knopf bei Sprechen, neben den Reitern.", "Tu trouves 🤔 Je bloque comme bouton fixe dans Parler, à côté des onglets."),
           m("'Andere zin' laat een nieuwe zin zien.", "'Another phrase' shows a new one.", "'Anderer Satz' zeigt einen neuen.", "« Autre phrase » en affiche une nouvelle."),
           m("Onderaan staat de volledige lijst.", "The full list is at the bottom.", "Unten steht die vollständige Liste.", "La liste complète est en bas.")] },
     { n: m("Nood", "Emergency", "Notfall", "Urgence"),
@@ -6133,6 +6230,8 @@
     zet: function (v, b) { var st = S.oefen; st.versie = v; st.beurt = b; st.shown = []; st.fouten = 0; st.matigen = 0; st.beurtFout = false; st.klaar = false; oefOpties(); } };
   // Partner "is aan het typen…", daarna verschijnt de tekst. Verlopen timers na een nieuwe start doen niets.
   function oefPartner(tekst, k, dan) {
+    var st0 = S.oefen, bt = k === "p" && st0.versie === 2 ? OEFEN.scene(st0.scene).versies[2][st0.beurt] : null;
+    if (bt && bt.stuk && bt.p === tekst) { oefLijnen(bt.stuk, 0, "q", dan || function () {}); return; }   // niveau 2: zin voor zin
     var tok = oefTok();
     S.oefen.typing = true; render(); oefScroll();
     setTimeout(function () {
@@ -7075,7 +7174,7 @@
     var balk = el("div", "oef-balk"), vul = el("div", "oef-balk-vul");
     vul.style.width = Math.round(vg.stappen / vg.totaal * 100) + "%";
     balk.appendChild(vul); kaart.appendChild(balk);
-    kaart.appendChild(el("div", "gsp-uitleg", T("Elk gesprek heeft 3 of 4 niveaus: Basis (korte zinnen, met de vertaling eronder), Verdieping (persoonlijker), Gevorderd (langer, met een kleine complicatie) en Vlot (diep en persoonlijk). Vanaf Verdieping zie je de vertaling als je erop tikt. Gehaald (75% goed en tot het eind): de volgende keer een niveau hoger. Niet gehaald: een niveau terug.")));
+    kaart.appendChild(el("div", "gsp-uitleg", T("Elk gesprek heeft 3 of 4 niveaus: Basis (korte zinnen, met de vertaling eronder), Verdieping (persoonlijker, de ander praat zin voor zin), Gevorderd (langer, met een kleine complicatie) en Vlot (diep en persoonlijk). Vanaf Verdieping zie je de vertaling als je erop tikt. Gehaald (75% goed en tot het eind): de volgende keer een niveau hoger. Niet gehaald: een niveau terug.")));
     w.appendChild(kaart);
     var nogNiet = [];
     OEFEN.SCENES.forEach(function (sc) {

@@ -618,3 +618,14 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .settings .set-blad .setrow label { color: inherit !important; }
 .sub-seg .sub-tab.vast-knop:not(.active) { background: #fff3cd !important; color: #7a4b00 !important; }
 .set-blad[hidden], #setMenu[hidden] { display: none; }
+
+/* Startblok */
+.sb-kaart { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.sb-tabel { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; }
+.sb-tabel.smal { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.sb-vak { min-height: 56px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.sb-vak b { display: block; font-size: 16px; }
+.sb-teken { display: block; font-size: 13px; opacity: .78; }
+.sb-groot { font-size: 26px; }
+
+.regel-kop { margin: 16px 0 6px; }
