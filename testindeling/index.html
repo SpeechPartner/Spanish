@@ -54,8 +54,13 @@
   </div>
   <div id="transOut" class="transout" hidden></div>
   <div id="settings" class="settings" aria-hidden="true">
+    <div id="setMenu">
     <div class="set-kop">⚙ <span data-i18n="Instellingen">Instellingen</span> <span class="note" data-i18n="Wat je zelf instelt. Uitleg en webshop staan bij i.">Wat je zelf instelt. Uitleg en webshop staan bij i.</span></div>
-    <div class="set-groep" data-i18n="Taal en uiterlijk">Taal en uiterlijk</div>
+    <div id="setLijst" class="set-lijst"></div>
+    </div>
+    <section class="set-blad" data-set="taal" hidden>
+    <button class="btn small set-terug" type="button"></button>
+    <h2 class="set-titel" tabindex="-1"></h2>
     <div class="setrow">
       <label><span data-i18n="Taal">Taal</span>
         <select id="langSel">
@@ -76,6 +81,10 @@
         </select>
       </label>
     </div>
+    </section>
+    <section class="set-blad" data-set="leren" hidden>
+    <button class="btn small set-terug" type="button"></button>
+    <h2 class="set-titel" tabindex="-1"></h2>
     <div class="setrow">
       <label class="grow"><span id="nivLbl">Mijn niveau</span>
         <select id="nivSel"></select>
@@ -99,7 +108,10 @@
         </select>
       </label>
     </div>
-    <div class="set-groep" data-i18n="Voorlezen">Voorlezen</div>
+    </section>
+    <section class="set-blad" data-set="stem" hidden>
+    <button class="btn small set-terug" type="button"></button>
+    <h2 class="set-titel" tabindex="-1"></h2>
     <div class="setrow">
       <label class="grow"><span data-i18n="Snelheid van voorlezen">Snelheid van voorlezen</span>
         <span class="speedwrap"><input id="rate" type="range" min="0.5" max="1.2" step="0.1" value="0.9"><b id="rateVal">0.9</b>x</span>
@@ -114,15 +126,10 @@
       <label class="grow chk"><input id="piperOk" type="checkbox"> <span data-i18n="Natuurlijke stem gebruiken (eenmalige download van ongeveer 60 MB bij Hugging Face)">Natuurlijke stem gebruiken (eenmalige download van ongeveer 60 MB bij Hugging Face)</span></label>
       <p id="piperStatus" class="note" role="status" aria-live="polite" hidden></p>
     </div>
-    <div class="set-groep" data-i18n="Zonder internet">Zonder internet</div>
-    <div class="setrow">
-      <button id="offlineAlles" class="btn primary" type="button" data-i18n="Klaar voor offline: alles in één keer downloaden">Klaar voor offline: alles in één keer downloaden</button>
-    </div>
-    <div class="setrow">
-      <label class="grow chk"><input id="bergOk" type="checkbox"> <span data-i18n="Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)">Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)</span></label>
-      <p id="bergStatus" class="note" role="status" aria-live="polite" hidden></p>
-    </div>
-    <div class="set-groep" data-i18n="Gebaren en papegaai">Gebaren en papegaai</div>
+    </section>
+    <section class="set-blad" data-set="toegang" hidden>
+    <button class="btn small set-terug" type="button"></button>
+    <h2 class="set-titel" tabindex="-1"></h2>
     <div class="setrow">
       <label class="grow chk"><input id="tikGebaren" type="checkbox"> <span data-i18n="Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen">Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen</span></label>
     </div>
@@ -132,21 +139,43 @@
     <div class="setrow">
       <label class="grow chk"><input id="papPraat" type="checkbox"> <span data-i18n="Papegaai zegt iets in een tekstwolkje als je lang weg was, lang niet hebt geoefend of op reis bent">Papegaai zegt iets in een tekstwolkje als je lang weg was, lang niet hebt geoefend of op reis bent</span></label>
     </div>
-    <div class="set-groep" data-i18n="Meldingen en gegevens">Meldingen en gegevens</div>
+    </section>
+    <section class="set-blad" data-set="offline" hidden>
+    <button class="btn small set-terug" type="button"></button>
+    <h2 class="set-titel" tabindex="-1"></h2>
+    <div class="setrow">
+      <button id="offlineAlles" class="btn primary" type="button" data-i18n="Klaar voor offline: alles in één keer downloaden">Klaar voor offline: alles in één keer downloaden</button>
+    </div>
+    <div class="setrow">
+      <label class="grow chk"><input id="bergOk" type="checkbox"> <span data-i18n="Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)">Automatische vertaling als de app zelf geen vertaling heeft (eenmalige download van 50 tot 100 MB)</span></label>
+      <p id="bergStatus" class="note" role="status" aria-live="polite" hidden></p>
+    </div>
+    </section>
+    <section class="set-blad" data-set="gegevens" hidden>
+    <button class="btn small set-terug" type="button"></button>
+    <h2 class="set-titel" tabindex="-1"></h2>
+    <div class="set-sub" data-sub="meld"></div>
     <div class="setrow">
       <p id="meldStatus" class="grow note" role="status" aria-live="polite">Foutmeldingen klaar om te versturen: 0</p>
       <button id="meldVerstuur" class="btn" type="button" data-i18n="Verstuur foutmeldingen" hidden>Verstuur foutmeldingen</button>
       <button id="meldWis" class="btn" type="button" data-i18n="Wis foutmeldingen" hidden>Wis foutmeldingen</button>
     </div>
+    <div class="set-sub" data-sub="mijn"></div>
     <div class="setrow">
       <button id="exportData" class="btn" type="button" data-i18n="Exporteer mijn gegevens">Exporteer mijn gegevens</button>
-      <button id="wipeAll" class="btn" type="button" data-i18n="Wis alle gegevens">Wis alle gegevens</button>
     </div>
+    <div class="set-sub" data-sub="opnieuw"></div>
     <div class="setrow">
       <button id="resetUnd" class="btn" type="button" data-i18n="Begrepen items resetten">Begrepen items resetten</button>
       <button id="resetProg" class="btn" type="button" data-i18n="Voortgang resetten">Voortgang resetten</button>
+    </div>
+    <div class="setrow">
+      <button id="wipeAll" class="btn" type="button" data-i18n="Wis alle gegevens">Wis alle gegevens</button>
+    </div>
+    <div class="setrow">
       <p class="note" data-i18n="Woordenlijst: Wiktionary, CC BY-SA 4.0, via kaikki.org">Woordenlijst: Wiktionary, CC BY-SA 4.0, via kaikki.org</p>
     </div>
+    </section>
   </div>
 </header>
 

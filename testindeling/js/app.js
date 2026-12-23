@@ -5633,7 +5633,7 @@
           m("Tolkmodus: jij en je gesprekspartner hebben elk een eigen microfoonknop. Ieder spreekt in de eigen taal; de app vertaalt en leest de vertaling voor.", "Interpreter mode: you and your partner each have your own microphone button. Each speaks in their own language; the app translates and reads the translation aloud.", "Dolmetschmodus: Du und dein Gesprächspartner habt jeweils einen eigenen Mikrofonknopf. Jeder spricht in seiner eigenen Sprache; die App übersetzt und liest die Übersetzung vor.", "Mode interprète : toi et ton interlocuteur avez chacun votre bouton micro. Chacun parle dans sa langue ; l'application traduit et lit la traduction."),
           m("Ligt de telefoon tussen jullie in? Draai in de tolkmodus de bovenkant om, dan kan je gesprekspartner zijn deel van de andere kant lezen. De tolkmodus vind je alleen op de pagina Gesprek.", "Is the phone lying between you? In interpreter mode, turn the top upside down so your partner can read their part from the other side. Interpreter mode is only on the Conversation page.", "Liegt das Telefon zwischen euch? Dreh im Dolmetschmodus den oberen Teil um, dann kann dein Gesprächspartner seinen Teil von der anderen Seite lesen. Den Dolmetschmodus gibt es nur auf der Seite Gespräch.", "Le téléphone est posé entre vous ? En mode interprète, retourne le haut pour que ton interlocuteur lise sa partie de l'autre côté. Le mode interprète se trouve uniquement sur la page Conversation."),
           m("Heeft de app zelf geen vertaling, dan kan een vertaalmodel op je telefoon er een maken (aanzetten bij Instellingen). Je ziet dan 'automatisch' bij de vertaling.", "If the app has no translation of its own, a translation model on your phone can make one (turn it on in Settings). You then see 'automatic' with the translation.", "Hat die App selbst keine Übersetzung, kann ein Übersetzungsmodell auf deinem Telefon eine erstellen (in den Einstellungen einschalten). Bei der Übersetzung steht dann 'automatisch'.", "Si l'application n'a pas de traduction, un modèle de traduction sur ton téléphone peut en faire une (à activer dans les Réglages). Tu vois alors « automatique » à côté de la traduction."),
-          m("Oefengesprek (de vijfde stap bij Leren): antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vloeiend. Je niveau en je voortgang zie je bij Leren > Voortgang; daar kun je een gesprek ook resetten.", "Practice conversation (the fifth step in Learn): answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Fluent. Your level and progress are under Learn > Progress; you can also reset a conversation there.", "Übungsgespräch (der fünfte Schritt unter Lernen): Antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Fließend. Deine Stufe und deinen Fortschritt findest du unter Lernen > Fortschritt; dort kannst du ein Gespräch auch zurücksetzen.", "Conversation d'entraînement (la cinquième étape dans Apprendre) : réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à Courant. Ton niveau et ta progression sont dans Apprendre > Progression ; tu peux aussi y réinitialiser une conversation."),
+          m("Oefengesprek (de vijfde stap bij Leren): antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vlot. Je niveau en je voortgang zie je bij Leren > Voortgang; daar kun je een gesprek ook resetten.", "Practice conversation (the fifth step in Learn): answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Confident. Your level and progress are under Learn > Progress; you can also reset a conversation there.", "Übungsgespräch (der fünfte Schritt unter Lernen): Antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Sicher. Deine Stufe und deinen Fortschritt findest du unter Lernen > Fortschritt; dort kannst du ein Gespräch auch zurücksetzen.", "Conversation d'entraînement (la cinquième étape dans Apprendre) : réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à À l'aise. Ton niveau et ta progression sont dans Apprendre > Progression ; tu peux aussi y réinitialiser une conversation."),
           m("Na een gesprek tik je bovenaan op Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door op een bericht te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, tap Practise this conversation at the top: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping a message are already in My words and sentences.", "Nach einem Gespräch tippst du oben auf Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Tippen auf eine Nachricht nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, touche S'entraîner sur cette conversation en haut : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en touchant un message sont déjà dans Mes mots et phrases."),
           m("Boven het gesprek (op een breed scherm ernaast) staan onderwerpen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Bedanken, Afscheid). Tik erop voor drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "Above the conversation (beside it on a wide screen) are topics (You, Home, Work, Family, Hobbies, Travel, Food, Here, Thanks, Goodbye). Tap one for three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Über dem Gespräch (auf einem breiten Bildschirm daneben) stehen Themen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Danken, Abschied). Tippe darauf für drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "Au-dessus de la conversation (à côté sur un grand écran), il y a des sujets (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Merci, Au revoir). Touche-en un pour trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'app propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
           m("In de tolkmodus stelt de app na een zin van de ander ook antwoorden voor (onder Praat verder), net als in de chat. Tik erop: de app zegt het antwoord in de taal van de ander.", "In interpreter mode, the app also suggests answers after the other person speaks (under Keep talking), just like in the chat. Tap one: the app says the answer in the other person's language.", "Im Dolmetschmodus schlägt die App nach einem Satz des anderen auch Antworten vor (unter Sprich weiter), wie im Chat. Tippe darauf: Die App sagt die Antwort in der Sprache des anderen.", "En mode interprète, l'app propose aussi des réponses après une phrase de l'autre (sous Continue), comme dans le chat. Touche-en une : l'app dit la réponse dans la langue de l'autre."),
@@ -6152,11 +6152,11 @@
   }
   function oefKies(opt) {
     var st = S.oefen, sc = OEFEN.scene(st.scene);
-    st.opts = null; st.totaal++; if (opt.k === "goed") st.goed++;
-    if (opt.k !== "matig") mascotte(opt.k === "goed");   // ara: sprongetje of ondersteboven
-    st.shown.push({ me: true, es: opt.es, gl: opt.gl, gehoord: st.gehoord || null }); st.gehoord = null; st.spraakNoot = null;
+    st.opts = null; st.totaal++; if (opt.k === "goed" || opt.ok) st.goed++;
+    if (opt.k !== "matig" || opt.ok) mascotte(opt.k === "goed" || !!opt.ok);   // ara: sprongetje of ondersteboven
+    st.shown.push({ me: true, es: opt.es, gl: opt.gl, langer: opt.ok ? opdGoed(sc.versies[st.versie][st.beurt]) : null, gehoord: st.gehoord || null }); st.gehoord = null; st.spraakNoot = null;
     if (opt.k === "fout") st.fouten = (st.fouten || 0) + 1;
-    if (opt.k === "matig") st.matigen = (st.matigen || 0) + 1;
+    if (opt.k === "matig" && !opt.ok) st.matigen = (st.matigen || 0) + 1;
     dagPunt();
     // 5.4: op hogere niveaus (vanaf "middel") mag je bij de eerste fout in een beurt eerst zelf zoeken
     var hint = !!(opt.k === "fout" && opt.echt && opt.echt.soort !== "mis" && !st.beurtFout && OEFEN.venster && OEFEN.vraagNog &&
@@ -6169,7 +6169,7 @@
       if (r.uitleg) { st.shown.push({ uitleg: r.uitleg, echt: opt.echt || null, hint: !!r.hint, zin: opt.es }); render(); oefScroll(); }
       if (r.verder) { st.beurt++; st.matigen = 0; st.beurtFout = false; oefPartner(sc.versies[st.versie][st.beurt].p, "p", oefOpties); }
       else if (r.opnieuw) oefOpties();   // fout of kort antwoord: nieuwe kans in dezelfde beurt
-      else oefEindig(opt.k === "goed");
+      else oefEindig(opt.k === "goed" || !!opt.ok);
     });
   }
   // Gesprek klaar: het resultaat wordt op het toestel bewaard en bepaalt de versie van de volgende keer
@@ -6308,6 +6308,10 @@
       line.appendChild(speakBtn(oefNaam(x.es)));
       b.appendChild(line);
       if (x.me && x.gl) b.appendChild(el("div", "chat-tr", oefNaamL(x.gl)));
+      if (x.me && x.langer) {
+        var lg = el("div", "chat-tr oef-langer", "👍 " + L(m("Kort mag hier. Langer kan ook:", "Short is fine here. A longer answer:", "Kurz ist hier in Ordnung. Länger geht auch:", "Court, ça va ici. Plus long :")) + " " + oefNaam(x.langer.es));
+        b.appendChild(lg);
+      }
       if (x.me && x.gehoord) b.appendChild(el("div", "chat-tr oef-gehoord", "🎤 " + x.gehoord));
       var vtr = x.me ? x.gl : OEFEN.vertaling(x.es);
       if (vtr) vlagOp(b, [[oefNaam(x.es), oefNaamL(vtr)]], "oefenen");
@@ -6509,6 +6513,8 @@
   var OPD_PLUS = { betekenis: 1, antwoord1: 0, antwoord2: 1, antwoord3: 2, uitleg2: 3, verbeter: 1 };
   function opdKies(lijst) { return lijst.length ? lijst[(S.opd.o + S.opd.n + (OPD_PLUS[OPD_STAPPEN[S.opd.stap]] || 0)) % lijst.length] : null; }
   function opdBeurten(sc, v) { return (sc.versies[Math.min(Math.max(v, 1), OEFEN.aantal(sc))] || []).filter(function (b) { return b && b.opts && b.opts.length === 3; }); }
+  // Beurten waar een kort antwoord echt te kort is (voor de uitleg); zijn die er niet, dan alle beurten
+  function opdTeKort(sc, v) { var l = opdBeurten(sc, v), k = l.filter(function (b) { return !b.opts.some(function (o) { return o.ok; }); }); return k.length ? k : l; }
   function opdGoed(b) { for (var i = 0; i < b.opts.length; i++) if (b.opts[i].k === "goed") return b.opts[i]; return b.opts[0]; }
   // Zinnen voor de volgorde-opdracht: goede antwoorden van het niveau zelf, vanaf 3 woorden (anders van een niveau lager)
   function opdVolgordeZinnen(sc, niv) {
@@ -6566,9 +6572,10 @@
     w.insertBefore(el("div", "opd-wie", sc.partner.naam), w.firstChild);
     return w;
   }
-  function opdRol(k) { return k === "goed" ? T("Goed antwoord") : (k === "matig" ? T("Te kort") : T("Past niet")); }
+  function opdRol(k, opt) { return opt && opt.ok ? L(m("Kort, maar goed", "Short, but fine", "Kurz, aber gut", "Court, mais bien")) : k === "goed" ? T("Goed antwoord") : (k === "matig" ? T("Te kort") : T("Past niet")); }
   function opdWaarom(k, opt) {
     if (k === "fout" && opt && opt.echt && typeof OEFEN.foutUitleg === "function") { var u = OEFEN.foutUitleg(opt.echt); if (u) return L(u); }
+    if (opt && opt.ok) return L(m("Op deze vraag is een kort antwoord heel gewoon. Met het langere antwoord oefen je meer.", "A short answer is quite normal for this question. With the longer answer you practise more.", "Auf diese Frage ist eine kurze Antwort ganz normal. Mit der längeren Antwort übst du mehr.", "À cette question, une réponse courte est tout à fait normale. Avec la réponse plus longue, tu t'entraînes davantage."));
     return k === "goed" ? T("Dit antwoord past bij de vraag en houdt het gesprek gaande.")
       : (k === "matig" ? L(m("De ander denkt dat je geen zin hebt om te praten.", "The other person thinks you don't feel like talking.", "Der andere denkt, dass du keine Lust hast zu reden.", "L'autre pense que tu n'as pas envie de parler.")) : T("Dit past niet bij wat de ander zegt."));
   }
@@ -6590,7 +6597,7 @@
       var cls = o.keuze === null ? "" : (opt.k === "goed" ? "primary" : "");
       var knop = btn(opdNaam(opt.es), cls, function () {
         if (o.keuze !== null) return;
-        o.keuze = i; mascotte(opt.k === "goed"); render();
+        o.keuze = i; mascotte(opt.k === "goed" || !!opt.ok); render();
       });
       if (vt === "altijd" && o.keuze === null) { knop.appendChild(el("div", "opd-tr", opdNaamL(opt.gl))); }
       knop.disabled = o.keuze !== null;
@@ -6599,12 +6606,12 @@
     w.appendChild(lijst);
     if (o.keuze !== null) {
       var gek = o.opts[o.keuze], fb = el("div", "card");
-      fb.appendChild(el("div", gek.k === "goed" ? "ok" : "bad", gek.k === "goed" ? T("Goed!") : T("Niet helemaal. Kijk naar de uitleg.")));
+      fb.appendChild(el("div", gek.k === "goed" || gek.ok ? "ok" : "bad", gek.k === "goed" ? T("Goed!") : gek.ok ? L(m("Goed! Kort mag hier.", "Good! Short is fine here.", "Gut! Kurz ist hier in Ordnung.", "Bien ! Court, ça va ici.")) : T("Niet helemaal. Kijk naar de uitleg.")));
       o.opts.forEach(function (opt, i) {
         var rij = el("div", "quiz-expl"), kop = el("div", "line-row"), tx = el("div", "txt");
         tx.appendChild(el("div", "es", opdNaam(opt.es)));
         tx.appendChild(el("div", "nl", opdNaamL(opt.gl)));
-        tx.appendChild(el("div", "nl", (i === o.keuze ? "👉 " + L(m("Jouw keuze", "Your choice", "Deine Wahl", "Ton choix")) + " · " : "") + opdRol(opt.k) + ": " + opdWaarom(opt.k, opt)));
+        tx.appendChild(el("div", "nl", (i === o.keuze ? "👉 " + L(m("Jouw keuze", "Your choice", "Deine Wahl", "Ton choix")) + " · " : "") + opdRol(opt.k, opt) + ": " + opdWaarom(opt.k, opt)));
         kop.appendChild(tx);
         if (opt.k === "goed") kop.appendChild(speakBtn(opdNaam(opt.es)));
         rij.appendChild(kop); fb.appendChild(rij);
@@ -6654,6 +6661,8 @@
       if (l.length) gekozen.push(l[(o.o + o.n) % l.length]);
     });
     alle.forEach(function (x) { if (gekozen.length < 3 && gekozen.every(function (y) { return y.echt.regel !== x.echt.regel; })) gekozen.push(x); });
+    var vast = o.focus && gekozen.length && (gekozen[0].echt.regel === o.focus || gekozen[0].echt.soort === o.focus) ? [gekozen.shift()] : [];   // de fout uit het gesprek blijft bovenaan
+    gekozen = vast.concat(gekozen.sort(function (a, b) { return (a.echt.graad || 1) - (b.echt.graad || 1); }));
     gekozen.forEach(function (x, i) {
       var e = x.echt, blok = el("div", "quiz-expl opd-fout" + (i === 0 && o.focus && (e.regel === o.focus || e.soort === o.focus) ? " opd-focus" : ""));
       if (i === 0 && o.vanOefen && o.focus && (e.regel === o.focus || e.soort === o.focus)) blok.appendChild(el("div", "opd-focus-kop", L(m("Deze fout maakte je net in Oefenen", "You just made this mistake in Practise", "Diesen Fehler hast du gerade beim Üben gemacht", "Tu viens de faire cette erreur dans S'entraîner"))));
@@ -6892,9 +6901,9 @@
       w.appendChild(opdAntwoord(sc, opdNiv(), "altijd", T("Wat zeg je terug? Kies het beste antwoord.")));
     } else if (soort === "uitleg2") {
       // Goed, te kort of past niet: één beurt met alle drie de antwoorden en de uitleg
-      var b2 = opdKies(opdBeurten(sc, opdNiv())), k2 = el("div", "card");
+      var b2 = opdKies(opdTeKort(sc, opdNiv())), k2 = el("div", "card");
       k2.appendChild(el("div", "sec-title", T("Goed, te kort of past niet?")));
-      k2.appendChild(el("div", "", T("Een goed antwoord past bij de vraag en vertelt iets meer. Een te kort antwoord (één of twee woorden) klinkt alsof je geen zin hebt om te praten. Een antwoord dat niet past, begrijpt de ander niet.")));
+      k2.appendChild(el("div", "", L(m("Een goed antwoord past bij de vraag en vertelt liefst iets meer. Op een duidelijke vraag (hoeveel personen, contant of met de kaart) mag het kort: Dos, por favor. Een antwoord is te kort als de ander nog niet weet wat je bedoelt of het gesprek stilvalt. Een antwoord dat niet past, begrijpt de ander niet.", "A good answer fits the question and preferably says a bit more. To a clear question (how many people, cash or card) short is fine: Dos, por favor. An answer is too short if the other person still doesn't know what you mean or the conversation stops. An answer that doesn't fit confuses the other person.", "Eine gute Antwort passt zur Frage und erzählt am besten etwas mehr. Auf eine klare Frage (wie viele Personen, bar oder mit Karte) darf sie kurz sein: Dos, por favor. Zu kurz ist sie, wenn der andere noch nicht weiß, was du meinst, oder das Gespräch stockt. Eine Antwort, die nicht passt, versteht der andere nicht.", "Une bonne réponse correspond à la question et en dit de préférence un peu plus. À une question claire (combien de personnes, espèces ou carte), une réponse courte suffit : Dos, por favor. Elle est trop courte si l'autre ne sait pas encore ce que tu veux dire ou si la conversation s'arrête. Une réponse hors sujet n'est pas comprise."))));
       if (b2) {
         k2.appendChild(opdPartner(sc, b2, true));
         ["goed", "matig", "fout"].forEach(function (k) {
@@ -7066,7 +7075,7 @@
     var balk = el("div", "oef-balk"), vul = el("div", "oef-balk-vul");
     vul.style.width = Math.round(vg.stappen / vg.totaal * 100) + "%";
     balk.appendChild(vul); kaart.appendChild(balk);
-    kaart.appendChild(el("div", "gsp-uitleg", T("Elk gesprek heeft 3 of 4 niveaus: Basis (korte zinnen, met de vertaling eronder), Verdieping (persoonlijker), Gevorderd (langer, met een kleine complicatie) en Vloeiend (diep en persoonlijk). Vanaf Verdieping zie je de vertaling als je erop tikt. Gehaald (75% goed en tot het eind): de volgende keer een niveau hoger. Niet gehaald: een niveau terug.")));
+    kaart.appendChild(el("div", "gsp-uitleg", T("Elk gesprek heeft 3 of 4 niveaus: Basis (korte zinnen, met de vertaling eronder), Verdieping (persoonlijker), Gevorderd (langer, met een kleine complicatie) en Vlot (diep en persoonlijk). Vanaf Verdieping zie je de vertaling als je erop tikt. Gehaald (75% goed en tot het eind): de volgende keer een niveau hoger. Niet gehaald: een niveau terug.")));
     w.appendChild(kaart);
     var nogNiet = [];
     OEFEN.SCENES.forEach(function (sc) {
@@ -8004,6 +8013,7 @@
     document.querySelectorAll("[data-ph]").forEach(function (n) { n.placeholder = T(n.getAttribute("data-ph")); });
     document.getElementById("langSel").value = lang;
     document.getElementById("themeSel").value = theme;
+    setTeken();
     nivInst();
     if (document.getElementById("genSel")) document.getElementById("genSel").value = partnerGenderSetting();
     if (document.getElementById("ownGenSel")) document.getElementById("ownGenSel").value = store.get("eigenGeslacht", "m") === "f" ? "f" : "m";
@@ -8154,6 +8164,55 @@
     view.insertBefore(b, view.firstChild);
   }
 
+  // ---------- Instellingen als menu: zes groepen, elk op een eigen pagina ----------
+  // Nieuwe instelling? Zet de rij in index.html in de juiste <section class="set-blad">.
+  var SET_GROEP = {
+    taal: ["🌐", m("Taal en weergave", "Language and display", "Sprache und Anzeige", "Langue et affichage")],
+    leren: ["🎓", m("Leren en gesprekken", "Learning and conversations", "Lernen und Gespräche", "Apprentissage et conversations")],
+    stem: ["🔊", m("Geluid en stem", "Sound and voice", "Ton und Stimme", "Son et voix")],
+    toegang: ["♿", m("Toegankelijkheid", "Accessibility", "Bedienungshilfen", "Accessibilité")],
+    offline: ["📥", m("Offline en downloads", "Offline and downloads", "Offline und Downloads", "Hors ligne et téléchargements")],
+    gegevens: ["🔒", m("Gegevens en privacy", "Data and privacy", "Daten und Datenschutz", "Données et confidentialité")]
+  };
+  var SET_SUB = { meld: m("Foutmeldingen", "Error reports", "Fehlermeldungen", "Signalements"), mijn: m("Mijn gegevens", "My data", "Meine Daten", "Mes données"), opnieuw: m("Opnieuw beginnen", "Start over", "Neu anfangen", "Recommencer") };
+  // Onder elke groep: wat er nu gekozen is, of wat je er vindt
+  function setNu(id) {
+    function gekozen(x) { var s = document.getElementById(x), o = s && s.options[s.selectedIndex]; return o ? o.textContent : ""; }
+    function aan(x) { var c = document.getElementById(x); return !!(c && c.checked); }
+    var ja = L(m("aan", "on", "an", "activé")), nee = L(m("uit", "off", "aus", "désactivé"));
+    if (id === "taal") return gekozen("langSel") + " · " + gekozen("themeSel");
+    if (id === "leren") return L(m("Niveau, gesprekspartner, geslacht", "Level, conversation partner, gender", "Niveau, Gesprächspartner, Geschlecht", "Niveau, interlocuteur, genre"));
+    if (id === "stem") return L(m("Snelheid", "Speed", "Tempo", "Vitesse")) + " " + document.getElementById("rate").value + "x · " + L(m("natuurlijke stem", "natural voice", "natürliche Stimme", "voix naturelle")) + " " + (aan("piperOk") ? ja : nee);
+    if (id === "toegang") return L(m("Gebaren", "Gestures", "Gesten", "Gestes")) + " " + (aan("tikGebaren") ? ja : nee) + " · " + L(m("papegaai", "parrot", "Papagei", "perroquet")) + " " + (aan("papRust") || aan("papPraat") ? ja : nee);
+    if (id === "offline") return L(m("Alles downloaden, automatische vertaling", "Download everything, automatic translation", "Alles herunterladen, automatische Übersetzung", "Tout télécharger, traduction automatique"));
+    var n = meldLijst().length;
+    return L(m("Foutmeldingen", "Error reports", "Fehlermeldungen", "Signalements")) + (n ? " (" + n + ")" : "") + ", " + L(m("exporteren, wissen", "export, delete", "exportieren, löschen", "exporter, effacer"));
+  }
+  function setTeken() {
+    var l = document.getElementById("setLijst"); if (!l) return;
+    l.innerHTML = "";
+    Object.keys(SET_GROEP).forEach(function (id) {
+      var g = SET_GROEP[id], blad = document.querySelector('.set-blad[data-set="' + id + '"]'), b = el("button", "set-item"); b.type = "button"; b.setAttribute("data-naar", id);
+      var ic = el("span", "set-ico", g[0]); ic.setAttribute("aria-hidden", "true"); b.appendChild(ic);
+      var t = el("span", "set-tx"); t.appendChild(el("b", "", L(g[1]))); t.appendChild(el("span", "set-nu", setNu(id))); b.appendChild(t);
+      var p = el("span", "set-pijl", "›"); p.setAttribute("aria-hidden", "true"); b.appendChild(p);
+      b.onclick = function () { setNaar(id, true); };
+      l.appendChild(b);
+      blad.querySelector(".set-titel").textContent = g[0] + " " + L(g[1]);
+      var tr = blad.querySelector(".set-terug"); tr.textContent = "← " + T("Instellingen"); tr.onclick = function () { setTeken(); setNaar(null, id); };
+    });
+    document.querySelectorAll(".set-sub").forEach(function (s) { s.textContent = L(SET_SUB[s.getAttribute("data-sub")]); });
+  }
+  // Naar een groep, of terug naar het menu (null). focus: na een tik gaat de focus mee (schermlezer en toetsenbord)
+  function setNaar(id, focus) {
+    var p = document.getElementById("settings"), menu = document.getElementById("setMenu"); if (!menu) return;
+    menu.hidden = !!id;
+    document.querySelectorAll(".set-blad").forEach(function (b) { b.hidden = b.getAttribute("data-set") !== id; });
+    p.scrollTop = 0;
+    var f = !focus ? null : id ? p.querySelector('.set-blad[data-set="' + id + '"] .set-titel') : p.querySelector('[data-naar="' + focus + '"]');
+    if (f) f.focus({ preventScroll: true });
+  }
+
   // ---------- Instellingen en vertaalvak koppelen ----------
   function setup() {
     applyStatic();
@@ -8215,9 +8274,11 @@
       applyStatic();
     });
     // Taalopties schuiven onder de koptekst uit: via het logo, de vlag of het instellingenwiel.
+    setTeken(); setNaar(null);
     function toggleSettings() {
       var p = document.getElementById("settings");
       var open = !p.classList.contains("open");
+      if (open) { setTeken(); setNaar(null); }          // altijd beginnen bij het menu
       p.classList.toggle("open", open);
       p.setAttribute("aria-hidden", open ? "false" : "true");
       document.getElementById("setBtn").classList.toggle("on", open);

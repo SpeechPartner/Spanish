@@ -598,3 +598,23 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .lp-niveaus .lp-nivk { min-width: 48px; min-height: 44px; }
 .oef-luister { opacity: .75; font-style: italic; }
 .opd-begin { margin: 8px 0 2px; }
+
+/* Instellingen als menu */
+.set-lijst { display: flex; flex-direction: column; margin-top: 6px; }
+.set-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.set-item:last-child { border-bottom: 0; }
+.set-ico { flex: 0 0 30px; font-size: 22px; text-align: center; }
+.set-tx { flex: 1; min-width: 0; }
+.set-tx b { display: block; font-size: 16px; }
+.set-nu { display: block; font-size: 13px; opacity: .78; }
+.set-pijl { font-size: 24px; opacity: .7; }
+.settings .set-titel { margin: 12px 0 8px; font-size: 19px; color: inherit; outline: none; }
+.settings .set-terug { min-height: 44px; }
+.set-sub { margin: 16px 0 4px; font-weight: 800; font-size: 15px; }
+.set-titel + .set-sub { margin-top: 0; }
+.set-item:focus-visible { outline: 3px solid var(--accent, #1b6fd8); outline-offset: -2px; }
+/* leesbaar in elk thema: dezelfde kleur als het paneel zelf */
+.settings .set-titel { color: inherit !important; }
+.settings .set-blad .setrow label { color: inherit !important; }
+.sub-seg .sub-tab.vast-knop:not(.active) { background: #fff3cd !important; color: #7a4b00 !important; }
+.set-blad[hidden], #setMenu[hidden] { display: none; }

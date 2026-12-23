@@ -37,7 +37,7 @@ var OEFEN = (function () {
             o("Yo soy de la luna y tengo café.", "fout", { nl: "Ik kom van de maan en ik heb koffie.", en: "I'm from the moon and I have coffee.", de: "Ich komme vom Mond und habe Kaffee.", fr: "Je viens de la lune et j'ai du café." })
           ] },
           { p: "¿Y qué te gusta hacer en tu tiempo libre?", opts: [
-            o("Me gusta andar en bici y cocinar.", "goed", { nl: "Ik fiets graag en ik kook graag.", en: "I like cycling and cooking.", de: "Ich fahre gern Rad und koche gern.", fr: "J'aime faire du vélo et cuisiner." }, ["¡Qué chévere! Yo también cocino mucho. Tenemos que hablar más otro día. ¡Cuídate!"]),
+            o("Me gusta andar en bici y cocinar.", "goed", { nl: "Ik fiets graag en ik kook graag.", en: "I like cycling and cooking.", de: "Ich fahre gern Rad und koche gern.", fr: "J'aime faire du vélo et cuisiner." }, ["¡Qué bien! Yo también cocino mucho. Tenemos que hablar más otro día. ¡Cuídate!"]),
             o("Nada especial.", "matig", { nl: "Niets bijzonders.", en: "Nothing special.", de: "Nichts Besonderes.", fr: "Rien de spécial." }, ["Ah, vale... bueno, ya me voy. ¡Que tengas un buen día!"]),
             o("Me gusta la mesa de mi casa.", "fout", { nl: "Ik hou van de tafel in mijn huis.", en: "I like the table in my house.", de: "Ich mag den Tisch in meinem Haus.", fr: "J'aime la table de ma maison." })
           ] }
@@ -75,11 +75,11 @@ var OEFEN = (function () {
         1: [
           { p: "¡Hola! ¿Qué te pongo?", opts: [
             o("Un café con leche, por favor.", "goed", { nl: "Een koffie met melk, alstublieft.", en: "A white coffee, please.", de: "Einen Milchkaffee, bitte.", fr: "Un café au lait, s'il vous plaît." }, ["Marchando."]),
-            o("Café.", "matig", { nl: "Koffie.", en: "Coffee.", de: "Kaffee.", fr: "Café." }, ["Ah, vale. Ahorita te lo traigo. ¡Que disfrutes!"]),
+            o("Café.", "matig", { nl: "Koffie.", en: "Coffee.", de: "Kaffee.", fr: "Café." }, ["Ah, vale. Enseguida te lo traigo. ¡Que disfrutes!"]),
             o("Yo quiero el sol y el perro.", "fout", { nl: "Ik wil de zon en de hond.", en: "I want the sun and the dog.", de: "Ich möchte die Sonne und den Hund.", fr: "Je veux le soleil et le chien." })
           ] },
           { p: "¿Lo quieres para llevar o te quedas aquí?", opts: [
-            o("Me quedo aquí, gracias.", "goed", { nl: "Ik blijf hier, bedankt.", en: "I'll stay here, thanks.", de: "Ich bleibe hier, danke.", fr: "Je reste ici, merci." }, ["Perfecto. Ahorita te lo traigo."]),
+            o("Me quedo aquí, gracias.", "goed", { nl: "Ik blijf hier, bedankt.", en: "I'll stay here, thanks.", de: "Ich bleibe hier, danke.", fr: "Je reste ici, merci." }, ["Perfecto. Enseguida te lo traigo."]),
             o("Aquí.", "matig", { nl: "Hier.", en: "Here.", de: "Hier.", fr: "Ici." }, ["Vale. Bueno, que disfrutes. ¡Hasta luego!"]),
             o("Yo como la casa de la mesa.", "fout", { nl: "Ik eet het huis van de tafel.", en: "I eat the house of the table.", de: "Ich esse das Haus vom Tisch.", fr: "Je mange la maison de la table." })
           ] },
@@ -91,8 +91,8 @@ var OEFEN = (function () {
         ],
         2: [
           { p: "¡Buenas! ¿Qué te pongo? Hoy tenemos un café de la casa muy bueno.", opts: [
-            o("Me gustaría un café de la casa, por favor.", "goed", { nl: "Ik wil graag een huiskoffie, alstublieft.", en: "I'd like the house blend, please.", de: "Ich hätte gern einen Hauskaffee, bitte.", fr: "Je voudrais un café maison, s'il vous plaît." }, ["¡Buena elección! Ahorita te lo traigo."]),
-            o("Café.", "matig", { nl: "Koffie.", en: "Coffee.", de: "Kaffee.", fr: "Café." }, ["Vale... ahorita te lo traigo. ¡Que disfrutes!"]),
+            o("Me gustaría un café de la casa, por favor.", "goed", { nl: "Ik wil graag een huiskoffie, alstublieft.", en: "I'd like the house blend, please.", de: "Ich hätte gern einen Hauskaffee, bitte.", fr: "Je voudrais un café maison, s'il vous plaît." }, ["¡Buena elección! Enseguida te lo traigo."]),
+            o("Café.", "matig", { nl: "Koffie.", en: "Coffee.", de: "Kaffee.", fr: "Café." }, ["Vale... enseguida te lo traigo. ¡Que disfrutes!"]),
             o("Yo quiero la lluvia y el sol.", "fout", { nl: "Ik wil de regen en de zon.", en: "I want the rain and the sun.", de: "Ich möchte den Regen und die Sonne.", fr: "Je veux la pluie et le soleil." })
           ] },
           { p: "Aquí tienes. ¿Es tu primera vez en este café? Nunca te había visto por aquí.", opts: [
@@ -560,7 +560,7 @@ var OEFEN = (function () {
             o("Cuatrocientos euros bailan tango.", "fout", g("Vierhonderd euro dansen tango.", "Four hundred euros dance the tango.", "Vierhundert Euro tanzen Tango.", "Quatre cents euros dansent le tango."))
           ] },
           { p: "¿Cuándo te gustaría entrar a vivir?", opts: [
-            o("El uno de marzo, si te va bien.", "goed", g("Op één maart, als dat jou uitkomt.", "On the first of March, if that suits you.", "Am ersten März, wenn es dir passt.", "Le premier mars, si ça te va."), ["¡Perfecto! El uno de marzo te espero con las llaves. ¡Hasta pronto!"]),
+            o("El uno de marzo, si te va bien.", "goed", g("Op één maart, als dat je uitkomt.", "On the first of March, if that suits you.", "Am ersten März, wenn es dir passt.", "Le premier mars, si ça te va."), ["¡Perfecto! El uno de marzo te espero con las llaves. ¡Hasta pronto!"]),
             o("No sé.", "matig", g("Weet ik niet.", "I don't know.", "Weiß ich nicht.", "Je ne sais pas."), ["Vale, ya me dirás. ¡Que te vaya bien!"]),
             o("Me gustaría vivir en una cuchara.", "fout", g("Ik zou graag in een lepel willen wonen.", "I'd like to live in a spoon.", "Ich würde gern in einem Löffel wohnen.", "J'aimerais vivre dans une cuillère."))
           ] }
@@ -837,7 +837,7 @@ var OEFEN = (function () {
       3: [
       { p: "¡Anda, otra vez por aquí! ¿Lo de siempre, café con leche?", opts: [
         o("Sí, por favor. Y hoy también quiero probar una empanada de queso.", "goed", g("Ja, graag. En vandaag wil ik ook een kaasempanada proberen.", "Yes, please. And today I also want to try a cheese empanada.", "Ja, bitte. Und heute möchte ich auch eine Käse-Empanada probieren.", "Oui, s'il te plaît. Et aujourd'hui, je veux aussi goûter une empanada au fromage."), ["¡Por fin! Llevas semanas diciéndolo."]),
-        o("Sí.", "matig", g("Ja.", "Yes.", "Ja.", "Oui."), ["Vale, ahorita te lo traigo. ¡Que disfrutes!"]),
+        o("Sí.", "matig", g("Ja.", "Yes.", "Ja.", "Oui."), ["Vale, enseguida te lo traigo. ¡Que disfrutes!"]),
         o("Lo de siempre es un elefante.", "fout", g("Het gewone is een olifant.", "The usual is an elephant.", "Das Übliche ist ein Elefant.", "Comme d'habitude, c'est un éléphant."))
       ] },
       { p: "Oye, ¿qué tal te fue la entrevista de trabajo? Te preocupaba mucho la semana pasada.", opts: [
@@ -1553,7 +1553,7 @@ var OEFEN = (function () {
     "¡Qué bonito! Yo nunca he estado en Utrecht.": g("Wat mooi! Ik ben nog nooit in Utrecht geweest.", "How lovely! I've never been to Utrecht.", "Wie schön! Ich war noch nie in Utrecht.", "C'est joli ! Je ne suis jamais allée à Utrecht."),
     "Ah, vale. Bueno, me tengo que ir. ¡Hasta luego!": g("O, oké. Nou, ik moet gaan. Tot later!", "Oh, OK. Well, I have to go. See you later!", "Ach so. Na ja, ich muss los. Bis später!", "Ah, d'accord. Bon, je dois y aller. À plus tard !"),
     "¿Y qué te gusta hacer en tu tiempo libre?": g("En wat doe je graag in je vrije tijd?", "And what do you like doing in your free time?", "Und was machst du gern in deiner Freizeit?", "Et qu'est-ce que tu aimes faire pendant ton temps libre ?"),
-    "¡Qué chévere! Yo también cocino mucho. Tenemos que hablar más otro día. ¡Cuídate!": g("Wat leuk! Ik kook ook veel. We moeten een keer lekker bijkletsen. Pas goed op jezelf!", "Oh, cool! I cook a lot too. We should chat more another time. Take care!", "Cool! Ich koche auch viel. Lass uns bald mal länger quatschen. Pass auf dich auf!", "Trop bien ! Moi aussi, je cuisine beaucoup. On en reparle une prochaine fois. Prends soin de toi !"),
+    "¡Qué bien! Yo también cocino mucho. Tenemos que hablar más otro día. ¡Cuídate!": g("Wat leuk! Ik kook ook veel. We moeten een keer lekker bijkletsen. Pas goed op jezelf!", "Oh, cool! I cook a lot too. We should chat more another time. Take care!", "Cool! Ich koche auch viel. Lass uns bald mal länger quatschen. Pass auf dich auf!", "Trop bien ! Moi aussi, je cuisine beaucoup. On en reparle une prochaine fois. Prends soin de toi !"),
     "Ah, vale... bueno, ya me voy. ¡Que tengas un buen día!": g("O, oké... nou, ik ga. Fijne dag!", "Oh, OK... well, I'm off. Have a nice day!", "Ach so... na ja, ich gehe dann. Schönen Tag noch!", "Ah, d'accord... bon, j'y vais. Bonne journée !"),
     "¡Hola! Soy Lucía. ¿Cómo te llamas? Me alegra conocerte.": g("Hoi! Ik ben Lucía. Hoe heet jij? Leuk je te ontmoeten.", "Hi! I'm Lucía. What's your name? Nice to meet you.", "Hallo! Ich bin Lucía. Wie heißt du? Schön, dich kennenzulernen.", "Salut ! Je suis Lucía. Comment tu t'appelles ? Ravie de te rencontrer."),
     "¿De dónde eres? Yo soy de Bogotá, pero vivo en Madrid desde hace cinco años.": g("Waar kom je vandaan? Ik kom uit Bogotá, maar ik woon al vijf jaar in Madrid.", "Where are you from? I'm from Bogotá, but I've lived in Madrid for five years.", "Woher kommst du? Ich komme aus Bogotá, aber ich wohne seit fünf Jahren in Madrid.", "Tu viens d'où ? Je viens de Bogotá, mais j'habite à Madrid depuis cinq ans."),
@@ -1625,16 +1625,16 @@ var OEFEN = (function () {
     "¡Qué amable! Se los daré. Cuídate mucho y disfruta del viaje.": g("Wat aardig! Ik zal ze doorgeven. Pas goed op jezelf en geniet van je reis.", "How kind! I'll pass them on. Take care and enjoy your trip.", "Wie nett! Ich richte sie aus. Pass gut auf dich auf und genieß die Reise.", "C'est gentil ! Je les lui transmettrai. Prends soin de toi et profite du voyage."),
     "¡Hola! ¿Qué te pongo?": g("Hoi! Wat mag het zijn?", "Hi! What can I get you?", "Hallo! Was darf's sein?", "Salut ! Qu'est-ce que je te sers ?"),
     "Marchando.": g("Komt eraan.", "Coming right up.", "Kommt sofort.", "Ça arrive."),
-    "Ah, vale. Ahorita te lo traigo. ¡Que disfrutes!": g("O, oké. Ik breng het zo. Geniet ervan!", "Oh, OK. I'll bring it right away. Enjoy!", "Ach so. Ich bring ihn dir gleich. Lass es dir schmecken!", "Ah, d'accord. Je te l'apporte tout de suite. Profite bien !"),
+    "Ah, vale. Enseguida te lo traigo. ¡Que disfrutes!": g("O, oké. Ik breng het zo. Geniet ervan!", "Oh, OK. I'll bring it right away. Enjoy!", "Ach so. Ich bring ihn dir gleich. Lass es dir schmecken!", "Ah, d'accord. Je te l'apporte tout de suite. Profite bien !"),
     "¿Lo quieres para llevar o te quedas aquí?": g("Wil je het meenemen of drink je het hier?", "Is that to take away or to have here?", "Zum Mitnehmen oder bleibst du hier?", "C'est à emporter ou tu restes ici ?"),
-    "Perfecto. Ahorita te lo traigo.": g("Prima. Ik breng het zo.", "Perfect. I'll bring it right away.", "Perfekt. Kommt gleich.", "Parfait. Je te l'apporte tout de suite."),
+    "Perfecto. Enseguida te lo traigo.": g("Prima. Ik breng het zo.", "Perfect. I'll bring it right away.", "Perfekt. Kommt gleich.", "Parfait. Je te l'apporte tout de suite."),
     "Vale. Bueno, que disfrutes. ¡Hasta luego!": g("Oké. Nou, geniet ervan. Tot ziens!", "OK. Well, enjoy. See you!", "Okay. Na ja, lass es dir schmecken. Tschüss!", "D'accord. Bon, profite bien. À plus !"),
     "¿Quieres algo para comer también? Tenemos empanadas y pan dulce.": g("Wil je ook iets eten? We hebben empanada's en zoete broodjes.", "Would you like something to eat too? We have empanadas and sweet bread.", "Möchtest du auch etwas essen? Wir haben Empanadas und süßes Gebäck.", "Tu veux aussi quelque chose à manger ? On a des empanadas et des petits pains sucrés."),
     "¡Excelente elección! Aquí tienes. ¡Buen provecho, y cuídate!": g("Uitstekende keuze! Alsjeblieft. Eet smakelijk, en pas goed op jezelf!", "Excellent choice! Here you go. Enjoy your meal, and take care!", "Ausgezeichnete Wahl! Bitte schön. Guten Appetit, und pass auf dich auf!", "Excellent choix ! Voilà. Bon appétit, et prends soin de toi !"),
     "Vale. Aquí tienes tu café. ¡Buen provecho!": g("Oké. Hier is je koffie. Eet smakelijk!", "OK. Here's your coffee. Enjoy!", "Okay. Hier ist dein Kaffee. Guten Appetit!", "D'accord. Voilà ton café. Bon appétit !"),
     "¡Buenas! ¿Qué te pongo? Hoy tenemos un café de la casa muy bueno.": g("Hoi! Wat mag het zijn? We hebben vandaag een heerlijke huiskoffie.", "Hi! What can I get you? Today we have a really good house blend.", "Hallo! Was darf's sein? Heute haben wir einen sehr guten Hauskaffee.", "Salut ! Qu'est-ce que je te sers ? Aujourd'hui, on a un très bon café maison."),
-    "¡Buena elección! Ahorita te lo traigo.": g("Goede keuze! Ik breng het zo.", "Good choice! I'll bring it right away.", "Gute Wahl! Ich bringe ihn gleich.", "Bon choix ! Je te l'apporte tout de suite."),
-    "Vale... ahorita te lo traigo. ¡Que disfrutes!": g("Oké... ik breng het zo. Geniet ervan!", "OK... I'll bring it right away. Enjoy!", "Okay... ich bringe ihn gleich. Lass es dir schmecken!", "D'accord... je te l'apporte tout de suite. Profite bien !"),
+    "¡Buena elección! Enseguida te lo traigo.": g("Goede keuze! Ik breng het zo.", "Good choice! I'll bring it right away.", "Gute Wahl! Ich bringe ihn gleich.", "Bon choix ! Je te l'apporte tout de suite."),
+    "Vale... enseguida te lo traigo. ¡Que disfrutes!": g("Oké... ik breng het zo. Geniet ervan!", "OK... I'll bring it right away. Enjoy!", "Okay... ich bringe ihn gleich. Lass es dir schmecken!", "D'accord... je te l'apporte tout de suite. Profite bien !"),
     "Aquí tienes. ¿Es tu primera vez en este café? Nunca te había visto por aquí.": g("Alsjeblieft. Ben je hier voor het eerst? Ik heb je hier nog nooit gezien.", "Here you go. Is it your first time in this café? I've never seen you here before.", "Bitte schön. Bist du zum ersten Mal in diesem Café? Ich habe dich hier noch nie gesehen.", "Voilà. C'est ta première fois dans ce café ? C'est la première fois que je te vois ici."),
     "Pues, las empanadas de queso son lo mejor de aquí.": g("Nou, de kaasempanada's zijn het lekkerste hier.", "Well, the cheese empanadas are the best thing here.", "Also, die Käse-Empanadas sind das Beste hier.", "Eh bien, les empanadas au fromage sont ce qu'il y a de meilleur ici."),
     "Ah, vale. Bueno, que disfrutes del café.": g("O, oké. Nou, geniet van je koffie.", "Oh, OK. Well, enjoy your coffee.", "Ach so. Na ja, genieß deinen Kaffee.", "Ah, d'accord. Bon, profite bien de ton café."),
@@ -1897,7 +1897,7 @@ var OEFEN = (function () {
     "Bueno... ¡Que tengas un buen día!": g("Nou... Fijne dag!", "Well... Have a nice day!", "Na ja... Schönen Tag noch!", "Bon... Bonne journée !"),
     "¡Anda, otra vez por aquí! ¿Lo de siempre, café con leche?": g("Hé, daar ben je weer! Zoals altijd, een koffie verkeerd?", "Hey, you're back! The usual, a latte?", "Na, mal wieder da! Wie immer, Milchkaffee?", "Tiens, te revoilà ! Comme d'habitude, un café au lait ?"),
     "¡Por fin! Llevas semanas diciéndolo.": g("Eindelijk! Dat zeg je al weken.", "Finally! You've been saying that for weeks.", "Endlich! Das sagst du schon seit Wochen.", "Enfin ! Ça fait des semaines que tu le dis."),
-    "Vale, ahorita te lo traigo. ¡Que disfrutes!": g("Oké, ik breng het zo. Geniet ervan!", "OK, I'll bring it right away. Enjoy!", "Okay, ich bringe ihn gleich. Lass es dir schmecken!", "D'accord, je te l'apporte tout de suite. Profite bien !"),
+    "Vale, enseguida te lo traigo. ¡Que disfrutes!": g("Oké, ik breng het zo. Geniet ervan!", "OK, I'll bring it right away. Enjoy!", "Okay, ich bringe ihn gleich. Lass es dir schmecken!", "D'accord, je te l'apporte tout de suite. Profite bien !"),
     "Oye, ¿qué tal te fue la entrevista de trabajo? Te preocupaba mucho la semana pasada.": g("Zeg, hoe ging je sollicitatiegesprek? Je maakte je er vorige week veel zorgen over.", "Hey, how did your job interview go? You were really worried about it last week.", "Sag mal, wie lief dein Vorstellungsgespräch? Du hast dir letzte Woche viele Sorgen gemacht.", "Dis, ça s'est passé comment, ton entretien ? Ça t'inquiétait beaucoup la semaine dernière."),
     "¡Qué bueno! Seguro que te llaman.": g("Wat goed! Ze bellen je vast.", "Great! I'm sure they'll call you.", "Super! Bestimmt melden sie sich bei dir.", "Super ! Ils vont t'appeler, c'est sûr."),
     "Ay, perdona, se me ha roto la máquina de tarjetas. ¿Puedes pagar en efectivo?": g("O, sorry, mijn pinapparaat is kapot. Kun je contant betalen?", "Oh, sorry, my card machine has broken. Can you pay in cash?", "Oh, Entschuldigung, mein Kartengerät ist kaputt. Kannst du bar bezahlen?", "Oh, pardon, mon terminal de carte est cassé. Tu peux payer en espèces ?"),
@@ -2936,7 +2936,7 @@ var OEFEN = (function () {
     { n: 1, naam: { nl: "Basis", en: "Basic", de: "Grundstufe", fr: "Base" } },
     { n: 2, naam: { nl: "Verdieping", en: "Deeper", de: "Vertiefung", fr: "Approfondissement" } },
     { n: 3, naam: { nl: "Gevorderd", en: "Advanced", de: "Fortgeschritten", fr: "Avancé" } },
-    { n: 4, naam: { nl: "Vloeiend", en: "Fluent", de: "Fließend", fr: "Courant" } }
+    { n: 4, naam: { nl: "Vlot", en: "Confident", de: "Sicher", fr: "À l'aise" } }
   ];
   function leeg() { return { keer: 0, beste: 0, gehaald: false }; }
   // Aantal niveaus van een gesprek
@@ -3022,7 +3022,7 @@ var OEFEN = (function () {
       if (opt.echt) return { lijnen: [n < MAX_FOUT ? herhaal(opt.echt.goed, sc.u) : sl[MAX_FOUT - 1]], verder: false, opnieuw: n < MAX_FOUT, uitleg: foutUitleg(opt.echt) };
       return { lijnen: [sl[n - 1]], verder: false, opnieuw: n < MAX_FOUT };
     }
-    if (opt.k === "matig") {
+    if (opt.k === "matig" && !opt.ok) {
       var b = sc.versies[vers][beurt], m = Math.max(matigen || 1, 1);
       var em = sc.u ? EMOTIE_U : EMOTIE;
       // (matigen telt per beurt: de app zet de teller terug op 0 als het gesprek naar de volgende beurt gaat)
@@ -3031,7 +3031,7 @@ var OEFEN = (function () {
       // tweede korte antwoord in dezelfde beurt: de partner laat merken hoe dat overkomt en rondt af
       return { lijnen: [em[beurt % em.length]].concat(opt.r || []), verder: false, opnieuw: false };
     }
-    var volgende = opt.k === "goed" && beurt + 1 < sc.versies[vers].length;
+    var volgende = (opt.k === "goed" || opt.ok) && beurt + 1 < sc.versies[vers].length;
     return { lijnen: (opt.r || []).slice(), verder: volgende, opnieuw: false };
   }
 
@@ -3058,6 +3058,125 @@ var OEFEN = (function () {
     voornamen: ["Anna", "Sara", "Noa", "Eva", "Lucas", "Daniel", "Mila", "Sam", "Robin", "Julia", "Emma", "Thomas"],
     achternamen: ["Jansen", "de Vries", "Visser", "Smit", "Meijer", "de Boer", "Mulder", "de Groot"] };
 
+  // ---------- Niveau 1 eenvoudiger en korte antwoorden die wél goed zijn (23-12-2026) ----------
+  // KORT: [gesprek, niveau, beurt, kort antwoord, vertaling, reactie(s)]. Op een vraag met een duidelijk antwoord is kort heel gewoon:
+  // het gesprek gaat dan gewoon verder (o.ok). Wie de vraag niet beantwoordt, krijgt nog steeds "te kort".
+  var KORT = [
+    ["kennismaken", 1, 2, "De Holanda.", g("Uit Nederland.", "From Holland.", "Aus Holland.", "De Hollande."), ["¡Qué bien! Yo nunca he estado en Holanda."]],
+    ["station", 1, 1, "A Toledo, por favor.", g("Naar Toledo, alstublieft.", "To Toledo, please.", "Nach Toledo, bitte.", "Pour Tolède, s'il vous plaît."), ["Claro, a Toledo."]],
+    ["station", 1, 3, "Vale, gracias.", g("Oké, bedankt.", "OK, thanks.", "Okay, danke.", "D'accord, merci."), ["De nada. ¡Buen viaje!"]],
+    ["station", 2, 4, "Vale, gracias.", g("Oké, bedankt.", "OK, thanks.", "Okay, danke.", "D'accord, merci."), ["De nada. ¡Buen viaje!"]],
+    ["station", 3, 3, "No, gracias.", g("Nee, bedankt.", "No, thanks.", "Nein, danke.", "Non, merci."), ["De acuerdo."]],
+    ["station", 3, 4, "Vale, gracias.", g("Oké, bedankt.", "OK, thanks.", "Okay, danke.", "D'accord, merci."), ["De nada. ¡Buen viaje!"]],
+    ["weg", 1, 2, "Vale, gracias.", g("Oké, bedankt.", "OK, thanks.", "Okay, danke.", "D'accord, merci."), ["De nada. Son unos diez minutos andando."]],
+    ["weg", 1, 3, "A pie, gracias.", g("Lopend, bedankt.", "On foot, thanks.", "Zu Fuß, danke.", "À pied, merci."), ["¡De nada! Que disfrute del museo. Hasta luego."]],
+    ["weg", 2, 4, "Vale, gracias.", g("Oké, bedankt.", "OK, thanks.", "Okay, danke.", "D'accord, merci."), ["¡De nada! Que disfrute del museo. Hasta luego."]],
+    ["weg", 3, 3, "No, todavía no.", g("Nee, nog niet.", "No, not yet.", "Nein, noch nicht.", "Non, pas encore."), ["La puede comprar en la máquina. Es muy fácil."]],
+    ["taxi", 1, 2, "No.", g("Nee.", "No.", "Nein.", "Non."), ["Perfecto. Son unos veinte minutos."]],
+    ["taxi", 1, 3, "Aquí tienes. Gracias.", g("Hier, alsjeblieft. Bedankt.", "Here you are. Thanks.", "Hier, bitte. Danke.", "Tiens. Merci."), ["¡Gracias a ti! ¡Hasta luego!"]],
+    ["taxi", 2, 4, "Aquí tienes. Gracias.", g("Hier, alsjeblieft. Bedankt.", "Here you are. Thanks.", "Hier, bitte. Danke.", "Tiens. Merci."), ["¡Gracias a ti! ¡Hasta luego!"]],
+    ["taxi", 3, 1, "Sí, por favor.", g("Ja, graag.", "Yes, please.", "Ja, bitte.", "Oui, s'il te plaît."), ["Muy bien, vamos."]],
+    ["taxi", 3, 2, "Sí, claro.", g("Ja, natuurlijk.", "Yes, of course.", "Ja, klar.", "Oui, bien sûr."), ["Perfecto. Son unos veinte minutos."]],
+    ["taxi", 3, 4, "Aquí tienes. Gracias.", g("Hier, alsjeblieft. Bedankt.", "Here you are. Thanks.", "Hier, bitte. Danke.", "Tiens. Merci."), ["¡Gracias a ti! ¡Hasta luego!"]],
+    ["cafe", 1, 1, "Un café, por favor.", g("Een koffie, alsjeblieft.", "A coffee, please.", "Einen Kaffee, bitte.", "Un café, s'il te plaît."), ["Marchando."]],
+    ["cafe", 1, 2, "Aquí, gracias.", g("Hier, bedankt.", "Here, thanks.", "Hier, danke.", "Ici, merci."), ["Perfecto. Enseguida te lo traigo."]],
+    ["cafe", 1, 3, "No, gracias.", g("Nee, bedankt.", "No, thanks.", "Nein, danke.", "Non, merci."), ["Vale. Aquí tienes tu café. ¡Buen provecho!"]],
+    ["cafe", 2, 1, "Un café, por favor.", g("Een koffie, alsjeblieft.", "A coffee, please.", "Einen Kaffee, bitte.", "Un café, s'il te plaît."), ["Perfecto. Enseguida te lo traigo."]],
+    ["cafe", 2, 3, "No, gracias.", g("Nee, bedankt.", "No, thanks.", "Nein, danke.", "Non, merci."), ["Vale, otro día. Mi abuela todavía vive en Medellín."]],
+    ["cafe", 3, 1, "Sí, por favor.", g("Ja, graag.", "Yes, please.", "Ja, bitte.", "Oui, s'il te plaît."), ["Perfecto. Enseguida te lo traigo."]],
+    ["restaurant", 1, 1, "Dos, por favor.", g("Twee, alstublieft.", "Two, please.", "Zwei, bitte.", "Deux, s'il vous plaît."), ["Muy bien, por aquí, por favor."]],
+    ["restaurant", 1, 2, "Agua, por favor.", g("Water, alstublieft.", "Water, please.", "Wasser, bitte.", "De l'eau, s'il vous plaît."), ["Perfecto. Ahora la traigo."]],
+    ["restaurant", 2, 3, "Agua, por favor.", g("Water, alstublieft.", "Water, please.", "Wasser, bitte.", "De l'eau, s'il vous plaît."), ["Perfecto. Ahora la traigo."]],
+    ["restaurant", 2, 4, "No, hoy no.", g("Nee, vandaag niet.", "No, not today.", "Nein, heute nicht.", "Non, pas aujourd'hui."), ["Muy bien. ¡Buen provecho!"]],
+    ["restaurant", 3, 1, "Sí, mucho.", g("Ja, heel lekker.", "Yes, very much.", "Ja, sehr.", "Oui, beaucoup."), ["¡Qué alegría! Siéntense, por favor."]],
+    ["restaurant", 3, 4, "Sí, mucho.", g("Ja, heel lekker.", "Yes, very much.", "Ja, sehr.", "Oui, beaucoup."), ["¡Qué bien! Se lo digo a mi padre. ¡Hasta la próxima!"]],
+    ["betalen", 1, 1, "Sí.", g("Ja.", "Yes.", "Ja.", "Oui."), ["A ver... son dieciocho euros con cincuenta."]],
+    ["betalen", 1, 2, "Con tarjeta.", g("Met de kaart.", "By card.", "Mit Karte.", "Par carte."), ["Muy bien. Acerca la tarjeta aquí, por favor."]],
+    ["betalen", 1, 3, "No, gracias.", g("Nee, bedankt.", "No, thanks.", "Nein, danke.", "Non, merci."), ["Vale. ¡Hasta luego!"]],
+    ["betalen", 2, 3, "Con tarjeta.", g("Met de kaart.", "By card.", "Mit Karte.", "Par carte."), ["Muy bien. Acerca la tarjeta aquí, por favor."]],
+    ["hotel", 1, 2, "Aquí tiene.", g("Alstublieft.", "Here you are.", "Hier, bitte.", "Tenez."), ["Gracias. Ya está."]],
+    ["hotel", 1, 3, "Vale, gracias.", g("Oké, bedankt.", "OK, thanks.", "Okay, danke.", "D'accord, merci."), ["De nada. ¡Buenas noches!"]],
+    ["hotel", 2, 2, "Aquí tiene.", g("Alstublieft.", "Here you are.", "Hier, bitte.", "Tenez."), ["Gracias. Ya está."]],
+    ["hotel", 2, 4, "Gracias. Buenas noches.", g("Dank u. Welterusten.", "Thank you. Good night.", "Danke. Gute Nacht.", "Merci. Bonne nuit."), ["De nada. ¡Buenas noches!"]],
+    ["hotel", 3, 3, "Sí, gracias.", g("Ja, graag.", "Yes, thank you.", "Ja, danke.", "Oui, merci."), ["Muy bien. La terraza está a la derecha."]],
+    ["dokter", 1, 3, "Vale, gracias.", g("Oké, dank u.", "OK, thank you.", "Okay, danke.", "D'accord, merci."), ["De nada. ¡Cuídese!"]],
+    ["afspraak", 1, 3, "Anna Jansen.", g("Anna Jansen.", "Anna Jansen.", "Anna Jansen.", "Anna Jansen."), ["Apuntado. Hasta el viernes, que tenga un buen día."]],
+    ["afspraak", 2, 4, "Perfecto, gracias.", g("Prima, bedankt.", "Perfect, thanks.", "Perfekt, danke.", "Parfait, merci."), ["¡Hasta el viernes! Que tenga un buen día."]],
+    ["afspraak", 3, 3, "No, nada.", g("Nee, niets.", "No, nothing.", "Nein, nichts.", "Non, rien."), ["Bien. No coma nada muy frío ni muy caliente hasta la cita."]],
+    ["openingstijden", 1, 2, "No, gracias.", g("Nee, dank u.", "No, thank you.", "Nein, danke.", "Non, merci."), ["Muy bien. Ah, una cosa más."]],
+    ["openingstijden", 2, 4, "No, gracias.", g("Nee, dank u.", "No, thank you.", "Nein, danke.", "Non, merci."), ["Muy bien. ¡Hasta luego!"]],
+    ["wonen", 1, 1, "Sí, hola.", g("Ja, hoi.", "Yes, hi.", "Ja, hallo.", "Oui, salut."), ["Mira, la habitación es esta. Tiene mucha luz."]],
+    ["uitnodiging", 1, 3, "Vale, gracias.", g("Oké, bedankt.", "OK, thanks.", "Okay, danke.", "D'accord, merci."), ["¡A ti! Hasta el sábado. ¡Cuídate!"]],
+    ["toerist", 1, 1, "Sí, claro.", g("Ja, natuurlijk.", "Yes, of course.", "Ja, klar.", "Oui, bien sûr."), ["¡Muchas gracias!"]],
+    ["toerist", 2, 1, "Sí, claro.", g("Ja, natuurlijk.", "Yes, of course.", "Ja, klar.", "Oui, bien sûr."), ["¡Muchas gracias!"]],
+    ["praatjes", 1, 1, "Sí, mucho.", g("Ja, heel erg.", "Yes, very.", "Ja, sehr.", "Oui, très."), ["Yo voy a la playa esta tarde."]],
+    ["praatjes", 1, 2, "Voy a trabajar.", g("Ik ga werken.", "I'm going to work.", "Ich gehe arbeiten.", "Je vais travailler."), ["¡Ánimo con el trabajo!"]],
+    ["praatjes", 1, 3, "¡Hasta luego!", g("Tot ziens!", "See you!", "Bis dann!", "À plus tard !"), ["¡Hasta luego! Nos vemos."]],
+    ["praatjes", 3, 1, "Sí, por favor.", g("Ja, graag.", "Yes, please.", "Ja, bitte.", "Oui, s'il te plaît."), ["Aquí tienes. ¡Que aproveche!"]],
+    ["sollicitatie", 3, 4, "No, gracias.", g("Nee, dank u.", "No, thank you.", "Nein, danke.", "Non, merci."), ["Muy bien. Gracias por venir. ¡Hasta pronto!"]]
+  ];
+  // LICHT: te moeilijke zinnen op niveau 1. [gesprek, beurt, wat ("p", "h", "goed", "matig"), nieuwe zin, vertaling, reactie(s)]
+  var LICHT = [
+    ["kennismaken", 3, "goed", null, null, ["¡Qué bien! Yo también cocino mucho. ¡Hasta otro día!"]],
+    ["weg", 1, "p", "Hola. ¿Le puedo ayudar? ¿Busca algo?", g("Hallo. Kan ik u helpen? Zoekt u iets?", "Hello. Can I help you? Are you looking for something?", "Hallo. Kann ich Ihnen helfen? Suchen Sie etwas?", "Bonjour. Je peux vous aider ? Vous cherchez quelque chose ?")],
+    ["weg", 3, "p", "¿Va a pie o en autobús?", g("Gaat u lopend of met de bus?", "Are you going on foot or by bus?", "Gehen Sie zu Fuß oder fahren Sie mit dem Bus?", "Vous y allez à pied ou en bus ?")],
+    ["taxi", 2, "p", "¿Tienes prisa? Hay mucho tráfico.", g("Heb je haast? Er is veel verkeer.", "Are you in a hurry? There's a lot of traffic.", "Hast du es eilig? Es ist viel Verkehr.", "Tu es pressé ? Il y a beaucoup de circulation.")],
+    ["cafe", 3, "p", "¿Quieres comer algo? Tenemos empanadas.", g("Wil je iets eten? We hebben empanada's.", "Would you like something to eat? We have empanadas.", "Möchtest du etwas essen? Wir haben Empanadas.", "Tu veux manger quelque chose ? On a des empanadas.")],
+    ["dokter", 1, "goed", "Me duele mucho la garganta.", g("Ik heb erge keelpijn.", "I have a very sore throat.", "Ich habe starke Halsschmerzen.", "J'ai très mal à la gorge.")],
+    ["dokter", 2, "goed", "Sí, tengo un poco de fiebre. No tomo nada.", g("Ja, ik heb een beetje koorts. Ik gebruik niets.", "Yes, I have a slight fever. I'm not taking anything.", "Ja, ich habe etwas Fieber. Ich nehme nichts.", "Oui, j'ai un peu de fièvre. Je ne prends rien.")],
+    ["wonen", 3, "p", "¿Cuándo quieres entrar?", g("Wanneer wil je erin?", "When do you want to move in?", "Wann möchtest du einziehen?", "Quand veux-tu emménager ?")],
+    ["wonen", 3, "h", "¿Quieres entrar el mes que viene?", g("Wil je er volgende maand in?", "Do you want to move in next month?", "Möchtest du nächsten Monat einziehen?", "Tu veux emménager le mois prochain ?")],
+    ["uitnodiging", 1, "h", "¡Va a ser divertido! ¿Puedes venir?", g("Het wordt leuk! Kun je komen?", "It's going to be fun! Can you come?", "Es wird lustig! Kannst du kommen?", "Ça va être sympa ! Tu peux venir ?")],
+    ["uitnodiging", 3, "goed", "Calle Luna, doce, tercero. ¡Gracias por la invitación!", g("Calle Luna, twaalf, derde verdieping. Bedankt voor de uitnodiging!", "Calle Luna, twelve, third floor. Thanks for the invitation!", "Calle Luna, zwölf, dritter Stock. Danke für die Einladung!", "Calle Luna, douze, troisième étage. Merci pour l'invitation !")],
+    ["toerist", 3, "p", "¿Qué me recomiendas en la ciudad?", g("Wat raad je me aan in de stad?", "What do you recommend in the city?", "Was empfiehlst du mir in der Stadt?", "Qu'est-ce que tu me conseilles en ville ?")],
+    ["toerist", 3, "h", "¿Nada? ¿Qué te gusta de la ciudad?", g("Niets? Wat vind je leuk aan de stad?", "Nothing? What do you like about the city?", "Nichts? Was gefällt dir an der Stadt?", "Rien ? Qu'est-ce que tu aimes dans la ville ?")],
+    ["praatjes", 1, "goed", "¡Buenos días! Sí, hoy hace mucho calor.", g("Goedemorgen! Ja, het is erg warm vandaag.", "Good morning! Yes, it's very hot today.", "Guten Morgen! Ja, heute ist es sehr heiß.", "Bonjour ! Oui, il fait très chaud aujourd'hui."), ["Yo voy a la playa esta tarde."]],
+    ["sollicitatie", 1, "h", "Hola. ¿Qué tal está?", g("Hallo. Hoe gaat het met u?", "Hello. How are you?", "Hallo. Wie geht es Ihnen?", "Bonjour. Comment allez-vous ?")],
+    ["sollicitatie", 2, "h", "No se preocupe. ¿Dónde ha trabajado antes?", g("Geen probleem. Waar hebt u eerder gewerkt?", "Don't worry. Where have you worked before?", "Kein Problem. Wo haben Sie vorher gearbeitet?", "Ne vous inquiétez pas. Où avez-vous travaillé avant ?")],
+    ["openingstijden", 3, "h", "¿Quiere venir el domingo?", g("Wilt u zondag komen?", "Would you like to come on Sunday?", "Möchten Sie am Sonntag kommen?", "Vous voulez venir dimanche ?")]
+  ];
+  var NIEUW = {
+    "¡Qué bien! Yo nunca he estado en Holanda.": g("Wat leuk! Ik ben nog nooit in Nederland geweest.", "How nice! I've never been to Holland.", "Wie schön! Ich war noch nie in Holland.", "Super ! Je ne suis jamais allée en Hollande."),
+    "De nada. ¡Buen viaje!": g("Graag gedaan. Goede reis!", "You're welcome. Have a good trip!", "Gern geschehen. Gute Reise!", "De rien. Bon voyage !"),
+    "De nada. Son unos diez minutos andando.": g("Graag gedaan. Het is ongeveer tien minuten lopen.", "You're welcome. It's about a ten-minute walk.", "Gern geschehen. Es sind etwa zehn Minuten zu Fuß.", "De rien. C'est à dix minutes à pied environ."),
+    "La puede comprar en la máquina. Es muy fácil.": g("Die kunt u bij de automaat kopen. Het is heel makkelijk.", "You can buy it at the machine. It's very easy.", "Sie können sie am Automaten kaufen. Es ist ganz einfach.", "Vous pouvez l'acheter au distributeur. C'est très facile."),
+    "Perfecto. Son unos veinte minutos.": g("Prima. Het is ongeveer twintig minuten.", "Perfect. It's about twenty minutes.", "Perfekt. Es sind etwa zwanzig Minuten.", "Parfait. C'est environ vingt minutes."),
+    "¡Gracias a ti! ¡Hasta luego!": g("Jij bedankt! Tot ziens!", "Thank you! Goodbye!", "Ich danke dir! Tschüss!", "Merci à toi ! Au revoir !"),
+    "Muy bien, vamos.": g("Goed, daar gaan we.", "Very well, let's go.", "Sehr gut, los geht's.", "Très bien, on y va."),
+    "Vale, otro día. Mi abuela todavía vive en Medellín.": g("Oké, een andere keer. Mijn oma woont nog in Medellín.", "OK, another day. My grandmother still lives in Medellín.", "Okay, ein andermal. Meine Oma wohnt noch in Medellín.", "D'accord, un autre jour. Ma grand-mère vit toujours à Medellín."),
+    "Perfecto. Enseguida te lo traigo.": g("Prima. Ik breng het zo.", "Perfect. I'll bring it right away.", "Perfekt. Kommt gleich.", "Parfait. Je te l'apporte tout de suite."),
+    "Perfecto. Ahora la traigo.": g("Prima. Ik breng het zo.", "Perfect. I'll bring it now.", "Perfekt. Ich bringe es gleich.", "Parfait. Je l'apporte tout de suite."),
+    "Muy bien. ¡Buen provecho!": g("Goed. Eet smakelijk!", "Very well. Enjoy your meal!", "Sehr gut. Guten Appetit!", "Très bien. Bon appétit !"),
+    "¡Qué alegría! Siéntense, por favor.": g("Wat fijn! Gaat u zitten.", "How lovely! Please sit down.", "Wie schön! Setzen Sie sich, bitte.", "Quel plaisir ! Asseyez-vous, je vous en prie."),
+    "¡Qué bien! Se lo digo a mi padre. ¡Hasta la próxima!": g("Wat fijn! Ik zeg het tegen mijn vader. Tot de volgende keer!", "Great! I'll tell my father. See you next time!", "Wie schön! Ich sage es meinem Vater. Bis zum nächsten Mal!", "Super ! Je le dis à mon père. À la prochaine !"),
+    "Muy bien. Acerca la tarjeta aquí, por favor.": g("Goed. Houd je kaart hier maar tegenaan.", "Very well. Hold your card here, please.", "Sehr gut. Halt die Karte bitte hier dran.", "Très bien. Approche la carte ici, s'il te plaît."),
+    "Vale. ¡Hasta luego!": g("Oké. Tot ziens!", "OK. Goodbye!", "Okay. Tschüss!", "D'accord. Au revoir !"),
+    "De nada. ¡Buenas noches!": g("Graag gedaan. Welterusten!", "You're welcome. Good night!", "Gern geschehen. Gute Nacht!", "Je vous en prie. Bonne nuit !"),
+    "Muy bien. La terraza está a la derecha.": g("Goed. Het terras is rechts.", "Very well. The terrace is on the right.", "Sehr gut. Die Terrasse ist rechts.", "Très bien. La terrasse est à droite."),
+    "De nada. ¡Cuídese!": g("Graag gedaan. Pas goed op uzelf!", "You're welcome. Take care!", "Gern geschehen. Passen Sie auf sich auf!", "De rien. Prenez soin de vous !"),
+    "Muy bien. Ah, una cosa más.": g("Goed. O, nog één ding.", "Very well. Oh, one more thing.", "Sehr gut. Ach, noch etwas.", "Très bien. Ah, encore une chose."),
+    "Muy bien. ¡Hasta luego!": g("Goed. Tot ziens!", "Very well. Goodbye!", "Sehr gut. Auf Wiedersehen!", "Très bien. Au revoir !"),
+    "Mira, la habitación es esta. Tiene mucha luz.": g("Kijk, dit is de kamer. Er is veel licht.", "Look, this is the room. It gets a lot of light.", "Schau, das ist das Zimmer. Es ist sehr hell.", "Regarde, voici la chambre. Elle est très lumineuse."),
+    "¡Muchas gracias!": g("Heel erg bedankt!", "Thank you very much!", "Vielen Dank!", "Merci beaucoup !"),
+    "Yo voy a la playa esta tarde.": g("Ik ga vanmiddag naar het strand.", "I'm going to the beach this afternoon.", "Ich gehe heute Nachmittag an den Strand.", "Moi, je vais à la plage cet après-midi."),
+    "¡Ánimo con el trabajo!": g("Succes met het werk!", "Good luck at work!", "Viel Erfolg bei der Arbeit!", "Bon courage pour le travail !"),
+    "Aquí tienes. ¡Que aproveche!": g("Alsjeblieft. Eet smakelijk!", "Here you are. Enjoy!", "Bitte schön. Guten Appetit!", "Tiens. Bon appétit !"),
+    "Muy bien. Gracias por venir. ¡Hasta pronto!": g("Goed. Bedankt voor uw komst. Tot gauw!", "Very well. Thank you for coming. See you soon!", "Sehr gut. Danke fürs Kommen. Bis bald!", "Très bien. Merci de votre venue. À bientôt !"),
+    "De acuerdo.": g("Akkoord.", "All right.", "In Ordnung.", "D'accord."),
+    "¡Qué bien! Yo también cocino mucho. ¡Hasta otro día!": g("Wat leuk! Ik kook ook veel. Tot een andere keer!", "How nice! I cook a lot too. See you another day!", "Wie schön! Ich koche auch viel. Bis zum nächsten Mal!", "Super ! Moi aussi, je cuisine beaucoup. À une prochaine fois !")
+  };
+  Object.keys(NIEUW).forEach(function (k) { if (!VERTALING[k]) VERTALING[k] = NIEUW[k]; });
+  function optie(b, k) { for (var i = 0; i < b.opts.length; i++) if (b.opts[i].k === k) return b.opts[i]; return null; }
+  function beurtVan(id, v, n) { for (var i = 0; i < SCENES.length; i++) if (SCENES[i].id === id) return SCENES[i].versies[v][n - 1]; return null; }
+  function zinnen() { var u = {}; SCENES.forEach(function (sc) { Object.keys(sc.versies).forEach(function (v) { sc.versies[v].forEach(function (b) { [b.p, b.h].forEach(function (z) { if (z) u[z] = 1; }); b.opts.forEach(function (o) { (o.r || []).forEach(function (z) { u[z] = 1; }); }); }); }); }); return u; }
+  var VOORAF = zinnen();
+  LICHT.forEach(function (x) {
+    var b = beurtVan(x[0], 1, x[1]);
+    if (x[2] === "p" || x[2] === "h") { b[x[2]] = x[3]; VERTALING[x[3]] = x[4]; return; }
+    var op = optie(b, x[2]); if (x[3]) { op.es = x[3]; op.gl = x[4]; } if (x[5]) op.r = x[5];
+  });
+  KORT.forEach(function (x) { var op = optie(beurtVan(x[0], x[1], x[2]), "matig"); op.es = x[3]; op.gl = x[4]; op.r = x[5]; op.ok = true; });
+  var NU = zinnen(); Object.keys(VOORAF).forEach(function (z) { if (!NU[z]) delete VERTALING[z]; });   // zinnen die niet meer voorkomen
   echteFouten();
 
   return {

@@ -40,7 +40,7 @@ with sync_playwright() as p:
                         if n != 3 or len(set(teksten)) != 3 or any(not t for t in teksten): problemen.append((si, soort, "opties", teksten))
                         # kies het goede antwoord bij de eerste keer, een fout antwoord bij de tweede keer
                         pg.evaluate("""(k)=>{var bs=[...document.querySelectorAll('#view .opd .quiz-list button')];
-                          var st=OPD_TEST.st(); var i=st.opts.findIndex(o=>(o.k||'')==='goed'); if(k) i=(i+1)%bs.length; bs[i].click()}""", keer)
+                          var st=OPD_TEST.st(); var i=st.opts.findIndex(o=>(o.k||'')==='goed'); if(k) i=st.opts.findIndex(o=>o.k==='fout'); bs[i].click()}""", keer)
                         pg.wait_for_timeout(30)
                         fb = pg.evaluate("(document.querySelector('#view .opd .ok, #view .opd .bad')||{}).className||''")
                         if (keer == 0 and "ok" not in fb) or (keer == 1 and "bad" not in fb): problemen.append((si, soort, "terugkoppeling", fb, keer))

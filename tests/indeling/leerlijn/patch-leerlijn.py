@@ -145,6 +145,8 @@ v("A",'opdFouten(sc, function (x) { return (x.echt.graad || 1) >= 3; })','opdFou
 v("A",'''el("div", "note", zwaar ? L(m("Nu moeilijker''','''el("div", "note", zwaar && (x.echt.graad || 1) >= 3 ? L(m("Nu moeilijker''')
 v("A",'''    gekozen.forEach(function (x, i) {
       var e = x.echt, blok''','''    alle.forEach(function (x) { if (gekozen.length < 3 && gekozen.every(function (y) { return y.echt.regel !== x.echt.regel; })) gekozen.push(x); });
+    var vast = o.focus && gekozen.length && (gekozen[0].echt.regel === o.focus || gekozen[0].echt.soort === o.focus) ? [gekozen.shift()] : [];   // de fout uit het gesprek blijft bovenaan
+    gekozen = vast.concat(gekozen.sort(function (a, b) { return (a.echt.graad || 1) - (b.echt.graad || 1); }));
     gekozen.forEach(function (x, i) {
       var e = x.echt, blok''')
 # ===== stappen

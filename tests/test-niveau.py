@@ -44,6 +44,7 @@ with sync_playwright() as p:
     klik(pg,".lp-onderwerp[data-lp='"+v[-1][0]+"']"); check(pg.evaluate("()=>document.querySelector('.lp-stap.nu').dataset.stap")=="woorden" and pg.evaluate("()=>document.querySelectorAll('.lp-stap:not(.lp-basis)').length")==5,"halfgevorderd begint bij Woorden (niveau 2), alle vijf stappen zichtbaar",pg.evaluate("()=>[...document.querySelectorAll('.lp-stap')].map(e=>e.dataset.stap+' '+e.className)"))
     klik(pg,".lp-stap[data-stap=gesprek] .lp-start"); check(pg.evaluate("()=>/Verdieping/.test(document.querySelector('#view').innerText)"),"oefengesprek opent op Verdieping",pg.inner_text("#view")[:160])
     leren(pg); klik(pg,"#setBtn"); check(pg.evaluate("()=>document.getElementById('nivSel').value")=="2","Instellingen toont hetzelfde niveau"); pg.wait_for_timeout(500); pg.screenshot(path="/tmp/niv4.png")
+    if pg.evaluate("()=>!!document.querySelector('[data-naar=leren]')"): klik(pg,"[data-naar=leren]")
     pg.select_option("#nivSel","3"); pg.wait_for_timeout(400); check(lees(pg,"niveau")=="3","wijzigen bij Instellingen")
     r=pg.evaluate("()=>OEFEN.SCENES.map(s=>OEFEN.versie({},s.id))"); check(all(x==3 for x in r),"gevorderd begint op niveau 3",r)
     r=pg.evaluate("()=>{const id=OEFEN.SCENES[0].id,o=OEFEN.bijwerken({},id,OEFEN.resultaat(1,5,true),3);return [OEFEN.versie(o,id),OEFEN.voortgang({}).verdieping]}"); check(r==[2,0],"niet gehaald op 3: terug naar 2; niets gedaan telt niet als verdieping",r)

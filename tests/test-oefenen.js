@@ -8,7 +8,7 @@ function run() {
   const O = require(path.join(ROOT, "js", "oefenen.js"));
   let fail = 0;
   const check = (naam, ok, info) => { console.log((ok ? "ok   " : "FOUT ") + "oefenen: " + naam + (ok || !info ? "" : "  (" + info + ")")); if (!ok) fail++; };
-  const SLUIT = /(cuídate|cuídese|cuídense|hasta|que tengas?|que pases?|que disfrut|buen provecho|que te vaya|nos vemos|que se mejore|chao|adiós|que lo pases bien|que descanses|que aproveche)/i;
+  const SLUIT = /(cuídate|cuídese|cuídense|hasta|que tengas?|que pases?|que disfrut|buen provecho|que te vaya|nos vemos|que se mejore|chao|adiós|que lo pases bien|que descanses|buen viaje|buenas noches|que aproveche)/i;
   const LANGEN = ["nl", "en", "de", "fr"];
 
   check("er zijn gesprekken", O.SCENES.length >= 2, String(O.SCENES.length));
@@ -29,16 +29,17 @@ function run() {
         b.opts.forEach((x) => {
           check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': Nederlandse vertaling in vier talen", LANGEN.every((l) => x.gl && x.gl[l]));
           if (x.k === "fout") return;
-          const eind = x.k === "goed" && bi === beurten.length - 1;
+          const goedK = x.k === "goed" || x.ok === true;   // 23-12-2026: een kort antwoord met ok is op die vraag gewoon goed
+          const eind = goedK && bi === beurten.length - 1;
           // matig: het 2e korte antwoord in dezelfde beurt rondt af (het 1e geeft een herstelvraag)
           const r = O.reactie(sc, v, bi, x, 0, x.k === "matig" ? 2 : 0);
           check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': reactie heeft tekst", r.lijnen.length >= 1 && r.lijnen.every((z) => z.length > 3));
-          if (eind || x.k === "matig") {
+          if (eind || !goedK) {
             const laatste = r.lijnen[r.lijnen.length - 1] || "";
             check(sc.id + " v" + v + " beurt " + (bi + 1) + " '" + x.es + "': sluit respectvol af", SLUIT.test(laatste), laatste);
           }
-          if (x.k === "goed" && bi < beurten.length - 1) check(sc.id + " v" + v + " beurt " + (bi + 1) + ": goed gaat door", r.verder === true);
-          if (x.k === "matig") {
+          if (goedK && bi < beurten.length - 1) check(sc.id + " v" + v + " beurt " + (bi + 1) + ": goed gaat door", r.verder === true);
+          if (!goedK) {
             const em = sc.u ? O.EMOTIE_U : O.EMOTIE;
             check(sc.id + " v" + v + " beurt " + (bi + 1) + ": 2e kort antwoord in dezelfde beurt: emotie en dan afronden", r.verder === false && r.opnieuw === false && em.includes(r.lijnen[0]) && r.lijnen.length >= 2);
             const h = O.reactie(sc, v, bi, x, 0, 1);
