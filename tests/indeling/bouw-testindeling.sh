@@ -34,3 +34,5 @@ python3 /home/claude/werk/titel/patch-titel.py $DOEL
 # Rustige knoppen in de banner en eigen niveau (alleen testversie)
 python3 /home/claude/werk/banner/patch-banner.py $DOEL
 python3 /home/claude/werk/niveau/patch-niveau.py $DOEL
+# Leerlijn: elke stap op je eigen niveau, leerpad in rondes, eerlijkere niveaukeuze (alleen testversie)
+python3 /home/claude/werk/leerlijn/patch-leerlijn.py $DOEL

@@ -591,3 +591,10 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .niv-regel { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 10px; font-size: 15px; }
 .niv-erk { font-weight: 400; font-size: 12px; opacity: .7; display: inline !important; }
 .niv-kaart .intro-keuze { margin: 6px 0; padding: 10px 12px; }
+
+/* Leerlijn op niveau */
+.lp-niveaus { margin: 4px 0 6px; align-items: center; }
+.lp-niv-kop { font-weight: 700; margin-right: 4px; }
+.lp-niveaus .lp-nivk { min-width: 48px; min-height: 44px; }
+.oef-luister { opacity: .75; font-style: italic; }
+.opd-begin { margin: 8px 0 2px; }

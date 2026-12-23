@@ -549,15 +549,15 @@
   ];
   // ---- Eigen niveau: 0 nog nooit, 1 beginner, 2 halfgevorderd, 3 gevorderd; null = nog niet gekozen
   var NIV = [
-    { icoon: "🌱", erk: "A1", start: 1, stap: 0, naam: m("Ik heb het nog nooit gesproken", "I have never spoken it", "Ich habe es noch nie gesprochen", "Je ne l'ai jamais parlé"), kort: m("Nog nooit gesproken", "Never spoken", "Noch nie gesprochen", "Jamais parlé"), uit: m("Je begint met de kortste zinnen, woord voor woord uitgelegd.", "You start with the shortest sentences, explained word by word.", "Du beginnst mit den kürzesten Sätzen, Wort für Wort erklärt.", "Tu commences par les phrases les plus courtes, expliquées mot à mot.") },
-    { icoon: "🙂", erk: "A1–A2", start: 1, stap: 0, naam: m("Beginner", "Beginner", "Anfänger", "Débutant"), kort: m("Beginner", "Beginner", "Anfänger", "Débutant"), uit: m("Ik ken wat woorden en zinnen.", "I know some words and sentences.", "Ich kenne einige Wörter und Sätze.", "Je connais quelques mots et phrases.") },
-    { icoon: "💬", erk: "A2–B1", start: 2, stap: 1, naam: m("Halfgevorderd", "Intermediate", "Mittelstufe", "Intermédiaire"), kort: m("Halfgevorderd", "Intermediate", "Mittelstufe", "Intermédiaire"), uit: m("Ik red me in gewone gesprekken.", "I manage in everyday conversations.", "Ich komme in Alltagsgesprächen zurecht.", "Je me débrouille dans les conversations courantes.") },
-    { icoon: "🚀", erk: "B1–B2", start: 3, stap: 2, naam: m("Gevorderd", "Advanced", "Fortgeschritten", "Avancé"), kort: m("Gevorderd", "Advanced", "Fortgeschritten", "Avancé"), uit: m("Ik praat al vrij makkelijk.", "I already speak fairly easily.", "Ich spreche schon recht leicht.", "Je parle déjà assez facilement.") }
+    { icoon: "🌱", erk: "A1", start: 1, naam: m("Ik heb het nog nooit gesproken", "I have never spoken it", "Ich habe es noch nie gesprochen", "Je ne l'ai jamais parlé"), kort: m("Nog nooit gesproken", "Never spoken", "Noch nie gesprochen", "Jamais parlé"), uit: m("Je begint met de kortste zinnen, woord voor woord uitgelegd.", "You start with the shortest sentences, explained word by word.", "Du beginnst mit den kürzesten Sätzen, Wort für Wort erklärt.", "Tu commences par les phrases les plus courtes, expliquées mot à mot.") },
+    { icoon: "🙂", erk: "A1–A2", start: 1, naam: m("Beginner", "Beginner", "Anfänger", "Débutant"), kort: m("Beginner", "Beginner", "Anfänger", "Débutant"), uit: m("Ik ken wat woorden en zinnen. Je begint met korte gesprekken.", "I know some words and sentences. You start with short conversations.", "Ich kenne einige Wörter und Sätze. Du beginnst mit kurzen Gesprächen.", "Je connais quelques mots et phrases. Tu commences par de courtes conversations.") },
+    { icoon: "💬", erk: "A2", start: 2, naam: m("Halfgevorderd", "Intermediate", "Mittelstufe", "Intermédiaire"), kort: m("Halfgevorderd", "Intermediate", "Mittelstufe", "Intermédiaire"), uit: m("Ik red me met eenvoudige zinnen. Je begint met langere gesprekken; de vertaling zie je na een tik.", "I get by with simple sentences. You start with longer conversations; tap to see the translation.", "Ich komme mit einfachen Sätzen zurecht. Du beginnst mit längeren Gesprächen; die Übersetzung siehst du nach einem Tippen.", "Je me débrouille avec des phrases simples. Tu commences par des conversations plus longues ; touche pour voir la traduction.") },
+    { icoon: "🚀", erk: "A2–B1", start: 3, naam: m("Gevorderd", "Advanced", "Fortgeschritten", "Avancé"), kort: m("Gevorderd", "Advanced", "Fortgeschritten", "Avancé"), uit: m("Ik voer al gewone gesprekken. Je luistert eerst en leest daarna; de fouten zijn beter verstopt.", "I can already have everyday conversations. You listen first and read afterwards; mistakes are better hidden.", "Ich führe schon Alltagsgespräche. Du hörst zuerst und liest danach; die Fehler sind besser versteckt.", "J'ai déjà des conversations courantes. Tu écoutes d'abord et tu lis ensuite ; les erreurs sont mieux cachées.") }
   ];
   function nivKeuze() { var n = store.get("niveau", null); return typeof n === "number" && NIV[n] ? n : null; }
   function nivPas() { var n = nivKeuze(); if (OEFEN.zetStart) OEFEN.zetStart(n === null ? 1 : NIV[n].start); }
   function nivZet(n) { store.set("niveau", n); store.set("niveauVraag", 1); nivPas(); }
-  function nivStap() { var n = nivKeuze(); return n === null ? 0 : NIV[n].stap; }      // bij welke stap van een onderwerp je begint
+  function nivStart() { var n = nivKeuze(); return n === null ? 1 : NIV[n].start; }      // op welk niveau je begint
   function nivDoel() { var d = store.get("doel", ""); return d === "leren" || d === "gesprek"; }   // wie alleen reist, krijgt de vraag niet
   function nivVraag() { return IS_ES ? L(m("Hoeveel Spaans spreek je al?", "How much Spanish do you already speak?", "Wie viel Spanisch sprichst du schon?", "Quel est ton niveau d'espagnol ?")) : L(m("Hoe goed spreek je deze taal al?", "How well do you already speak this language?", "Wie gut sprichst du diese Sprache schon?", "Quel est ton niveau dans cette langue ?")); }
   function nivKnoppen(na) {
@@ -603,25 +603,39 @@
     for (var i = a; i < b; i++) t += OPD_MIN[OPD_STAPPEN[i]] || 2;
     return t;
   }
-  // Is een stap gedaan? Opdrachten: de voortgang staat voorbij die stap. Oefengesprek: niveau 1 gehaald.
-  function lpKlaar(id, st) {
-    if (st.gesprek) { var so = OEFEN.stand(oefStore(), id); return [1, 2, 3, 4].some(function (n) { return so["n" + n] && so["n" + n].gehaald; }); }
-    var r = (store.get("opdr", {}) || {})[id]; if (!r) return false;
+  // Is een stap gedaan op niveau v? Opdrachten: de voortgang op dat niveau staat voorbij die stap. Oefengesprek: dat niveau gehaald.
+  // Wie een gesprek op een hoger niveau haalde, hoeft de lagere niveaus niet meer te doen.
+  function lpKlaar(id, st, v) {
+    var so = OEFEN.stand(oefStore(), id);
+    for (var n = v + (st.gesprek ? 0 : 1); n <= so.max; n++) if (so["n" + n] && so["n" + n].gehaald) return true;
+    if (st.gesprek) return false;
+    var r = opdVan(id, v);
     if (r.klaar) return true;
     return st.tot ? (r.stap || 0) >= OPD_STAPPEN.indexOf(st.tot) : false;
   }
-  function lpAantal(id) { return LP_STAPPEN.filter(function (st) { return lpKlaar(id, st); }).length; }
-  // De eerste stap die nog niet klaar is, in het onderwerp waar je het laatst mee bezig was (of het eerste onderwerp)
+  function lpAantal(id, v) { return LP_STAPPEN.filter(function (st) { return lpKlaar(id, st, v); }).length; }
+  // Het niveau waarop je in dit onderwerp bezig bent: het laagste (vanaf je eigen start) dat nog niet af is; alles af = het hoogste
+  function lpNiv(id) {
+    var max = OEFEN.aantal(id);
+    for (var v = Math.min(nivStart(), max); v <= max; v++) if (lpAantal(id, v) < LP_STAPPEN.length) return v;
+    return max;
+  }
+  // De volgende stap. In rondes: eerst alle onderwerpen op het ene niveau, dan op het volgende.
+  // Binnen een ronde eerst het onderwerp waar je het laatst mee bezig was.
   function lpVolgende() {
     var ids = OEFEN.SCENES.map(function (x) { return x.id; }), laatst = store.get("lpLaatst", null);
     if (laatst && ids.indexOf(laatst) >= 0) ids = [laatst].concat(ids.filter(function (x) { return x !== laatst; }));
-    for (var i = 0; i < ids.length; i++) for (var k = nivStap(); k < LP_STAPPEN.length; k++) if (!lpKlaar(ids[i], LP_STAPPEN[k])) return { id: ids[i], st: LP_STAPPEN[k] };
+    var top = Math.max.apply(null, ids.map(function (x) { return OEFEN.aantal(x); }));
+    for (var v = nivStart(); v <= top; v++) for (var i = 0; i < ids.length; i++) {
+      if (v > OEFEN.aantal(ids[i])) continue;
+      for (var k = 0; k < LP_STAPPEN.length; k++) if (!lpKlaar(ids[i], LP_STAPPEN[k], v)) return { id: ids[i], st: LP_STAPPEN[k], v: v };
+    }
     return null;
   }
-  function lpStart(id, st) {
+  function lpStart(id, st, v) {
     S.lp = id; store.set("lpLaatst", id);
-    if (st.gesprek) { S.gMode = "oefen"; oefStart(id); go("gesprek"); return; }
-    S.lMode = "opdrachten"; opdStart(id, OPD_STAPPEN.indexOf(st.van)); go("leren");
+    if (st.gesprek) { S.gMode = "oefen"; oefStart(id, v); go("gesprek"); return; }
+    S.lMode = "opdrachten"; opdStart(id, OPD_STAPPEN.indexOf(st.van), v); go("leren");
   }
   function viewLeerpad() {
     var w = el("div", "leerpad");
@@ -630,7 +644,7 @@
     w.appendChild(el("h2", "", "🎓 " + L(m("Leren per onderwerp", "Learn by topic", "Lernen nach Thema", "Apprendre par thème"))));
     w.appendChild(el("div", "note", L(m("Kies een onderwerp en leer het in vijf korte stappen, van woorden tot een oefengesprek.", "Choose a topic and learn it in five short steps, from words to a practice conversation.", "Wähle ein Thema und lerne es in fünf kurzen Schritten, von Wörtern bis zum Übungsgespräch.", "Choisis un thème et apprends-le en cinq courtes étapes, des mots à une conversation d'entraînement."))));
     w.appendChild(nivKaart());
-    var vg = lpVolgende(), bas = vg && nivKeuze() === 0 && lpHeeftBasis(vg.id) && !lpBasisKlaar(vg.id) && !lpAantal(vg.id);
+    var vg = lpVolgende(), bas = vg && nivKeuze() === 0 && lpHeeftBasis(vg.id) && !lpBasisKlaar(vg.id) && !lpAantal(vg.id, 1);
     if (bas) {                                                       // nog nooit gesproken: eerst stap 0
       var bk = el("div", "card lp-verder");
       bk.appendChild(el("div", "sec-title", "▶ " + L(m("Begin hier", "Start here", "Fang hier an", "Commence ici"))));
@@ -641,7 +655,8 @@
       var vk = el("div", "card lp-verder");
       vk.appendChild(el("div", "sec-title", "▶ " + L(m("Ga verder", "Continue", "Weitermachen", "Continuer"))));
       vk.appendChild(el("div", "", L(OEFEN.scene(vg.id).naam) + " · " + vg.st.icoon + " " + L(vg.st.naam)));
-      vk.appendChild(btn(L(m("Verder", "Go on", "Weiter", "Continuer")) + " →", "primary small lp-verder-knop", function () { lpStart(vg.id, vg.st); }));
+      vk.appendChild(el("div", "oef-niv", oefNivTekst(vg.v, OEFEN.aantal(vg.id))));
+      vk.appendChild(btn(L(m("Verder", "Go on", "Weiter", "Continuer")) + " →", "primary small lp-verder-knop", function () { lpStart(vg.id, vg.st, vg.v); }));
       w.appendChild(vk);
     }
     var lijst = el("div", "lp-lijst");
@@ -649,13 +664,13 @@
     w.appendChild(vandaagTegels());
     w.appendChild(el("h2", "", "📚 " + L(m("Alle onderwerpen", "All topics", "Alle Themen", "Tous les thèmes"))));
     OEFEN.SCENES.forEach(function (sc) {
-      var n = lpAantal(sc.id), b = el("button", "card lp-onderwerp" + (n === LP_STAPPEN.length ? " klaar" : ""));
+      var nv = lpNiv(sc.id), n = lpAantal(sc.id, nv), b = el("button", "card lp-onderwerp" + (n === LP_STAPPEN.length ? " klaar" : ""));
       b.type = "button"; b.setAttribute("data-lp", sc.id);
       b.appendChild(el("div", "sec-title", L(sc.naam)));
       var bal = el("div", "lp-balk"), vul = el("div", "lp-vul"); vul.style.width = Math.round(100 * n / LP_STAPPEN.length) + "%"; bal.appendChild(vul);
       b.appendChild(bal);
-      b.appendChild(el("div", "oef-niv", n + " " + L(m("van", "of", "von", "sur")) + " " + LP_STAPPEN.length + " " + L(m("stappen", "steps", "Schritten", "étapes")) + (n === LP_STAPPEN.length ? " ✓" : "")));
-      b.addEventListener("click", function () { S.lpOpen = sc.id; S.lp = sc.id; render(); window.scrollTo(0, 0); });
+      b.appendChild(el("div", "oef-niv", n + " " + L(m("van", "of", "von", "sur")) + " " + LP_STAPPEN.length + " " + L(m("stappen", "steps", "Schritten", "étapes")) + (n === LP_STAPPEN.length ? " ✓" : "") + " · " + oefNivTekst(nv, OEFEN.aantal(sc.id))));
+      b.addEventListener("click", function () { S.lpOpen = sc.id; S.lp = sc.id; S.lpNivK = null; render(); window.scrollTo(0, 0); });
       lijst.appendChild(b);
     });
     w.appendChild(lijst);
@@ -665,13 +680,19 @@
     var w = el("div", "leerpad");
     w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(m("Alle onderwerpen", "All topics", "Alle Themen", "Tous les thèmes")), "small terug-hub", function () { S.lpOpen = null; S.lpBasis = null; render(); }));
     w.appendChild(el("h2", "", L(sc.naam)));
-    var so = OEFEN.stand(oefStore(), sc.id);
-    w.appendChild(el("div", "oef-niv", oefNivTekst(so.niveau, so.max)));
+    var max = OEFEN.aantal(sc.id), nv = S.lpNivK && S.lpNivK.id === sc.id ? S.lpNivK.v : lpNiv(sc.id), nr = el("div", "chips lp-niveaus");
+    nr.appendChild(el("span", "lp-niv-kop", T("Niveau")));
+    for (var q = 1; q <= max; q++) (function (x) {
+      var af = lpAantal(sc.id, x) === LP_STAPPEN.length, kb = btn(x + (af ? " ✓" : ""), "small lp-nivk" + (x === nv ? " primary" : ""), function () { S.lpNivK = { id: sc.id, v: x }; render(); });
+      kb.setAttribute("data-nv", x); kb.setAttribute("aria-label", T("Niveau") + " " + x); kb.setAttribute("aria-pressed", x === nv ? "true" : "false"); nr.appendChild(kb);
+    })(q);
+    w.appendChild(nr);
+    w.appendChild(el("div", "oef-niv", oefNivTekst(nv, max)));
     if (lpHeeftBasis(sc.id)) w.appendChild(lpBasisKaart(sc));
     var volgende = null;
     LP_STAPPEN.forEach(function (st, i) {
-      var klaar = lpKlaar(sc.id, st);
-      if (!klaar && !volgende && i >= nivStap()) volgende = st;
+      var klaar = lpKlaar(sc.id, st, nv);
+      if (!klaar && !volgende) volgende = st;
       var k = el("div", "card lp-stap" + (klaar ? " klaar" : "") + (volgende === st ? " nu" : ""));
       k.setAttribute("data-stap", st.id);
       var kop = el("div", "lp-stap-kop");
@@ -680,7 +701,7 @@
       kop.appendChild(el("span", "lp-min", "± " + lpMin(st) + " min"));
       k.appendChild(kop);
       k.appendChild(el("div", "nl", L(st.uit)));
-      k.appendChild(btn(klaar ? L(m("Nog eens", "Again", "Noch einmal", "Encore")) : L(m("Start", "Start", "Start", "Commencer")) + " →", (volgende === st ? "primary " : "") + "small lp-start", function () { lpStart(sc.id, st); }));
+      k.appendChild(btn(klaar ? L(m("Nog eens", "Again", "Noch einmal", "Encore")) : L(m("Start", "Start", "Start", "Commencer")) + " →", (volgende === st ? "primary " : "") + "small lp-start", function () { if (nv === lpNiv(sc.id)) S.lpNivK = null; lpStart(sc.id, st, nv); }));
       w.appendChild(k);
     });
     return w;
@@ -1443,7 +1464,8 @@
     var k = el("div", "card lp-verder");
     k.appendChild(el("div", "sec-title", "▶ " + L(m("Verder met leren", "Continue learning", "Weiterlernen", "Continuer à apprendre"))));
     k.appendChild(el("div", "", L(OEFEN.scene(vg.id).naam) + " · " + vg.st.icoon + " " + L(vg.st.naam) + " · ± " + lpMin(vg.st) + " min"));
-    k.appendChild(btn(L(m("Verder", "Go on", "Weiter", "Continuer")) + " →", "primary small lp-verder-knop", function () { lpStart(vg.id, vg.st); }));
+    k.appendChild(el("div", "oef-niv", oefNivTekst(vg.v, OEFEN.aantal(vg.id))));
+    k.appendChild(btn(L(m("Verder", "Go on", "Weiter", "Continuer")) + " →", "primary small lp-verder-knop", function () { lpStart(vg.id, vg.st, vg.v); }));
     return k;
   }
   // Naslag: zoeken in de hele app en de vaste onderdelen als tegels
@@ -5531,6 +5553,7 @@
       w: m("Leren per onderwerp: alles voor één gesprek op één plek, in vijf stappen.", "Learning by topic: everything for one conversation in one place, in five steps.", "Lernen nach Thema: alles für ein Gespräch an einem Ort, in fünf Schritten.", "Apprendre par thème : tout pour une conversation au même endroit, en cinq étapes."),
       k: [m("Kies een onderwerp. Je ziet de vijf stappen en hoe ver je bent.", "Choose a topic. You see the five steps and how far you are.", "Wähle ein Thema. Du siehst die fünf Schritte und wie weit du bist.", "Choisis un thème. Tu vois les cinq étapes et où tu en es."),
           m("Kies bovenaan je niveau, van nog nooit gesproken tot gevorderd. Dat bepaalt waar je begint; alles blijft beschikbaar. Wijzigen kan altijd, ook bij Instellingen.", "Choose your level at the top, from never spoken to advanced. It decides where you start; everything stays available. You can always change it, also in Settings.", "Wähle oben dein Niveau, von noch nie gesprochen bis fortgeschritten. Es bestimmt, wo du anfängst; alles bleibt verfügbar. Ändern geht immer, auch in den Einstellungen.", "Choisis ton niveau en haut, de jamais parlé à avancé. Il décide où tu commences ; tout reste disponible. Tu peux toujours le modifier, aussi dans les Réglages."),
+          m("Het leerpad gaat in rondes: eerst alle onderwerpen op niveau 1, daarna op niveau 2, 3 en soms 4. Elke stap gebruikt zinnen van dat niveau. Met de knoppen 1, 2, 3 boven de stappen kies je zelf een ander niveau.", "The learning path goes in rounds: first all topics at level 1, then at level 2, 3 and sometimes 4. Each step uses sentences of that level. With the buttons 1, 2, 3 above the steps you can choose another level yourself.", "Der Lernpfad geht in Runden: zuerst alle Themen auf Stufe 1, dann auf Stufe 2, 3 und manchmal 4. Jeder Schritt nutzt Sätze dieser Stufe. Mit den Tasten 1, 2, 3 über den Schritten wählst du selbst eine andere Stufe.", "Le parcours avance par tours : d'abord tous les thèmes au niveau 1, puis au niveau 2, 3 et parfois 4. Chaque étape utilise des phrases de ce niveau. Avec les boutons 1, 2, 3 au-dessus des étapes, tu choisis toi-même un autre niveau."),
           m("De stap met de gekleurde rand is de volgende. Tik op Start.", "The step with the coloured border is next. Tap Start.", "Der Schritt mit dem farbigen Rand ist der nächste. Tippe auf Start.", "L'étape au bord coloré est la suivante. Touche Commencer."),
           m("Met de knop linksboven ga je terug naar het onderwerp.", "Use the button at the top left to go back to the topic.", "Mit der Taste oben links gehst du zurück zum Thema.", "Le bouton en haut à gauche te ramène au thème."),
           m("Is een onderwerp nog te moeilijk? Kies boven stap 1 de stap 0 Eerst de basis: korte zinnen zoals ¡Hola! en Soy..., woord voor woord uitgelegd, met de taalregels voor dat gesprek en een korte check.", "Is a topic still too hard? Above step 1, choose step 0 The basics first: short sentences like ¡Hola! and Soy..., explained word by word, with the language rules for that conversation and a quick check.", "Ist ein Thema noch zu schwer? Wähle über Schritt 1 den Schritt 0 Erst die Grundlagen: kurze Sätze wie ¡Hola! und Soy..., Wort für Wort erklärt, mit den Sprachregeln für dieses Gespräch und einer kurzen Prüfung.", "Un thème est encore trop difficile ? Au-dessus de l'étape 1, choisis l'étape 0 D'abord les bases : des phrases courtes comme ¡Hola! et Soy..., expliquées mot à mot, avec les règles pour cette conversation et une petite vérification.")] },
@@ -5995,9 +6018,9 @@
   function oefTok() { return S.oefen ? S.oefen.tok : 0; }
   function oefScroll() { setTimeout(function () { var l = document.querySelector(".oef-chat .chat-list"); if (l) l.scrollTop = l.scrollHeight; }, 30); }
   // Start een gesprek: de versie volgt je resultaat (gehaald = dieper). De partner begint.
-  function oefStart(id) {
+  function oefStart(id, niv) {
     var tok = oefTok() + 1;
-    var vers = OEFEN.versie(oefStore(), id);
+    var vers = niv ? Math.min(Math.max(niv, 1), OEFEN.aantal(id)) : OEFEN.versie(oefStore(), id);
     S.oefen = { scene: id, versie: vers, beurt: 0, shown: [], typing: false, opts: null, goed: 0, totaal: 0, fouten: 0, matigen: 0, klaar: false, afgerond: false, res: null, tok: tok, ik: oefKiesIk() };
     // 5.4: eerst de woorden van dit gesprek verbinden met hun vertaling (één keer per gesprek en niveau; later via 📚)
     var wl = wvLijst(id, vers), gezien = store.get("woordenGezien", {}) || {};
@@ -6017,9 +6040,9 @@
     store.set("mijnZinnen", l.slice(-500));
   }
   // Foutloos verbonden: de twee woordstappen bij Opdrachten (uitleg0 en woordinvul) tellen als gedaan
-  function wvFoutloos(id) {
+  function wvFoutloos(id, v) {
     var i = OPD_STAPPEN.indexOf("uitleg1");
-    if (i > 0) opdBewaar(id, i, false);
+    if (i > 0) opdBewaar(id, i, false, v);
   }
   function oefWoordenKlaar() {
     var st = S.oefen, g = store.get("woordenGezien", {}) || {}, nw = {};
@@ -6047,7 +6070,7 @@
         if (af || ws.kies === null) return;
         if (ws.kies === i) {
           ws.paren.push(i); ws.kies = null; ws.fout = null;
-          if (ws.paren.length === wl.length) { mascotte(true); if (!ws.mis.length) wvFoutloos(st.scene); }
+          if (ws.paren.length === wl.length) { mascotte(true); if (!ws.mis.length) wvFoutloos(st.scene, st.versie); }
         } else {
           // 5.5: dit woord ken je nog niet goed: het komt terug bij Herhalen (en staat in Mijn zinnen)
           ws.fout = i;
@@ -6275,6 +6298,12 @@
       if (x.uitleg) { list.appendChild(oefFoutKaart(x, sc)); return; }
       var b = el("div", "chat-b " + (x.me ? "me" : "partner"));
       var line = el("div", "chat-line");
+      if (x.p && nivKeuze() === 3 && !x.lees && !st.klaar && st.shown.slice(st.shown.indexOf(x)).every(function (y) { return !y.me; })) {
+        line.appendChild(el("div", "chat-es oef-luister", "👂 " + L(m("Luister eerst", "Listen first", "Hör zuerst zu", "Écoute d'abord"))));
+        line.appendChild(speakBtn(oefNaam(x.es))); b.appendChild(line);
+        b.appendChild(btn(L(m("Toon tekst", "Show text", "Text zeigen", "Afficher le texte")), "small oef-lees", function () { x.lees = true; render(); }));
+        list.appendChild(b); return;
+      }
       line.appendChild(x.me ? el("div", "chat-es", oefNaam(x.es)) : wvMarkeer(oefNaam(x.es), wvLijst(st.scene, st.versie)));
       line.appendChild(speakBtn(oefNaam(x.es)));
       b.appendChild(line);
@@ -6387,7 +6416,7 @@
   // Van een fout in Oefenen naar de uitleg van de fouten bij Leren > Opdrachten (die fout bovenaan). Het gesprek blijft staan.
   function naarOpdrachtFout(id, e) {
     S.lMode = "opdrachten";
-    opdStart(id, OPD_STAPPEN.indexOf("fouten"));
+    opdStart(id, OPD_STAPPEN.indexOf("fouten"), S.oefen && S.oefen.scene === id ? S.oefen.versie : null);
     if (S.opd) { S.opd.focus = e ? e.regel || e.soort : null; S.opd.vanOefen = true; }
     go("leren");
   }
@@ -6395,15 +6424,15 @@
   // Met "← Terug naar het gesprek" kom je weer bij de woorden; het gesprek is dan nog niet begonnen.
   function naarOpdrachtWoorden(id, niv) {
     S.lMode = "opdrachten";
-    opdStart(id, OPD_STAPPEN.indexOf("uitleg0"));
-    if (S.opd) { var nivs = wvNiveaus(OEFEN.scene(id)), i = nivs.indexOf(niv); S.opd.n = i < 0 ? 0 : i; S.opd.vanOefen = true; S.opd.focus = null; }
+    opdStart(id, OPD_STAPPEN.indexOf("uitleg0"), niv);
+    if (S.opd) { S.opd.vanOefen = true; S.opd.focus = null; }
     go("leren");
     window.scrollTo(0, 0);
   }
-  // Van de opdrachten naar een oefengesprek over hetzelfde onderwerp (op je eigen niveau)
+  // Van de opdrachten naar een oefengesprek over hetzelfde onderwerp (op het niveau van de opdrachten)
   function naarOefenen(id) {
     S.gMode = "oefen";
-    oefStart(id);
+    oefStart(id, S.opd && S.opd.scene === id ? S.opd.niv : null);
     go("gesprek");
   }
   // Eén gesprek resetten, met een tweede tik ter bevestiging
@@ -6470,31 +6499,41 @@
     if (om) store.set("opdr", nw);
     return nw;
   }
+  // Voortgang op één niveau (niveau 1 = het oude record, hogere niveaus onder n)
+  function opdVan(id, v) { var r = opdStore()[id] || {}; return (v > 1 ? (r.n && r.n[v]) : r) || {}; }
+  function opdNiv() { return (S.opd && S.opd.niv) || 1; }
   function opdDoel() { var isEs = (typeof IS_ES !== "undefined") ? IS_ES : true; return isEs ? "es" : DOELC; }
   function opdNaam(t) { return oefNaamIk(S.opd && S.opd.ik, t); }
   function opdNaamL(o) { return opdNaam(L(o)); }
-  function opdKies(lijst) { return lijst.length ? lijst[(S.opd.o + S.opd.n) % lijst.length] : null; }
+  // Elke soort opdracht schuift op, zodat je binnen een onderwerp niet steeds dezelfde beurt krijgt
+  var OPD_PLUS = { betekenis: 1, antwoord1: 0, antwoord2: 1, antwoord3: 2, uitleg2: 3, verbeter: 1 };
+  function opdKies(lijst) { return lijst.length ? lijst[(S.opd.o + S.opd.n + (OPD_PLUS[OPD_STAPPEN[S.opd.stap]] || 0)) % lijst.length] : null; }
   function opdBeurten(sc, v) { return (sc.versies[Math.min(Math.max(v, 1), OEFEN.aantal(sc))] || []).filter(function (b) { return b && b.opts && b.opts.length === 3; }); }
   function opdGoed(b) { for (var i = 0; i < b.opts.length; i++) if (b.opts[i].k === "goed") return b.opts[i]; return b.opts[0]; }
-  // Zinnen voor de volgorde-opdracht: goede antwoorden van 4 tot 10 woorden, liefst van een hoger niveau
-  function opdVolgordeZinnen(sc) {
+  // Zinnen voor de volgorde-opdracht: goede antwoorden van het niveau zelf, vanaf 3 woorden (anders van een niveau lager)
+  function opdVolgordeZinnen(sc, niv) {
     var uit = [];
-    for (var v = OEFEN.aantal(sc); v >= 1 && uit.length < 3; v--) opdBeurten(sc, v).forEach(function (b) {
-      var z = opdGoed(b), n = String(z.es).trim().split(/\s+/).length;
-      if (n >= 4 && n <= 10) uit.push({ b: b, z: z });
+    for (var v = Math.min(niv || 1, OEFEN.aantal(sc)); v >= 1 && !uit.length; v--) opdBeurten(sc, v).forEach(function (b) {
+      var z = opdGoed(b);
+      if (String(z.es).trim().split(/\s+/).length >= 3) uit.push({ b: b, z: z });
     });
     return uit;
   }
-  function opdStart(id, stap) {
-    var st = opdStore()[id] || {};
-    S.opd = { scene: id, stap: stap != null ? stap : (st.klaar ? 0 : Math.min(st.stap || 0, OPD_STAPPEN.length - 1)), n: 0, o: Math.floor(Math.random() * 97), ik: oefKiesIk() };
+  // Van een lange zin staat het begin er al: je legt de laatste 8 woorden
+  function opdVast(woorden) { return woorden.length > 10 ? woorden.length - 8 : 0; }
+  function opdStart(id, stap, niv) {
+    var nv = Math.min(niv || lpNiv(id), OEFEN.aantal(id)), st = opdVan(id, nv);
+    S.opd = { scene: id, niv: nv, stap: stap != null ? stap : (st.klaar ? 0 : Math.min(st.stap || 0, OPD_STAPPEN.length - 1)), n: 0, o: Math.floor(Math.random() * 97), ik: oefKiesIk() };
     opdNieuw();
   }
   function opdNieuw() { var o = S.opd; o.keuze = null; o.opts = null; o.open = false; o.gelegd = []; o.chips = null; o.item = null; render(); }
-  function opdBewaar(id, stap, klaar) {
+  function opdBewaar(id, stap, klaar, v) {
     var a = opdStore(), nw = {}; Object.keys(a).forEach(function (k) { nw[k] = a[k]; });
-    var oud = nw[id] || { stap: 0, klaar: false };
-    nw[id] = { stap: Math.max(oud.stap || 0, stap), klaar: !!(oud.klaar || klaar), v: 3 };
+    v = v || opdNiv();
+    var rec = Object.assign({ stap: 0, klaar: false }, nw[id] || {}, { v: 3 }), oud = v > 1 ? ((rec.n || {})[v] || {}) : rec;
+    var r = { stap: Math.max(oud.stap || 0, stap), klaar: !!(oud.klaar || klaar) };
+    if (v > 1) { rec.n = Object.assign({}, rec.n || {}); rec.n[v] = r; } else { rec.stap = r.stap; rec.klaar = r.klaar; }
+    nw[id] = rec;
     store.set("opdr", nw);
   }
   function opdVerder() {
@@ -6576,11 +6615,15 @@
     return w;
   }
   // ---- Fouten (zoals in Oefenen): uitleg, het goede antwoord kiezen, het foute woord aanwijzen ----
-  // Alle echte fouten van dit gesprek (geen "past niet bij de vraag"), van opvallend naar verstopt
-  function opdFouten(sc, filter) {
-    var l = (OEFEN.fouten ? OEFEN.fouten(sc) : []).filter(function (x) { return x.echt.soort !== "mis"; });
-    var f = filter ? l.filter(filter) : l;
-    return f.length ? f : l;
+  // De echte fouten van dit gesprek op dit niveau (geen "past niet bij de vraag"), van opvallend naar verstopt.
+  // Zijn dat er minder dan twee, dan vult de app aan met de makkelijkste fouten van het dichtstbijzijnde niveau.
+  // deel: "licht" = de opvallendste helft, "zwaar" = de best verstopte helft
+  function opdFouten(sc, deel) {
+    var nv = opdNiv(), alle = (OEFEN.fouten ? OEFEN.fouten(sc) : []).filter(function (x) { return x.echt.soort !== "mis"; });
+    var l = alle.filter(function (x) { return x.niveau === nv; }), g = function (x) { return x.echt.graad || 1; };
+    if (l.length < 2) l = l.concat(alle.filter(function (x) { return x.niveau !== nv; }).sort(function (a, b) { return Math.abs(a.niveau - nv) - Math.abs(b.niveau - nv) || a.niveau - b.niveau || g(a) - g(b); }).slice(0, 2 - l.length));
+    l.sort(function (a, b) { return g(a) - g(b); });
+    return deel === "licht" ? l.slice(0, Math.ceil(l.length / 2)) : (deel === "zwaar" ? l.slice(Math.floor(l.length / 2)) : l);
   }
   // Knop naar een oefengesprek over hetzelfde onderwerp
   function opdNaarOefenKnop(sc, tekst) {
@@ -6610,6 +6653,7 @@
       var l = (per[g] || []).filter(function (x) { return gekozen.every(function (y) { return y.echt.regel !== x.echt.regel; }); });
       if (l.length) gekozen.push(l[(o.o + o.n) % l.length]);
     });
+    alle.forEach(function (x) { if (gekozen.length < 3 && gekozen.every(function (y) { return y.echt.regel !== x.echt.regel; })) gekozen.push(x); });
     gekozen.forEach(function (x, i) {
       var e = x.echt, blok = el("div", "quiz-expl opd-fout" + (i === 0 && o.focus && (e.regel === o.focus || e.soort === o.focus) ? " opd-focus" : ""));
       if (i === 0 && o.vanOefen && o.focus && (e.regel === o.focus || e.soort === o.focus)) blok.appendChild(el("div", "opd-focus-kop", L(m("Deze fout maakte je net in Oefenen", "You just made this mistake in Practise", "Diesen Fehler hast du gerade beim Üben gemacht", "Tu viens de faire cette erreur dans S'entraîner"))));
@@ -6635,12 +6679,12 @@
   // Opdracht: één van twee antwoorden heeft een fout; kies het goede. zwaar = moeilijke fouten (graad 3 tot 5), zonder vertaling
   function opdFoutZoek(sc, zwaar) {
     var o = S.opd, w = el("div");
-    var pool = opdFouten(sc, function (x) { return zwaar ? (x.echt.graad || 1) >= 3 : (x.echt.graad || 1) <= 2; });
+    var pool = opdFouten(sc, zwaar ? "zwaar" : "licht");
     if (!pool.length) { w.appendChild(el("div", "note", L(m("Geen fouten om te zoeken in dit gesprek.", "No mistakes to find in this conversation.", "Keine Fehler zu finden in diesem Gespräch.", "Pas d'erreurs à trouver dans cette conversation.")))); w.appendChild(opdKeuzeKnoppen()); return w; }
     if (!o.item) o.item = opdKies(pool);
     var x = o.item;
     if (!o.opts) o.opts = OEFEN.schud([{ t: x.goed.es, k: "goed" }, { t: x.fout.es, k: "fout" }]);
-    w.appendChild(el("div", "note", zwaar ? L(m("Nu moeilijker: de fout is goed verstopt. Welk antwoord is helemaal goed?", "Harder now: the mistake is well hidden. Which answer is completely correct?", "Jetzt schwieriger: Der Fehler ist gut versteckt. Welche Antwort ist ganz richtig?", "Plus difficile : l'erreur est bien cachée. Quelle réponse est tout à fait correcte ?"))
+    w.appendChild(el("div", "note", zwaar && (x.echt.graad || 1) >= 3 ? L(m("Nu moeilijker: de fout is goed verstopt. Welk antwoord is helemaal goed?", "Harder now: the mistake is well hidden. Which answer is completely correct?", "Jetzt schwieriger: Der Fehler ist gut versteckt. Welche Antwort ist ganz richtig?", "Plus difficile : l'erreur est bien cachée. Quelle réponse est tout à fait correcte ?"))
       : L(m("Eén van deze antwoorden heeft een fout. Welk antwoord is goed?", "One of these answers has a mistake. Which answer is correct?", "Eine dieser Antworten hat einen Fehler. Welche Antwort ist richtig?", "Une de ces réponses contient une erreur. Laquelle est correcte ?"))));
     w.appendChild(opdPartner(sc, { p: x.p }, !zwaar));
     w.appendChild(el("div", "nl opd-betekenis", T("Betekenis:") + " " + opdNaamL(x.goed.gl)));
@@ -6671,7 +6715,7 @@
   // Opdracht: tik op het woord met de fout (moeilijke fouten)
   function opdVerbeter(sc) {
     var o = S.opd, w = el("div");
-    var pool = opdFouten(sc, function (x) { return (x.echt.graad || 1) >= 3; });
+    var pool = opdFouten(sc, "zwaar");
     if (!pool.length) { w.appendChild(el("div", "note", L(m("Geen fouten om te zoeken in dit gesprek.", "No mistakes to find in this conversation.", "Keine Fehler zu finden in diesem Gespräch.", "Pas d'erreurs à trouver dans cette conversation.")))); w.appendChild(opdKeuzeKnoppen()); return w; }
     if (!o.item) o.item = opdKies(pool);
     var x = o.item, zin = opdNaam(x.fout.es), woorden = zin.split(/\s+/), plek = opdFoutPlek(opdNaam(x.goed.es), zin);
@@ -6762,20 +6806,20 @@
   function opdStapView(sc) {
     var o = S.opd, soort = OPD_STAPPEN[o.stap], w = el("div"), max = OEFEN.aantal(sc);
     if (soort === "uitleg0") {
-      // Nieuwe woorden in dit gesprek, met een voorbeeldzin uit het gesprek (nog eens = de woorden van het volgende niveau)
-      var nivs = wvNiveaus(sc), nv = nivs.length ? nivs[o.n % nivs.length] : 1, wl = wvLijst(sc.id, nv) || [], kw = el("div", "card wv-kaart");
+      // Nieuwe woorden in dit gesprek, met een voorbeeldzin uit het gesprek op het niveau waarop je bezig bent
+      var nv = opdNiv(), wl = wvLijst(sc.id, nv) || [], kw = el("div", "card wv-kaart");
       kw.appendChild(el("div", "sec-title", L(m("Nieuwe woorden in dit gesprek", "New words in this conversation", "Neue Wörter in diesem Gespräch", "Nouveaux mots de cette conversation"))));
       kw.appendChild(el("div", "oef-niv", oefNivTekst(nv, max)));
       kw.appendChild(el("div", "note", L(m("Lees en luister: het woord, wat het betekent en hoe het in het gesprek klinkt.", "Read and listen: the word, what it means and how it sounds in the conversation.", "Lies und hör zu: das Wort, was es bedeutet und wie es im Gespräch klingt.", "Lis et écoute : le mot, ce qu'il veut dire et comment il sonne dans la conversation."))));
       wl.forEach(function (x) { kw.appendChild(wvWoordRij(x, wvVoorbeeld(sc, nv, x))); });
       w.appendChild(kw);
-      w.appendChild(opdKeuzeKnoppen());
+      var kr = el("div", "row opd-knoppen"); kr.appendChild(btn(T("Begrepen, verder →"), "primary", opdVerder)); w.appendChild(kr);   // "Nog eens" zou dezelfde woorden geven
     } else if (soort === "woordinvul") {
       // Vul het woord in: een zin uit het gesprek met een open plek, drie woorden uit dezelfde lijst
-      var nivs2 = wvNiveaus(sc), nv2 = nivs2.length ? nivs2[o.n % nivs2.length] : 1, items = [];
+      var nv2 = opdNiv(), items = [];
       (wvLijst(sc.id, nv2) || []).forEach(function (x) { var vb = wvVoorbeeld(sc, nv2, x); if (vb) items.push({ w: x, vb: vb, vorm: vb.t.substr(vb.i, vb.n) }); });
       if (!items.length) { w.appendChild(opdKeuzeKnoppen()); return w; }
-      var it = items[(o.o + Math.floor(o.n / Math.max(nivs2.length, 1))) % items.length];
+      var it = items[(o.o + o.n) % items.length];
       if (!o.opts) {
         var ander = items.filter(function (x) { return x.vorm.toLowerCase() !== it.vorm.toLowerCase(); }).map(function (x) { return x.vorm; });
         var gk = (o.o + o.n) % Math.max(ander.length, 1), lijst2 = [{ t: it.vorm, k: "goed" }];
@@ -6801,11 +6845,11 @@
         w.appendChild(opdKeuzeKnoppen());
       }
     } else if (soort === "uitleg1") {
-      // Zo begint het gesprek: de eerste beurten met het goede antwoord (nog eens = het gesprek op niveau 2)
-      var v = 1 + (o.n % Math.min(2, max)), kaart = el("div", "card");
-      kaart.appendChild(el("div", "sec-title", T("Zo begint het gesprek")));
+      // Zo begint het gesprek: de eerste beurten met het goede antwoord (nog eens = hoe het verdergaat)
+      var bl = opdBeurten(sc, opdNiv()), verderop = o.n % 2 === 1 && bl.length > 3, kaart = el("div", "card");
+      kaart.appendChild(el("div", "sec-title", verderop ? L(m("Zo gaat het gesprek verder", "This is how the conversation continues", "So geht das Gespräch weiter", "La conversation continue ainsi")) : T("Zo begint het gesprek")));
       kaart.appendChild(el("div", "note", T("Lees en luister: wat zegt de ander, en wat zeg jij terug?")));
-      opdBeurten(sc, v).slice(0, 3).forEach(function (b) {
+      (verderop ? bl.slice(-2) : bl.slice(0, 3)).forEach(function (b) {
         kaart.appendChild(opdPartner(sc, b, true));
         var g = opdGoed(b);
         kaart.appendChild(opdRegel("me", opdNaam(g.es), opdNaamL(g.gl), true));
@@ -6815,11 +6859,11 @@
       w.appendChild(opdKeuzeKnoppen());
     } else if (soort === "betekenis") {
       // Wat betekent deze zin? Eén goede vertaling en twee vertalingen van zinnen uit andere gesprekken
-      var beurten = opdBeurten(sc, 1).filter(function (b) { return OEFEN.vertaling(b.p); }), b = opdKies(beurten);
+      var beurten = opdBeurten(sc, opdNiv()).filter(function (b) { return OEFEN.vertaling(b.p); }), b = opdKies(beurten);
       if (!b) { w.appendChild(opdKeuzeKnoppen()); return w; }
       if (!o.opts) {
         var goed = opdNaamL(OEFEN.vertaling(b.p)), andere = [];
-        OEFEN.SCENES.forEach(function (x) { if (x.id !== sc.id) opdBeurten(x, 1).forEach(function (y) { var t = OEFEN.vertaling(y.p); if (t) andere.push(opdNaamL(t)); }); });
+        OEFEN.SCENES.forEach(function (x) { if (x.id !== sc.id) opdBeurten(x, opdNiv()).forEach(function (y) { var t = OEFEN.vertaling(y.p); if (t) andere.push(opdNaamL(t)); }); });
         andere = andere.filter(function (t, i) { return t !== goed && andere.indexOf(t) === i; });
         var a = (o.o * 7 + o.n * 13) % Math.max(andere.length, 1), c = (a + 1 + Math.floor(andere.length / 2)) % Math.max(andere.length, 1);
         if (c === a) c = (a + 1) % Math.max(andere.length, 1);
@@ -6845,10 +6889,10 @@
         w.appendChild(opdKeuzeKnoppen());
       }
     } else if (soort === "antwoord1") {
-      w.appendChild(opdAntwoord(sc, 1, "altijd", T("Wat zeg je terug? Kies het beste antwoord.")));
+      w.appendChild(opdAntwoord(sc, opdNiv(), "altijd", T("Wat zeg je terug? Kies het beste antwoord.")));
     } else if (soort === "uitleg2") {
-      // Goed, te kort of past niet: één beurt van niveau 2 met alle drie de antwoorden en de uitleg
-      var b2 = opdKies(opdBeurten(sc, Math.min(2, max))), k2 = el("div", "card");
+      // Goed, te kort of past niet: één beurt met alle drie de antwoorden en de uitleg
+      var b2 = opdKies(opdBeurten(sc, opdNiv())), k2 = el("div", "card");
       k2.appendChild(el("div", "sec-title", T("Goed, te kort of past niet?")));
       k2.appendChild(el("div", "", T("Een goed antwoord past bij de vraag en vertelt iets meer. Een te kort antwoord (één of twee woorden) klinkt alsof je geen zin hebt om te praten. Een antwoord dat niet past, begrijpt de ander niet.")));
       if (b2) {
@@ -6870,9 +6914,9 @@
       w.appendChild(k2);
       w.appendChild(opdKeuzeKnoppen());
     } else if (soort === "antwoord2") {
-      w.appendChild(opdAntwoord(sc, Math.min(2, max), "tik", T("Wat zeg je terug? Kies het beste antwoord.")));
+      w.appendChild(opdAntwoord(sc, opdNiv(), "tik", T("Wat zeg je terug? Kies het beste antwoord.")));
     } else if (soort === "antwoord3") {
-      w.appendChild(opdAntwoord(sc, max, "geen", T("Nu zonder vertaling. Kies het beste antwoord.")));
+      w.appendChild(opdAntwoord(sc, opdNiv(), "geen", T("Nu zonder vertaling. Kies het beste antwoord.")));
     } else if (soort === "fouten") {
       w.appendChild(opdFoutenUitleg(sc));
     } else if (soort === "foutzoek1") {
@@ -6882,10 +6926,11 @@
     } else if (soort === "verbeter") {
       w.appendChild(opdVerbeter(sc));
     } else {
-      // Zet de woorden van het goede antwoord in de goede volgorde (van een hoger niveau)
-      var item = opdKies(opdVolgordeZinnen(sc));
+      // Zet de woorden van het goede antwoord in de goede volgorde
+      var item = opdKies(opdVolgordeZinnen(sc, opdNiv()));
       if (!item) { w.appendChild(opdKeuzeKnoppen()); return w; }
-      var zin = opdNaam(item.z.es), woorden = zin.trim().split(/\s+/);
+      var zin = opdNaam(item.z.es), woorden = zin.trim().split(/\s+/), vast = opdVast(woorden), begin = woorden.slice(0, vast);
+      woorden = woorden.slice(vast);
       if (!o.chips) {
         var idx = woorden.map(function (x, i) { return i; }), pog = 0;
         do { idx = OEFEN.schud(idx); pog++; } while (pog < 6 && idx.every(function (x, i) { return x === i; }));
@@ -6895,6 +6940,7 @@
       w.appendChild(opdPartner(sc, item.b, false));
       var doel = el("div", "card big opd-zin");
       doel.appendChild(el("div", "nl", T("Betekenis:") + " " + opdNaamL(item.z.gl)));
+      if (vast) doel.appendChild(el("div", "es opd-begin", begin.join(" ") + " …"));
       var gelegd = el("div", "chips opd-gelegd");
       o.gelegd.forEach(function (ci, pos) {
         gelegd.appendChild(btn(woorden[ci], "small primary", function () {
@@ -6949,7 +6995,7 @@
     var rij = el("div", "chips opd-delen"), nu = opdDeelVan(stap);
     OPD_DELEN.forEach(function (d) {
       var b = btn(d.icoon + " " + L(d.naam) + " · " + opdMinTekst(opdDeelMin(d)), "small opd-deel" + (nu === d ? " primary" : ""), function () {
-        var v = S.opd && S.opd.vanOefen; opdStart(sc.id, OPD_STAPPEN.indexOf(d.van)); if (S.opd) S.opd.vanOefen = v; window.scrollTo(0, 0);
+        var v = S.opd && S.opd.vanOefen; opdStart(sc.id, OPD_STAPPEN.indexOf(d.van), opdNiv()); if (S.opd) S.opd.vanOefen = v; window.scrollTo(0, 0);
       });
       b.setAttribute("data-deel", d.id);
       rij.appendChild(b);
@@ -6959,12 +7005,14 @@
   function viewOpdrachten() {
     var w = el("div", "opd" + (S.opd && S.opd.scene ? "" : " oef-lijst"));
     if (S.opd && S.opd.scene) {
+      if (!S.opd.niv) S.opd.niv = lpNiv(S.opd.scene);
       var o = S.opd, sc = OEFEN.scene(o.scene), top = el("div", "chips chat-top");
       top.appendChild(btn(T("Terug naar de lijst"), "small", function () { S.opd = null; render(); }));
       if (o.vanOefen && S.oefen && S.oefen.scene) top.appendChild(btn("← " + L(m("Terug naar het gesprek", "Back to the conversation", "Zurück zum Gespräch", "Retour à la conversation")), "small", function () { o.vanOefen = false; S.gMode = "oefen"; go("gesprek"); }));
       if (o.stap > 0 && !o.klaar) top.appendChild(btn(T("← Vorige stap"), "small", function () { o.stap--; o.n = 0; opdNieuw(); }));
       w.appendChild(top);
       w.appendChild(el("div", "oef-kop", L(sc.naam)));
+      w.appendChild(el("div", "oef-niv opd-niv", oefNivTekst(o.niv, OEFEN.aantal(sc))));
       if (o.klaar) {
         var k = el("div", "card");
         k.appendChild(el("div", "ok", T("Klaar met dit onderwerp! Oefen het nu in een echt gesprek: de stap Oefengesprek.")));
@@ -6988,15 +7036,14 @@
     }
     w.appendChild(el("div", "note", T("Per gespreksonderwerp: uitleg en opdrachten, van makkelijk naar moeilijk. Na elke stap kies je zelf: verder, of nog eens met een ander voorbeeld.")));
     w.appendChild(el("div", "gsp-uitleg", L(m("De opdrachten horen bij het oefengesprek van hetzelfde onderwerp. Je leert er dezelfde fouten herkennen, van opvallend tot verstopt. Maak je in een gesprek een fout, dan brengt de knop 📘 je naar de uitleg hier.", "The tasks go with the practice conversation of the same topic. You learn to spot the same mistakes, from obvious to hidden. If you make a mistake in a conversation, the 📘 button brings you to the explanation here.", "Die Aufgaben gehören zum Übungsgespräch desselben Themas. Du lernst dieselben Fehler erkennen, von auffällig bis versteckt. Machst du im Gespräch einen Fehler, bringt dich der Knopf 📘 zur Erklärung hier.", "Les exercices vont avec la conversation d'entraînement du même thème. Tu apprends à repérer les mêmes erreurs, des plus évidentes aux plus cachées. Si tu fais une erreur dans une conversation, le bouton 📘 t'amène à l'explication ici."))));
-    var opsl = opdStore();
     OEFEN.SCENES.forEach(function (sc) {
-      var st = opsl[sc.id] || { stap: 0, klaar: false };
+      var nv = lpNiv(sc.id), st = opdVan(sc.id, nv);
       var rij = el("div", "oef-rij" + (st.klaar ? " voltooid" : ""));
       var open = el("button", "oef-open"); open.type = "button";
       open.appendChild(el("div", "oef-av", sc.partner.naam.charAt(0)));
       var tx = el("div", "oef-tekst");
       tx.appendChild(el("div", "oef-naam", L(sc.naam)));
-      tx.appendChild(el("div", "oef-niv", (st.klaar ? T("Voltooid") + " ✓" : (st.stap ? T("Stap") + " " + (Math.min(st.stap, OPD_STAPPEN.length - 1) + 1) + " " + T("van") + " " + OPD_STAPPEN.length : T("Nieuw"))) + " · " + opdMinTekst(OPD_STAPPEN.reduce(function (t, x) { return t + (OPD_MIN[x] || 2); }, 0))));
+      tx.appendChild(el("div", "oef-niv", (st.klaar ? T("Voltooid") + " ✓" : (st.stap ? T("Stap") + " " + (Math.min(st.stap, OPD_STAPPEN.length - 1) + 1) + " " + T("van") + " " + OPD_STAPPEN.length : T("Nieuw"))) + " · " + T("Niveau") + " " + nv + " · " + opdMinTekst(OPD_STAPPEN.reduce(function (t, x) { return t + (OPD_MIN[x] || 2); }, 0))));
       open.appendChild(tx);
       open.addEventListener("click", function () { opdStart(sc.id); });
       rij.appendChild(open);
@@ -7007,7 +7054,7 @@
   window.OPD_TEST = { stappen: OPD_STAPPEN, volgorde: opdVolgordeZinnen, beurten: opdBeurten, st: function () { return S.opd; },
     plekNu: function () { var x = S.opd && S.opd.item; return x ? opdFoutPlek(opdNaam(x.goed.es), opdNaam(x.fout.es)) : null; },
     open: function () { S.opd = null; S.tab = "leren"; S.lMode = "opdrachten"; render(); },
-    ga: function (naam) { if (S.opd) { opdStart(S.opd.scene, OPD_STAPPEN.indexOf(naam)); render(); } } };   // voor de test
+    ga: function (naam) { if (S.opd) { opdStart(S.opd.scene, OPD_STAPPEN.indexOf(naam), S.opd.niv); render(); } }, start: opdStart, fouten: opdFouten, vast: opdVast };   // voor de test
 
   // Leren > Voortgang: totaal en per gesprek, met per niveau de beste score
   function viewLeerVoortgang() {

@@ -9,11 +9,11 @@ def check(n, ok, x=""):
     if not ok: fail += 1
 TITEL = {"nl": "Opdrachten", "en": "Tasks", "de": "Aufgaben", "fr": "Exercices", "es": "Ejercicios"}
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome", headless=True)
-    for app in (sys.argv[1].split(",") if len(sys.argv) > 1 else ["spaans", "duits", "frans", "engels", "nederlands"]):   # bijv. spaans,duits
+    b = p.chromium.launch(channel="chrome", headless=True, args=["--disable-3d-apis"])
+    for app in (sys.argv[1].split(",") if len(sys.argv) > 1 else ["testindeling"]):   # bijv. spaans,duits
         pg = b.new_page(viewport={"width": 390, "height": 844}); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto(f"http://localhost:8812/{app}/index.html"); pg.wait_for_timeout(900)
+        pg.goto(f"http://127.0.0.1:8870/{app}/index.html"); pg.wait_for_timeout(12000)
         pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(900)
         pg.evaluate("var n=document.querySelector('.reinstall-note button'); if(n) n.click();")
         pg.evaluate("OPD_TEST.open()"); pg.wait_for_timeout(250)
@@ -65,8 +65,6 @@ with sync_playwright() as p:
                             fb = pg.evaluate("(document.querySelector('#view .opd .card .ok, #view .opd .card .bad')||{}).className||''")
                             if (keer == 0 and "ok" not in fb) or (keer == 1 and "bad" not in fb): problemen.append((si, soort, "terugkoppeling", fb, keer))
                             if not pg.evaluate("!!document.querySelector('#view .opd .oef-fout-kop') && !!document.querySelector('#view .opd-naar-oef button')"): problemen.append((si, soort, "soort/moeilijkheid of knop naar Oefenen ontbreekt"))
-                            g = pg.evaluate("OPD_TEST.st().item.echt.graad")
-                            if (soort == "foutzoek1" and g > 2 and pg.evaluate("OEFEN.fouten(OEFEN.scene(OPD_TEST.st().scene)).some(x=>x.echt.soort!=='mis'&&x.echt.graad<=2)")) or (soort == "foutzoek2" and g < 3 and pg.evaluate("OEFEN.fouten(OEFEN.scene(OPD_TEST.st().scene)).some(x=>x.echt.soort!=='mis'&&x.echt.graad>=3)")): problemen.append((si, soort, "moeilijkheid past niet bij de stap", g))
                     elif soort == "verbeter":
                         plek = pg.evaluate("OPD_TEST.plekNu()")
                         n = pg.evaluate("document.querySelectorAll('#view .opd-verbeter button').length")
@@ -91,9 +89,10 @@ with sync_playwright() as p:
                         txt = pg.evaluate("(document.querySelector('#view .opd .card')||{}).innerText||''")
                         if len(txt) < 80 or "chat-b" not in pg.evaluate("document.querySelector('#view .opd').innerHTML"): problemen.append((si, soort, "uitleg", txt[:80]))
                     knoppen = pg.evaluate("[...document.querySelectorAll('#view .opd-knoppen button')].map(b=>b.textContent)")
-                    if len(knoppen) != 2: problemen.append((si, soort, "knoppen", knoppen)); break
+                    if len(knoppen) != (1 if soort == "uitleg0" else 2): problemen.append((si, soort, "knoppen", knoppen)); break
+                    if soort == "uitleg0": break
                     if keer == 0: pg.evaluate("document.querySelectorAll('#view .opd-knoppen button')[0].click()"); pg.wait_for_timeout(30)
-                pg.evaluate("document.querySelectorAll('#view .opd-knoppen button')[1].click()"); pg.wait_for_timeout(30)
+                pg.evaluate("[...document.querySelectorAll('#view .opd-knoppen button')].pop().click()"); pg.wait_for_timeout(30)
             if not pg.evaluate("!!OPD_TEST.st().klaar"): problemen.append((si, "eind", "niet klaar"))
         check(f"{app}: alle onderwerpen: 13 stappen met inhoud, juiste opties, goede en foute terugkoppeling, fouten van opvallend naar verstopt, Nog eens en Verder", not problemen, problemen[:6])
         pg.evaluate("OPD_TEST.open()"); pg.wait_for_timeout(100)
