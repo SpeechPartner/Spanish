@@ -14,7 +14,12 @@
   // jij-vorm naar u-vorm; alleen gebruikt als de bron "u" zegt en het model jij maakte (de omweg via het Engels kent geen u)
   var USTED = { puedes: "puede", tienes: "tiene", hablas: "habla", quieres: "quiere", eres: "es", "estás": "está", vienes: "viene", sabes: "sabe", vives: "vive", recomiendas: "recomienda", necesitas: "necesita", vendes: "vende", aceptas: "acepta", trabajas: "trabaja", tu: "su", tus: "sus" };
   function kaal(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/n\u0303/g, "ñ").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zñ0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+  // Andere doeltalen: lidwoorden en beleefdheid weg, gewone synoniemen gelijk
+  var WEG_T = { nl: " de het een ik je jij u we wij graag alstublieft alsjeblieft om te er dat ", en: " the a an i you we please to do does d would that ", de: " der die das den dem ein eine einen einem ich du sie wir bitte es ", fr: " le la les l un une des du de d je j tu vous nous s il plait est ce que " };
+  var GELIJK_T = { nl: { kan: "mag", wil: "wil", willen: "wil", gaat: "vertrekt", kapot: "stuk", wc: "toilet" }, en: { like: "want", id: "want", "i'm": "am", cannot: "cant", could: "can", may: "can", large: "big", bathroom: "toilet" }, de: { will: "moechte", kann: "darf", kaputt: "defekt" }, fr: { veux: "voudrais", puis: "peux", pouvez: "peux", peux: "peux" } };
+  var DOEL = "es";
   function kern(es) {
+    if (DOEL !== "es") { var W = WEG_T[DOEL], G = GELIJK_T[DOEL]; return String(es).toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w && W.indexOf(" " + w + " ") < 0; }).map(function (w) { return G[w] || w; }); }
     var t = " " + kaal(es) + " ";
     t = t.replace(/ (?:me|nos) gustaria /g, " quiero ").replace(/ (estoy|esta|estas|estamos|estan) (\S+?)(ando|iendo) /g, function (_, h, st) { return " @" + st.slice(0, 4) + " "; });
     return t.trim().split(" ").filter(function (w) { return w && WEG.indexOf(" " + w + " ") < 0; }).map(function (w) { w = GELIJK[w] || w; return USTED[w] || w; });
@@ -36,12 +41,13 @@
     return 2 * n / (a.length + b.length);
   }
   function serEstar(e, m) {
+    if (DOEL !== "es") return false;
     var x = verschil(kern(e), kern(m));
     return x[0].length <= 2 && x[1].length <= 2 && x[0].some(function (w) { return SER[w]; }) && x[1].some(function (w) { return ESTAR[w]; });
   }
   // Zinsbouw die in het Spaans nooit kan: na poder geen heel werkwoord ("¿Puedo una servilleta?"), een lidwoord of "yo"
   // achteraan, of steeds dezelfde woorden (dan is het model de draad kwijt).
-  function kapot(es) { return !/\.\.\.|…/.test(es) && String(es).split(/[.!?]+(?=\s|$)/).some(function (z) { return z.trim() && kapotZin(z); }); }
+  function kapot(es, doel) { if ((doel || DOEL) !== "es") return /(\S+ \S+ )\1\1/i.test(es + " "); return !/\.\.\.|…/.test(es) && String(es).split(/[.!?]+(?=\s|$)/).some(function (z) { return z.trim() && kapotZin(z); }); }
   function kapotZin(es) {
     var t = " " + kaal(es.replace(/(^|\s)[Éé]l(?=\s)/g, "$1ella").replace(/(^|[\s¿¡])[Tt]ú(?=\s)/g, "$1usted")) + " ";
     if (/ (puedo|puedes|puede|podemos|pueden) (?!(usted|ustedes|no|yo|tu|a|tambien) )(?!\S*[aei]r([mtsln]\S{1,6})? )\S/.test(t)) return true;
@@ -71,6 +77,7 @@
   }
   // o: { bron, eigen, warn, terugEigen, model, terugModel, woorden: functie, vorm: het model is u/jullie kwijt }
   function kies(o) {
+    DOEL = o.doel || "es";
     var x = verschil(kern(o.eigen), kern(o.model)), ke = kapot(o.eigen), km = kapot(o.model);
     if (!x[0].length && !x[1].length) return { staat: "eens", eerst: "eigen" };
     // een zin met een woord dat niet bestaat ("neré") gaat achteraan; de andere vertaling komt bovenaan

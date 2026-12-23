@@ -1,0 +1,94 @@
+Me [[duele|duelen]] {lichaam}{sinds}.|{pijnik}.|My {lichaam} [[hurts|hurt]].##My {lichaam} [[has|have]] been hurting{sinds}.|{Mein:lichaam} [[tut|tun]]{sinds} weh.|J'ai mal {a:lichaam}{sinds}.
+A {fam} le [[duele|duelen]] {lichaam}{sinds}.|{fam} heeft{sinds} {pijnfam}.|{gen:fam} {lichaam} [[hurts|hurt]].##{gen:fam} {lichaam} [[has|have]] been hurting{sinds}.|{dat:fam} [[tut|tun]]{sinds} {nom:lichaam} weh.|{fam} a mal {a:lichaam}{sinds}.
+Tengo {klacht}{sinds}.|Ik heb{sinds} {klacht}.|I have {klacht}.##I've had {klacht}{sinds}.|Ich habe{sinds} {klacht}.|J'ai {klacht}{sinds}.
+{fam} tiene {klacht}{sinds}.|{fam} heeft{sinds} {klacht}.|{fam} has {klacht}.##{fam} has had {klacht}{sinds}.|{fam} hat{sinds} {klacht}.|{fam} a {klacht}{sinds}.
+¿[[u:Tiene|Tienes]] algo para {tegen}?|[[u:Heeft u|Heb je]] iets tegen {tegen}?|Do you have anything for {tegen}?|[[u:Haben Sie|Hast du]] etwas gegen {tegen}?|[[u:Avez-vous|Tu as]] quelque chose contre {tegen} ?
+Tengo alergia {al:allergie}.|Ik ben allergisch voor {allergie}.|I'm allergic to {allergie}.|Ich bin allergisch gegen {allergie}.|Je suis allergique {a:allergie}.
+{fam} tiene alergia {al:allergie}.|{fam} is allergisch voor {allergie}.|{fam} is allergic to {allergie}.|{fam} ist allergisch gegen {allergie}.|{fam} est allergique {a:allergie}.
+Me he roto {lichaam}.|Ik heb mijn {kaal:lichaam} gebroken.|I've broken my {lichaam}.|Ich habe mir {akk:lichaam} gebrochen.|Je me suis cassé {lichaam}.
+{fam} se ha roto {lichaam}.|{fam} heeft {zijnhaar} {kaal:lichaam} gebroken.|{fam} has broken {hisher} {lichaam}.|{fam} hat sich {akk:lichaam} gebrochen.|{fam} s'est cassé {lichaam}.
+Me he torcido {lichaam}.|Ik heb mijn {kaal:lichaam} verstuikt.|I've sprained my {lichaam}.|Ich habe mir {akk:lichaam} verstaucht.|Je me suis foulé {lichaam}.
+{fam} se ha torcido {lichaam}.|{fam} heeft {zijnhaar} {kaal:lichaam} verstuikt.|{fam} has sprained {hisher} {lichaam}.|{fam} hat sich {akk:lichaam} verstaucht.|{fam} s'est foulé {lichaam}.
+Me he quemado {lichaam}.|Ik heb mijn {kaal:lichaam} verbrand.|I've burnt my {lichaam}.|Ich habe mir {akk:lichaam} verbrannt.|Je me suis brûlé {lichaam}.
+Tengo {lichaam} hinchad@lichaam@[[|s]].|Mijn {kaal:lichaam} [[is|zijn]] opgezwollen.|My {lichaam} [[is|are]] swollen.|{Mein:lichaam} [[ist|sind]] geschwollen.|J'ai {lichaam} enflé{e:lichaam}.
+[[w:Necesito|Necesitamos]] {nodig}.|[[w:Ik heb|We hebben]] {nodig} nodig.|[[w:I|We]] need {nodig}.|[[w:Ich brauche|Wir brauchen]] {nodig}.|[[w:J'ai|Nous avons]] besoin {de:nodig}.
+¿A qué hora sale {voertuig}{P}{dag}?|Hoe laat vertrekt{dag} {voertuig}{P}?|What time does the {voertuig}{P} leave{dag}?|Um wie viel Uhr fährt{dag} {voertuig}{P} ab?|À quelle heure part {voertuig}{P}{dag} ?
+¿A qué hora sale el último {kaal:voertuig}{P}{dag}?|Hoe laat vertrekt{dag} {adj:voertuig:laatste}{P}?|What time does the last {voertuig}{P} leave{dag}?|Um wie viel Uhr fährt{dag} {adj:voertuig:letzte}{P} ab?|À quelle heure part le dernier {kaal:voertuig}{P}{dag} ?
+¿A qué hora sale el primer {kaal:voertuig}{P}{dag}?|Hoe laat vertrekt{dag} {adj:voertuig:eerste}{P}?|What time does the first {voertuig}{P} leave{dag}?|Um wie viel Uhr fährt{dag} {adj:voertuig:erste}{P} ab?|À quelle heure part le premier {kaal:voertuig}{P}{dag} ?
+¿A qué hora llega {voertuig}{dag}?|Hoe laat komt {voertuig}{dag} aan?|What time does the {voertuig} arrive{dag}?|Um wie viel Uhr kommt {voertuig}{dag} an?|À quelle heure arrive {voertuig}{dag} ?
+¿Este {kaal:voertuig} va {al:plek}?|Gaat {deze:voertuig} naar {plek}?|Does this {voertuig} go to the {plek}?|Fährt {dieser:voertuig} {zu:plek}?|Est-ce que {ce:voertuig} va {a:plek} ?
+[[w:He|Hemos]] perdido {voertuig}.|[[w:Ik heb|We hebben]] {voertuig} gemist.|[[w:I've|We've]] missed the {voertuig}.|[[w:Ich habe|Wir haben]] {akk:voertuig} verpasst.|[[w:J'ai|Nous avons]] raté {voertuig}.
+{voertuig} lleva retraso.|{voertuig} heeft vertraging.|The {voertuig} is delayed.|{voertuig} hat Verspätung.|{voertuig} a du retard.
+{voertuig} está cancelado.|{voertuig} is geannuleerd.|The {voertuig} has been cancelled.|{voertuig} fällt aus.|{voertuig} est annulé.
+¿Dónde está {plek}?|Waar is {plek}?|Where is the {plek}?|Wo ist {plek}?|Où [[est|sont]] {plek} ?
+¿Dónde está {plek} más cercan@plek@?|Waar is {plekadj}?|Where is the nearest {plek}?|Wo ist {adj:plek:nächste}?|Où [[est|sont]] {plek} {art:plek} plus proche[[|s]] ?
+¿Hay {een:plek} por aquí cerca?|Is er een {kaal:plek} in de buurt?|Is there {a:plek} near here?|Gibt es hier in der Nähe {einakk:plek}?|Est-ce qu'il y a {un:plek} près d'ici ?
+¿Cómo llego {al:plek}?|Hoe kom ik bij {plek}?|How do I get to the {plek}?|Wie komme ich {zu:plek}?|Comment aller {a:plek} ?
+¿Cómo llego a{PP}?|Hoe kom ik in{PP}?|How do I get to{PP}?|Wie komme ich nach{PP}?|Comment aller à{PP} ?
+¿[[o:Me|Nos]] [[u:puede|puedes]] llevar {al:plek}?|[[u:Kunt u|Kun je]] [[o:mij|ons]] naar {plek} brengen?|Could you take [[o:me|us]] to the {plek}?|[[u:Können Sie|Kannst du]] [[o:mich|uns]] {zu:plek} bringen?|[[u:Pouvez-vous|Tu peux]] [[o:m'|nous ]]emmener {a:plek} ?
+Quiero ir {al:plek}.|Ik wil naar {plek}.|I'd like to go to the {plek}.|Ich möchte {in:plek}.|Je voudrais aller {a:plek}.
+Tengo que ir {al:plek}{dag}.|Ik moet{dag} naar {plek}.|I need to go to the {plek}{dag}.|Ich muss{dag} {in:plek}.|Je dois aller {a:plek}{dag}.
+¿A qué hora abre {plek}{dag}?|Hoe laat gaat {plek}{dag} open?|What time does the {plek} open{dag}?|Um wie viel Uhr öffnet {plek}{dag}?|À quelle heure [[ouvre|ouvrent]] {plek}{dag} ?
+¿A qué hora cierra {plek}{dag}?|Hoe laat gaat {plek}{dag} dicht?|What time does the {plek} close{dag}?|Um wie viel Uhr schließt {plek}{dag}?|À quelle heure [[ferme|ferment]] {plek}{dag} ?
+¿Está abiert@plek@ {plek}{dag}?|Is {plek}{dag} open?|Is the {plek} open{dag}?|Ist {plek}{dag} geöffnet?|Est-ce que {plek} [[est|sont]] ouvert{e:plek}{dag} ?
+[[w:Quiero|Queremos]] alquilar {huur}{duur}{pdag}.|[[w:Ik wil|We willen]] graag{pduur}{pdag} {huur} huren.|[[w:I'd|We'd]] like to rent {huur}{pduur}{pdag}.|[[w:Ich möchte|Wir möchten]]{pduur}{pdag} {huur} mieten.|[[w:Je voudrais|Nous voudrions]] louer {huur}{pduur}{pdag}.
+[[w:Busco|Buscamos]] {woon} de {n} habitaciones.|[[w:Ik zoek|We zoeken]] {woon} met {n} slaapkamers.|[[w:I'm|We're]] looking for {woon} with {n} bedrooms.|[[w:Ich suche|Wir suchen]] {woon} mit {n} Schlafzimmern.|[[w:Je cherche|Nous cherchons]] {woon} avec {n} chambres.
+[[w:Busco|Buscamos]] {woon}{PIN}.|[[w:Ik zoek|We zoeken]] {woon}{PIN}.|[[w:I'm|We're]] looking for {woon}{PIN}.|[[w:Ich suche|Wir suchen]] {woon}{PIN}.|[[w:Je cherche|Nous cherchons]] {woon}{PIN}.
+No hay {geen}{sinds}.|Er [[is|zijn]]{sinds} geen {geen}.|There [[is|are]] no {geen}.##There [[has|have]] been no {geen}{sinds}.|Es gibt{sinds} {geen}.|Il n'y a pas {de:geen}{sinds}.
+¿Dónde puedo {doen}?|Waar kan ik {doen}?|Where can I {doen}?|Wo kann ich {doen}?|Où est-ce que je peux {doen} ?
+¿Puedo {doen} aquí?|Mag ik hier {doen}?|Can I {doen} here?|Darf ich hier {doen}?|Est-ce que je peux {doen} ici ?
+Quiero {doen}.|Ik wil graag {doen}.|I'd like to {doen}.|Ich möchte {doen}.|Je voudrais {doen}.
+Me [[gusta|gustan]] mucho {eten}.|Ik houd erg van {eten}.|I really like {eten}.|Ich mag {eten} sehr.|J'aime beaucoup {eten}.
+No me [[gusta|gustan]] {eten}.|Ik houd niet van {eten}.|I don't like {eten}.|Ich mag {eten} nicht.|Je n'aime pas {eten}.
+No como {niet_eten}.|Ik eet geen {niet_eten}.|I don't eat {niet_eten}.|Ich esse {kein:niet_eten}.|Je ne mange pas {de:niet_eten}.
+No puedo comer {niet_eten}.|Ik mag geen {niet_eten} eten.|I can't eat {niet_eten}.|Ich darf {kein:niet_eten} essen.|Je ne peux pas manger {de:niet_eten}.
+¿[[u:Habla|Hablas]] {taal}?|[[u:Spreekt u|Spreek je]] {taal}?|Do you speak {taal}?|[[u:Sprechen Sie|Sprichst du]] {taal}?|[[u:Parlez-vous|Tu parles]] {taal} ?
+¿Alguien habla {taal}?|Spreekt hier iemand {taal}?|Does anyone here speak {taal}?|Spricht hier jemand {taal}?|Est-ce que quelqu'un parle {taal} ici ?
+Hablo un poco de {taal}.|Ik spreek een beetje {taal}.|I speak a little {taal}.|Ich spreche ein bisschen {taal}.|Je parle un peu {taal}.
+No hablo {taal}.|Ik spreek geen {taal}.|I don't speak {taal}.|Ich spreche kein {taal}.|Je ne parle pas {taal}.
+Estoy aprendiendo {taal}.|Ik leer {taal}.|I'm learning {taal}.|Ich lerne {taal}.|J'apprends {letaal}.
+¿Cuánto se tarda en llegar {al:plek}?|Hoe lang duurt het naar {plek}?|How long does it take to get to the {plek}?|Wie lange dauert es {zu:plek}?|Combien de temps faut-il pour aller {a:plek} ?
+¿Cuánto cuesta un taxi {al:plek}?|Hoeveel kost een taxi naar {plek}?|How much is a taxi to the {plek}?|Wie viel kostet ein Taxi {zu:plek}?|Combien coûte un taxi pour aller {a:plek} ?
+¿A qué hora empieza {maaltijd}{dag}?|Hoe laat begint {maaltijd}{dag}?|What time does {maaltijd} start{dag}?|Um wie viel Uhr beginnt {maaltijd}{dag}?|À quelle heure commence {maaltijd}{dag} ?
+¿A qué hora es {maaltijd}{dag}?|Hoe laat is {maaltijd}{dag}?|What time is {maaltijd}{dag}?|Um wie viel Uhr ist {maaltijd}{dag}?|À quelle heure est {maaltijd}{dag} ?
+Quiero una cita{pdag}{tijd}.|Ik wil graag een afspraak maken{pdag}{tijd}.|I'd like an appointment{pdag}{tijd}.|Ich möchte einen Termin{pdag}{tijd}.|Je voudrais un rendez-vous{pdag}{tijd}.
+Quiero reservar una mesa para {n}{dag}{tijd}.|Ik wil graag{dag}{tijd} een tafel voor {n} personen reserveren.|I'd like to book a table for {n}{dag}{tijd}.|Ich möchte{dag}{tijd} einen Tisch für {n} Personen reservieren.|Je voudrais réserver une table pour {n} personnes{dag}{tijd}.
+Quiero reservar una habitación{pduur}{pdag}.|Ik wil graag{pduur}{pdag} een kamer reserveren.|I'd like to book a room{pduur}{pdag}.|Ich möchte{pduur}{pdag} ein Zimmer reservieren.|Je voudrais réserver une chambre{pduur}{pdag}.
+No puedo trabajar{dag}.|Ik kan{dag} niet werken.|I can't work{dag}.|Ich kann{dag} nicht arbeiten.|Je ne peux pas travailler{dag}.
+No puedo venir{dag}.|Ik kan{dag} niet komen.|I can't come{dag}.|Ich kann{dag} nicht kommen.|Je ne peux pas venir{dag}.
+¿[[u:Puede|Puedes]] venir{dag}{tijd}?|[[u:Kunt u|Kun je]]{dag}{tijd} komen?|Can you come{dag}{tijd}?|[[u:Können Sie|Kannst du]]{dag}{tijd} kommen?|[[u:Pouvez-vous|Tu peux]] venir{dag}{tijd} ?
+¿[[u:Está|Estás]] libre{dag}?|[[u:Heeft u|Heb je]]{dag} tijd?|Are you free{dag}?|[[u:Haben Sie|Hast du]]{dag} Zeit?|[[u:Êtes-vous|Tu es]] libre{dag} ?
+He reservado una habitación a nombre de {N}.|Ik heb een kamer gereserveerd op naam van {N}.|I've booked a room under the name {N}.|Ich habe ein Zimmer auf den Namen {N} reserviert.|J'ai réservé une chambre au nom de {N}.
+Tengo una reserva a nombre de {N}.|Ik heb een reservering op naam van {N}.|I have a booking under the name {N}.|Ich habe eine Reservierung auf den Namen {N}.|J'ai une réservation au nom de {N}.
+¿De qué andén sale el tren {P}?|Van welk perron vertrekt de trein {P}?|Which platform does the train {P} leave from?|Von welchem Gleis fährt der Zug {P} ab?|De quel quai part le train {P} ?
+¿Cuánto cuesta un billete {P}?|Hoeveel kost een kaartje {P}?|How much is a ticket {P}?|Was kostet eine Fahrkarte {P}?|Combien coûte un billet {P} ?
+¿Lleva {S}?|Zit hier {S} in?|Does this contain {S}?|Ist da {S} drin?|Est-ce qu'il y a {S} dedans ?
+Me han robado {B}.|{B} is gestolen.|{B} has been stolen.|{B} wurde gestohlen.|On m'a volé {B}.
+He perdido {B}.|Ik ben {B} kwijt.|I've lost {B}.|Ich habe {akk:B} verloren.|J'ai perdu {B}.
+¿Me pone {O}, por favor?|Mag ik nog {D}, alstublieft?|Can I have {nog:D}, please?|Kann ich bitte noch {D} haben?|Je peux avoir encore {D}, s'il vous plaît ?
+¿Me da {O}, por favor?|Mag ik nog {D}, alstublieft?|Can I have {nog:D}, please?|Kann ich bitte noch {D} haben?|Je peux avoir encore {D}, s'il vous plaît ?
+¿Tiene {D}?|Heeft u {D} voor mij?|Do you have {D}?|Haben Sie {D} für mich?|Avez-vous {D} ?
+¿Está incluid@ {I}?|Is {I} inbegrepen?|Is {I} included?|Ist {I} inklusive?|Est-ce que {I} est compris{e:I} ?
+{V} está frí@.|{V} is koud.|{V} is cold.|{V} ist kalt.|{V} est froid{e:V}.
+{V} está suci@.|{V} is vies.|{V} is dirty.|{V} ist schmutzig.|{V} est sale.
+{A} no funciona.|{A} doet het niet.|{A} isn't working.|{A} funktioniert nicht.|{A} ne [[marche|marchent]] pas.
+¿Puede despertarme mañana {H}?|Kunt u mij morgen{H} wekken?|Could you wake me up tomorrow{H}?|Können Sie mich morgen{H} wecken?|Pouvez-vous me réveiller demain{H} ?
+¿Este es el tren {P}?|Is dit de trein {P}?|Is this the train {P}?|Ist das der Zug {P}?|C'est bien le train {P} ?
+¿Este es el autobús {P}?|Is dit de bus {P}?|Is this the bus {P}?|Ist das der Bus {P}?|C'est bien le bus {P} ?
+¿Cuándo sale el próximo tren {P}?|Wanneer vertrekt de volgende trein {P}?|When does the next train {P} leave?|Wann fährt der nächste Zug {P}?|Quand part le prochain train {P} ?
+¿Tiene esto en {C}?|Heeft u dit in het {C}?|Do you have this in {C}?|Haben Sie das in {C}?|Vous avez ça en {C} ?
+Busco unos zapatos del número {Z}.|Ik zoek schoenen in maat {Z}.|I'm looking for shoes in size {Z}.|Ich suche Schuhe in Größe {Z}.|Je cherche des chaussures en {Z}.
+Busco un pantalón de la talla {Z}.|Ik zoek een broek in maat {Z}.|I'm looking for trousers in size {Z}.|Ich suche eine Hose in Größe {Z}.|Je cherche un pantalon en taille {Z}.
+{F} está mal, necesita un médico.|{F} is ziek en heeft een dokter nodig.|{F} is ill and needs a doctor.|{F} ist krank und braucht einen Arzt.|{F} est malade et a besoin d'un médecin.
+{F} está enferm@.|{F} is ziek.|{F} is ill.|{F} ist krank.|{F} est malade.
+{F} se ha desmayado.|{F} is flauwgevallen.|{F} has fainted.|{F} ist ohnmächtig geworden.|{F} s'est évanoui{e:F}.
+He perdido a {F}.|Ik ben {F} kwijt.|I can't find {F}.|Ich kann {akk:F} nicht finden.|Je ne trouve plus {F}.
+Me ha picado {W}.|Ik ben gestoken door {W}.|I've been stung by {W}.|Ich wurde von {W} gestochen.|J'ai été piqué par {W}.
+Quiero enviar un paquete {P}.|Ik wil een pakje {P} sturen.|I'd like to send a parcel {P}.|Ich möchte ein Paket {P} schicken.|Je voudrais envoyer un colis {P}.
+Busco trabajo de {J}.|Ik zoek werk als {J}.|I'm looking for work as {J}.|Ich suche Arbeit als {J}.|Je cherche du travail comme {J}.
+Hoy es el cumpleaños de {F}.|{F} is vandaag jarig.|It's {gen:F} birthday today.|{F} hat heute Geburtstag.|C'est l'anniversaire de {F} aujourd'hui.
+{F} tiene {G} años.|{F} is {G} jaar.|{F} is {G} years old.|{F} ist {G} Jahre alt.|{F} a {G} ans.
+Soy {L}.|Ik kom {L}.|I'm {L}.|Ich komme {L}.|Je viens {L}.
+Somos {L}.|Wij komen {L}.|We're {L}.|Wir kommen {L}.|Nous venons {L}.
+Vivo aquí desde hace {T}.|Ik woon hier al {T}.|I've lived here for {T}.|Ich wohne seit {T} hier.|J'habite ici depuis {T}.
+Una mesa para {n} personas, por favor.|Een tafel voor {n} personen, alstublieft.|A table for {n}, please.|Einen Tisch für {n} Personen, bitte.|Une table pour {n} personnes, s'il vous plaît.

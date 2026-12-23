@@ -9,13 +9,15 @@ P = lambda *x: os.path.join(D, *x)
 A, C, H, SW, B = P("js", "app.js"), P("js", "content.js"), P("index.html"), P("sw.js"), P("js", "berg.js")
 T = {p: lees(p) for p in (A, C, H, SW, B)}
 if "function samenVraag" in T[A]: sys.exit("patch-samen: al gedaan")
+DEEL = os.path.exists(P("js", "doeltaal.js"))   # de apps voor Duits, Frans, Engels en Nederlands delen hun code; daar hoort openplek-talen.js bij en niet de Spaanse woordcontrole
 def v(p, a, b, n=1):
     k = T[p].count(a)
     if k != n: sys.exit("patch-samen: %s: %d keer (verwacht %d): %r" % (os.path.basename(p), k, n, a[:90]))
     T[p] = T[p].replace(a, b)
-v(H, '<script src="js/reiszinnen.js"></script>', '<script src="js/reiszinnen.js"></script>\n<script src="js/spaans-woorden.js"></script>\n<script src="js/openplek.js"></script>\n<script src="js/kernwoorden.js"></script>\n<script src="js/bedoel-zinnen.js"></script>\n<script src="js/bedoel.js"></script>\n<script src="js/samen.js"></script>')
-v(SW, '  "./js/reiszinnen.js",\n', '  "./js/reiszinnen.js",\n  "./js/spaans-woorden.js",\n  "./js/openplek.js",\n  "./js/kernwoorden.js",\n  "./js/bedoel-zinnen.js",\n  "./js/bedoel.js",\n  "./js/samen.js",\n')
-for f in ("samen.js", "spaans-woorden.js", "openplek.js", "kernwoorden.js", "bedoel-zinnen.js", "bedoel.js"): schrijf(P("js", f), lees(os.path.join(HIER, f)))
+BST = ["openplek.js", "kernwoorden.js", "bedoel-zinnen.js"] + (["openplek-talen.js"] if DEEL else ["spaans-woorden.js"]) + ["bedoel.js", "samen.js"]
+v(H, '<script src="js/reiszinnen.js"></script>', '<script src="js/reiszinnen.js"></script>' + "".join('\n<script src="js/%s"></script>' % f for f in BST))
+v(SW, '  "./js/reiszinnen.js",\n', '  "./js/reiszinnen.js",\n' + "".join('  "./js/%s",\n' % f for f in BST))
+for f in BST: schrijf(P("js", f), lees(os.path.join(HIER, f)))
 # Zegt de bron u, dan zet de app de jij-vorm van het model om naar de u-vorm (de omweg via het Engels kent geen u)
 v(B, "      res.vorm = aanspreek(tekst, res.text, van, naar);", """      var vb = vorm(tekst, van);
       if (naar === "es" && root.SAMEN) res.text = root.SAMEN.netjes(res.text);
@@ -23,7 +25,7 @@ v(B, "      res.vorm = aanspreek(tekst, res.text, van, naar);", """      var vb 
       res.vorm = aanspreek(tekst, res.text, van, naar);""")
 
 v(A, "  // Blok in Vertalen en in de uitleg van een bericht\n  function bergBlok(", '''  // ---- Samen vertalen: eigen vertaler en vertaalmodel vergelijken (js/samen.js) ----
-  function samenKan() { return typeof SAMEN !== "undefined" && BERG_DOEL === "es" && bergAan() && BERG.staat().status === "klaar"; }
+  function samenKan() { return typeof SAMEN !== "undefined" && bergAan() && BERG.staat().status === "klaar"; }
   function samenNodig(r) { return !!(r && r.text && !r.whole && !r.bank && !r.learned && !r.sit && !r.sentences); }
   // Woorden in het Spaans die in geen enkele woordenlijst van de app staan: het model verzint soms een woord (js/spaans-woorden.js)
   function samenVreemd(es, bron) {
@@ -36,13 +38,15 @@ v(A, "  // Blok in Vertalen en in de uitleg van een bericht\n  function bergBlok
       : m("Let op: de woorden " + w + " ken ik niet. Misschien bestaan ze niet. Controleer deze zin.", "Note: I don't know the words " + w + ". They may not exist. Check this sentence.", "Achtung: Die Wörter " + w + " kenne ich nicht. Vielleicht gibt es sie nicht. Prüfe diesen Satz.", "Attention : je ne connais pas les mots " + w + ". Ils n'existent peut-être pas. Vérifie cette phrase.")));
   }
   // Kernwoorden (pijn, niet, getallen, links...) die in het Spaans ontbreken (js/kernwoorden.js)
-  function samenMist(bron, es) { try { return typeof KERNWOORD !== "undefined" && BERG_DOEL === "es" ? KERNWOORD.mist(bron, lang, es) : []; } catch (e) { return []; } }
-  function samenMistN(bron, x) { return x.mist.length + (typeof KERNWOORD !== "undefined" && KERNWOORD.omgekeerd(bron, lang, x.tekst) ? 1 : 0); }
-  function samenMistNoot(v) { return el("div", "note onzeker mist", T("Let op: dit deel van je zin staat misschien niet in de vertaling: {w}").replace("{w}", "“" + v.join(", ") + "”")); }
+  function samenMist(bron, es) { try { return typeof KERNWOORD !== "undefined" ? KERNWOORD.mist(bron, lang, es, BERG_DOEL) : []; } catch (e) { return []; } }
+  function samenMistN(bron, x) { return x.mist.length + (typeof KERNWOORD !== "undefined" && KERNWOORD.omgekeerd(bron, lang, x.tekst, BERG_DOEL) ? 1 : 0); }
+  function samenMistNoot(v) {
+    v = v.filter(function (x) { return x !== "aanspreekvorm"; }).map(function (x) { return x === "kloktijd" ? L(m("het tijdstip", "the time", "die Uhrzeit", "l'heure")) : x; });
+    return !v.length ? document.createTextNode("") : el("div", "note onzeker mist", T("Let op: dit deel van je zin staat misschien niet in de vertaling: {w}").replace("{w}", "“" + v.join(", ") + "”")); }
   // "Bedoel je deze zin?" (js/bedoel.js): nagekeken zinnen die lijken op wat je typte. onzeker: ook bij minder gelijkenis tonen
   function bedoelIn(d, bron, eigen, onzeker) {
-    d.innerHTML = ""; if (typeof BEDOEL === "undefined" || BERG_DOEL !== "es") return;
-    var r = []; try { r = BEDOEL.zoek(bron, lang, 2); } catch (e) {}
+    d.innerHTML = ""; if (typeof BEDOEL === "undefined") return;
+    var r = []; try { r = BEDOEL.zoek(bron, lang, 2, BERG_DOEL); } catch (e) {}
     r = r.filter(function (x) { return norm(x.es) !== norm(eigen || "") && (onzeker || x.score >= 0.85); }); if (!r.length) return;
     d.appendChild(el("div", "samen-of", L(m("Bedoel je deze zin?", "Do you mean this sentence?", "Meinst du diesen Satz?", "Tu veux dire cette phrase ?"))));
     r.forEach(function (x) {
@@ -58,10 +62,10 @@ v(A, "  // Blok in Vertalen en in de uitleg van een bericht\n  function bergBlok
         var me = { tekst: mod.text, terug: tt[0].text, model: true }, ei = eigen ? { tekst: eigen, terug: tt[1].text } : null;
         me.vreemd = samenVreemd(me.tekst, bron); if (ei) ei.vreemd = samenVreemd(ei.tekst, bron);
         me.mist = samenMist(bron, me.tekst); if (ei) ei.mist = samenMist(bron, ei.tekst);
-        var k = ei ? SAMEN.kies({ bron: bron, eigen: eigen, warn: warn, terugEigen: ei.terug, model: me.tekst, terugModel: me.terug, woorden: wt, vorm: !!mod.vorm, vreemdEigen: ei.vreemd, vreemdModel: me.vreemd, mistEigen: samenMistN(bron, ei), mistModel: samenMistN(bron, me) })
-          : { staat: "alleen", eerst: "model", onzeker: SAMEN.kapot(me.tekst) || SAMEN.score(bron, me.terug, wt) < ZEKER_GRENS };
+        var k = ei ? SAMEN.kies({ doel: BERG_DOEL, bron: bron, eigen: eigen, warn: warn, terugEigen: ei.terug, model: me.tekst, terugModel: me.terug, woorden: wt, vorm: !!mod.vorm, vreemdEigen: ei.vreemd, vreemdModel: me.vreemd, mistEigen: samenMistN(bron, ei), mistModel: samenMistN(bron, me) })
+          : { staat: "alleen", eerst: "model", onzeker: SAMEN.kapot(me.tekst, BERG_DOEL) || SAMEN.score(bron, me.terug, wt) < ZEKER_GRENS };
         var een = k.eerst === "model" ? me : ei;
-        return { staat: k.staat, eerst: k.eerst, tekst: een.tekst, terug: een.terug, onzeker: !!k.onzeker, vreemd: k.staat === "eens" ? [] : een.vreemd, mist: een.mist, res: mod, andere: k.kapot ? null : k.staat === "verschil" || k.staat === "zelfde" ? (een === me ? ei : me) : null };
+        return { staat: k.staat, eerst: k.eerst, tekst: een.tekst, terug: een.terug, onzeker: !!k.onzeker, vreemd: k.staat === "eens" ? [] : een.vreemd, mist: een.mist, res: mod, andere: k.kapot || (een === me ? ei : me) && (een === me ? ei : me).mist.indexOf("kloktijd") >= 0 ? null : k.staat === "verschil" || k.staat === "zelfde" ? (een === me ? ei : me) : null };
       });
     });
   }
@@ -251,6 +255,9 @@ for a, b in HULP:
     for p in (A, C):
         n += T[p].count(a); T[p] = T[p].replace(a, a + b)
     if not n: sys.exit("patch-samen: hulptekst niet gevonden: " + a)
+if DEEL:   # de woordcontrole is er alleen voor Spaans
+    for z in (" Staat er een Spaans woord in dat de app niet kent, dan waarschuwt hij: het vertaalmodel verzint soms een woord.", " If a Spanish word is unknown to the app, it warns you: the translation model sometimes makes up a word.", " Kennt die App ein spanisches Wort nicht, warnt sie dich: Das Übersetzungsmodell erfindet manchmal ein Wort.", " Si l'application ne connaît pas un mot espagnol, elle te prévient : le modèle invente parfois un mot."):
+        for p in (A, C): T[p] = T[p].replace(z, "")
 for p in T: schrijf(p, T[p])
 open(P("css", "speels.css"), "a", encoding="utf8").write("""
 /* ===== Samen vertalen ===== */

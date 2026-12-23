@@ -1,0 +1,32 @@
+Casi no me queda gasolina.|Mijn benzine is bijna op.|I'm almost out of petrol.|Ich habe fast kein Benzin mehr.|Je n'ai presque plus d'essence.
+El lavabo está atascado.|De wastafel is verstopt.|The sink is blocked.|Das Waschbecken ist verstopft.|Le lavabo est bouché.
+Perdone, no le he entendido.|Sorry, ik heb u niet verstaan.|Sorry, I didn't catch that.|Entschuldigung, ich habe Sie nicht verstanden.|Pardon, je ne vous ai pas compris.
+¿Vienes mañana a comer a casa?|Kom je morgen bij ons eten?|Would you like to come over for a meal tomorrow?|Kommst du morgen zu uns zum Essen?|Tu viens manger chez nous demain ?
+¿Es alta la fianza?|Is de borg hoog?|Is the deposit high?|Ist die Kaution hoch?|Est-ce que la caution est élevée ?
+¿Dónde hay un cajero automático?|Waar is een geldautomaat?|Where is there a cash machine?|Wo gibt es einen Geldautomaten?|Où y a-t-il un distributeur ?
+¿Tiene una habitación libre?|Heeft u een kamer vrij?|Do you have a room available?|Haben Sie ein Zimmer frei?|Avez-vous une chambre libre ?
+¿De qué andén sale el tren?|Van welk perron vertrekt de trein?|Which platform does the train leave from?|Von welchem Gleis fährt der Zug ab?|De quel quai part le train ?
+Quiero pedir una cita con el médico.|Ik wil graag een afspraak maken met de dokter.|I'd like to make an appointment with the doctor.|Ich möchte einen Termin beim Arzt.|Je voudrais prendre rendez-vous chez le médecin.
+Todavía no hemos pedido.|We hebben nog niet besteld.|We haven't ordered yet.|Wir haben noch nicht bestellt.|Nous n'avons pas encore commandé.
+¿Es picante este plato?|Is dit gerecht pittig?|Is this dish spicy?|Ist dieses Gericht scharf?|Est-ce que ce plat est épicé ?
+Me he dejado la llave en la habitación.|Ik heb mijn sleutel in de kamer laten liggen.|I left my key in the room.|Ich habe meinen Schlüssel im Zimmer vergessen.|J'ai laissé ma clé dans la chambre.
+Hay demasiado ruido.|Er is te veel lawaai.|There is too much noise.|Es ist zu laut.|Il y a trop de bruit.
+¿Dónde puedo recoger mi equipaje?|Waar kan ik mijn bagage ophalen?|Where can I collect my luggage?|Wo kann ich mein Gepäck abholen?|Où est-ce que je peux récupérer mes bagages ?
+¿Está lejos el centro?|Is het ver naar het centrum?|Is it far to the city centre?|Ist es weit bis ins Zentrum?|Est-ce que le centre-ville est loin ?
+¿Está lejos la playa?|Is het ver naar het strand?|Is it far to the beach?|Ist es weit zum Strand?|Est-ce que la plage est loin ?
+¿Puede parar aquí?|Kunt u hier stoppen?|Could you stop here?|Können Sie hier anhalten?|Pouvez-vous vous arrêter ici ?
+Tengo tos y fiebre.|Ik hoest en ik heb koorts.|I have a cough and a fever.|Ich habe Husten und Fieber.|J'ai de la toux et de la fièvre.
+Quiero abrir una cuenta bancaria.|Ik wil graag een bankrekening openen.|I'd like to open a bank account.|Ich möchte ein Bankkonto eröffnen.|Je voudrais ouvrir un compte bancaire.
+Necesito un permiso de residencia.|Ik heb een verblijfsvergunning nodig.|I need a residence permit.|Ich brauche eine Aufenthaltserlaubnis.|J'ai besoin d'un titre de séjour.
+¿Me puede ayudar con este formulario?|Kunt u mij helpen met dit formulier?|Could you help me with this form?|Können Sie mir bei diesem Formular helfen?|Pouvez-vous m'aider avec ce formulaire ?
+¿Me da su número de teléfono?|Mag ik uw telefoonnummer?|Can I have your phone number?|Können Sie mir Ihre Telefonnummer geben?|Pouvez-vous me donner votre numéro de téléphone ?
+¿Cuántas horas a la semana son?|Hoeveel uur per week is het?|How many hours a week is it?|Wie viele Stunden pro Woche sind es?|C'est combien d'heures par semaine ?
+¿Cuándo cobro?|Wanneer krijg ik mijn salaris?|When do I get paid?|Wann bekomme ich mein Gehalt?|Quand est-ce que je suis payé ?
+¿Dónde puedo dar clases de español?|Waar kan ik Spaanse les nemen?|Where can I take Spanish lessons?|Wo kann ich Spanischunterricht nehmen?|Où est-ce que je peux prendre des cours d'espagnol ?
+Mi vecino hace mucho ruido.|Mijn buurman maakt veel lawaai.|My neighbour makes a lot of noise.|Mein Nachbar macht viel Lärm.|Mon voisin fait beaucoup de bruit.
+¿Tomamos algo?|Zullen we iets gaan drinken?|Shall we get a drink?|Wollen wir etwas trinken gehen?|On va boire un verre ?
+Hasta la semana que viene.|Tot volgende week.|See you next week.|Bis nächste Woche.|À la semaine prochaine.
+¿Cómo se dice eso en alemán?|Hoe zeg je dat in het Duits?|How do you say that in German?|Wie sagt man das auf Deutsch?|Comment on dit ça en allemand ?
+¿Cómo se dice eso en francés?|Hoe zeg je dat in het Frans?|How do you say that in French?|Wie sagt man das auf Französisch?|Comment on dit ça en français ?
+¿Cómo se dice eso en inglés?|Hoe zeg je dat in het Engels?|How do you say that in English?|Wie sagt man das auf Englisch?|Comment on dit ça en anglais ?
+¿Cómo se dice eso en neerlandés?|Hoe zeg je dat in het Nederlands?|How do you say that in Dutch?|Wie sagt man das auf Niederländisch?|Comment on dit ça en néerlandais ?

@@ -194,6 +194,14 @@ pagar|betalen|pay|bezahlen,zahlen|payer
 dejar mi equipaje|mijn bagage laten,mijn bagage achterlaten,mijn tassen laten,mijn bagage opslaan|leave my luggage,leave my bags|mein gepäck lassen,mein gepäck aufbewahren|laisser mes bagages
 imprimir algo|iets printen,iets afdrukken|print something|etwas ausdrucken|imprimer quelque chose
 aprender español|spaans leren|learn spanish|spanisch lernen|apprendre l'espagnol
+aprender alemán|duits leren|learn german|deutsch lernen|apprendre l'allemand
+aprender francés|frans leren|learn french|französisch lernen|apprendre le français
+aprender inglés|engels leren|learn english|englisch lernen|apprendre l'anglais
+aprender neerlandés|nederlands leren|learn dutch|niederländisch lernen,holländisch lernen|apprendre le néerlandais
+dar clases de alemán|duitse les nemen,duitse les volgen,een cursus duits volgen|take german lessons,take a german course|deutschunterricht nehmen,einen deutschkurs machen|prendre des cours d'allemand
+dar clases de francés|franse les nemen,franse les volgen,een cursus frans volgen|take french lessons,take a french course|französischunterricht nehmen|prendre des cours de français
+dar clases de inglés|engelse les nemen,engelse les volgen,een cursus engels volgen|take english lessons,take an english course|englischunterricht nehmen,einen englischkurs machen|prendre des cours d'anglais
+dar clases de neerlandés|nederlandse les nemen,nederlandse les volgen,een cursus nederlands volgen|take dutch lessons,take a dutch course|niederländischunterricht nehmen,einen niederländischkurs machen|prendre des cours de néerlandais
 inscribirme|me inschrijven,mij inschrijven|register,sign up|mich anmelden|m'inscrire
 esperar|wachten|wait|warten|attendre
 ducharme|douchen|have a shower,shower,take a shower|duschen|me doucher,prendre une douche
@@ -262,7 +270,7 @@ la visita guiada|de rondleiding|the guided tour,the tour|die führung|la visite 
   // {sinds} {dag} {pdag} {tijd} {duur} {pduur}: mag erbij staan, overal in de zin. {P} = plaatsnaam met hoofdletter.
   var ZIN = [
     // gezondheid
-    ["Me [[duele|duelen]] {lichaam}{sinds}.", "~{lichaam} (?:doet|doen)(?: erg| heel erg| zo)? pijn|ik heb(?: erge| veel| erg veel| last van)?(?: pijn)? (?:in|aan|op|van) ~{lichaam}|ik heb(?: erge| zware| veel)? {lichaam}pijn", "~{lichaam} (?:hurts?|is hurting|are hurting)(?: a lot| badly)?|i(?: have|['’]ve got)(?: a)? pain in ~{lichaam}|(?:i have|i['’]ve got) a sore {lichaam}|i have (?:a |an )?(?:bad )?{lichaam} ?ache", "~{lichaam} (?:tut|tun)(?: sehr| so)? weh|mir (?:tut|tun) ~{lichaam} weh|ich habe(?: starke)? schmerzen (?:in|an) ~{lichaam}|ich habe(?: starke)? {lichaam}schmerzen", "j['’]ai(?: très)? mal ~{lichaam}|~{lichaam} me fait mal"],
+    ["Me [[duele|duelen]] {lichaam}{sinds}.", "~{lichaam} (?:doet|doen)(?: erg| heel erg| zo)? pijn|ik heb(?: erge| veel| erg veel| last van)?(?: pijn)? (?:in|aan|op|van) ~{lichaam}|ik heb(?: erge| zware| veel)? {lichaam}pijn", "~{lichaam} (?:hurts?|is hurting|are hurting|has been hurting|have been hurting)(?: a lot| badly)?|i(?: have|['’]ve got)(?: a)? pain in ~{lichaam}|(?:i have|i['’]ve got) a sore {lichaam}|i have (?:a |an )?(?:bad )?{lichaam} ?ache", "~{lichaam} (?:tut|tun)(?: sehr| so)? weh|mir (?:tut|tun) ~{lichaam} weh|ich habe(?: starke)? schmerzen (?:in|an) ~{lichaam}|ich habe(?: starke)? {lichaam}schmerzen", "j['’]ai(?: très)? mal ~{lichaam}|~{lichaam} me fait mal"],
     ["A {fam} le [[duele|duelen]] {lichaam}{sinds}.", "{fam} heeft(?: erge| veel| last van)?(?: pijn)? (?:in|aan|op|van) (?:zijn |haar )?~{lichaam}|{fam} heeft(?: erge| zware| veel)? {lichaam}pijn", "{fam} has(?: a)? pain in (?:his |her )?~{lichaam}|{fam} has a sore {lichaam}|{fam}['’]s {lichaam} hurts?|{fam} has (?:a |an )?(?:bad )?{lichaam} ?ache", "{fam} (?:tut|tun) ~{lichaam} weh|{fam} hat(?: starke)? {lichaam}schmerzen|{fam} hat schmerzen (?:in|an) ~{lichaam}", "{fam} a(?: très)? mal ~{lichaam}"],
     ["Tengo {klacht}{sinds}.", "ik heb(?: erge| hoge| last van)? {klacht}", "i(?: have|['’]ve got|['’]ve had| have had) {klacht}", "ich habe(?: hohes| starken)? {klacht}", "j['’]ai {klacht}"],
     ["{fam} tiene {klacht}{sinds}.", "{fam} heeft(?: erge| hoge| last van)? {klacht}", "{fam} has(?: had)? {klacht}", "{fam} hat(?: hohes| starken)? {klacht}", "{fam} a {klacht}"],
@@ -431,6 +439,6 @@ la visita guiada|de rondleiding|the guided tour,the tour|die führung|la visite 
     if (!r) { x = tijden(t, l); n = naar(x.rest, l); if (n) { x.plaats = n.plaats; x.rest = n.rest; } if (x.rest !== t) r = probeer(x.rest, x, l, t); if (!r && n) { x.plaats = null; r = probeer(x.rest + " " + n.plaats, x, l, t); } }
     return r && beleefd ? r.replace(/([.?])$/, ", por favor$1") : r;
   }
-  root.OPENPLEK = { vertaal: vertaal, _lijst: lijst, _zinnen: ZIN };
+  root.OPENPLEK = { vertaal: vertaal, _lijst: lijst, _zinnen: ZIN, _dag: DAG, _gister: GISTER, _eenheid: EENHEID };
   if (root.REISZIN) { var oud = root.REISZIN.vertaal; root.REISZIN.vertaal = function (t, l) { return oud.apply(root.REISZIN, arguments) || vertaal(t, l); }; }
 })(typeof window !== "undefined" ? window : globalThis);

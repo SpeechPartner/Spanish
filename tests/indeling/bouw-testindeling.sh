@@ -2,7 +2,7 @@
 # Bouwt de testversie "nieuwe indeling" uit de Spaanse app: kopie zonder hub/tests, eigen opslag (ti_) en eigen cache.
 # Gebruik: sh bouw-testindeling.sh <nr>   (verhoog nr bij elke push)
 set -e
-NR=${1:-1}; BRON=/home/claude/spanish; DOEL=/home/claude/testindeling
+NR=${1:-1}; BRON=/home/claude/basis610; rm -rf $BRON; mkdir -p $BRON; git -C /home/claude/spanish archive 20b3e41 | tar xf - -C $BRON; DOEL=/home/claude/testindeling
 rm -rf $DOEL; mkdir -p $DOEL
 (cd $BRON && tar cf - --exclude=.git --exclude=tests --exclude=hub --exclude=hubtest --exclude=testversie --exclude=vertaaltest --exclude=testindeling --exclude=ocr --exclude=ocr_testset --exclude='*.orig' .) | (cd $DOEL && tar xf -)
 cd $DOEL

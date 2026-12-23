@@ -1,0 +1,518 @@
+#lichaam
+la cabeza|het hoofd|head|der Kopf|la tête
+el cuello|de nek|neck|der Nacken|le cou
+la garganta|de keel|throat|der Hals|la gorge
+la espalda|de rug|back|der Rücken|le dos
+la barriga|de buik|stomach|der Bauch|le ventre
+el estómago|de maag|stomach|der Magen|l'estomac~m
+el pecho|de borst|chest|die Brust|la poitrine
+el brazo|de arm|arm|der Arm|le bras
+la mano|de hand|hand|die Hand|la main
+la muñeca|de pols|wrist|das Handgelenk|le poignet
+el dedo|de vinger|finger|der Finger|le doigt
+el codo|de elleboog|elbow|der Ellbogen|le coude
+el hombro|de schouder|shoulder|die Schulter|l'épaule~f
+la pierna|het been|leg|das Bein|la jambe
+la rodilla|de knie|knee|das Knie|le genou
+el pie|de voet|foot|der Fuß|le pied
+los pies|de voeten+|feet+|die Füße+|les pieds+
+el tobillo|de enkel|ankle|der Knöchel|la cheville
+el dedo del pie|de teen|toe|der Zeh|l'orteil~m
+el oído|het oor|ear|das Ohr|l'oreille~f
+los oídos|de oren+|ears+|die Ohren+|les oreilles~f+
+el ojo|het oog|eye|das Auge|l'œil~m
+los ojos|de ogen+|eyes+|die Augen+|les yeux+
+la muela|de kies|tooth|der Zahn|la dent
+la nariz|de neus|nose|die Nase|le nez
+la cadera|de heup|hip|die Hüfte|la hanche
+#klacht
+fiebre|koorts|a fever|Fieber|de la fièvre
+diarrea|diarree|diarrhoea|Durchfall|la diarrhée
+tos|last van hoest|a cough|Husten|de la toux
+gripe|griep|the flu|die Grippe|la grippe
+náuseas|last van misselijkheid|nausea|Übelkeit|des nausées
+picor|jeuk|an itch|Juckreiz|des démangeaisons
+un sarpullido|huiduitslag|a rash|einen Ausschlag|une éruption cutanée
+una infección|een infectie|an infection|eine Infektion|une infection
+asma|astma|asthma|Asthma|de l'asthme
+diabetes|diabetes|diabetes|Diabetes|du diabète
+la tensión alta|hoge bloeddruk|high blood pressure|hohen Blutdruck|de l'hypertension
+insomnio|last van slapeloosheid|insomnia|Schlafprobleme|des insomnies
+#tegen
+el dolor|de pijn|pain|Schmerzen|la douleur
+el dolor de cabeza|hoofdpijn|a headache|Kopfschmerzen|le mal de tête
+el dolor de garganta|keelpijn|a sore throat|Halsschmerzen|le mal de gorge
+el dolor de barriga|buikpijn|a stomach ache|Bauchschmerzen|le mal de ventre
+las quemaduras del sol|verbranding door de zon|sunburn|Sonnenbrand|les coups de soleil
+los mosquitos|muggen|mosquitoes|Mücken|les moustiques
+las picaduras de mosquito|muggenbeten|mosquito bites|Mückenstiche|les piqûres de moustique
+el resfriado|verkoudheid|a cold|eine Erkältung|le rhume
+la tos|de hoest|a cough|Husten|la toux
+la diarrea|diarree|diarrhoea|Durchfall|la diarrhée
+las náuseas|misselijkheid|nausea|Übelkeit|les nausées
+el mareo|reisziekte|travel sickness|Reisekrankheit|le mal des transports
+la fiebre|koorts|a fever|Fieber|la fièvre
+la alergia|een allergie|an allergy|eine Allergie|les allergies
+el picor|jeuk|itching|Juckreiz|les démangeaisons
+#allergie
+los frutos secos|noten|nuts|Nüsse|les fruits à coque+
+los cacahuetes|pinda's|peanuts|Erdnüsse|les cacahuètes+
+la leche|melk|milk|Milch|le lait
+el huevo|ei|eggs|Eier|les œufs+
+el gluten|gluten|gluten|Gluten|le gluten
+el pescado|vis|fish|Fisch|le poisson
+el marisco|schaaldieren|shellfish|Meeresfrüchte|les fruits de mer+
+la penicilina|penicilline|penicillin|Penicillin|la pénicilline
+los antibióticos|antibiotica|antibiotics|Antibiotika|les antibiotiques+
+las picaduras de abeja|bijensteken|bee stings|Bienenstiche|les piqûres d'abeille+
+las picaduras de avispa|wespensteken|wasp stings|Wespenstiche|les piqûres de guêpe+
+los gatos|katten|cats|Katzen|les chats+
+los perros|honden|dogs|Hunde|les chiens+
+el polen|pollen|pollen|Pollen|le pollen
+el polvo|huisstof|dust|Staub|la poussière
+el látex|latex|latex|Latex|le latex
+#fam
+mi hijo|mijn zoon|my son|mein Sohn|mon fils
+mi hija|mijn dochter|my daughter|meine Tochter|ma fille
+mi bebé|mijn baby|my baby|mein Baby~n|mon bébé
+mi marido|mijn man|my husband|mein Mann|mon mari
+mi mujer|mijn vrouw|my wife|meine Frau|ma femme
+mi madre|mijn moeder|my mother|meine Mutter|ma mère
+mi padre|mijn vader|my father|mein Vater|mon père
+mi hermano|mijn broer|my brother|mein Bruder|mon frère
+mi hermana|mijn zus|my sister|meine Schwester|ma sœur
+mi amigo|mijn vriend|my friend|mein Freund|mon ami
+mi amiga|mijn vriendin|my friend|meine Freundin|mon amie~f
+#voertuig
+el tren|de trein|train|der Zug|le train
+el autobús|de bus|bus|der Bus|le bus
+el metro|de metro|underground|die U-Bahn|le métro
+el tranvía|de tram|tram|die Straßenbahn|le tram
+el barco|de boot|boat|das Schiff|le bateau
+el vuelo|de vlucht|flight|der Flug|le vol
+el avión|het vliegtuig|plane|das Flugzeug|l'avion~m
+#plek
+la farmacia|de apotheek|pharmacy|die Apotheke|la pharmacie
+el hospital|het ziekenhuis|hospital|das Krankenhaus|l'hôpital~m
+la comisaría|het politiebureau|police station|die Polizeiwache|le commissariat
+el supermercado|de supermarkt|supermarket|der Supermarkt|le supermarché
+la panadería|de bakker|bakery|die Bäckerei|la boulangerie
+el mercado|de markt|market|der Markt|le marché
+el banco|de bank|bank|die Bank|la banque
+el cajero automático|de geldautomaat|cash machine|der Geldautomat|le distributeur
+la oficina de correos|het postkantoor|post office|die Post|la poste
+la oficina de turismo|het toeristenbureau|tourist office|die Touristeninformation|l'office de tourisme~m
+el ayuntamiento|het gemeentehuis|town hall|das Rathaus|la mairie
+la estación|het station|station|der Bahnhof|la gare
+la estación de autobuses|het busstation|bus station|der Busbahnhof|la gare routière
+la parada de autobús|de bushalte|bus stop|die Bushaltestelle|l'arrêt de bus~m
+la parada de taxis|de taxistandplaats|taxi rank|der Taxistand|la station de taxis
+la estación de metro|het metrostation|underground station|die U-Bahn-Station|la station de métro
+el aeropuerto|het vliegveld|airport|der Flughafen|l'aéroport~m
+el puerto|de haven|harbour|der Hafen|le port
+la playa|het strand|beach|der Strand|la plage
+el centro|het centrum|city centre|das Zentrum|le centre-ville
+el museo|het museum|museum|das Museum|le musée
+la iglesia|de kerk|church|die Kirche|l'église~f
+la biblioteca|de bibliotheek|library|die Bibliothek|la bibliothèque
+la escuela|de school|school|die Schule|l'école~f
+la piscina|het zwembad|swimming pool|das Schwimmbad|la piscine
+la gasolinera|het tankstation|petrol station|die Tankstelle|la station-service
+el aparcamiento|de parkeerplaats|car park|der Parkplatz|le parking
+el hotel|het hotel|hotel|das Hotel|l'hôtel~m
+la lavandería|de wasserette|launderette|der Waschsalon|la laverie
+el dentista|de tandarts|dentist|der Zahnarzt|le dentiste
+el médico|de dokter|doctor|der Arzt|le médecin
+el parque|het park|park|der Park|le parc
+la salida|de uitgang|exit|der Ausgang|la sortie
+la entrada|de ingang|entrance|der Eingang|l'entrée~f
+el baño|het toilet|toilet|die Toilette|les toilettes~f+
+el restaurante|het restaurant|restaurant|das Restaurant|le restaurant
+la cafetería|het café|café|das Café|le café
+#nodig
+un médico|een dokter|a doctor|einen Arzt|un médecin
+un dentista|een tandarts|a dentist|einen Zahnarzt|un dentiste
+una ambulancia|een ambulance|an ambulance|einen Krankenwagen|une ambulance
+un intérprete|een tolk|an interpreter|einen Dolmetscher|un interprète
+un abogado|een advocaat|a lawyer|einen Anwalt|un avocat
+un taxi|een taxi|a taxi|ein Taxi|un taxi
+una receta|een recept|a prescription|ein Rezept|une ordonnance
+ayuda|hulp|help|Hilfe|aide
+un fontanero|een loodgieter|a plumber|einen Klempner|un plombier
+un electricista|een elektricien|an electrician|einen Elektriker|un électricien
+una grúa|een sleepwagen|a tow truck|einen Abschleppwagen|une dépanneuse
+una silla de ruedas|een rolstoel|a wheelchair|einen Rollstuhl|un fauteuil roulant
+una mascarilla|een mondkapje|a face mask|eine Maske|un masque
+un adaptador|een adapter|an adapter|einen Adapter|un adaptateur
+una silla para niños|een kinderstoel|a high chair|einen Kinderstuhl|une chaise haute
+papel higiénico|wc-papier|toilet paper|Toilettenpapier|papier toilette
+pañales|luiers|nappies|Windeln|couches
+información|informatie|information|Informationen|informations
+más tiempo|meer tijd|more time|mehr Zeit|plus de temps
+un recibo|een bonnetje|a receipt|eine Quittung|un reçu
+una factura|een factuur|an invoice|eine Rechnung|une facture
+#geen
+luz|stroom|electricity|keinen Strom|électricité
+agua caliente|warm water|hot water|kein warmes Wasser|eau chaude
+agua|water|water|kein Wasser|eau
+internet|internet|internet|kein Internet|internet
+papel higiénico|wc-papier|toilet paper|kein Toilettenpapier|papier toilette
+jabón|zeep|soap|keine Seife|savon
+toallas|handdoeken+|towels+|keine Handtücher|serviettes
+calefacción|verwarming|heating|keine Heizung|chauffage
+cobertura|bereik|signal|keinen Empfang|réseau
+sábanas|lakens+|sheets+|keine Bettwäsche|draps
+#huur
+una bici|een fiets|a bike|ein Fahrrad|un vélo
+bicis|fietsen|bikes|Fahrräder|des vélos
+un coche|een auto|a car|ein Auto|une voiture
+una moto|een motor|a motorbike|ein Motorrad|une moto
+un patinete|een step|a scooter|einen E-Scooter|une trottinette
+un barco|een boot|a boat|ein Boot|un bateau
+un apartamento|een appartement|an apartment|eine Ferienwohnung|un appartement
+una habitación|een kamer|a room|ein Zimmer|une chambre
+una casa|een huis|a house|ein Haus|une maison
+#woon
+un piso|een appartement|a flat|eine Wohnung|un appartement
+una casa|een huis|a house|ein Haus|une maison
+una habitación|een kamer|a room|ein Zimmer|une chambre
+un estudio|een studio|a studio|ein Studio|un studio
+#doen
+comprar billetes|kaartjes kopen|buy tickets|Fahrkarten kaufen|acheter des billets
+comprar una tarjeta SIM|een simkaart kopen|buy a SIM card|eine SIM-Karte kaufen|acheter une carte SIM
+comprar sellos|postzegels kopen|buy stamps|Briefmarken kaufen|acheter des timbres
+aparcar|parkeren|park|parken|me garer
+cambiar dinero|geld wisselen|change money|Geld wechseln|changer de l'argent
+cargar el móvil|mijn telefoon opladen|charge my phone|mein Handy aufladen|recharger mon téléphone
+lavar la ropa|mijn kleren wassen|wash my clothes|meine Wäsche waschen|laver mon linge
+alquilar una bici|een fiets huren|rent a bike|ein Fahrrad mieten|louer un vélo
+alquilar un coche|een auto huren|rent a car|ein Auto mieten|louer une voiture
+comer algo|iets eten|get something to eat|etwas essen|manger quelque chose
+beber algo|iets drinken|get something to drink|etwas trinken|boire quelque chose
+sentarme|gaan zitten|sit down|mich hinsetzen|m'asseoir
+fumar|roken|smoke|rauchen|fumer
+nadar|zwemmen|swim|schwimmen|nager
+acampar|kamperen|camp|zelten|camper
+hacer fotos|foto's maken|take photos|fotografieren|prendre des photos
+pagar|betalen|pay|bezahlen|payer
+dejar mi equipaje|mijn bagage achterlaten|leave my luggage|mein Gepäck lassen|laisser mes bagages
+imprimir algo|iets printen|print something|etwas ausdrucken|imprimer quelque chose
+aprender español|Spaans leren|learn Spanish|Spanisch lernen|apprendre l'espagnol
+aprender alemán|Duits leren|learn German|Deutsch lernen|apprendre l'allemand
+aprender francés|Frans leren|learn French|Französisch lernen|apprendre le français
+aprender inglés|Engels leren|learn English|Englisch lernen|apprendre l'anglais
+aprender neerlandés|Nederlands leren|learn Dutch|Niederländisch lernen|apprendre le néerlandais
+dar clases de alemán|Duitse les nemen|take German lessons|Deutschunterricht nehmen|prendre des cours d'allemand
+dar clases de francés|Franse les nemen|take French lessons|Französischunterricht nehmen|prendre des cours de français
+dar clases de inglés|Engelse les nemen|take English lessons|Englischunterricht nehmen|prendre des cours d'anglais
+dar clases de neerlandés|Nederlandse les nemen|take Dutch lessons|Niederländischunterricht nehmen|prendre des cours de néerlandais
+inscribirme|me inschrijven|register|mich anmelden|m'inscrire
+esperar|wachten|wait|warten|attendre
+ducharme|douchen|have a shower|duschen|me doucher
+descansar|uitrusten|rest|mich ausruhen|me reposer
+cocinar|koken|cook|kochen|cuisiner
+#eten
+la carne|vlees|meat|Fleisch|la viande
+el pescado|vis|fish|Fisch|le poisson
+el queso|kaas|cheese|Käse|le fromage
+el café|koffie|coffee|Kaffee|le café
+el té|thee|tea|Tee|le thé
+el vino|wijn|wine|Wein|le vin
+la cerveza|bier|beer|Bier|la bière
+el chocolate|chocolade|chocolate|Schokolade|le chocolat
+la fruta|fruit|fruit|Obst|les fruits
+la verdura|groente|vegetables|Gemüse|les légumes
+el picante|pittig eten|spicy food|scharfes Essen|les plats épicés
+las aceitunas|olijven|olives|Oliven|les olives
+la música|muziek|music|Musik|la musique
+el fútbol|voetbal|football|Fußball|le foot
+los perros|honden|dogs|Hunde|les chiens
+los gatos|katten|cats|Katzen|les chats
+el mar|de zee|the sea|das Meer|la mer
+la playa|het strand|the beach|den Strand|la plage
+#niet_eten
+carne|vlees|meat|Fleisch|viande
+cerdo|varkensvlees|pork|Schweinefleisch|porc
+pescado|vis|fish|Fisch~m|poisson
+marisco|schaaldieren|shellfish|Meeresfrüchte~p|fruits de mer
+gluten|gluten|gluten|Gluten|gluten
+huevo|ei|eggs|Eier~p|œufs
+azúcar|suiker|sugar|Zucker~m|sucre
+queso|kaas|cheese|Käse~m|fromage
+#taal
+inglés|Engels|English|Englisch|anglais
+neerlandés|Nederlands|Dutch|Niederländisch|néerlandais
+alemán|Duits|German|Deutsch|allemand
+francés|Frans|French|Französisch|français
+español|Spaans|Spanish|Spanisch|espagnol
+árabe|Arabisch|Arabic|Arabisch|arabe
+turco|Turks|Turkish|Türkisch|turc
+polaco|Pools|Polish|Polnisch|polonais
+ucraniano|Oekraïens|Ukrainian|Ukrainisch|ukrainien
+ruso|Russisch|Russian|Russisch|russe
+portugués|Portugees|Portuguese|Portugiesisch|portugais
+italiano|Italiaans|Italian|Italienisch|italien
+chino|Chinees|Chinese|Chinesisch|chinois
+#maaltijd
+el desayuno|het ontbijt|breakfast|das Frühstück|le petit déjeuner
+la comida|de lunch|lunch|das Mittagessen|le déjeuner
+la cena|het avondeten|dinner|das Abendessen|le dîner
+la clase|de les|the class|der Unterricht|le cours
+la película|de film|the film|der Film|le film
+el concierto|het concert|the concert|das Konzert|le concert
+el partido|de wedstrijd|the match|das Spiel|le match
+la visita guiada|de rondleiding|the guided tour|die Führung|la visite guidée
+#D
+un billete de ida y vuelta;billetes de ida y vuelta|een retourtje;retourtjes|a return ticket;return tickets|eine Rückfahrkarte;Rückfahrkarten|un aller-retour;allers-retours
+un billete de ida;billetes de ida|een enkeltje;enkeltjes|a single ticket;single tickets|eine einfache Fahrkarte;einfache Fahrkarten|un aller simple;allers simples
+un billete;billetes|een kaartje;kaartjes|a ticket;tickets|eine Fahrkarte;Fahrkarten|un billet;billets
+un café con leche;cafés con leche|een koffie met melk;koffie met melk|a coffee with milk;coffees with milk|einen Kaffee mit Milch;Kaffee mit Milch|un café au lait;cafés au lait
+un café;cafés|een koffie;koffie|a coffee;coffees|einen Kaffee;Kaffee|un café;cafés
+un té;tés|een thee;thee|a tea;teas|einen Tee;Tee|un thé;thés
+un vaso de agua;vasos de agua|een glas water;glazen water|a glass of water;glasses of water|ein Glas Wasser;Gläser Wasser|un verre d'eau;verres d'eau
+una botella de agua;botellas de agua|een fles water;flessen water|a bottle of water;bottles of water|eine Flasche Wasser;Flaschen Wasser|une bouteille d'eau;bouteilles d'eau
+una copa de vino tinto;copas de vino tinto|een glas rode wijn;glazen rode wijn|a glass of red wine;glasses of red wine|ein Glas Rotwein;Gläser Rotwein|un verre de vin rouge;verres de vin rouge
+una copa de vino blanco;copas de vino blanco|een glas witte wijn;glazen witte wijn|a glass of white wine;glasses of white wine|ein Glas Weißwein;Gläser Weißwein|un verre de vin blanc;verres de vin blanc
+una cerveza;cervezas|een biertje;biertjes|a beer;beers|ein Bier;Bier|une bière;bières
+una pizza;pizzas|een pizza;pizza's|a pizza;pizzas|eine Pizza;Pizzen|une pizza;pizzas
+un bocadillo;bocadillos|een broodje;broodjes|a sandwich;sandwiches|ein belegtes Brötchen;belegte Brötchen|un sandwich;sandwichs
+un helado;helados|een ijsje;ijsjes|an ice cream;ice creams|ein Eis;Eis|une glace;glaces
+una ensalada;ensaladas|een salade;salades|a salad;salads|einen Salat;Salate|une salade;salades
+una tarjeta SIM;tarjetas SIM|een simkaart;simkaarten|a SIM card;SIM cards|eine SIM-Karte;SIM-Karten|une carte SIM;cartes SIM
+una habitación con vistas al mar;habitaciones con vistas al mar|een kamer met uitzicht op zee;kamers met uitzicht op zee|a room with a sea view;rooms with a sea view|ein Zimmer mit Meerblick;Zimmer mit Meerblick|une chambre avec vue sur la mer;chambres avec vue sur la mer
+una habitación doble;habitaciones dobles|een tweepersoonskamer;tweepersoonskamers|a double room;double rooms|ein Doppelzimmer;Doppelzimmer|une chambre double;chambres doubles
+una habitación individual;habitaciones individuales|een eenpersoonskamer;eenpersoonskamers|a single room;single rooms|ein Einzelzimmer;Einzelzimmer|une chambre simple;chambres simples
+una habitación;habitaciones|een kamer;kamers|a room;rooms|ein Zimmer;Zimmer|une chambre;chambres
+una taza de té con limón;tazas de té con limón|een thee met citroen;thee met citroen|a tea with lemon;teas with lemon|einen Tee mit Zitrone;Tee mit Zitrone|un thé au citron;thés au citron
+un vaso de leche;vasos de leche|een glas melk;glazen melk|a glass of milk;glasses of milk|ein Glas Milch;Gläser Milch|un verre de lait;verres de lait
+un zumo de naranja;zumos de naranja|een sinaasappelsap;sinaasappelsap|an orange juice;orange juices|einen Orangensaft;Orangensaft|un jus d'orange;jus d'orange
+un trozo de tarta;trozos de tarta|een stuk taart;stukken taart|a piece of cake;pieces of cake|ein Stück Kuchen;Stück Kuchen|une part de gâteau;parts de gâteau
+un tenedor;tenedores|een vork;vorken|a fork;forks|eine Gabel;Gabeln|une fourchette;fourchettes
+un cuchillo;cuchillos|een mes;messen|a knife;knives|ein Messer;Messer|un couteau;couteaux
+una cuchara;cucharas|een lepel;lepels|a spoon;spoons|einen Löffel;Löffel|une cuillère;cuillères
+una servilleta;servilletas|een servet;servetten|a napkin;napkins|eine Serviette;Servietten|une serviette en papier;serviettes en papier
+un plato;platos|een bord;borden|a plate;plates|einen Teller;Teller|une assiette;assiettes
+un vaso;vasos|een glas;glazen|a glass;glasses|ein Glas;Gläser|un verre;verres
+una toalla;toallas|een handdoek;handdoeken|a towel;towels|ein Handtuch;Handtücher|une serviette de bain;serviettes de bain
+una manta;mantas|een deken;dekens|a blanket;blankets|eine Decke;Decken|une couverture;couvertures
+una almohada;almohadas|een kussen;kussens|a pillow;pillows|ein Kissen;Kissen|un oreiller;oreillers
+una llave;llaves|een sleutel;sleutels|a key;keys|einen Schlüssel;Schlüssel|une clé;clés
+un sello;sellos|een postzegel;postzegels|a stamp;stamps|eine Briefmarke;Briefmarken|un timbre;timbres
+una tirita;tiritas|een pleister;pleisters|a plaster;plasters|ein Pflaster;Pflaster|un pansement;pansements
+un mapa de la ciudad;mapas de la ciudad|een plattegrond;plattegronden|a city map;city maps|einen Stadtplan;Stadtpläne|un plan de la ville;plans de la ville
+un cargador;cargadores|een oplader;opladers|a charger;chargers|ein Ladegerät;Ladegeräte|un chargeur;chargeurs
+una bolsa;bolsas|een tasje;tasjes|a bag;bags|eine Tüte;Tüten|un sac;sacs
+#S
+leche|melk|milk|Milch|du lait
+frutos secos|noten|nuts|Nüsse|des fruits à coque
+cacahuetes|pinda's|peanuts|Erdnüsse|des cacahuètes
+gluten|gluten|gluten|Gluten|du gluten
+huevo|ei|egg|Ei|de l'œuf
+carne|vlees|meat|Fleisch|de la viande
+cerdo|varkensvlees|pork|Schweinefleisch|du porc
+pescado|vis|fish|Fisch|du poisson
+marisco|schaaldieren|shellfish|Meeresfrüchte|des fruits de mer
+soja|soja|soya|Soja|du soja
+azúcar|suiker|sugar|Zucker|du sucre
+alcohol|alcohol|alcohol|Alkohol|de l'alcool
+#B
+el bolso|mijn tas|my bag|meine Tasche|mon sac
+la mochila|mijn rugzak|my backpack|mein Rucksack|mon sac à dos
+el móvil|mijn telefoon|my phone|mein Handy~n|mon téléphone
+la cartera|mijn portemonnee|my wallet|mein Portemonnaie~n|mon portefeuille
+el pasaporte|mijn paspoort|my passport|mein Reisepass|mon passeport
+la maleta|mijn koffer|my suitcase|mein Koffer|ma valise
+la bici|mijn fiets|my bike|mein Fahrrad~n|mon vélo
+el dinero|mijn geld|my money|mein Geld~n|mon argent
+el coche|mijn auto|my car|mein Auto~n|ma voiture
+#A
+la ducha|de douche|the shower|die Dusche|la douche
+la calefacción|de verwarming|the heating|die Heizung|le chauffage
+la televisión|de televisie|the TV|der Fernseher|la télé
+la lavadora|de wasmachine|the washing machine|die Waschmaschine|la machine à laver
+el aire acondicionado|de airco|the air conditioning|die Klimaanlage|la climatisation
+el wifi|de wifi|the wifi|das WLAN|le wifi
+la luz|het licht|the light|das Licht|la lumière
+el ascensor|de lift|the lift|der Aufzug|l'ascenseur~m
+el baño|de wc|the toilet|die Toilette|les toilettes~f+
+la llave|de sleutel|the key|der Schlüssel|la clé
+la nevera|de koelkast|the fridge|der Kühlschrank|le frigo
+la puerta|de deur|the door|die Tür|la porte
+el coche|de auto|the car|das Auto|la voiture
+el cajero|de geldautomaat|the cash machine|der Geldautomat|le distributeur
+#V
+la cama|het bed|the bed|das Bett|le lit
+la habitación|de kamer|the room|das Zimmer|la chambre
+el baño|de badkamer|the bathroom|das Bad|la salle de bains
+la toalla|de handdoek|the towel|das Handtuch|la serviette
+el vaso|het glas|the glass|das Glas|le verre
+el plato|het bord|the plate|der Teller|l'assiette~f
+la mesa|de tafel|the table|der Tisch|la table
+la sopa|de soep|the soup|die Suppe|la soupe
+la comida|het eten|the food|das Essen|le repas
+el café|de koffie|the coffee|der Kaffee|le café
+la carne|het vlees|the meat|das Fleisch|la viande
+el agua|het water|the water|das Wasser|l'eau~f
+#I
+el desayuno|het ontbijt|breakfast|das Frühstück|le petit déjeuner
+la propina|de fooi|the tip|das Trinkgeld|le pourboire
+el wifi|de wifi|the wifi|das WLAN|le wifi
+el IVA|de btw|VAT|die Mehrwertsteuer|la TVA~f
+la cena|het avondeten|dinner|das Abendessen|le dîner
+#W
+una avispa|een wesp|a wasp|einer Wespe|une guêpe
+una abeja|een bij|a bee|einer Biene|une abeille
+una medusa|een kwal|a jellyfish|einer Qualle|une méduse
+un mosquito|een mug|a mosquito|einer Mücke|un moustique
+#J
+cocinero|kok|a cook|Koch|cuisinier
+cocinera|kok|a cook|Köchin|cuisinière
+camarero|ober|a waiter|Kellner|serveur
+camarera|serveerster|a waitress|Kellnerin|serveuse
+limpiador|schoonmaker|a cleaner|Reinigungskraft|agent d'entretien
+conductor|chauffeur|a driver|Fahrer|chauffeur
+enfermero|verpleger|a nurse|Krankenpfleger|infirmier
+enfermera|verpleegkundige|a nurse|Krankenschwester|infirmière
+#C
+negro|zwart|black|Schwarz|noir
+blanco|wit|white|Weiß|blanc
+azul|blauw|blue|Blau|bleu
+rojo|rood|red|Rot|rouge
+verde|groen|green|Grün|vert
+marrón|bruin|brown|Braun|marron
+#P
+al centro|naar het centrum|to the city centre|ins Zentrum|pour le centre-ville
+al aeropuerto|naar het vliegveld|to the airport|zum Flughafen|pour l'aéroport
+a la playa|naar het strand|to the beach|zum Strand|pour la plage
+a la estación|naar het station|to the station|zum Bahnhof|pour la gare
+a los Países Bajos|naar Nederland|to the Netherlands|in die Niederlande|pour les Pays-Bas
+a Bélgica|naar België|to Belgium|nach Belgien|pour la Belgique
+a Alemania|naar Duitsland|to Germany|nach Deutschland|pour l'Allemagne
+a Francia|naar Frankrijk|to France|nach Frankreich|pour la France
+a Inglaterra|naar Engeland|to England|nach England|pour l'Angleterre
+a España|naar Spanje|to Spain|nach Spanien|pour l'Espagne
+a Italia|naar Italië|to Italy|nach Italien|pour l'Italie
+a la comisaría|naar het politiebureau|to the police station|zur Polizeiwache|pour le commissariat
+al hospital|naar het ziekenhuis|to the hospital|zum Krankenhaus|pour l'hôpital
+al ayuntamiento|naar het gemeentehuis|to the town hall|zum Rathaus|pour la mairie
+al hotel|naar het hotel|to the hotel|zum Hotel|pour l'hôtel
+a Siria|naar Syrië|to Syria|nach Syrien|pour la Syrie
+a Marruecos|naar Marokko|to Morocco|nach Marokko|pour le Maroc
+a Turquía|naar Turkije|to Turkey|in die Türkei|pour la Turquie
+a Polonia|naar Polen|to Poland|nach Polen|pour la Pologne
+a Ucrania|naar Oekraïne|to Ukraine|in die Ukraine|pour l'Ukraine
+a Rusia|naar Rusland|to Russia|nach Russland|pour la Russie
+a Portugal|naar Portugal|to Portugal|nach Portugal|pour le Portugal
+a Rumanía|naar Roemenië|to Romania|nach Rumänien|pour la Roumanie
+a Bulgaria|naar Bulgarije|to Bulgaria|nach Bulgarien|pour la Bulgarie
+a Hungría|naar Hongarije|to Hungary|nach Ungarn|pour la Hongrie
+a Grecia|naar Griekenland|to Greece|nach Griechenland|pour la Grèce
+a Austria|naar Oostenrijk|to Austria|nach Österreich|pour l'Autriche
+a Suiza|naar Zwitserland|to Switzerland|in die Schweiz|pour la Suisse
+a Irlanda|naar Ierland|to Ireland|nach Irland|pour l'Irlande
+a Escocia|naar Schotland|to Scotland|nach Schottland|pour l'Écosse
+a Suecia|naar Zweden|to Sweden|nach Schweden|pour la Suède
+a Noruega|naar Noorwegen|to Norway|nach Norwegen|pour la Norvège
+a Dinamarca|naar Denemarken|to Denmark|nach Dänemark|pour le Danemark
+a Finlandia|naar Finland|to Finland|nach Finnland|pour la Finlande
+a Afganistán|naar Afghanistan|to Afghanistan|nach Afghanistan|pour l'Afghanistan
+a Irán|naar Iran|to Iran|in den Iran|pour l'Iran
+a Irak|naar Irak|to Iraq|in den Irak|pour l'Irak
+a Eritrea|naar Eritrea|to Eritrea|nach Eritrea|pour l'Érythrée
+a Etiopía|naar Ethiopië|to Ethiopia|nach Äthiopien|pour l'Éthiopie
+a Somalia|naar Somalië|to Somalia|nach Somalia|pour la Somalie
+a Egipto|naar Egypte|to Egypt|nach Ägypten|pour l'Égypte
+a Argelia|naar Algerije|to Algeria|nach Algerien|pour l'Algérie
+a Túnez|naar Tunesië|to Tunisia|nach Tunesien|pour la Tunisie
+a Nigeria|naar Nigeria|to Nigeria|nach Nigeria|pour le Nigeria
+a Ghana|naar Ghana|to Ghana|nach Ghana|pour le Ghana
+a Sudáfrica|naar Zuid-Afrika|to South Africa|nach Südafrika|pour l'Afrique du Sud
+a Estados Unidos|naar de Verenigde Staten|to the United States|in die USA|pour les États-Unis
+a Canadá|naar Canada|to Canada|nach Kanada|pour le Canada
+a México|naar Mexico|to Mexico|nach Mexiko|pour le Mexique
+a Colombia|naar Colombia|to Colombia|nach Kolumbien|pour la Colombie
+a Venezuela|naar Venezuela|to Venezuela|nach Venezuela|pour le Venezuela
+a Argentina|naar Argentinië|to Argentina|nach Argentinien|pour l'Argentine
+a Brasil|naar Brazilië|to Brazil|nach Brasilien|pour le Brésil
+a Perú|naar Peru|to Peru|nach Peru|pour le Pérou
+a Chile|naar Chili|to Chile|nach Chile|pour le Chili
+a Surinam|naar Suriname|to Suriname|nach Suriname|pour le Suriname
+a China|naar China|to China|nach China|pour la Chine
+a Japón|naar Japan|to Japan|nach Japan|pour le Japon
+a India|naar India|to India|nach Indien|pour l'Inde
+a Pakistán|naar Pakistan|to Pakistan|nach Pakistan|pour le Pakistan
+a Indonesia|naar Indonesië|to Indonesia|nach Indonesien|pour l'Indonésie
+a Filipinas|naar de Filipijnen|to the Philippines|auf die Philippinen|pour les Philippines
+a Vietnam|naar Vietnam|to Vietnam|nach Vietnam|pour le Viêt Nam
+a Tailandia|naar Thailand|to Thailand|nach Thailand|pour la Thaïlande
+a Australia|naar Australië|to Australia|nach Australien|pour l'Australie
+a Israel|naar Israël|to Israel|nach Israel|pour Israël
+a Palestina|naar Palestina|to Palestine|nach Palästina|pour la Palestine
+a Líbano|naar Libanon|to Lebanon|in den Libanon|pour le Liban
+a Croacia|naar Kroatië|to Croatia|nach Kroatien|pour la Croatie
+a Serbia|naar Servië|to Serbia|nach Serbien|pour la Serbie
+a Albania|naar Albanië|to Albania|nach Albanien|pour l'Albanie
+#L
+de los Países Bajos|uit Nederland|from the Netherlands|aus den Niederlanden|des Pays-Bas
+de Bélgica|uit België|from Belgium|aus Belgien|de Belgique
+de Alemania|uit Duitsland|from Germany|aus Deutschland|d'Allemagne
+de Francia|uit Frankrijk|from France|aus Frankreich|de France
+de Inglaterra|uit Engeland|from England|aus England|d'Angleterre
+de España|uit Spanje|from Spain|aus Spanien|d'Espagne
+de Italia|uit Italië|from Italy|aus Italien|d'Italie
+de Siria|uit Syrië|from Syria|aus Syrien|de Syrie
+de Marruecos|uit Marokko|from Morocco|aus Marokko|du Maroc
+de Turquía|uit Turkije|from Turkey|aus der Türkei|de Turquie
+de Polonia|uit Polen|from Poland|aus Polen|de Pologne
+de Ucrania|uit Oekraïne|from Ukraine|aus der Ukraine|d'Ukraine
+de Rusia|uit Rusland|from Russia|aus Russland|de Russie
+de Portugal|uit Portugal|from Portugal|aus Portugal|du Portugal
+de Rumanía|uit Roemenië|from Romania|aus Rumänien|de Roumanie
+de Bulgaria|uit Bulgarije|from Bulgaria|aus Bulgarien|de Bulgarie
+de Hungría|uit Hongarije|from Hungary|aus Ungarn|de Hongrie
+de Grecia|uit Griekenland|from Greece|aus Griechenland|de Grèce
+de Austria|uit Oostenrijk|from Austria|aus Österreich|d'Autriche
+de Suiza|uit Zwitserland|from Switzerland|aus der Schweiz|de Suisse
+de Irlanda|uit Ierland|from Ireland|aus Irland|d'Irlande
+de Escocia|uit Schotland|from Scotland|aus Schottland|d'Écosse
+de Suecia|uit Zweden|from Sweden|aus Schweden|de Suède
+de Noruega|uit Noorwegen|from Norway|aus Norwegen|de Norvège
+de Dinamarca|uit Denemarken|from Denmark|aus Dänemark|du Danemark
+de Finlandia|uit Finland|from Finland|aus Finnland|de Finlande
+de Afganistán|uit Afghanistan|from Afghanistan|aus Afghanistan|d'Afghanistan
+de Irán|uit Iran|from Iran|aus dem Iran|d'Iran
+de Irak|uit Irak|from Iraq|aus dem Irak|d'Irak
+de Eritrea|uit Eritrea|from Eritrea|aus Eritrea|d'Érythrée
+de Etiopía|uit Ethiopië|from Ethiopia|aus Äthiopien|d'Éthiopie
+de Somalia|uit Somalië|from Somalia|aus Somalia|de Somalie
+de Egipto|uit Egypte|from Egypt|aus Ägypten|d'Égypte
+de Argelia|uit Algerije|from Algeria|aus Algerien|d'Algérie
+de Túnez|uit Tunesië|from Tunisia|aus Tunesien|de Tunisie
+de Nigeria|uit Nigeria|from Nigeria|aus Nigeria|du Nigeria
+de Ghana|uit Ghana|from Ghana|aus Ghana|du Ghana
+de Sudáfrica|uit Zuid-Afrika|from South Africa|aus Südafrika|d'Afrique du Sud
+de Estados Unidos|uit de Verenigde Staten|from the United States|aus den USA|des États-Unis
+de Canadá|uit Canada|from Canada|aus Kanada|du Canada
+de México|uit Mexico|from Mexico|aus Mexiko|du Mexique
+de Colombia|uit Colombia|from Colombia|aus Kolumbien|de Colombie
+de Venezuela|uit Venezuela|from Venezuela|aus Venezuela|du Venezuela
+de Argentina|uit Argentinië|from Argentina|aus Argentinien|d'Argentine
+de Brasil|uit Brazilië|from Brazil|aus Brasilien|du Brésil
+de Perú|uit Peru|from Peru|aus Peru|du Pérou
+de Chile|uit Chili|from Chile|aus Chile|du Chili
+de Surinam|uit Suriname|from Suriname|aus Suriname|du Suriname
+de China|uit China|from China|aus China|de Chine
+de Japón|uit Japan|from Japan|aus Japan|du Japon
+de India|uit India|from India|aus Indien|d'Inde
+de Pakistán|uit Pakistan|from Pakistan|aus Pakistan|du Pakistan
+de Indonesia|uit Indonesië|from Indonesia|aus Indonesien|d'Indonésie
+de Filipinas|uit de Filipijnen|from the Philippines|von den Philippinen|des Philippines
+de Vietnam|uit Vietnam|from Vietnam|aus Vietnam|du Viêt Nam
+de Tailandia|uit Thailand|from Thailand|aus Thailand|de Thaïlande
+de Australia|uit Australië|from Australia|aus Australien|d'Australie
+de Israel|uit Israël|from Israel|aus Israel|d'Israël
+de Palestina|uit Palestina|from Palestine|aus Palästina|de Palestine
+de Líbano|uit Libanon|from Lebanon|aus dem Libanon|du Liban
+de Croacia|uit Kroatië|from Croatia|aus Kroatien|de Croatie
+de Serbia|uit Servië|from Serbia|aus Serbien|de Serbie
+de Albania|uit Albanië|from Albania|aus Albanien|d'Albanie

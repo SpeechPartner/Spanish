@@ -3084,7 +3084,7 @@
     var raw = String(text || "").trim();
     var sv = sitVertaal(raw, lang, sitDoel());
     if (sv) return sv;
-    var reis = function (z) { var x = typeof REISZIN !== "undefined" && sitDoel() === "es" ? REISZIN.vertaal(z, lang) : null; return x ? { text: x, bank: true, reis: true, grammar: true, parts: [], missing: [] } : null; };
+    var reis = function (z) { var x = sitDoel() === "es" ? (typeof REISZIN !== "undefined" ? REISZIN.vertaal(z, lang) : null) : typeof OPENTAAL !== "undefined" ? OPENTAAL.vertaal(z, lang, sitDoel()) : null; return x ? { text: x, bank: true, reis: true, grammar: true, parts: [], missing: [] } : null; };
     var rz = reis(raw); if (rz) return rz;
     var parts = raw.replace(/([.!?…]+)\s+/g, "$1\u0001").split("\u0001").map(function (x) { return x.trim(); }).filter(function (x) { return clean(x); });
     if (parts.length < 2) return translateOne(text);
@@ -3276,7 +3276,7 @@
     });
   }
   // ---- Samen vertalen: eigen vertaler en vertaalmodel vergelijken (js/samen.js) ----
-  function samenKan() { return typeof SAMEN !== "undefined" && BERG_DOEL === "es" && bergAan() && BERG.staat().status === "klaar"; }
+  function samenKan() { return typeof SAMEN !== "undefined" && bergAan() && BERG.staat().status === "klaar"; }
   function samenNodig(r) { return !!(r && r.text && !r.whole && !r.bank && !r.learned && !r.sit && !r.sentences); }
   // Woorden in het Spaans die in geen enkele woordenlijst van de app staan: het model verzint soms een woord (js/spaans-woorden.js)
   function samenVreemd(es, bron) {
@@ -3289,13 +3289,15 @@
       : m("Let op: de woorden " + w + " ken ik niet. Misschien bestaan ze niet. Controleer deze zin.", "Note: I don't know the words " + w + ". They may not exist. Check this sentence.", "Achtung: Die Wörter " + w + " kenne ich nicht. Vielleicht gibt es sie nicht. Prüfe diesen Satz.", "Attention : je ne connais pas les mots " + w + ". Ils n'existent peut-être pas. Vérifie cette phrase.")));
   }
   // Kernwoorden (pijn, niet, getallen, links...) die in het Spaans ontbreken (js/kernwoorden.js)
-  function samenMist(bron, es) { try { return typeof KERNWOORD !== "undefined" && BERG_DOEL === "es" ? KERNWOORD.mist(bron, lang, es) : []; } catch (e) { return []; } }
-  function samenMistN(bron, x) { return x.mist.length + (typeof KERNWOORD !== "undefined" && KERNWOORD.omgekeerd(bron, lang, x.tekst) ? 1 : 0); }
-  function samenMistNoot(v) { return el("div", "note onzeker mist", T("Let op: dit deel van je zin staat misschien niet in de vertaling: {w}").replace("{w}", "“" + v.join(", ") + "”")); }
+  function samenMist(bron, es) { try { return typeof KERNWOORD !== "undefined" ? KERNWOORD.mist(bron, lang, es, BERG_DOEL) : []; } catch (e) { return []; } }
+  function samenMistN(bron, x) { return x.mist.length + (typeof KERNWOORD !== "undefined" && KERNWOORD.omgekeerd(bron, lang, x.tekst, BERG_DOEL) ? 1 : 0); }
+  function samenMistNoot(v) {
+    v = v.filter(function (x) { return x !== "aanspreekvorm"; }).map(function (x) { return x === "kloktijd" ? L(m("het tijdstip", "the time", "die Uhrzeit", "l'heure")) : x; });
+    return !v.length ? document.createTextNode("") : el("div", "note onzeker mist", T("Let op: dit deel van je zin staat misschien niet in de vertaling: {w}").replace("{w}", "“" + v.join(", ") + "”")); }
   // "Bedoel je deze zin?" (js/bedoel.js): nagekeken zinnen die lijken op wat je typte. onzeker: ook bij minder gelijkenis tonen
   function bedoelIn(d, bron, eigen, onzeker) {
-    d.innerHTML = ""; if (typeof BEDOEL === "undefined" || BERG_DOEL !== "es") return;
-    var r = []; try { r = BEDOEL.zoek(bron, lang, 2); } catch (e) {}
+    d.innerHTML = ""; if (typeof BEDOEL === "undefined") return;
+    var r = []; try { r = BEDOEL.zoek(bron, lang, 2, BERG_DOEL); } catch (e) {}
     r = r.filter(function (x) { return norm(x.es) !== norm(eigen || "") && (onzeker || x.score >= 0.85); }); if (!r.length) return;
     d.appendChild(el("div", "samen-of", L(m("Bedoel je deze zin?", "Do you mean this sentence?", "Meinst du diesen Satz?", "Tu veux dire cette phrase ?"))));
     r.forEach(function (x) {
@@ -3311,10 +3313,10 @@
         var me = { tekst: mod.text, terug: tt[0].text, model: true }, ei = eigen ? { tekst: eigen, terug: tt[1].text } : null;
         me.vreemd = samenVreemd(me.tekst, bron); if (ei) ei.vreemd = samenVreemd(ei.tekst, bron);
         me.mist = samenMist(bron, me.tekst); if (ei) ei.mist = samenMist(bron, ei.tekst);
-        var k = ei ? SAMEN.kies({ bron: bron, eigen: eigen, warn: warn, terugEigen: ei.terug, model: me.tekst, terugModel: me.terug, woorden: wt, vorm: !!mod.vorm, vreemdEigen: ei.vreemd, vreemdModel: me.vreemd, mistEigen: samenMistN(bron, ei), mistModel: samenMistN(bron, me) })
-          : { staat: "alleen", eerst: "model", onzeker: SAMEN.kapot(me.tekst) || SAMEN.score(bron, me.terug, wt) < ZEKER_GRENS };
+        var k = ei ? SAMEN.kies({ doel: BERG_DOEL, bron: bron, eigen: eigen, warn: warn, terugEigen: ei.terug, model: me.tekst, terugModel: me.terug, woorden: wt, vorm: !!mod.vorm, vreemdEigen: ei.vreemd, vreemdModel: me.vreemd, mistEigen: samenMistN(bron, ei), mistModel: samenMistN(bron, me) })
+          : { staat: "alleen", eerst: "model", onzeker: SAMEN.kapot(me.tekst, BERG_DOEL) || SAMEN.score(bron, me.terug, wt) < ZEKER_GRENS };
         var een = k.eerst === "model" ? me : ei;
-        return { staat: k.staat, eerst: k.eerst, tekst: een.tekst, terug: een.terug, onzeker: !!k.onzeker, vreemd: k.staat === "eens" ? [] : een.vreemd, mist: een.mist, res: mod, andere: k.kapot ? null : k.staat === "verschil" || k.staat === "zelfde" ? (een === me ? ei : me) : null };
+        return { staat: k.staat, eerst: k.eerst, tekst: een.tekst, terug: een.terug, onzeker: !!k.onzeker, vreemd: k.staat === "eens" ? [] : een.vreemd, mist: een.mist, res: mod, andere: k.kapot || (een === me ? ei : me) && (een === me ? ei : me).mist.indexOf("kloktijd") >= 0 ? null : k.staat === "verschil" || k.staat === "zelfde" ? (een === me ? ei : me) : null };
       });
     });
   }

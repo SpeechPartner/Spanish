@@ -70,7 +70,7 @@ v(A, '''      head.appendChild(speakBtn(t.es));
 # Reiszinnen met een open plek gaan vóór de gewone vertaler (js/reiszinnen.js)
 v(A, '''    if (sv) return sv;
     var parts = raw.replace(''', '''    if (sv) return sv;
-    var reis = function (z) { var x = typeof REISZIN !== "undefined" && sitDoel() === "es" ? REISZIN.vertaal(z, lang) : null; return x ? { text: x, bank: true, reis: true, grammar: true, parts: [], missing: [] } : null; };
+    var reis = function (z) { var x = sitDoel() === "es" ? (typeof REISZIN !== "undefined" ? REISZIN.vertaal(z, lang) : null) : typeof OPENTAAL !== "undefined" ? OPENTAAL.vertaal(z, lang, sitDoel()) : null; return x ? { text: x, bank: true, reis: true, grammar: true, parts: [], missing: [] } : null; };
     var rz = reis(raw); if (rz) return rz;
     var parts = raw.replace(''')
 v(A, "var res = parts.map(function (p) { var r = translateOne(p);", "var res = parts.map(function (p) { var r = reis(p) || translateOne(p);")
@@ -102,6 +102,8 @@ v(A, 'var f = S.zFilter || "onderwerp";', 'var f = S.zFilter || "situatie";')
 v(A, '''    var row = el("div", "chips");
     Object.keys(PHRASES).forEach(function (cat) {''', '''    var row = el("div", "chips cat-chips");
     Object.keys(PHRASES).forEach(function (cat) {''')
+DEEL = os.path.exists(pad("js", "doeltaal.js"))   # de vier apps die hun code delen
+if DEEL: T[A] = T[A].replace('if (words.length && IS_ES) box.appendChild(el("div", "", T("Woord voor woord:")', 'if (words.length) box.appendChild(el("div", "", T("Woord voor woord:")')
 v(A, '''    if (words.length) box.appendChild(el("div", "", T("Woord voor woord:") + " " + parts.join(" · ")));
     if (WHEN[es]) box.appendChild(el("div", "", T("Wanneer zeg je dit:") + " " + L(WHEN[es])));
     if (altsFor(es).length) box.appendChild(altBlock(altsFor(es)));
@@ -232,6 +234,8 @@ v(A, '[["📘", "Regels", function () { go("regels"); }]', '[["📘", m("Regels 
 m4 = re.search(r',\n     \["📐", m\("Grammatica".*?\n    \]\.filter\(.*?\)\.forEach\(', T[A], re.S)
 if not m4: sys.exit("patch-teamreview: tegel Grammatica niet gevonden")
 T[A] = T[A].replace(m4.group(0), "\n    ].forEach(")
+MG = '    var MET_GRAMMATICA = IS_ES || GRAMMAR.length > 0;\n'
+if DEEL: v(A, '    var row = el("div", "chips");\n' + MG, MG + '    var row = el("div", "chips");\n')
 v(A, '''    var row = el("div", "chips");
     var groep = S.lMode === "opdrachten" ? []''', '''    if (S.lMode === "grammatica" || S.lMode === "patronen") {
       w.appendChild(regelTabs(S.lMode)); w.appendChild(S.lMode === "patronen" ? viewPatronen() : viewGrammatica()); return w;
@@ -297,6 +301,7 @@ v(C, '  "Me alegro de verte.": [\n', '''  "Me alegro de haberte visto.": [
 v(C, 'var GLOSS = {\n', '''var GLOSS = {
   "haberte": m("je hebben", "having (you)", "dich haben", "t'avoir"), "visto": m("gezien", "seen", "gesehen", "vu"),
 ''')
+if DEEL: T[C] = re.sub(r'(  "Me alegro de haberte visto.": m\().*?\),\n', lambda x: x.group(1) + '"bij het afscheid.", "when saying goodbye.", "beim Abschied.", "au moment de partir."),\n', T[C])
 def achter(p, stuk, bij):
     """zet per taal een zin achter de uitleg die met stuk begint; bij = (nl, en, de, fr)"""
     i = T[p].find(stuk)
@@ -348,6 +353,7 @@ for stuk, lijst in REGELS:
         T[p] = "\n".join(rs)
     if not gevonden: sys.exit("patch-teamreview: hulptekst niet gevonden: " + stuk)
 
+if DEEL: T[A] = T[A].replace('if (words.length) meer.appendChild(', 'if (words.length && IS_ES) meer.appendChild(')
 for p in T: schrijf(p, T[p])
 
 # ---------------------------------------------------------------- 13. Opmaak
