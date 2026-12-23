@@ -4930,7 +4930,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "7.1";
+  var APP_VERSION = "7.2";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = ["1.8"];
@@ -7894,7 +7894,7 @@
     document.body.classList.toggle("cafe", eff === "cafe" && !noodStand);
     // Het café-thema heet in de banner "Business Café"
     var ttlEl = document.querySelector("header.top h1");
-    if (ttlEl) { var ttlTxt = T("SpeechPartner.Spanish"); if (eff === "cafe") ttlEl.textContent = "Business Café"; else if (ttlTxt.indexOf("Speech") === 0) ttlEl.innerHTML = "Speech<br>" + ttlTxt.slice(6); else ttlEl.textContent = ttlTxt; }
+    if (ttlEl) { var ttlTxt = T("SpeechPartner.Spanish"); if (eff === "cafe") ttlEl.textContent = "Business Café"; else if (/^\w+\.\w+$/.test(ttlTxt)) { ttlEl.innerHTML = '<span class="t-naam">' + ttlTxt.split(".")[0] + '</span> <span class="t-taal">' + ttlTxt.split(".")[1] + "</span>"; } else ttlEl.textContent = ttlTxt; }
     ["ijs", "jungle", "ruimte", "donker"].forEach(function (t) { document.body.classList.toggle("th-" + t, eff === t && !noodStand); });
     if (typeof ACHTERGROND !== "undefined") ACHTERGROND.set(eff === "standaard" ? "standaard-" + lang : eff);
     renderLogo();

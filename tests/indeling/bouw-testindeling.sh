@@ -29,3 +29,5 @@ python3 /home/claude/werk/zinsoort/patch-zinsoort.py $DOEL
 python3 /home/claude/werk/teamreview/patch-teamreview.py $DOEL
 # Samen vertalen (eigen vertaler en vertaalmodel vergelijken)
 python3 /home/claude/werk/samen/patch-samen.py $DOEL
+# Titel in twee regels
+python3 /home/claude/werk/titel/patch-titel.py $DOEL

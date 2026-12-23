@@ -10,8 +10,9 @@ for a in ${*:-spanish german french english dutch}; do
   echo "== $a"
   python3 /home/claude/werk/teamreview/patch-teamreview.py $N
   python3 /home/claude/werk/samen/patch-samen.py $N
+  python3 /home/claude/werk/titel/patch-titel.py $N
   [ -f $N/js/i18n-es.js ] && python3 /home/claude/werk/talen/es-ui.py $N
-  V=${VERSIE:-7.1}
+  V=${VERSIE:-7.2}
   sed -i "s/var APP_VERSION = \"[0-9.]*\"/var APP_VERSION = \"$V\"/" $N/js/app.js
   sed -i "s/^\(const CACHE_VERSION = \"[a-z-]*-v\)[0-9.]*\"/\1$V\"/" $N/sw.js
   sed -i "s/versie [0-9.]* · laatst bijgewerkt/versie $V · laatst bijgewerkt/" $N/privacy.html

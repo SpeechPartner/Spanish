@@ -800,3 +800,8 @@ body.speels nav.bottomnav#nav .btn.deel-btn.active::before, body.speels nav.bott
 .samen-of { font-size: 14px; font-weight: 700; opacity: .8; }
 .samen-terug, .samen-bezig, .samen-eens { font-size: 14px; margin-top: 4px; }
 .samen-regel { cursor: default; }
+
+/* Titel: naam boven, taal groot eronder; past zich aan de ruimte tussen de ara en de i-knop aan */
+body .brand h1 .t-naam, body .brand h1 .t-taal { display: block; line-height: 1.08; white-space: nowrap; }
+body .brand h1 .t-naam { font-size: clamp(9px, calc((100vw - 264px) / 7.28), 20px); }
+body .brand h1 .t-taal { font-size: clamp(15px, calc((100vw - 264px) / 4.05), 27px); }
