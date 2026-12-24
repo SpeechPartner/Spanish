@@ -63,7 +63,7 @@ with sync_playwright() as p:
     klik(pg,".lp-onderwerp[data-lp='%s']"%a); check(pg.evaluate("()=>document.querySelectorAll('.lp-stap.klaar').length")==5,"vijf stappen klaar op niveau 1")
     check(pg.evaluate("()=>new Set([...document.querySelectorAll('.lp-nivk')].map(e=>Math.round(e.getBoundingClientRect().top))).size")==1,"niveauknoppen op één regel"); pg.screenshot(path="/tmp/ll1.png",full_page=True)
     klik(pg,".lp-nivk[data-nv='2']"); check(pg.evaluate("()=>document.querySelectorAll('.lp-stap.klaar').length")==0,"niveau 2 is nog leeg")
-    klik(pg,".lp-stap[data-stap=woorden] .lp-start"); klik(pg,".opd-knoppen button.primary")
+    klik(pg,".lp-stap[data-stap=woorden] .lp-start"); pg.evaluate("()=>{const o=document.querySelector('.proef-over');if(o)o.click()}"); klik(pg,".opd-knoppen button.primary")
     o=lees(pg,"opdr"); check(o[a]["klaar"] and o[a]["stap"]==13 and o[a]["n"]["2"]["stap"]==1 and o[b2]["stap"]==7,"stap op niveau 2 apart bewaard, niveau 1 onveranderd",o)
     pg.reload(); pg.wait_for_timeout(5000); pg.wait_for_function("()=>!document.getElementById('spSplash')",timeout=30000); check(lees(pg,"opdr")==o,"blijft staan na opnieuw openen"); check(not pg.er,"geen fouten",pg.er); pg.context.close()
     # 4. gesprek op het niveau van het pad, en de woorden foutloos telt op dat niveau

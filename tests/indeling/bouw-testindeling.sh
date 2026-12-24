@@ -51,3 +51,5 @@ python3 /home/claude/werk/stijf/patch-stijf.py $DOEL
 python3 /home/claude/werk/kern/patch-kern.py $DOEL
 # Ronde 1: klaar betekent gekund, automatisch herhalen, hulp in treden (alleen testversie)
 python3 /home/claude/werk/ronde1/patch-ronde1.py $DOEL
+# Ronde 2: Wat zou jij zeggen?, Dit kan ik nu, patronen in fouten (alleen testversie)
+python3 /home/claude/werk/ronde2/patch-ronde2.py $DOEL

@@ -18,7 +18,8 @@ with sync_playwright() as p:
         def her(pg):
             pg.reload(); pg.wait_for_timeout(1200); pg.wait_for_function("()=>!document.getElementById('spSplash')",timeout=60000); pg.wait_for_timeout(400)
             pg.evaluate("()=>[...document.querySelectorAll('.reinstall-note button')].forEach(b=>b.click())")
-        k=lambda s:(pg.evaluate("s=>{const e=document.querySelector(s);if(!e)throw new Error('mist '+s+' in '+document.querySelector('#view').innerText.slice(0,300));e.click()}",s),pg.wait_for_timeout(60))
+        # ronde 2: vóór Woorden komt eerst Wat zou jij zeggen?; hier overgeslagen
+        k=lambda s:(pg.evaluate("s=>{const e=document.querySelector(s);if(!e)throw new Error('mist '+s+' in '+document.querySelector('#view').innerText.slice(0,300));e.click();const o=document.querySelector('.proef-over');if(o)o.click()}",s),pg.wait_for_timeout(60))
         is_=lambda s:pg.evaluate("s=>!!document.querySelector(s)",s)
         st=lambda key:json.loads(pg.evaluate("k=>localStorage.getItem(k)",P+key) or "null")
         def let(w):

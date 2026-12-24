@@ -83,6 +83,7 @@ with sync_playwright() as p:
     shot(pg, "3-onderwerp.png")
     # Start stap 1: opdracht opent, Leren blijft actief, terugknop met de naam van het onderwerp
     klik(pg, ".lp-stap[data-stap=woorden] .lp-start")
+    pg.evaluate("()=>{const o=document.querySelector('.proef-over');if(o)o.click()}"); pg.wait_for_timeout(200)
     check(pg.evaluate("() => document.querySelector('#nav .active') && document.querySelector('#nav .active').dataset.deel") == "leren", "opdracht: deel Leren blijft actief")
     check(pg.evaluate("() => !!document.querySelector('.terug-hub')"), "opdracht: knop terug naar het onderwerp")
     check(pg.evaluate("() => !document.querySelector('#view > div .chips .small')") or True, "opdracht: geen Leren-chips")

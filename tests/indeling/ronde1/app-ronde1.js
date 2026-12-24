@@ -92,37 +92,42 @@
     var ws = doel.split(/\s+/);
     return ws.map(function (x, i) { return i < Math.ceil(ws.length / 3) ? x : x.replace(/[\p{L}\p{N}]/gu, function (c, p) { return p === 0 || !/[\p{L}\p{N}]/u.test(x.slice(0, p)) ? c : "·"; }); }).join(" ");
   }
+  // Inspreken of typen; geeft de onderdelen terug (eerst de knoppen, dan het typveld)
+  function zegInvoer(z, klaar, knop, typTekst) {
+    var boven = el("div"), r = el("div", "chips");
+    if (S.listening) r.appendChild(btn("⏹ " + L(m("Stop", "Stop", "Stopp", "Arrêter")), "primary zelf-stop", function () { stopMic(); }));
+    else r.appendChild(btn("🎤 " + L(m("Zeg het", "Say it", "Sag es", "Dis-le")), "primary zelf-mic", function () {
+      if (heeftSpraakmodelNodig() && !store.get("whModel", null)) { S.whAsk = true; render(); return; }
+      S.note = ""; startMic({ onText: function (t) { z.hoor = ((z.hoor || "") + " " + t).trim(); }, blijf: function () { if (z.hoor) { var t = z.hoor; z.hoor = ""; klaar(t); } else render(); } }); render();
+    }));
+    if (knop) r.appendChild(knop);
+    boven.appendChild(r);
+    if (S.whAsk) boven.appendChild(whConsentCard());
+    if (S.note) boven.appendChild(el("div", "note", S.note));
+    var f = el("form", "zelf-vorm"), inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "off"); inp.spellcheck = false;
+    inp.placeholder = L(m("Of typ je zin", "Or type your sentence", "Oder tippe deinen Satz", "Ou écris ta phrase")); inp.setAttribute("aria-label", inp.placeholder); inp.value = z.typ || "";
+    inp.addEventListener("input", function () { z.typ = inp.value; });
+    f.appendChild(inp); var kb = btn(typTekst || L(m("Vergelijk", "Compare", "Vergleichen", "Comparer")), "zelf-klaar"); kb.type = "submit"; f.appendChild(kb);
+    f.addEventListener("submit", function (e) { e.preventDefault(); klaar(inp.value); });
+    return [boven, f];
+  }
   // x = { doel, kort, wie, soort }; z = stand van deze beurt; na(res) krijgt "goed", "hulp" of "fout" (ook als je zelf zegt dat het goed was)
   function zelfOefening(z, x, na) {
     var w = el("div", "zelf-oef"), tip = z.tip || 0;
     if (z.t === null) {
-      var klaar = function (t) {
+      var inv = zegInvoer(z, function (t) {
         t = String(t || "").trim(); if (!t || z.t !== null) return;
         z.t = t; z.score = zelfScore(x.doel, t, x.wie);
         z.kort = !!x.kort && z.score.score < 85 && zelfScore(x.kort, t, x.wie).score >= 85;
         z.goed = z.score.score >= 85 || z.kort; dagPunt(); mascotte(z.goed);
         if (!z.res) { z.res = !z.goed || tip > 2 ? "fout" : tip ? "hulp" : "goed"; na(z.res); }   // de eerste poging telt
         render();
-      };
-      var r = el("div", "chips");
-      if (S.listening) r.appendChild(btn("⏹ " + L(m("Stop", "Stop", "Stopp", "Arrêter")), "primary zelf-stop", function () { stopMic(); }));
-      else r.appendChild(btn("🎤 " + L(m("Zeg het", "Say it", "Sag es", "Dis-le")), "primary zelf-mic", function () {
-        if (heeftSpraakmodelNodig() && !store.get("whModel", null)) { S.whAsk = true; render(); return; }
-        S.note = ""; startMic({ onText: function (t) { z.hoor = ((z.hoor || "") + " " + t).trim(); }, blijf: function () { if (z.hoor) { var t = z.hoor; z.hoor = ""; klaar(t); } else render(); } }); render();
-      }));
-      if (tip < 3) r.appendChild(btn("💡 " + (tip === 0 ? L(m("Hulp", "Hint", "Hilfe", "Aide")) : tip === 1 ? L(m("Meer hulp", "More help", "Mehr Hilfe", "Plus d'aide")) : L(m("Toon de zin", "Show the sentence", "Satz zeigen", "Voir la phrase"))), "small zelf-tip", function () { z.tip = tip + 1; render(); }));
-      w.appendChild(r);
-      if (S.whAsk) w.appendChild(whConsentCard());
-      if (S.note) w.appendChild(el("div", "note", S.note));
+      }, tip < 3 ? btn("💡 " + (tip === 0 ? L(m("Hulp", "Hint", "Hilfe", "Aide")) : tip === 1 ? L(m("Meer hulp", "More help", "Mehr Hilfe", "Plus d'aide")) : L(m("Toon de zin", "Show the sentence", "Satz zeigen", "Voir la phrase"))), "small zelf-tip", function () { z.tip = tip + 1; render(); }) : null);
+      w.appendChild(inv[0]);
       if (tip) w.appendChild(el("div", "nl zelf-hint", zelfHint(x)));
       if (tip === 2) w.appendChild(el("div", "es zelf-begin", zelfBegin(x.doel)));
       if (tip > 2) { var tr = el("div", "line-row"); tr.appendChild(el("div", "txt es zelf-heel", x.doel)); tr.appendChild(speakBtn(x.doel)); w.appendChild(tr); }
-      var f = el("form", "zelf-vorm"), inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "off"); inp.spellcheck = false;
-      inp.placeholder = L(m("Of typ je zin", "Or type your sentence", "Oder tippe deinen Satz", "Ou écris ta phrase")); inp.setAttribute("aria-label", inp.placeholder); inp.value = z.typ || "";
-      inp.addEventListener("input", function () { z.typ = inp.value; });
-      f.appendChild(inp); var kb = btn(L(m("Vergelijk", "Compare", "Vergleichen", "Comparer")), "zelf-klaar"); kb.type = "submit"; f.appendChild(kb);
-      f.addEventListener("submit", function (e) { e.preventDefault(); klaar(inp.value); });
-      w.appendChild(f);
+      w.appendChild(inv[1]);
       return w;
     }
     var c = el("div", "card"), goed = z.goed, rr = el("div", "line-row"), tx = el("div", "txt");

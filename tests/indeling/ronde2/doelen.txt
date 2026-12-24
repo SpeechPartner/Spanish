@@ -1,0 +1,49 @@
+# onderwerp|beurten die het doel laten zien|nl|en|de|fr|es
+kennismaken|1/1,2/1|me voorstellen|introduce myself|mich vorstellen|me présenter|presentarme
+kennismaken|1/2,2/2|zeggen waar ik vandaan kom|say where I'm from|sagen, woher ich komme|dire d'où je viens|decir de dónde soy
+kennismaken|1/3,2/3|vertellen wat ik leuk vind|say what I like|erzählen, was ich mag|dire ce que j'aime|contar lo que me gusta
+station|1/1,2/1|een treinkaartje kopen|buy a train ticket|eine Fahrkarte kaufen|acheter un billet de train|comprar un billete de tren
+station|1/2,2/3|zeggen wanneer ik terugkom|say when I'm coming back|sagen, wann ich zurückkomme|dire quand je reviens|decir cuándo vuelvo
+station|1/3|nagaan van welk spoor de trein vertrekt|check which platform the train leaves from|nachfragen, von welchem Gleis der Zug fährt|vérifier de quelle voie part le train|comprobar de qué vía sale el tren
+weg|1/1,2/1|de weg vragen|ask for directions|nach dem Weg fragen|demander mon chemin|preguntar el camino
+weg|1/2|een routebeschrijving herhalen om te controleren|repeat directions to check them|eine Wegbeschreibung zur Kontrolle wiederholen|répéter un itinéraire pour vérifier|repetir las indicaciones para comprobarlas
+weg|1/3,3/2|zeggen of vragen hoe ik er kom|say or ask how I'll get there|sagen oder fragen, wie ich hinkomme|dire ou demander comment j'y vais|decir o preguntar cómo voy
+taxi|1/1,2/1|zeggen waar ik heen wil|say where I want to go|sagen, wohin ich möchte|dire où je veux aller|decir adónde quiero ir
+taxi|1/2|vragen hoe lang de rit duurt|ask how long the ride takes|fragen, wie lange die Fahrt dauert|demander combien de temps dure le trajet|preguntar cuánto dura el viaje
+taxi|1/3,2/4|betalen en een fooi geven|pay and leave a tip|bezahlen und Trinkgeld geben|payer et laisser un pourboire|pagar y dejar propina
+cafe|1/1,2/1|iets te drinken bestellen|order a drink|etwas zu trinken bestellen|commander une boisson|pedir algo de beber
+cafe|1/2|zeggen dat ik hier blijf|say I'm staying in|sagen, dass ich hierbleibe|dire que je reste sur place|decir que me quedo aquí
+cafe|1/3,3/1|iets te eten erbij bestellen|order something to eat with it|etwas zu essen dazu bestellen|commander quelque chose à manger avec|pedir también algo de comer
+restaurant|1/1,2/1|een tafel vragen|ask for a table|nach einem Tisch fragen|demander une table|pedir una mesa
+restaurant|1/2,2/3|drinken bestellen voor de tafel|order drinks for the table|Getränke für den Tisch bestellen|commander les boissons pour la table|pedir las bebidas para la mesa
+restaurant|1/3,2/2|eten bestellen|order food|Essen bestellen|commander à manger|pedir la comida
+betalen|1/1|vragen hoeveel het is|ask how much it is|fragen, was es kostet|demander combien ça coûte|preguntar cuánto es
+betalen|1/2,2/3|zeggen hoe ik wil betalen|say how I want to pay|sagen, wie ich bezahlen möchte|dire comment je veux payer|decir cómo quiero pagar
+betalen|1/3|om een tasje vragen|ask for a bag|um eine Tüte bitten|demander un sac|pedir una bolsa
+hotel|1/1,2/1,3/1|inchecken met mijn reservering|check in with my booking|mit meiner Reservierung einchecken|m'enregistrer avec ma réservation|registrarme con mi reserva
+hotel|1/2|mijn paspoort geven|hand over my passport|meinen Pass geben|donner mon passeport|dar mi pasaporte
+hotel|1/3|vragen of er wifi is|ask if there's wifi|fragen, ob es WLAN gibt|demander s'il y a le wifi|preguntar si hay wifi
+dokter|1/1,2/1|zeggen wat er pijn doet|say what hurts|sagen, was wehtut|dire où j'ai mal|decir qué me duele
+dokter|1/2|vertellen over koorts en medicijnen|talk about fever and medicines|über Fieber und Medikamente sprechen|parler de fièvre et de médicaments|hablar de fiebre y medicinas
+dokter|1/3|herhalen hoe vaak ik iets moet innemen|repeat how often to take something|wiederholen, wie oft ich etwas nehmen soll|répéter combien de fois je dois prendre un médicament|repetir cuántas veces debo tomar algo
+afspraak|1/1,2/1|een afspraak vragen|ask for an appointment|um einen Termin bitten|demander un rendez-vous|pedir una cita
+afspraak|1/2,2/2|een andere dag voorstellen|suggest another day|einen anderen Tag vorschlagen|proposer un autre jour|proponer otro día
+afspraak|1/3|mijn naam opgeven|give my name|meinen Namen angeben|donner mon nom|dar mi nombre
+openingstijden|1/1,2/1|vragen wanneer iets opengaat|ask when something opens|fragen, wann etwas öffnet|demander quand ça ouvre|preguntar cuándo abren
+openingstijden|1/2|vragen hoe laat iets sluit|ask what time something closes|fragen, wann etwas schließt|demander à quelle heure ça ferme|preguntar a qué hora cierran
+openingstijden|1/3|zeggen wanneer ik kom|say when I'll come|sagen, wann ich komme|dire quand je viens|decir cuándo voy
+wonen|1/1|vragen of ik de kamer mag zien|ask to see the room|fragen, ob ich das Zimmer sehen darf|demander à voir la chambre|pedir ver la habitación
+wonen|1/2|vragen wat er bij de huur zit|ask what the rent includes|fragen, was in der Miete enthalten ist|demander ce que le loyer comprend|preguntar qué incluye el alquiler
+wonen|1/3,2/4|afspreken wanneer ik erin kan|agree when I can move in|absprechen, wann ich einziehen kann|convenir de la date d'emménagement|acordar cuándo puedo entrar
+uitnodiging|1/1,2/1|een uitnodiging aannemen|accept an invitation|eine Einladung annehmen|accepter une invitation|aceptar una invitación
+uitnodiging|1/2,2/4|aanbieden iets mee te nemen|offer to bring something|anbieten, etwas mitzubringen|proposer d'apporter quelque chose|ofrecerme a llevar algo
+uitnodiging|1/3|een adres herhalen en bedanken|repeat an address and say thank you|eine Adresse wiederholen und mich bedanken|répéter une adresse et remercier|repetir una dirección y dar las gracias
+toerist|1/1,2/1|iemand helpen met een foto|help someone with a photo|jemandem mit einem Foto helfen|aider quelqu'un à prendre une photo|ayudar a alguien con una foto
+toerist|1/2|vertellen dat ik op vakantie ben|say I'm on holiday|erzählen, dass ich Urlaub mache|dire que je suis en vacances|contar que estoy de vacaciones
+toerist|1/3|een plek aanraden|recommend a place|einen Ort empfehlen|recommander un endroit|recomendar un lugar
+praatjes|1/1|over het weer praten|talk about the weather|über das Wetter reden|parler de la météo|hablar del tiempo
+praatjes|1/2|vertellen wat ik vandaag doe|say what I'm doing today|erzählen, was ich heute mache|dire ce que je fais aujourd'hui|contar qué hago hoy
+praatjes|1/3|vriendelijk afscheid nemen|say a friendly goodbye|mich freundlich verabschieden|dire au revoir gentiment|despedirme con amabilidad
+sollicitatie|1/1,2/1|bedanken voor de uitnodiging|thank them for inviting me|mich für die Einladung bedanken|remercier pour l'invitation|agradecer la invitación
+sollicitatie|1/2|vertellen over mijn werkervaring|talk about my work experience|von meiner Berufserfahrung erzählen|parler de mon expérience|hablar de mi experiencia laboral
+sollicitatie|1/3|uitleggen waarom ik dit werk wil|explain why I want this job|erklären, warum ich diese Arbeit möchte|expliquer pourquoi je veux ce travail|explicar por qué quiero este trabajo

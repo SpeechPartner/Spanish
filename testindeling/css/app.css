@@ -647,3 +647,14 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .zelf-heel { font-size: 18px; }
 .zelf-terug { margin-top: 8px; }
 .opd-meld { padding: 10px 14px; }
+
+/* Ronde 2: doelen, situatie vooraf en achteraf, patronen */
+.doel-rij { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.doel-ic { width: 26px; text-align: center; font-size: 20px; flex: none; }
+.doel-t { font-weight: 700; }
+.doel-t::first-letter { text-transform: uppercase; }
+.doel-s { font-size: 14px; }
+.proef-sit { text-align: left; font-size: 19px; }
+.proef-rij { border-left: 4px solid var(--line); padding: 4px 0 4px 10px; margin: 8px 0; }
+.proef-rij.nu { border-left-color: #1f8f4e; }
+.patroon .es { margin-top: 4px; }
