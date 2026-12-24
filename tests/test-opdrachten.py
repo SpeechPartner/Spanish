@@ -55,6 +55,20 @@ with sync_playwright() as p:
                                 pg.wait_for_timeout(15)
                             fb = pg.evaluate("(document.querySelector('#view .opd .card .ok, #view .opd .card .bad')||{}).className||''")
                             if (keer == 0 and "ok" not in fb) or (keer == 1 and "bad" not in fb): problemen.append((si, soort, "volgorde-terugkoppeling", fb, keer))
+                    elif soort == "zelf":
+                        # 24-12: drie zinnen; eerst iets anders typen (nog niet), dan de voorbeeldzin (goed)
+                        aantal = 0
+                        while True:
+                            uitk = []
+                            for poging in range(2):
+                                if poging: doel = pg.evaluate("document.querySelector('#view .zelf-doel').textContent"); pg.evaluate("document.querySelector('#view .zelf-opnieuw').click()")
+                                pg.evaluate("(t)=>{var i=document.querySelector('#view .zelf-vorm input');i.value=t;i.dispatchEvent(new Event('input'));document.querySelector('#view .zelf-klaar').click()}", doel if poging else "xyz"); pg.wait_for_timeout(30)
+                                uitk.append(pg.evaluate("(document.querySelector('#view .zelf .card .ok, #view .zelf .card .bad')||{}).className||''"))
+                            aantal += 1
+                            if uitk != ["bad", "ok"]: problemen.append((si, soort, "oordeel", uitk, doel))
+                            if not pg.evaluate("!!document.querySelector('#view .zelf-volgende')"): break
+                            pg.evaluate("document.querySelector('#view .zelf-volgende').click()"); pg.wait_for_timeout(30)
+                        if aantal != 3: problemen.append((si, soort, "aantal zinnen", aantal))
                     elif soort in ("foutzoek1", "foutzoek2"):
                         teksten = pg.evaluate("[...document.querySelectorAll('#view .opd .quiz-list button')].map(b=>b.textContent.trim())")
                         if len(teksten) != 2 or len(set(teksten)) != 2: problemen.append((si, soort, "twee verschillende antwoorden", teksten))
@@ -94,7 +108,7 @@ with sync_playwright() as p:
                     if keer == 0: pg.evaluate("document.querySelectorAll('#view .opd-knoppen button')[0].click()"); pg.wait_for_timeout(30)
                 pg.evaluate("[...document.querySelectorAll('#view .opd-knoppen button')].pop().click()"); pg.wait_for_timeout(30)
             if not pg.evaluate("!!OPD_TEST.st().klaar"): problemen.append((si, "eind", "niet klaar"))
-        check(f"{app}: alle onderwerpen: 13 stappen met inhoud, juiste opties, goede en foute terugkoppeling, fouten van opvallend naar verstopt, Nog eens en Verder", not problemen, problemen[:6])
+        check(f"{app}: alle onderwerpen: 14 stappen met inhoud, juiste opties, goede en foute terugkoppeling, fouten van opvallend naar verstopt, Nog eens en Verder", not problemen, problemen[:6])
         pg.evaluate("OPD_TEST.open()"); pg.wait_for_timeout(100)
         klaar = pg.evaluate("document.querySelectorAll('#view .oef-lijst .oef-rij.voltooid').length")
         check(f"{app}: na afloop staan alle onderwerpen op voltooid (opgeslagen)", klaar == 16, klaar)

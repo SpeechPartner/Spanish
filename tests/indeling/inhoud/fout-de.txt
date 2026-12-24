@@ -33,5 +33,5 @@ toerist/2/2|Hast du ihr Haus schon gefunden|Hast du ihr Haus schon gefindet|werk
 toerist/2/4|fängt es an|anfängt es|volgorde|4|de-trenn
 toerist/3/1|Hier sind unglaublich viele|Hier ist unglaublich viele|werkwoord|3|de-verb
 toerist/3/4|auf dem Platz|auf den Platz|lidwoord|5|de-wo
-praatjes/1/1|es ist sehr heiß|es macht sehr heiß|werkwoord|2|de-wetter
+praatjes/1/1|ist es sehr heiß|macht es sehr heiß|werkwoord|2|de-wetter
 praatjes/1/3|Bis später|Bis spät|zinsbouw|2|de-gruss

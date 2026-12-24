@@ -1,0 +1,14 @@
+les amis|z
+vous avez|z
+trois heures|z
+nous allons|z
+un hôtel|n
+on arrive|n
+mon ami|n
+un petit hôtel|t
+c'est ici|t
+quand il pleut|t
+les héros|-
+les haricots|-
+et elle|-
+un bon restaurant|-

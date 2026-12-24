@@ -1,6 +1,6 @@
 """Browsertest testversie "nieuwe indeling" (Spaans, map testindeling).
 - Onderaan vier delen: Praten, Leren, Vandaag, Naslag. Praten heeft tabjes Gesprek, Zinnen, Reageren (Gesprek zonder Oefenen).
-- Leren: lijst met alle onderwerpen en voortgang; een onderwerp toont vijf stappen; Start opent de opdracht of het
+- Leren: lijst met alle onderwerpen en voortgang; een onderwerp toont zes stappen; Start opent de opdracht of het
   oefengesprek, met bovenaan een knop terug naar het onderwerp. Na een stap telt de voortgang mee.
 - Vandaag: "Verder met leren", tegels (Kaarten, Quiz, Situaties oefenen, Uitspraak, Voortgang) en de dagkaart.
 - Naslag: zoeken vindt zinnen, situaties, regels en onderwerpen; tegels openen Regels, Zin bouwen, Situaties, enz.
@@ -77,7 +77,7 @@ with sync_playwright() as p:
     eerste = pg.evaluate("() => document.querySelector('.lp-onderwerp').dataset.lp")
     klik(pg, ".lp-onderwerp")
     stappen = pg.evaluate("() => [...document.querySelectorAll('.lp-stap:not(.lp-basis)')].map(k => k.dataset.stap)")
-    check(stappen == ["woorden", "begrijpen", "fouten", "volgorde", "gesprek"], "onderwerp: vijf stappen", stappen)
+    check(stappen == ["woorden", "begrijpen", "fouten", "volgorde", "zelf", "gesprek"], "onderwerp: zes stappen", stappen)
     check("Woordvolgorde" in tekst(pg) and "Zinnen bouwen" not in tekst(pg), "stap heet Woordvolgorde")
     check(pg.evaluate("() => document.querySelector('.lp-stap.nu') && document.querySelector('.lp-stap.nu').dataset.stap") == "woorden", "eerste stap gemarkeerd als volgende")
     shot(pg, "3-onderwerp.png")
@@ -101,10 +101,10 @@ with sync_playwright() as p:
     check(pg.evaluate("() => document.querySelectorAll('.gsp-tab').length") == 0, "oefengesprek: geen chat/tolk-keuze")
     shot(pg, "5-oefengesprek.png")
     klik(pg, ".terug-hub")
-    check(pg.evaluate("() => document.querySelectorAll('.lp-stap:not(.lp-basis)').length") == 5, "terug uit oefengesprek: naar het onderwerp")
+    check(pg.evaluate("() => document.querySelectorAll('.lp-stap:not(.lp-basis)').length") == 6, "terug uit oefengesprek: naar het onderwerp")
     klik(pg, ".terug-hub")
     check(pg.evaluate("() => document.querySelectorAll('.lp-onderwerp').length") == n, "Alle onderwerpen: terug naar de lijst")
-    check(pg.evaluate("id => document.querySelector('.lp-onderwerp[data-lp=' + id + '] .oef-niv').innerText", eerste).startswith("1 "), "lijst toont 1 van 5 stappen")
+    check(pg.evaluate("id => document.querySelector('.lp-onderwerp[data-lp=' + id + '] .oef-niv').innerText", eerste).startswith("1 "), "lijst toont 1 van 6 stappen")
 
     # Praten > Gesprek na een oefengesprek: weer chat
     deel(pg, "praten"); klik(pg, ".deel-tabs [data-tab=gesprek]")
@@ -219,7 +219,7 @@ with sync_playwright() as p:
     except Exception: pass
     if klik(pg2, ".intro-over"):
         pg2.wait_for_timeout(600)
-        check(pg2.evaluate("() => document.querySelectorAll('.lp-stap:not(.lp-basis)').length") == 5, "na de introductie (leren): eerste onderwerp met de stappen")
+        check(pg2.evaluate("() => document.querySelectorAll('.lp-stap:not(.lp-basis)').length") == 6, "na de introductie (leren): eerste onderwerp met de stappen")
     else: check(False, "introductie niet gevonden")
     pg2.close()
     check(not pe, "geen fouten in de console", pe[:3])

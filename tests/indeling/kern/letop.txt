@@ -1,0 +1,207 @@
+nl>de|V|bellen|blaffen|bellen|anrufen|afs,uit,tax
+nl>de|V|der See|het meer|de zee|das Meer|hot,toe
+nl>de|V|klar|duidelijk, helder|klaar|fertig|res,won
+nl>de|V|schlimm|erg|slim|klug|dok,sol
+nl>de|V|mögen|leuk of lekker vinden|mogen|dürfen|caf,ken
+nl>de|V|der Winkel|de hoek|de winkel|das Geschäft|ope,bet
+nl>de|V|artig|gehoorzaam|aardig|nett|pra
+nl>de|L|mit dem Bus|mit den Bus|met de bus|sta,weg
+nl>en|V|eventually|uiteindelijk|eventueel|possibly|afs,uit
+nl>en|V|brave|dapper|braaf|well-behaved|pra
+nl>en|L|I'd like a coffee|I will a coffee|ik wil graag een koffie|caf,res
+nl>en|V|slim|slank|slim|clever|sol,ken
+nl>en|L|half past ten|half eleven|half elf|sta,ope
+nl>en|L|How much is it?|What costs it?|wat kost het?|tax
+nl>en|L|How do I get to the station?|How come I at the station?|hoe kom ik bij het station?|weg,toe
+nl>en|V|receipt|de kassabon|het recept|prescription|dok,bet
+nl>en|V|to rent|huren|de rente|interest|won,hot
+nl>fr|V|le magasin|de winkel|het magazijn|l'entrepôt|ope,bet
+nl>fr|L|J'ai trente ans|Je suis trente ans|ik ben dertig|ken,uit
+nl>fr|L|j'ai faim|je suis faim|ik heb honger|caf,res
+nl>fr|V|la location|de verhuur|de locatie|l'endroit|won,hot
+nl>fr|L|en bus|avec le bus|met de bus|sta,tax
+nl>fr|L|tout droit|tout à droite|rechtdoor|weg,toe
+nl>fr|L|j'ai mal à la gorge|j'ai mal dans la gorge|ik heb keelpijn|dok
+nl>fr|V|la figure|het gezicht|het figuur|la silhouette|pra
+nl>fr|L|prendre rendez-vous|faire un rendez-vous|een afspraak maken|afs,sol
+nl>es|V|la carta|de menukaart, de brief|de kaart (plattegrond)|el mapa|res,toe
+nl>es|L|tengo treinta años|soy treinta años|ik ben dertig|ken,uit
+nl>es|V|el vaso|het glas|de vaas|el jarrón|caf
+nl>es|L|en tren|con el tren|met de trein|sta,tax
+nl>es|V|constipado|verkouden|verstopt (constipatie)|estreñido|dok
+nl>es|L|todo recto|todo derecha|rechtdoor|weg
+nl>es|L|pagar con tarjeta|pagar con carta|met de kaart betalen|bet
+nl>es|L|me gusta|yo gusto|ik vind het leuk|won,pra
+nl>es|L|a las diez|en las diez|om tien uur|afs,ope
+nl>es|V|la cámara|het fototoestel|de kamer|la habitación|hot
+nl>es|L|trabajo en una tienda|trabajo a una tienda|ik werk in een winkel|sol
+en>nl|V|slim|clever|slim|slank|sol,ken
+en>nl|V|eventueel|possibly|eventually|uiteindelijk|afs,uit
+en>nl|L|half elf|half tien|half past ten|sta,ope
+en>nl|V|braaf|well-behaved|brave|dapper|pra
+en>nl|L|ik wil graag een koffie|ik zou houden een koffie|I'd like a coffee|caf,res
+en>nl|V|de rente|the interest|the rent|de huur|won,hot
+en>nl|V|het recept|the prescription, the recipe|the receipt|de kassabon|dok,bet
+en>nl|L|met de bus|bij bus|by bus|tax,weg
+en>nl|V|ik wil|I want|I will|ik zal|toe
+en>de|V|bekommen|to get|to become|werden|caf,res
+en>de|V|das Gift|the poison|the gift|das Geschenk|uit,pra
+en>de|V|aktuell|current|actually|eigentlich|sol,toe
+en>de|L|halb elf|halb zehn|half past ten|sta,ope,afs
+en>de|V|also|so, therefore|also|auch|ken
+en>de|L|mit dem Bus|bei Bus|by bus|weg,tax
+en>de|V|das Rezept|the prescription, the recipe|the receipt|der Kassenbon|dok,bet
+en>de|V|der See|the lake|the sea|das Meer|hot
+en>de|V|mieten|to rent|to meet|treffen|won
+en>fr|V|la librairie|the bookshop|the library|la bibliothèque|weg,toe
+en>fr|L|j'ai trente ans|je suis trente|I'm thirty|ken,uit
+en>fr|L|j'ai faim|je suis faim|I'm hungry|res,caf
+en>fr|V|la monnaie|the change|the money|l'argent|bet,tax
+en>fr|V|rester|to stay|to rest|se reposer|hot,dok
+en>fr|V|la location|the rental|the location|l'endroit|won
+en>fr|V|actuellement|currently|actually|en fait|sol
+en>fr|V|assister à|to attend|to assist|aider|ope
+en>fr|L|prendre rendez-vous|faire un rendez-vous|to make an appointment|afs
+en>fr|V|quitter|to leave|to quit|arrêter|sta
+en>fr|V|sensible|sensitive|sensible|raisonnable|pra
+en>es|V|la librería|the bookshop|the library|la biblioteca|weg,toe
+en>es|V|embarazada|pregnant|embarrassed|avergonzada|pra
+en>es|V|constipado|having a cold|constipated|estreñido|dok
+en>es|L|tengo treinta años|soy treinta|I'm thirty|ken,uit
+en>es|L|tengo hambre|soy hambre|I'm hungry|res,caf
+en>es|V|la carta|the menu, the letter|the card|la tarjeta|bet
+en>es|V|actualmente|currently|actually|en realidad|sol
+en>es|L|en autobús|por autobús|by bus|sta,tax
+en>es|V|asistir a|to attend|to assist|ayudar|ope
+en>es|V|quitar|to take away|to quit|dejar|won
+en>es|L|a las diez|a diez|at ten|afs
+en>es|V|el éxito|the success|the exit|la salida|hot
+de>nl|V|bellen|anrufen|bellen|blaffen|afs,uit,tax
+de>nl|V|de zee|das Meer|der See|het meer|hot,toe
+de>nl|V|klaar|fertig|klar|duidelijk, helder|res,won
+de>nl|V|slim|klug|schlimm|erg|dok,sol
+de>nl|V|mogen|dürfen|mögen|leuk of lekker vinden|caf,ken
+de>nl|V|de winkel|das Geschäft|der Winkel|de hoek|ope,bet
+de>nl|V|aardig|nett|artig|gehoorzaam|pra
+de>nl|L|met de bus|mit de bus|mit dem Bus|sta,weg
+de>en|V|to become|werden|bekommen|to get|caf,res
+de>en|V|the gift|das Geschenk|das Gift|the poison|uit,pra
+de>en|V|actually|eigentlich|aktuell|current|sol,toe
+de>en|V|also|auch|also|so|ken
+de>en|L|half past ten|half eleven|halb elf|sta,ope,afs
+de>en|V|the receipt|der Kassenbon|das Rezept|the prescription|dok,bet
+de>en|V|who|wer|wo|where|weg
+de>en|V|the sea|das Meer|der See|the lake|hot
+de>en|V|to meet|treffen|mieten|to rent|won
+de>en|L|by bus|with the bus|mit dem Bus|tax
+de>fr|L|j'ai trente ans|je suis trente ans|ich bin dreißig|ken,uit
+de>fr|L|en bus|avec le bus|mit dem Bus|sta,tax
+de>fr|V|le magasin|das Geschäft|das Magazin (Zeitschrift)|le magazine|ope,bet
+de>fr|V|la figure|das Gesicht|die Figur|la silhouette|pra
+de>fr|L|tout droit|tout à droite|geradeaus|weg,toe
+de>fr|L|prendre rendez-vous|faire un rendez-vous|einen Termin machen|afs
+de>fr|L|je voudrais|je veux|ich möchte|caf,res
+de>fr|L|j'ai mal à la gorge|j'ai mal dans la gorge|ich habe Halsschmerzen|dok
+de>fr|V|la location|die Vermietung|die Location|l'endroit|won,hot
+de>fr|L|je travaille dans un hôtel|je travaille en un hôtel|ich arbeite in einem Hotel|sol
+de>es|V|la carta|die Speisekarte, der Brief|die Karte (Landkarte)|el mapa|res,toe
+de>es|L|tengo treinta años|soy treinta años|ich bin dreißig|ken,uit
+de>es|L|en tren|con el tren|mit dem Zug|sta,tax
+de>es|L|todo recto|todo derecha|geradeaus|weg
+de>es|V|la firma|die Unterschrift|die Firma|la empresa|sol
+de>es|V|el gimnasio|das Fitnessstudio|das Gymnasium|el instituto|pra
+de>es|L|quisiera|quiero|ich möchte|caf,bet
+de>es|L|tengo fiebre|soy fiebre|ich habe Fieber|dok
+de>es|L|a las diez|en las diez|um zehn Uhr|afs,ope
+de>es|L|tengo una reserva|he una reserva|ich habe eine Reservierung|hot
+de>es|L|busco piso|busco para un piso|ich suche eine Wohnung|won
+fr>nl|V|het magazijn|l'entrepôt|le magasin|de winkel|ope,bet
+fr>nl|L|ik ben dertig|ik heb dertig jaar|j'ai trente ans|ken,uit
+fr>nl|L|half elf|tien en half|dix heures et demie|sta,afs
+fr>nl|V|het figuur|la silhouette|la figure|het gezicht|pra
+fr>nl|L|het is warm|het maakt warm|il fait chaud|toe,hot
+fr>nl|L|rechtdoor|helemaal rechts|tout droit|weg,tax
+fr>nl|V|de locatie|l'endroit|la location|de verhuur|won
+fr>nl|L|ik heb keelpijn|ik heb slecht aan de keel|j'ai mal à la gorge|dok
+fr>nl|L|ik neem een koffie|ik pak een koffie|je prends un café|caf,res
+fr>nl|L|ik werk in een hotel|ik werk in hotel|je travaille dans un hôtel|sol
+fr>en|V|the library|la bibliothèque|la librairie|the bookshop|weg,toe
+fr>en|L|I'm thirty|I have thirty years|j'ai trente ans|ken,uit
+fr>en|L|I'm hungry|I have hunger|j'ai faim|res,caf
+fr>en|V|the money|l'argent|la monnaie|the change|bet,tax
+fr>en|V|to rest|se reposer|rester|to stay|hot,dok
+fr>en|V|the location|l'endroit|la location|the rental|won
+fr>en|V|actually|en fait|actuellement|currently|sol
+fr>en|V|to assist|aider|assister à|to attend|ope
+fr>en|L|to make an appointment|to take an appointment|prendre rendez-vous|afs
+fr>en|V|sensible|raisonnable|sensible|sensitive|pra
+fr>en|V|to quit|arrêter|quitter|to leave|sta
+fr>de|L|ich bin dreißig|ich habe dreißig Jahre|j'ai trente ans|ken,uit
+fr>de|L|halb elf|zehn und halb|dix heures et demie|sta,afs
+fr>de|L|es ist warm|es macht warm|il fait chaud|toe,hot
+fr>de|L|geradeaus|ganz rechts|tout droit|weg,tax
+fr>de|V|das Magazin|la revue|le magasin|das Geschäft|ope,bet
+fr>de|V|die Figur|la silhouette|la figure|das Gesicht|pra
+fr>de|L|ich wohne in Berlin|ich wohne zu Berlin|j'habite à Berlin|won
+fr>de|L|ich nehme den Fisch|ich nehme der Fisch|je prends le poisson|caf,res
+fr>de|L|ich habe Halsschmerzen|ich habe schlecht am Hals|j'ai mal à la gorge|dok
+fr>de|L|ich arbeite in einem Hotel|ich arbeite in ein Hotel|je travaille dans un hôtel|sol
+fr>es|V|constipado|enrhumé|constipé|estreñido|dok
+fr>es|V|largo|long|large|ancho|won
+fr>es|V|salir|sortir|salir|ensuciar|uit
+fr>es|V|quitar|enlever|quitter|dejar|sta
+fr>es|L|a las diez y media|a diez horas y media|à dix heures et demie|afs,ope
+fr>es|V|la carta|la lettre, le menu|la carte (plan)|el mapa|res,toe
+fr>es|L|me gusta el barrio|yo amo el barrio|j'aime le quartier|ken,pra
+fr>es|V|el gato|le chat|le gâteau|la tarta|caf
+fr>es|L|¿Dónde está el hotel?|¿Dónde es el hotel?|où est l'hôtel ?|weg,tax
+fr>es|L|¿Cuánto es?|¿Cuánto hace?|ça fait combien ?|bet
+fr>es|L|una habitación para dos noches|una cámara por dos noches|une chambre pour deux nuits|hot
+fr>es|L|trabajo en un hotel|trabajo a un hotel|je travaille dans un hôtel|sol
+es>nl|L|ik ben dertig|ik heb dertig jaar|tengo treinta años|ken,uit
+es>nl|L|half elf|tien en half|las diez y media|sta,afs
+es>nl|L|het is warm|het maakt warm|hace calor|toe,pra
+es>nl|L|ik vind het leuk|het vindt me leuk|me gusta|won
+es>nl|L|rechtdoor|alles recht|todo recto|weg,tax
+es>nl|V|de vaas|el jarrón|el vaso|het glas|caf
+es>nl|V|de kamer|la habitación|la cámara|het fototoestel|hot
+es>nl|L|geen suiker|niet suiker|sin azúcar|res
+es>nl|L|Hoeveel kost het?|Hoeveel het kost?|¿Cuánto cuesta?|bet
+es>nl|L|ik ben verkouden|ik heb constipatie|estoy constipado|dok
+es>nl|L|om tien uur|aan tien uur|a las diez|ope
+es>nl|L|ik werk in een winkel|ik werk in winkel|trabajo en una tienda|sol
+es>en|V|the library|la biblioteca|la librería|the bookshop|weg,toe
+es>en|V|embarrassed|avergonzado|embarazada|pregnant|pra
+es>en|V|constipated|estreñido|constipado|having a cold|dok
+es>en|L|I'm thirty|I have thirty years|tengo treinta años|ken,uit
+es>en|L|I'm hungry|I have hunger|tengo hambre|res,caf
+es>en|V|the exit|la salida|el éxito|the success|hot,sta
+es>en|V|actually|en realidad|actualmente|currently|sol
+es>en|V|to assist|ayudar|asistir a|to attend|ope
+es>en|L|at ten|to the ten|a las diez|afs
+es>en|V|the card|la tarjeta|la carta|the menu, the letter|bet
+es>en|L|I like the flat|The flat likes me|me gusta el piso|won
+es>en|L|Go straight on|All straight|todo recto|tax
+es>de|L|ich bin dreißig|ich habe dreißig Jahre|tengo treinta años|ken,uit
+es>de|L|halb elf|zehn und halb|las diez y media|sta,afs
+es>de|L|es ist warm|es macht warm|hace calor|toe,pra
+es>de|L|das gefällt mir|ich gefalle das|me gusta|won
+es>de|L|geradeaus|ganz gerade|todo recto|weg,tax
+es>de|V|die Firma|la empresa|la firma|die Unterschrift|sol
+es>de|L|ein Zimmer für zwei Nächte|ein Zimmer für zwei Nacht|una habitación para dos noches|hot
+es>de|L|ich möchte einen Kaffee|ich möchte ein Kaffee|quisiera un café|caf,res
+es>de|L|Was kostet das?|Wie viel ist?|¿Cuánto cuesta?|bet
+es>de|L|mir tut der Hals weh|mich tut der Hals weh|me duele la garganta|dok
+es>de|L|um zehn Uhr|an zehn Uhr|a las diez|ope
+es>fr|V|constipé|estreñido|constipado|enrhumé|dok
+es>fr|V|large|ancho|largo|long|won
+es>fr|V|salir|ensuciar|salir|sortir|uit
+es>fr|V|quitter|dejar, irse de|quitar|enlever|sta
+es>fr|V|le gâteau|la tarta|el gato|le chat|caf
+es>fr|L|j'aime ce quartier|il m'aime ce quartier|me gusta este barrio|ken,pra
+es>fr|V|la carte|el menú, el mapa|la carta (de correo)|la lettre|res,toe
+es>fr|L|à dix heures et demie|à les dix et demie|a las diez y media|afs,ope
+es>fr|L|tout droit|tout droite|todo recto|weg,tax
+es>fr|L|C'est combien ?|Combien est ?|¿Cuánto es?|bet
+es>fr|V|la chambre|la habitación|la cámara|l'appareil photo|hot
+es>fr|L|je travaille dans un hôtel|je travaille en un hôtel|trabajo en un hotel|sol

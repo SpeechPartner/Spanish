@@ -46,3 +46,6 @@ python3 /home/claude/werk/startblok/patch-startblok.py $DOEL
 python3 /home/claude/werk/inhoud/patch-inhoud.py $DOEL
 # Taalregels in leervolgorde met nieuwe regels (alleen testversie)
 python3 /home/claude/werk/regels/patch-regels.py $DOEL
+# Stijve zinnen herschrijven; Zeg het zelf, eigen fouten, lastige punten, Let op (alleen testversie)
+python3 /home/claude/werk/stijf/patch-stijf.py $DOEL
+python3 /home/claude/werk/kern/patch-kern.py $DOEL

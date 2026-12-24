@@ -60,7 +60,7 @@ with sync_playwright() as p:
     a=ids[0][0]; b2=ids[1][0]
     pg=nieuw({"opdr":json.dumps({a:{"stap":13,"klaar":True,"v":3},b2:{"stap":7,"klaar":False,"v":3}}),"lpLaatst":json.dumps(a)}); leren(pg)
     t=pg.inner_text(".lp-verder"); check(naam[a] in t and "Oefengesprek" in t and "Niveau 1" in t,"oude voortgang: alleen nog het gesprek op niveau 1",t)
-    klik(pg,".lp-onderwerp[data-lp='%s']"%a); check(pg.evaluate("()=>document.querySelectorAll('.lp-stap.klaar').length")==4,"vier stappen klaar op niveau 1")
+    klik(pg,".lp-onderwerp[data-lp='%s']"%a); check(pg.evaluate("()=>document.querySelectorAll('.lp-stap.klaar').length")==5,"vijf stappen klaar op niveau 1")
     check(pg.evaluate("()=>new Set([...document.querySelectorAll('.lp-nivk')].map(e=>Math.round(e.getBoundingClientRect().top))).size")==1,"niveauknoppen op één regel"); pg.screenshot(path="/tmp/ll1.png",full_page=True)
     klik(pg,".lp-nivk[data-nv='2']"); check(pg.evaluate("()=>document.querySelectorAll('.lp-stap.klaar').length")==0,"niveau 2 is nog leeg")
     klik(pg,".lp-stap[data-stap=woorden] .lp-start"); klik(pg,".opd-knoppen button.primary")

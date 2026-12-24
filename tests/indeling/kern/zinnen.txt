@@ -1,0 +1,75 @@
+1|Ik kom niet omdat ik koorts heb.|I'm not coming because I have a fever.|Ich komme nicht, weil ich Fieber habe.|Je ne viens pas parce que j'ai de la fièvre.|No voy porque tengo fiebre.
+2|Ik denk dat de trein te laat is.|I think the train is late.|Ich glaube, dass der Zug zu spät ist.|Je crois que le train est en retard.|Creo que el tren llega tarde.
+3|Weet je waar het station is?|Do you know where the station is?|Weißt du, wo der Bahnhof ist?|Tu sais où est la gare ?|¿Sabes dónde está la estación?
+4|Als het regent, blijf ik thuis.|If it rains, I'll stay at home.|Wenn es regnet, bleibe ich zu Hause.|S'il pleut, je reste à la maison.|Si llueve, me quedo en casa.
+5|Ik bel je als ik in het hotel ben.|I'll call you when I'm at the hotel.|Ich rufe dich an, wenn ich im Hotel bin.|Je t'appelle quand je suis à l'hôtel.|Te llamo cuando esté en el hotel.
+6|Hij zegt dat hij morgen komt.|He says he's coming tomorrow.|Er sagt, dass er morgen kommt.|Il dit qu'il vient demain.|Dice que viene mañana.
+7|Ik leer de taal omdat ik hier woon.|I'm learning the language because I live here.|Ich lerne die Sprache, weil ich hier wohne.|J'apprends la langue parce que j'habite ici.|Aprendo el idioma porque vivo aquí.
+8|Dit is de vrouw die me geholpen heeft.|This is the woman who helped me.|Das ist die Frau, die mir geholfen hat.|C'est la femme qui m'a aidé.|Es la mujer que me ayudó.
+9|Ik weet niet of de winkel open is.|I don't know if the shop is open.|Ich weiß nicht, ob das Geschäft offen ist.|Je ne sais pas si le magasin est ouvert.|No sé si la tienda está abierta.
+10|Ik hoop dat je mijn bericht hebt gelezen.|I hope you've read my message.|Ich hoffe, dass du meine Nachricht gelesen hast.|J'espère que tu as lu mon message.|Espero que hayas leído mi mensaje.
+11|De trein komt om acht uur aan.|The train gets in at eight.|Der Zug kommt um acht Uhr an.|Le train arrive à huit heures.|El tren llega a las ocho.
+12|Ik sta om zeven uur op.|I get up at seven.|Ich stehe um sieben Uhr auf.|Je me lève à sept heures.|Me levanto a las siete.
+13|Doe je het licht uit?|Can you turn off the light?|Machst du das Licht aus?|Tu éteins la lumière ?|¿Apagas la luz?
+14|Ik zoek mijn sleutels.|I'm looking for my keys.|Ich suche meine Schlüssel.|Je cherche mes clés.|Busco mis llaves.
+15|Ik neem een paraplu mee.|I'm taking an umbrella with me.|Ich nehme einen Regenschirm mit.|Je prends un parapluie.|Me llevo un paraguas.
+16|Ik bel je morgen terug.|I'll call you back tomorrow.|Ich rufe dich morgen zurück.|Je te rappelle demain.|Te devuelvo la llamada mañana.
+17|De winkel gaat om negen uur open.|The shop opens at nine.|Das Geschäft macht um neun Uhr auf.|Le magasin ouvre à neuf heures.|La tienda abre a las nueve.
+18|Vul dit formulier in, alstublieft.|Please fill in this form.|Füllen Sie bitte dieses Formular aus.|Remplissez ce formulaire, s'il vous plaît.|Rellene este formulario, por favor.
+19|Trek je jas aan, het is koud.|Put on your coat, it's cold.|Zieh deine Jacke an, es ist kalt.|Mets ton manteau, il fait froid.|Ponte el abrigo, hace frío.
+20|We spreken om acht uur af.|We're meeting at eight.|Wir treffen uns um acht.|On se retrouve à huit heures.|Quedamos a las ocho.
+21|We stappen hier uit.|We get off here.|Wir steigen hier aus.|On descend ici.|Nos bajamos aquí.
+22|Mijn auto heeft pech.|My car has broken down.|Mein Auto hat eine Panne.|Ma voiture est en panne.|Se me ha averiado el coche.
+23|Zet de muziek zachter, alsjeblieft.|Turn down the music, please.|Mach bitte die Musik leiser.|Baisse la musique, s'il te plaît.|Baja la música, por favor.
+24|Ik stop met roken.|I'm giving up smoking.|Ich höre mit dem Rauchen auf.|J'arrête de fumer.|Dejo de fumar.
+25|Ik woon hier al twee jaar.|I've lived here for two years.|Ich wohne seit zwei Jahren hier.|J'habite ici depuis deux ans.|Vivo aquí desde hace dos años.
+26|Ben je ooit in Londen geweest?|Have you ever been to London?|Warst du schon einmal in London?|Tu es déjà allé à Londres ?|¿Has estado alguna vez en Londres?
+27|Ik heb hem gisteren gezien.|I saw him yesterday.|Ich habe ihn gestern gesehen.|Je l'ai vu hier.|Lo vi ayer.
+28|Ik ken haar sinds vorig jaar.|I've known her since last year.|Ich kenne sie seit letztem Jahr.|Je la connais depuis l'année dernière.|La conozco desde el año pasado.
+29|Ik heb mijn paspoort verloren.|I've lost my passport.|Ich habe meinen Pass verloren.|J'ai perdu mon passeport.|He perdido el pasaporte.
+30|We zijn net aangekomen.|We've just arrived.|Wir sind gerade angekommen.|On vient d'arriver.|Acabamos de llegar.
+31|Ik heb nog niet gegeten.|I haven't eaten yet.|Ich habe noch nicht gegessen.|Je n'ai pas encore mangé.|Todavía no he comido.
+32|Hoe lang ben je hier al?|How long have you been here?|Wie lange bist du schon hier?|Tu es ici depuis combien de temps ?|¿Cuánto tiempo llevas aquí?
+33|Ze is vorige week vertrokken.|She left last week.|Sie ist letzte Woche abgereist.|Elle est partie la semaine dernière.|Se fue la semana pasada.
+34|Ik heb al betaald.|I've already paid.|Ich habe schon bezahlt.|J'ai déjà payé.|Ya he pagado.
+35|Ik ga met de bus.|I'm going by bus.|Ich fahre mit dem Bus.|Je prends le bus.|Voy en autobús.
+36|Kunt u me helpen?|Can you help me?|Können Sie mir helfen?|Vous pouvez m'aider ?|¿Me puede ayudar?
+37|Ik ga naar de dokter.|I'm going to the doctor.|Ich gehe zum Arzt.|Je vais chez le médecin.|Voy al médico.
+38|Het bevalt me hier.|I like it here.|Es gefällt mir hier.|Je me plais ici.|Me gusta estar aquí.
+39|Het hotel ligt naast de kerk.|The hotel is next to the church.|Das Hotel ist neben der Kirche.|L'hôtel est à côté de l'église.|El hotel está al lado de la iglesia.
+40|Hoe gaat het met u?|How are you?|Wie geht es Ihnen?|Comment allez-vous ?|¿Cómo está usted?
+41|Ik neem de vis.|I'll have the fish.|Ich nehme den Fisch.|Je prends le poisson.|Tomaré el pescado.
+42|Hebt u een tafel vrij?|Do you have a table free?|Haben Sie einen Tisch frei?|Vous avez une table de libre ?|¿Tiene una mesa libre?
+43|Dit cadeau is voor jou.|This present is for you.|Das Geschenk ist für dich.|Ce cadeau est pour toi.|Este regalo es para ti.
+44|Ik zie de uitgang niet.|I can't see the exit.|Ich sehe den Ausgang nicht.|Je ne vois pas la sortie.|No veo la salida.
+45|Ik drink mijn koffie zonder suiker.|I drink my coffee without sugar.|Ich trinke meinen Kaffee ohne Zucker.|Je bois mon café sans sucre.|Tomo el café sin azúcar.
+46|We hebben een hond.|We have a dog.|Wir haben einen Hund.|On a un chien.|Tenemos un perro.
+47|Ik koop een koffer.|I'm buying a suitcase.|Ich kaufe einen Koffer.|J'achète une valise.|Compro una maleta.
+48|Ik wil graag brood.|I'd like some bread.|Ich hätte gern Brot.|Je voudrais du pain.|Quisiera pan.
+49|Ik eet geen vlees.|I don't eat meat.|Ich esse kein Fleisch.|Je ne mange pas de viande.|No como carne.
+50|Er is geen melk meer.|There's no milk left.|Es ist keine Milch mehr da.|Il n'y a plus de lait.|Ya no queda leche.
+51|Hebt u water?|Do you have any water?|Haben Sie Wasser?|Vous avez de l'eau ?|¿Tiene agua?
+52|Ik drink veel thee.|I drink a lot of tea.|Ich trinke viel Tee.|Je bois beaucoup de thé.|Bebo mucho té.
+53|Een kilo appels, alstublieft.|A kilo of apples, please.|Ein Kilo Äpfel, bitte.|Un kilo de pommes, s'il vous plaît.|Un kilo de manzanas, por favor.
+54|Ik heb geen geld.|I don't have any money.|Ich habe kein Geld.|Je n'ai pas d'argent.|No tengo dinero.
+55|We hebben groenten gekocht.|We bought some vegetables.|Wir haben Gemüse gekauft.|On a acheté des légumes.|Compramos verduras.
+56|Hij heeft geluk.|He's lucky.|Er hat Glück.|Il a de la chance.|Tiene suerte.
+57|Er is muziek op het plein.|There's music in the square.|Auf dem Platz gibt es Musik.|Il y a de la musique sur la place.|Hay música en la plaza.
+58|Is dit uw jas, mevrouw?|Is this your coat, madam?|Ist das Ihre Jacke?|C'est votre manteau, madame ?|¿Es este su abrigo, señora?
+59|De soep is koud.|The soup is cold.|Die Suppe ist kalt.|La soupe est froide.|La sopa está fría.
+60|Ik ben moe.|I'm tired.|Ich bin müde.|Je suis fatigué.|Estoy cansado.
+61|Mijn zus is arts.|My sister is a doctor.|Meine Schwester ist Ärztin.|Ma sœur est médecin.|Mi hermana es médica.
+62|Het is drie uur.|It's three o'clock.|Es ist drei Uhr.|Il est trois heures.|Son las tres.
+63|We zijn klaar.|We're ready.|Wir sind fertig.|On est prêts.|Estamos listos.
+64|Waar kom je vandaan?|Where are you from?|Woher kommst du?|Tu viens d'où ?|¿De dónde eres?
+65|De kamer is erg groot.|The room is very big.|Das Zimmer ist sehr groß.|La chambre est très grande.|La habitación es muy grande.
+66|Bedankt voor alles.|Thanks for everything.|Danke für alles.|Merci pour tout.|Gracias por todo.
+67|Ik ben hier voor mijn werk.|I'm here for work.|Ich bin beruflich hier.|Je suis ici pour le travail.|Estoy aquí por trabajo.
+68|Een tafel voor vier, alstublieft.|A table for four, please.|Einen Tisch für vier, bitte.|Une table pour quatre, s'il vous plaît.|Una mesa para cuatro, por favor.
+69|Ik leer het om te reizen.|I'm learning it to travel.|Ich lerne es, um zu reisen.|Je l'apprends pour voyager.|Lo aprendo para viajar.
+70|We wandelen door het park.|We're walking through the park.|Wir gehen durch den Park.|On se promène dans le parc.|Paseamos por el parque.
+71|'s Ochtends drink ik koffie.|In the morning I drink coffee.|Morgens trinke ich Kaffee.|Le matin, je bois du café.|Por la mañana tomo café.
+72|De trein naar Parijs vertrekt nu.|The train to Paris is leaving now.|Der Zug nach Paris fährt jetzt ab.|Le train pour Paris part maintenant.|El tren para París sale ahora.
+73|Het moet vrijdag klaar zijn.|It has to be ready by Friday.|Es muss bis Freitag fertig sein.|Ça doit être prêt pour vendredi.|Tiene que estar listo para el viernes.
+74|Twintig euro per persoon.|Twenty euros per person.|Zwanzig Euro pro Person.|Vingt euros par personne.|Veinte euros por persona.
+75|Ik stuur het per e-mail.|I'll send it by email.|Ich schicke es per E-Mail.|Je l'envoie par e-mail.|Lo envío por correo electrónico.

@@ -53,7 +53,7 @@ with sync_playwright() as p:
     deel(pg, "leren"); pg.wait_for_timeout(300)
     klik(pg, ".lp-onderwerp[data-lp=kennismaken]")
     stappen = pg.evaluate("() => [...document.querySelectorAll('.lp-stap')].map(k => k.dataset.stap)")
-    check(stappen[:1] == ["basis"] and len(stappen) == 6, "onderwerp toont stap 0 en de vijf stappen", stappen)
+    check(stappen[:1] == ["basis"] and len(stappen) == 7, "onderwerp toont stap 0 en de zes stappen", stappen)
     klik(pg, ".lp-basis-start"); pg.wait_for_timeout(300)
     t = tekst(pg)
     check("Eerst de basis" in t and "¡Hola!" in t and "Me llamo" in t, "stap 0 toont de basiszinnen", t[:200])
@@ -84,7 +84,7 @@ with sync_playwright() as p:
     teller = pg.evaluate("() => { const b = [...document.querySelectorAll('.lp-onderwerp')]; return b.length }")
     klik(pg, ".terug-hub")
     n_txt = pg.evaluate("() => (document.querySelector('.lp-onderwerp[data-lp=kennismaken] .oef-niv') || {}).textContent || ''")
-    check("van 5 stappen" in n_txt, "voortgang telt nog steeds vijf stappen", n_txt)
+    check("van 6 stappen" in n_txt, "voortgang telt zes stappen", n_txt)
     # alle onderwerpen openen stap 0 zonder fouten
     ids = pg.evaluate("() => OEFEN.SCENES.map(s => s.id)")
     leeg = []

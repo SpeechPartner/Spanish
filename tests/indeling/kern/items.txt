@@ -1,0 +1,116 @@
+nl-bijzin|1|omdat ik koorts heb|omdat ik heb koorts
+nl-bijzin|2|dat de trein te laat is|dat de trein is te laat
+nl-bijzin|3|waar het station is|waar is het station
+nl-bijzin|4|Als het regent|Als regent het
+nl-bijzin|5|als ik in het hotel ben|als ik ben in het hotel
+nl-bijzin|6|dat hij morgen komt|dat hij komt morgen
+nl-bijzin|7|omdat ik hier woon|omdat ik woon hier
+nl-bijzin|8|die me geholpen heeft|die heeft me geholpen
+nl-bijzin|9|of de winkel open is|of is de winkel open
+nl-bijzin|10|dat je mijn bericht hebt gelezen|dat je hebt mijn bericht gelezen
+nl-scheid|11|komt om acht uur aan|aankomt om acht uur
+nl-scheid|12|sta om zeven uur op|opsta om zeven uur
+nl-scheid|13|Doe je het licht uit|Uitdoe je het licht
+nl-scheid|15|neem een paraplu mee|meeneem een paraplu
+nl-scheid|16|bel je morgen terug|terugbel je morgen
+nl-scheid|17|gaat om negen uur open|opengaat om negen uur
+nl-scheid|18|Vul dit formulier in|Invul dit formulier
+nl-scheid|19|Trek je jas aan|Aantrek je jas
+nl-scheid|20|spreken om acht uur af|afspreken om acht uur
+nl-scheid|21|stappen hier uit|uitstappen hier
+en-perfect|25|I've lived here|I live here
+en-perfect|26|Have you ever been|Did you ever been
+en-perfect|27|I saw him|I've seen him
+en-perfect|28|I've known her|I know her
+en-perfect|29|I've lost|I've lose
+en-perfect|30|We've just arrived|We're just arrived
+en-perfect|31|I haven't eaten|I didn't eaten
+en-perfect|32|have you been here|are you here
+en-perfect|33|She left|She has left
+en-perfect|34|I've already paid|I've already pay
+en-phrasal|12|get up|stand on
+en-phrasal|13|turn off|close
+en-phrasal|14|looking for|looking after
+en-phrasal|16|call you back|call back you
+en-phrasal|18|fill in|fill up
+en-phrasal|19|Put on|Put in
+en-phrasal|21|get off|get down
+en-phrasal|22|broken down|broken up
+en-phrasal|23|Turn down|Turn under
+en-phrasal|24|giving up|giving away
+de-bijzin|1|weil ich Fieber habe|weil ich habe Fieber
+de-bijzin|2|dass der Zug zu spät ist|dass der Zug ist zu spät
+de-bijzin|3|wo der Bahnhof ist|wo ist der Bahnhof
+de-bijzin|4|Wenn es regnet|Wenn regnet es
+de-bijzin|5|wenn ich im Hotel bin|wenn ich bin im Hotel
+de-bijzin|6|dass er morgen kommt|dass er kommt morgen
+de-bijzin|7|weil ich hier wohne|weil ich wohne hier
+de-bijzin|8|die mir geholfen hat|die hat mir geholfen
+de-bijzin|9|ob das Geschäft offen ist|ob ist das Geschäft offen
+de-bijzin|10|dass du meine Nachricht gelesen hast|dass du hast meine Nachricht gelesen
+de-dativ|8|mir|mich
+de-dativ|24|mit dem|mit das
+de-dativ|25|seit zwei Jahren|seit zwei Jahre
+de-dativ|28|seit letztem Jahr|seit letztes Jahr
+de-dativ|35|mit dem Bus|mit den Bus
+de-dativ|36|mir|mich
+de-dativ|37|zum Arzt|zu den Arzt
+de-dativ|38|gefällt mir|gefällt mich
+de-dativ|39|neben der Kirche|neben die Kirche
+de-dativ|40|Ihnen|Sie
+de-akk|15|einen Regenschirm|ein Regenschirm
+de-akk|27|ihn|ihm
+de-akk|29|meinen Pass|mein Pass
+de-akk|41|den Fisch|der Fisch
+de-akk|42|einen Tisch|ein Tisch
+de-akk|43|für dich|für dir
+de-akk|44|den Ausgang|der Ausgang
+de-akk|45|meinen Kaffee|mein Kaffee
+de-akk|46|einen Hund|ein Hund
+de-akk|47|einen Koffer|ein Koffer
+de-akk|70|durch den Park|durch dem Park
+fr-partitif|1|de la fièvre|fièvre
+fr-partitif|48|du pain|de pain
+fr-partitif|49|pas de viande|pas de la viande
+fr-partitif|50|plus de lait|plus du lait
+fr-partitif|51|de l'eau|d'eau
+fr-partitif|52|beaucoup de thé|beaucoup du thé
+fr-partitif|53|kilo de pommes|kilo des pommes
+fr-partitif|54|pas d'argent|pas de l'argent
+fr-partitif|55|des légumes|de légumes
+fr-partitif|56|de la chance|chance
+fr-partitif|57|de la musique|du musique
+fr-partitif|71|du café|de café
+fr-tuvous|3|Tu sais|Tu savez
+fr-tuvous|10|tu as lu|tu avez lu
+fr-tuvous|18|s'il vous plaît|s'il te plaît
+fr-tuvous|19|ton manteau|votre manteau
+fr-tuvous|23|s'il te plaît|s'il vous plaît
+fr-tuvous|26|Tu es|Tu êtes
+fr-tuvous|32|Tu es|Vous es
+fr-tuvous|36|Vous pouvez|Vous peux
+fr-tuvous|40|allez-vous|vas-vous
+fr-tuvous|42|Vous avez|Vous as
+fr-tuvous|58|votre manteau|ton manteau
+es-serestar|3|está|es
+es-serestar|9|está abierta|es abierta
+es-serestar|39|está|es
+es-serestar|40|está|es
+es-serestar|59|está fría|es fría
+es-serestar|60|Estoy|Soy
+es-serestar|61|es médica|está médica
+es-serestar|62|Son|Están
+es-serestar|63|Estamos|Somos
+es-serestar|64|eres|estás
+es-serestar|65|es muy|está muy
+es-porpara|43|para|por
+es-porpara|66|por|para
+es-porpara|67|por|para
+es-porpara|68|para|por
+es-porpara|69|para|por
+es-porpara|70|por|para
+es-porpara|71|Por|Para
+es-porpara|72|para|por
+es-porpara|73|para|por
+es-porpara|74|por|para
+es-porpara|75|por|para

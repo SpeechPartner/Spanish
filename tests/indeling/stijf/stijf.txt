@@ -1,0 +1,48 @@
+# taal|apps (leeg = alle)|oud|nieuw
+en||Very good. I've already had three classes and the teacher is very nice.|Really good. I've already had three classes and the teacher is really nice.
+en||What can I give her?|What can I get her?
+en||Likewise. Here's twenty, keep the change.|You too. Here's twenty, keep the change.
+en||How kind! I'll pass them on.|How kind! I will.
+en||Many congratulations to your father.|Happy birthday to your father!
+en||My father turns sixty and we're celebrating|My father's turning sixty and we're celebrating
+en||Yes, tomorrow is my flatmate's birthday and I'm cooking dinner for her.|Yes, it's my flatmate's birthday tomorrow and I'm cooking dinner for her.
+en||I eat a lot of pasta and few vegetables.|I eat a lot of pasta and not many vegetables.
+en||Very well. Do I take them|All right. Do I take them
+en||I accept with great pleasure.|I'd be delighted to accept.
+en||Thank you very much for your trust,|Thank you very much for this opportunity,
+en||It'll be an honour, Margaret.|I'd love to, Margaret.
+en||What a good person you are!|You're so kind!
+en||I'll confess something: in the first interview|I have to say, in the first interview
+en||We went to the coast and rested a lot.|We went to the coast and had a good rest.
+en||Write to us when you get home.|Text us when you get home.
+de||Es wird mir eine Ehre sein, Gisela.|Das mache ich sehr gern, Gisela.
+de||Nach so vielen Jahren seid ihr endlich zusammen.|Nach so vielen Jahren sind Sie endlich wieder zusammen.
+de||Das ist normal, Tobias.|Das ist ganz normal, Tobias.
+de||Gleichfalls, Lena. Ich bin echt froh|Geht mir genauso, Lena. Ich bin echt froh
+de||Gleichfalls. Hier sind zwanzig, stimmt so.|Fand ich auch. Hier sind zwanzig, stimmt so.
+de||Wie nett! Ich richte sie aus.|Wie nett! Das richte ich aus.
+de||Ich liebe Museen auch.|Ich mag Museen auch sehr.
+de||Sehr gut. Nehme ich sie zum Essen|Gut. Nehme ich sie zum Essen
+de||Sehr erfreut. Ich freue mich sehr, wieder hier zu sein.|Freut mich. Ich freue mich sehr, wieder hier zu sein.
+de||Vielen Dank für das Vertrauen, Alexander. Ich werde da sein.|Vielen Dank für das Vertrauen, Alexander. Ich bin pünktlich da.
+de||Was für ein guter Mensch du bist! Danke.|Du bist wirklich lieb! Danke.
+fr||C'est merveilleux ! Merci infiniment. J'accepte avec grand plaisir.|C'est formidable ! Merci beaucoup. J'accepte avec plaisir.
+fr||Ce sera un honneur, Simone.|Avec grand plaisir, Simone.
+fr||demain je travaille à la maison|demain je travaille de chez moi
+fr|fr|la Victoria line, c'est à quelques arrêts seulement|la ligne 1, c'est à quelques arrêts seulement
+fr||une voisine très affectueuse|une voisine très gentille
+fr||notre anniversaire de couple|notre anniversaire de mariage
+fr||Moi aussi, j'adore, Simone.|Moi aussi, ça me fait plaisir, Simone.
+fr||Ça a été un plaisir de te rencontrer|C'était un plaisir de te rencontrer
+nl||Het is me een eer, Riet.|Dat doe ik heel graag, Riet.
+nl||Wat jaloersmakend!|Daar ben ik jaloers op!
+nl||Dat is normaal, Tim.|Dat is heel normaal, Tim.
+nl||Maakt u zich geen zorgen, het wachten was heel aangenaam.|Geeft niets, het wachten was juist heel prettig.
+nl||Jij bent de beste persoon die ik ken!|Je bent echt geweldig!
+nl||Het genoegen is aan ons.|Wij zijn ook blij dat u er weer bent.
+nl||Ik denk goed. Ze stelden|Volgens mij goed. Ze stelden
+nl||Met hen praten helpt me.|Het helpt me om met ze te praten.
+nl|nl|Kun je die bij de automaat met je pinpas kopen?|Kan ik die bij de automaat met mijn pinpas kopen?
+nl||Ik ga het zeker bekijken.|Ik ga er zeker kijken.
+es||Será un honor, Rosa.|Claro que sí, Rosa.
+es||Dígale que muchas gracias.|Dile que muchas gracias.
