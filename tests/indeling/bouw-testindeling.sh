@@ -57,3 +57,5 @@ python3 /home/claude/werk/ronde2/patch-ronde2.py $DOEL
 python3 /home/claude/werk/ronde3/patch-ronde3.py $DOEL
 # Ronde 4: over jezelf, meebewegend niveau, meer goede antwoorden, hoor je vooruitgang, uitspraaktip (alleen testversie)
 python3 /home/claude/werk/ronde4/patch-ronde4.py $DOEL
+# Ronde 5: Zeg het zelf nauwkeuriger beoordelen (alleen testversie)
+python3 /home/claude/werk/ronde5/patch-ronde5.py $DOEL

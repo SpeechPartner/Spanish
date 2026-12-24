@@ -686,3 +686,10 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .opn { margin: 10px 0; }
 .opn-rij .es { font-weight: 700; }
 .klank-tip .chips, .mee-kaart .chips { margin-top: 8px; }
+
+/* Ronde 5: bijna goed */
+.zelf-bijna { font-weight: 700; color: #8a4b00; }
+:root[data-theme=dark] .zelf-bijna, body.dark .zelf-bijna { color: #ffc266; }
+.zelf-wacht .oef-uitleg { margin: 10px 0; }
+.nl mark.oef-weg { background: rgba(192, 57, 43, .16); color: inherit; text-decoration: line-through; border-radius: 4px; padding: 0 2px; }
+.nl mark.oef-erbij { background: rgba(30, 132, 73, .18); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }

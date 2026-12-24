@@ -1,0 +1,16 @@
+{
+"es": {
+"Ik hoorde iets wat vaak misgaat. Misschien verstond de app je verkeerd. Zeg het nog eens.": "He oído algo que suele salir mal. Quizá la app te entendió mal. Dilo otra vez.",
+"Nog eens zeggen": "Decirlo otra vez",
+"Streng op kleine fouten: typ je bij Zeg het zelf een zin, dan moet elk woord kloppen. Is er iets anders dan in de goede zinnen, dan staat er Bijna goed en komt de zin terug. Bij inspreken vraagt de app je een bekende fout eerst nog eens te zeggen, want de herkenning kan zich vergissen.": "Atento a los pequeños errores: si escribes una frase en Dilo tú, cada palabra tiene que ser correcta. Si algo es distinto de las frases correctas, verás Casi bien y la frase volverá. Al hablar, la app te pide primero que repitas un error frecuente, porque el reconocimiento puede equivocarse.",
+"Bijna goed. Dit is anders dan in het voorbeeld:": "Casi bien. Esto es distinto del ejemplo:",
+"Hier gaat het mis:": "Aquí está el error:"
+},
+"hulp": [
+"Streng op kleine fouten: typ je bij Zeg het zelf een zin, dan moet elk woord kloppen. Is er iets anders dan in de goede zinnen, dan staat er Bijna goed en komt de zin terug. Bij inspreken vraagt de app je een bekende fout eerst nog eens te zeggen, want de herkenning kan zich vergissen.",
+"Strict on small mistakes: if you type a sentence in Say it yourself, every word has to be right. If something differs from the correct sentences, you see Almost right and the sentence comes back. When you speak, the app first asks you to repeat a common mistake, because the recognition can be wrong.",
+"Genau bei kleinen Fehlern: Tippst du bei Sag es selbst einen Satz, muss jedes Wort stimmen. Weicht etwas von den richtigen Sätzen ab, steht dort Fast richtig und der Satz kommt zurück. Beim Sprechen bittet dich die App, einen bekannten Fehler erst noch einmal zu sagen, denn die Erkennung kann sich irren.",
+"Précis sur les petites fautes : si tu écris une phrase dans Dis-le toi-même, chaque mot doit être juste. Si quelque chose diffère des phrases correctes, tu vois Presque juste et la phrase revient. À l'oral, l'application te demande d'abord de répéter une erreur fréquente, car la reconnaissance peut se tromper.",
+"Atento a los pequeños errores: si escribes una frase en Dilo tú, cada palabra tiene que ser correcta. Si algo es distinto de las frases correctas, verás Casi bien y la frase volverá. Al hablar, la app te pide primero que repitas un error frecuente, porque el reconocimiento puede equivocarse."
+]
+}
