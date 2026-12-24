@@ -42,7 +42,7 @@ with sync_playwright() as p:
                         pg.evaluate("""(k)=>{var bs=[...document.querySelectorAll('#view .opd .quiz-list button')];
                           var st=OPD_TEST.st(); var i=st.opts.findIndex(o=>(o.k||'')==='goed'); if(k) i=st.opts.findIndex(o=>o.k==='fout'); bs[i].click()}""", keer)
                         pg.wait_for_timeout(30)
-                        fb = pg.evaluate("(document.querySelector('#view .opd .ok, #view .opd .bad')||{}).className||''")
+                        fb = pg.evaluate("(document.querySelector('#view .opd .card:not(.opd-meld) .ok, #view .opd .card:not(.opd-meld) .bad')||{}).className||''")
                         if (keer == 0 and "ok" not in fb) or (keer == 1 and "bad" not in fb): problemen.append((si, soort, "terugkoppeling", fb, keer))
                     elif soort == "volgorde":
                         st = pg.evaluate("(()=>{var s=OPD_TEST.st();return {chips:s.chips}})()")
@@ -53,7 +53,7 @@ with sync_playwright() as p:
                                 pg.evaluate("""(ci)=>{var s=OPD_TEST.st(); var vrij=s.chips.filter(x=>s.gelegd.indexOf(x)<0); var pos=vrij.indexOf(ci);
                                   document.querySelectorAll('#view .opd-woorden button')[pos].click()}""", ci)
                                 pg.wait_for_timeout(15)
-                            fb = pg.evaluate("(document.querySelector('#view .opd .card .ok, #view .opd .card .bad')||{}).className||''")
+                            fb = pg.evaluate("(document.querySelector('#view .opd .card:not(.opd-meld) .ok, #view .opd .card:not(.opd-meld) .bad')||{}).className||''")
                             if (keer == 0 and "ok" not in fb) or (keer == 1 and "bad" not in fb): problemen.append((si, soort, "volgorde-terugkoppeling", fb, keer))
                     elif soort == "zelf":
                         # 24-12: drie zinnen; eerst iets anders typen (nog niet), dan de voorbeeldzin (goed)
@@ -76,7 +76,7 @@ with sync_playwright() as p:
                             pg.evaluate("""(k)=>{var bs=[...document.querySelectorAll('#view .opd .quiz-list button')];
                               var st=OPD_TEST.st(); var i=st.opts.findIndex(o=>o.k==='goed'); if(k) i=1-i; bs[i].click()}""", keer)
                             pg.wait_for_timeout(30)
-                            fb = pg.evaluate("(document.querySelector('#view .opd .card .ok, #view .opd .card .bad')||{}).className||''")
+                            fb = pg.evaluate("(document.querySelector('#view .opd .card:not(.opd-meld) .ok, #view .opd .card:not(.opd-meld) .bad')||{}).className||''")
                             if (keer == 0 and "ok" not in fb) or (keer == 1 and "bad" not in fb): problemen.append((si, soort, "terugkoppeling", fb, keer))
                             if not pg.evaluate("!!document.querySelector('#view .opd .oef-fout-kop') && !!document.querySelector('#view .opd-naar-oef button')"): problemen.append((si, soort, "soort/moeilijkheid of knop naar Oefenen ontbreekt"))
                     elif soort == "verbeter":
@@ -88,7 +88,7 @@ with sync_playwright() as p:
                             if keer == 1 and plek[0] <= i <= plek[1]: i = -1
                             if i >= 0:
                                 pg.evaluate("(i)=>document.querySelectorAll('#view .opd-verbeter button')[i].click()", i); pg.wait_for_timeout(30)
-                                fb = pg.evaluate("(document.querySelector('#view .opd .card .ok, #view .opd .card .bad')||{}).className||''")
+                                fb = pg.evaluate("(document.querySelector('#view .opd .card:not(.opd-meld) .ok, #view .opd .card:not(.opd-meld) .bad')||{}).className||''")
                                 if (keer == 0 and "ok" not in fb) or (keer == 1 and "bad" not in fb): problemen.append((si, soort, "terugkoppeling", fb, keer, plek))
                             else:
                                 pg.evaluate("document.querySelectorAll('#view .opd-verbeter button')[0].click()"); pg.wait_for_timeout(30)
@@ -100,8 +100,15 @@ with sync_playwright() as p:
                         if any(gr[k] > gr[k + 1] for k in range(len(gr) - 1)): problemen.append((si, soort, "niet van opvallend naar verstopt", gr))
                         if not pg.evaluate("!!document.querySelector('#view .opd-naar-oef button')"): problemen.append((si, soort, "knop naar Oefenen ontbreekt"))
                     else:
-                        txt = pg.evaluate("(document.querySelector('#view .opd .card')||{}).innerText||''")
+                        txt = pg.evaluate("(document.querySelector('#view .opd .card:not(.opd-meld)')||{}).innerText||''")
                         if len(txt) < 80 or "chat-b" not in pg.evaluate("document.querySelector('#view .opd').innerHTML"): problemen.append((si, soort, "uitleg", txt[:80]))
+                    # ronde 1 (24-12): Woorden en Woordvolgorde hebben meer vragen; hier de overige vragen fout afmaken
+                    while pg.evaluate("!!document.querySelector('#view .opd-volgende')"):
+                        pg.evaluate("document.querySelector('#view .opd-volgende').click()"); pg.wait_for_timeout(20)
+                        if soort == "volgorde":
+                            while pg.evaluate("!!document.querySelector('#view .opd-woorden button')"): pg.evaluate("document.querySelector('#view .opd-woorden button').click()")
+                        else: pg.evaluate("document.querySelector('#view .opd .quiz-list button').click()")
+                        pg.wait_for_timeout(20)
                     knoppen = pg.evaluate("[...document.querySelectorAll('#view .opd-knoppen button')].map(b=>b.textContent)")
                     if len(knoppen) != (1 if soort == "uitleg0" else 2): problemen.append((si, soort, "knoppen", knoppen)); break
                     if soort == "uitleg0": break
@@ -110,8 +117,8 @@ with sync_playwright() as p:
             if not pg.evaluate("!!OPD_TEST.st().klaar"): problemen.append((si, "eind", "niet klaar"))
         check(f"{app}: alle onderwerpen: 14 stappen met inhoud, juiste opties, goede en foute terugkoppeling, fouten van opvallend naar verstopt, Nog eens en Verder", not problemen, problemen[:6])
         pg.evaluate("OPD_TEST.open()"); pg.wait_for_timeout(100)
-        klaar = pg.evaluate("document.querySelectorAll('#view .oef-lijst .oef-rij.voltooid').length")
-        check(f"{app}: na afloop staan alle onderwerpen op voltooid (opgeslagen)", klaar == 16, klaar)
+        klaar = pg.evaluate("Object.keys(localStorage).filter(k=>/_opdr$/.test(k)).flatMap(k=>Object.values(JSON.parse(localStorage[k]))).filter(r=>r.stap===14&&r.s).length")
+        check(f"{app}: na afloop zijn alle onderwerpen met hun resultaten opgeslagen", klaar == 16, klaar)
         # Engelse en Spaanse gebruikerstaal: geen Nederlandse resten in de opdrachten
         taal = pg.evaluate("document.documentElement.lang")
         oud = pg.evaluate("""(()=>{var k=Object.keys(localStorage).find(x=>/opdr$/.test(x)); var pf=k?k.slice(0,-4):'gg_';

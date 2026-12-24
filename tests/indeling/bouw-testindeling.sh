@@ -49,3 +49,5 @@ python3 /home/claude/werk/regels/patch-regels.py $DOEL
 # Stijve zinnen herschrijven; Zeg het zelf, eigen fouten, lastige punten, Let op (alleen testversie)
 python3 /home/claude/werk/stijf/patch-stijf.py $DOEL
 python3 /home/claude/werk/kern/patch-kern.py $DOEL
+# Ronde 1: klaar betekent gekund, automatisch herhalen, hulp in treden (alleen testversie)
+python3 /home/claude/werk/ronde1/patch-ronde1.py $DOEL

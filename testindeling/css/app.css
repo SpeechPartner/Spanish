@@ -639,3 +639,11 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .zelf-begin { margin: 8px 0; letter-spacing: .5px; }
 .gat-zin { font-size: 19px; margin: 6px 0; }
 .let-op .line-row { border-top: 1px solid var(--line); padding: 8px 0; }
+
+/* Ronde 1: gekund of nog oefenen, hulp in treden, lukt het nog */
+.lp-stap.nog .lp-nr { background: #b9770e; color: #fff; border-color: #b9770e; }
+.lp-nog { font-weight: 700; margin-top: 4px; }
+.zelf-hint { margin: 8px 0; font-weight: 600; }
+.zelf-heel { font-size: 18px; }
+.zelf-terug { margin-top: 8px; }
+.opd-meld { padding: 10px 14px; }

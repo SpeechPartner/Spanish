@@ -68,7 +68,7 @@ with sync_playwright() as p:
                 if n==0: pg.screenshot(path="/tmp/zelf_%s.png"%DOEL)
                 k(".zelf-opnieuw"); check(pg.evaluate("()=>!!document.querySelector('.zelf-vorm')"),taal+": opnieuw proberen"); pg.fill(".zelf-vorm input",doel.lower().replace("?","").replace(".","").replace(",","")); k(".zelf-klaar"); check(pg.evaluate("()=>!!document.querySelector('.zelf .ok')"),taal+": zonder leestekens ook goed",doel)
             if i<2: k(".zelf-volgende")
-        k(".opd-knoppen .primary"); d=st("opdr"); check(d["cafe"]["klaar"] and d["cafe"]["stap"]==14,taal+": stap afgerond",d)
+        k(".opd-knoppen .primary"); d=st("opdr"); check(d["cafe"]["s"]["zelf"]==[2,3] and not d["cafe"]["klaar"] and d["cafe"]["stap"]==14,taal+": stap afgerond",d)
         # spreken: nagebootste herkenning, en je blijft op de pagina
         pg.evaluate("""()=>{window.SpeechRecognition=window.webkitSpeechRecognition=function(){const me=this;me.start=()=>setTimeout(()=>{const r=[{transcript:window.ZEG}];r.isFinal=true;if(window.ZEG)me.onresult({resultIndex:0,results:[r]});me.stopt=1;},60);me.stop=me.abort=()=>setTimeout(()=>me.onend&&me.onend(),10)}}""")
         k("#nav [data-deel=vandaag]"); k("#nav [data-deel=leren]")
