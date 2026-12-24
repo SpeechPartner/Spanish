@@ -1,0 +1,239 @@
+Ik heet |Mijn naam is |Ik ben 
+Leuk je te ontmoeten|Aangenaam|Leuk je te leren kennen
+Aangenaam.|Leuk je te ontmoeten.|Leuk je te leren kennen.
+Ik fiets graag en ik kook graag.|Ik hou van fietsen en koken.|Ik vind fietsen en koken leuk.
+Ik ben voor het eerst in |Dit is mijn eerste keer in |Het is mijn eerste keer in 
+zijn heel vriendelijk.|zijn erg vriendelijk.|zijn heel aardig.
+Ja, dat lijkt me leuk.|Ja, leuk!|Ja, graag.
+Hoe laat spreken we af?|Hoe laat zien we elkaar?|Wanneer spreken we af?
+Een kaartje naar |Ik wil graag een kaartje naar |Mag ik een kaartje naar 
+Een retour, |Heen en terug, |Ik wil graag een retour, 
+Ik kom zondag terug.|Zondag kom ik terug.|Ik ga zondag terug.
+Hartelijk dank|Heel erg bedankt|Bedankt
+Heel erg bedankt|Hartelijk dank|Ontzettend bedankt
+Geeft niets|Maakt niet uit|Geen probleem
+Wat toevallig!|Wat een toeval!|Dat is ook toevallig!
+Ja, ik ga de stad bekijken.|Ja, ik wil de stad bekijken.|Ja, ik ga de stad bezoeken.
+Wat raadt u aan?|Wat kunt u aanraden?|Wat beveelt u aan?
+Wat raad je aan?|Wat kun je aanraden?|Wat beveel je aan?
+Ik blijf één nacht.|Ik blijf maar één nacht.|Ik slaap hier één nacht.
+Ik kom morgenmiddag terug.|Morgenmiddag kom ik terug.|Ik ga morgenmiddag terug.
+Die ga ik proeven!|Die ga ik proberen!|Die wil ik proeven!
+Waar is het |Waar vind ik het |Waar ligt het 
+Rechtdoor en bij het stoplicht links.|Rechtdoor en dan links bij het stoplicht.|Rechtdoor en bij het verkeerslicht linksaf.
+Is het ver?|Is dat ver?|Is het ver weg?
+Ik ga lopen, het is mooi weer.|Ik loop, want het is mooi weer.|Ik ga te voet, het is lekker weer.
+Ik zoek het |Ik ben op zoek naar het |Ik wil naar het 
+Weet u waar het is?|Weet u waar dat is?|Kunt u me zeggen waar het is?
+Ik ben hier voor het eerst|Het is mijn eerste keer hier|Dit is mijn eerste keer hier
+Ik ben gisteren aangekomen.|Ik ben hier sinds gisteren.|Gisteren ben ik aangekomen.
+Ik lees vooral romans.|Ik lees het liefst romans.|Meestal lees ik romans.
+Ik kom zeker langs.|Ik kom zeker een keer langs.|Dan kom ik zeker langs.
+Naar hotel Sol|Ik moet naar hotel Sol|Ik wil graag naar hotel Sol
+ik heb geen haast|ik heb de tijd|er is geen haast bij
+Hoe lang doen we er ongeveer over?|Hoe lang duurt het ongeveer?|Hoe lang duurt de rit ongeveer?
+Hier is twintig|Hier is twintig euro|Hier heb je twintig euro
+Laat het wisselgeld maar zitten|Houd het wisselgeld maar|Het is goed zo
+En woon je hier graag?|En vind je het leuk om hier te wonen?|En bevalt het je hier?
+Dat moet moeilijk zijn.|Dat is vast moeilijk.|Dat lijkt me moeilijk.
+Praat je veel met ze?|Spreek je ze vaak?|Praat je vaak met ze?
+De groeten aan je moeder!|Doe je moeder de groeten!|Groeten aan je moeder!
+Een koffie met melk|Een koffie verkeerd|Ik wil graag een koffie met melk
+Ik blijf hier|Ik drink het hier op|Voor hier
+een stuk kersenvlaai|een stukje kersenvlaai|een punt kersenvlaai
+Ik wil graag een huiskoffie|Een huiskoffie|Mag ik een huiskoffie
+Dat klinkt lekker!|Klinkt goed!|Dat klinkt heerlijk!
+Woont je oma nog in |Woont je oma nog steeds in |Woont je grootmoeder nog in 
+Dat zou ik heel graag willen.|Dat lijkt me geweldig.|Dat zou ik geweldig vinden.
+Ik hoop dat ik ooit kan gaan.|Hopelijk kan ik er ooit heen.|Ik hoop er ooit heen te gaan.
+Voor twee personen|Een tafel voor twee|We zijn met z'n tweeën
+Een fles water en twee glazen rode wijn|Een fles water en twee rode wijn|We willen graag een fles water en twee glazen rode wijn
+Twee keer stamppot|Twee stamppotten|Twee keer de stamppot
+Het was erg lekker.|Het was heel lekker.|We vonden het erg lekker.
+Is er een tafel voor twee?|Hebt u een tafel voor twee?|Hebben jullie een tafel voor twee?
+Dan nemen we de schol.|Dan willen we de schol.|Dan willen we graag de schol.
+we vieren onze trouwdag|het is onze trouwdag|vandaag is het onze trouwdag
+ik heb alles|dat is alles|dat was alles
+Hoeveel is het?|Wat kost het?|Hoeveel kost het?
+Met de kaart|Met mijn pas|Ik betaal met de kaart
+Kan ik met mijn telefoon betalen?|Mag ik met mijn telefoon betalen?|Kan ik met mijn mobiel betalen?
+En een tasje, als dat kan.|En een tasje, graag.|En mag ik een tasje?
+dat neem ik mee|ik neem het mee|ik neem het
+Het ruikt heerlijk.|Het ruikt lekker.|Dat ruikt heerlijk.
+ik betaal contant|dan betaal ik contant|ik betaal met contant geld
+Ik ben nog aan het leren.|Ik leer het nog.|Ik leer nog.
+Ik heb een reservering op naam van |Ik heb gereserveerd op naam van |Er is gereserveerd op naam van 
+hier is mijn paspoort|dit is mijn paspoort|hier hebt u mijn paspoort
+Is er wifi op de kamer?|Heeft de kamer wifi?|Is er wifi in de kamer?
+En wat studeert uw dochter?|En welke studie doet uw dochter?|En wat voor studie doet uw dochter?
+Ja, nogal lang, maar ik ben er.|Ja, best lang, maar ik ben er.|Ja, een beetje lang, maar ik ben er.
+U bent heel vriendelijk.|Dat is heel vriendelijk van u.|U bent erg aardig.
+Tot morgen en welterusten.|Tot morgen, slaap lekker.|Tot morgen en goedenacht.
+Ik heb erge keelpijn.|Ik heb veel keelpijn.|Mijn keel doet erg pijn.
+ik heb een beetje koorts|ik heb wat koorts|ik heb lichte koorts
+Ik gebruik niets.|Ik neem niets.|Ik gebruik geen medicijnen.
+Drie keer per dag.|Dus drie keer per dag.|Drie keer op een dag.
+Mijn keel is beter, maar nu hoest ik.|Mijn keel gaat beter, maar nu hoest ik.|De keelpijn is minder, maar nu hoest ik.
+Het is een droge hoest, en 's nachts kan ik er niet van slapen.|Het is een droge hoest en ik kan er 's nachts niet van slapen.|Ik heb een droge hoest, en 's nachts slaap ik er niet van.
+Ik ben net aan een nieuwe baan begonnen|Ik ben pas aan een nieuwe baan begonnen|Ik heb net een nieuwe baan
+maak ik een nieuwe afspraak|kom ik terug|bel ik voor een nieuwe afspraak
+Ik wil graag een afspraak maken met de tandarts.|Ik wil graag een afspraak bij de tandarts.|Kan ik een afspraak maken met de tandarts?
+Donderdag kan ik niet.|Ik kan donderdag niet.|Op donderdag kan ik niet.
+Hebt u iets op vrijdag|Heeft u iets op vrijdag|Is er iets vrij op vrijdag
+Ik wil graag een afspraak voor de controle.|Ik wil een afspraak maken voor de controle.|Ik wil graag een controleafspraak.
+Donderdag werk ik.|Ik werk donderdag.|Op donderdag werk ik.
+We zijn naar de kust geweest en hebben goed uitgerust.|We waren aan de kust en hebben goed uitgerust.|We zijn aan de kust geweest en hebben lekker uitgerust.
+Hoe laat gaat u morgen open?|Hoe laat bent u morgen open?|Wanneer gaat u morgen open?
+hoe laat gaat u dicht?|hoe laat sluit u?|wanneer gaat u dicht?
+Dan kom ik zondagmiddag.|Dan kom ik op zondagmiddag.|Ik kom zondagmiddag.
+Bent u morgenochtend open?|Bent u morgenochtend geopend?|Bent u morgen in de ochtend open?
+Ik kom met mijn moeder.|Ik kom samen met mijn moeder.|Mijn moeder komt mee.
+Ze is zeventig.|Ze is zeventig jaar.|Zij is zeventig jaar oud.
+Is er korting?|Krijgt ze korting?|Is er een korting?
+Ze is dol op |Ze houdt van |Ze houdt erg van 
+Daar zal ze heel blij mee zijn.|Daar wordt ze heel blij van.|Dat zal ze heel leuk vinden.
+dat was alles|dat is alles|verder niets
+U was heel vriendelijk.|U hebt me goed geholpen.|U bent heel vriendelijk geweest.
+Mag ik de kamer zien?|Kan ik de kamer zien?|Mag ik de kamer bekijken?
+Dat is goed.|Dat is prima.|Dat vind ik goed.
+En is internet ook inbegrepen?|Zit internet er ook bij?|En is dat met internet?
+Op één maart, als dat je uitkomt.|Eén maart, als het jou uitkomt.|Vanaf één maart, als dat kan.
+Ja, dat ben ik.|Ja, dat klopt.|Ja, ik ben het.
+ik ben dol op katten|ik hou van katten|ik vind katten geweldig
+Thuis hadden we er ook een.|Wij hadden er thuis ook een.|Thuis hadden we ook een kat.
+Zo zitten we elkaar niet in de weg.|Zo storen we elkaar niet.|Dan zitten we elkaar niet in de weg.
+Dat lijkt me prima.|Dat vind ik prima.|Dat is prima.
+Ik vind het appartement heel mooi.|Het appartement is heel mooi.|Het appartement bevalt me erg.
+Kan ik er op één maart in trekken?|Kan ik er vanaf één maart in?|Mag ik er op één maart in?
+Natuurlijk, ik neem een toetje mee.|Natuurlijk, ik breng een toetje mee.|Ja hoor, ik neem een dessert mee.
+Hou je van chocolade?|Vind je chocolade lekker?|Lust je chocolade?
+Natuurlijk kom ik.|Ik kom zeker.|Ja, ik kom natuurlijk.
+Ik wil haar ook graag leren kennen.|Ik wil haar ook graag ontmoeten.|Ik heb ook zin om haar te leren kennen.
+Ik eet alles.|Ik lust alles.|Ik eet eigenlijk alles.
+Zal ik iets meenemen?|Kan ik iets meenemen?|Moet ik iets meenemen?
+Een toetje of bloemen voor je moeder?|Een dessert of bloemen voor je moeder?|Een toetje, of een bos bloemen voor je moeder?
+Met de kerk erachter?|Met de kerk op de achtergrond?|Met de kerk op de foto?
+ik ben op vakantie|ik heb vakantie|ik ben hier op vakantie
+Ik kom uit |Ik ben van |Ik woon in 
+Echt een aanrader.|Ik kan het aanraden.|Dat raad ik je aan.
+is prachtig.|is heel mooi.|is schitterend.
+Wat een mooi verhaal!|Dat is een mooi verhaal!|Mooi verhaal!
+Heb je haar huis al gevonden?|Heb je haar huis gevonden?|Weet je al waar haar huis is?
+Ik reis met een vriendin.|Ik reis samen met een vriendin.|Ik ben hier met een vriendin.
+Ze is nu in het museum.|Zij is nu in het museum.|Op dit moment is ze in het museum.
+Hoe laat begint het?|Wanneer begint het?|Hoe laat is het?
+het is erg warm vandaag|het is heel warm vandaag|vandaag is het erg warm
+Ik heb vandaag vrij.|Vandaag heb ik vrij.|Ik hoef vandaag niet te werken.
+Ik ga een wandeling maken in het park.|Ik ga wandelen in het park.|Ik ga een stukje lopen in het park.
+Tot straks.|Tot later.|Tot zo.
+Ik ben een week weg geweest, bij mijn ouders.|Ik was een week weg, bij mijn ouders.|Ik ben een week bij mijn ouders geweest.
+Mijn vader is net met pensioen|Mijn vader is pas met pensioen|Mijn vader is sinds kort met pensioen
+Je bent een schat.|Wat lief van je.|Je bent geweldig.
+Zondag kom ik langs.|Ik kom zondag langs.|Ik kom zondag bij je langs.
+Ik neem chocolademelk mee.|Ik breng chocolademelk mee.|Dan neem ik chocolademelk mee.
+Bedankt voor de uitnodiging.|Dank je voor de uitnodiging.|Bedankt dat ik mag komen.
+U bedankt voor de uitnodiging.|Bedankt voor de uitnodiging.|Dank u voor de uitnodiging.
+Ik heb drie jaar in een hotel gewerkt, bij de receptie.|Ik heb drie jaar bij de receptie van een hotel gewerkt.|Ik werkte drie jaar in een hotel, bij de receptie.
+Ik werk graag met mensen|Ik hou van werken met mensen|Ik vind het leuk om met mensen te werken
+geen probleem.|dat was makkelijk.|zonder problemen.
+Ik ben met de metro gekomen.|Ik heb de metro genomen.|Ik kwam met de metro.
+Ik kwam om de taal te leren en ben gebleven.|Ik ben gekomen om de taal te leren en ben gebleven.|Ik wilde de taal leren en ben gebleven.
+Een keer was een klant erg boos.|Er was een keer een klant heel boos.|Er was eens een klant die erg boos was.
+hebben we een oplossing gezocht|hebben we een oplossing gevonden|zochten we een oplossing
+Hoe ziet een gewone dag in dit team eruit?|Hoe ziet een normale dag in dit team eruit?|Hoe is een gewone dag in dit team?
+heb daarna een stukje gelopen|daarna heb ik een stukje gelopen|heb toen een stukje gelopen
+de lerares is heel aardig|de lerares is erg aardig|mijn lerares is heel aardig
+Het is nog moeilijk, maar ik wil het proberen.|Het is nog lastig, maar ik wil het proberen.|Het is nog moeilijk, maar ik ga het proberen.
+maar ik begreep bijna alles|maar bijna alles begreep ik|maar ik heb bijna alles begrepen
+Maar hier voel ik me steeds meer thuis.|Maar ik voel me hier steeds meer thuis.|Maar hier ga ik me steeds meer thuis voelen.
+Het is lastig als mensen snel praten|Het is moeilijk als mensen snel praten|Ik vind het lastig als mensen snel praten
+Wat kan ik haar geven?|Wat zal ik haar geven?|Wat kan ik voor haar meenemen?
+Dat geldt ook voor mij|Dat heb ik ook|Zo voel ik het ook
+maar op het scherm staat dat hij niet rijdt|maar volgens het scherm rijdt hij niet|maar op het bord staat dat hij niet rijdt
+Liever de bus, want ik heb om twaalf uur een afspraak.|Doe maar de bus, want ik heb om twaalf uur een afspraak.|De bus, want om twaalf uur heb ik een afspraak.
+Wat moet ik invullen?|Wat moet ik hier invullen?|Wat vul ik in?
+Ik heb er de hele middag doorgebracht.|Ik ben er de hele middag geweest.|Ik was er de hele middag.
+Is er een andere weg, of kan ik beter de metro nemen?|Is er een andere route, of kan ik beter de metro nemen?|Kan ik anders lopen, of is de metro beter?
+Kan ik die bij de automaat met mijn pinpas kopen?|Kan ik die met mijn pinpas bij de automaat kopen?|Kan ik die uit de automaat halen met mijn pinpas?
+Ik ga er zeker kijken.|Ik ga er zeker heen.|Daar ga ik zeker kijken.
+mijn vlucht vertrekt om zeven uur|mijn vliegtuig vertrekt om zeven uur|mijn vlucht gaat om zeven uur
+Ik vertrouw je.|Ik vertrouw op jou.|Dat vertrouw ik je toe.
+Ik ga naar huis, naar mijn ouders.|Ik ga naar mijn ouders.|Ik ga mijn ouders opzoeken.
+Mijn moeder huilde van blijdschap op het vliegveld.|Op het vliegveld huilde mijn moeder van blijdschap.|Mijn moeder heeft op het vliegveld gehuild van blijdschap.
+Na zoveel jaren zijn jullie eindelijk samen.|Na al die jaren zijn jullie eindelijk samen.|Eindelijk zijn jullie na zoveel jaren samen.
+Beetje bij beetje heb ik vrienden gemaakt.|Langzaam heb ik vrienden gemaakt.|Zo heb ik langzaam vrienden gemaakt.
+Dan kent je moeder alvast iemand in de stad.|Dan kent je moeder al iemand in de stad.|Zo kent je moeder alvast iemand in de stad.
+maar ik kon bijna alles beantwoorden|maar bijna alles kon ik beantwoorden|maar ik heb bijna alles beantwoord
+Ik ben over twee minuten terug.|Over twee minuten ben ik terug.|Ik kom over twee minuten terug.
+Eindelijk kan ik haar ontmoeten.|Eindelijk leer ik haar kennen.|Dan kan ik haar eindelijk ontmoeten.
+de eerste maanden kende ik niemand|in het begin kende ik niemand|in de eerste maanden kende ik niemand
+in de keuken ben ik een ramp|ik ben een ramp in de keuken|ik kan echt niet koken
+Dat betekent veel voor me.|Dat betekent heel veel voor mij.|Dat vind ik heel bijzonder.
+Daarom zijn we teruggekomen met een paar vrienden.|Daarom zijn we met een paar vrienden teruggekomen.|Daarom zijn we er weer, met een paar vrienden.
+Zijn er glutenvrije gerechten?|Hebt u glutenvrije gerechten?|Hebben jullie iets zonder gluten?
+Hij moet heel trots zijn|Hij is vast heel trots|Hij kan heel trots zijn
+morgen is mijn huisgenote jarig|mijn huisgenote is morgen jarig|morgen heeft mijn huisgenote haar verjaardag
+ik denk dat je de wijn twee keer hebt aangeslagen|volgens mij heb je de wijn twee keer aangeslagen|ik denk dat de wijn er twee keer op staat
+Ik heb een rustige kamer met uitzicht op zee gereserveerd.|Ik heb een rustige kamer gereserveerd met uitzicht op zee.|Ik heb een rustige kamer met zeezicht gereserveerd.
+Ik wacht liever.|Liever wacht ik even.|Ik wil liever wachten.
+Wat attent!|Dat is attent!|Wat aardig van u!
+Is alles goed?|Is alles in orde?|Gaat alles goed?
+Ik heb niet veel tijd om te koken.|Ik heb weinig tijd om te koken.|Er is niet veel tijd om te koken.
+Ik ben dol op linzen|Ik vind linzen heerlijk|Ik hou erg van linzen
+Neem ik ze bij het eten of op een nuchtere maag?|Moet ik ze bij het eten nemen of op een nuchtere maag?|Moet ik ze innemen bij het eten of op een nuchtere maag?
+Maar de laatste tijd slaap ik heel slecht.|Maar ik slaap de laatste tijd heel slecht.|Maar de laatste tijd slaap ik niet goed.
+Al een maand.|Sinds een maand.|Al ongeveer een maand.
+ik ga het proberen|ik zal het proberen|ik wil het proberen
+Het helpt me om met ze te praten.|Met ze praten helpt me.|Het doet me goed om met ze te praten.
+Ik heb sinds gisteravond erge kiespijn.|Sinds gisteravond heb ik erge kiespijn.|Ik heb al sinds gisteravond veel kiespijn.
+Ik zal eerder van mijn werk weg moeten|Ik moet dan eerder weg van mijn werk|Ik moet eerder stoppen met werken
+Dat hielp een beetje.|Het hielp een beetje.|Dat heeft een beetje geholpen.
+Ik wilde een rondleiding reserveren|Ik wil graag een rondleiding reserveren|Ik zou graag een rondleiding reserveren
+Is er een gids in het Engels of in het Nederlands?|Hebt u een gids in het Engels of in het Nederlands?|Is er een Engelse of een Nederlandse gids?
+Moeten ze hun studentenkaart meenemen?|Moeten ze een studentenkaart meenemen?|Hebben ze hun studentenkaart nodig?
+Ik heb al mijn spullen een plek gegeven|Al mijn spullen hebben een plek|Ik heb al mijn spullen opgeruimd
+Zullen we de verhuurder bellen?|Bellen we de verhuurder?|Moeten we de verhuurder bellen?
+Ik doe de deur voor hem open.|Dan doe ik de deur voor hem open.|Ik laat hem binnen.
+Dan zorg ik voor het toetje.|Dan maak ik het toetje.|Ik zorg wel voor het toetje.
+Jouw werk is heel belangrijk.|Je doet heel belangrijk werk.|Het werk dat je doet is heel belangrijk.
+Maar hier met jou wonen helpt me veel.|Maar het helpt me veel om hier met jou te wonen.|Maar met jou wonen helpt me heel erg.
+Ik vraag het haar vanavond.|Vanavond vraag ik het haar.|Ik zal het haar vanavond vragen.
+Dit is veel meer dan een appartement.|Het is veel meer dan een appartement.|Voor mij is dit meer dan een appartement.
+Ik vond het geweldig!|Ik vond het heel leuk!|Het was geweldig!
+De bloemiste hielp me ze uit te kiezen.|De bloemiste heeft me geholpen ze uit te kiezen.|Ik heb ze samen met de bloemiste uitgekozen.
+Natuurlijk weet ik dat nog!|Ja, dat weet ik nog!|Dat weet ik nog goed!
+Bedankt dat je aan me dacht|Bedankt dat je aan me hebt gedacht|Wat lief dat je aan me dacht
+Voor jou heb ik altijd tijd.|Ik heb altijd tijd voor jou.|Voor jou maak ik altijd tijd.
+Ik ga je ook heel erg missen|Ik zal je ook heel erg missen|Ik ga jou ook erg missen
+Ik denk dat ik het zou aannemen.|Ik zou het denk ik aannemen.|Ik denk dat ik ja zou zeggen.
+En dan proef ik eindelijk mosselen in Zeeland.|Dan kan ik eindelijk mosselen proeven in Zeeland.|En dan eet ik eindelijk mosselen in Zeeland.
+Ik zorg voor de muziek en het toetje.|Ik regel de muziek en het toetje.|De muziek en het toetje doe ik.
+Ze haalt iets te drinken.|Ze is iets te drinken aan het halen.|Ze gaat iets te drinken halen.
+Wij zijn de berg op gegaan en hebben de hele vallei gezien.|Wij gingen de berg op en zagen de hele vallei.|We zijn op de berg geweest en hebben de hele vallei gezien.
+Wij gaan morgen met de auto naar Amsterdam.|Morgen gaan we met de auto naar Amsterdam.|Wij rijden morgen naar Amsterdam met de auto.
+Om negen uur op het plein|Op het plein om negen uur|Negen uur op het plein
+Het was leuk om je te leren kennen|Leuk je te hebben leren kennen|Ik vond het leuk om je te leren kennen
+Je hebt haar droom om terug te gaan waargemaakt.|Je hebt haar droom waargemaakt om terug te gaan.|Jij hebt haar droom om terug te gaan laten uitkomen.
+Hoe was ze?|Wat was ze voor iemand?|Hoe was je oma?
+Ik heb er altijd van gedroomd Canada te leren kennen.|Ik heb altijd al naar Canada gewild.|Ik droom er al heel lang van om Canada te zien.
+Stuur ons een bericht als je thuis bent.|Laat het ons weten als je thuis bent.|Stuur een berichtje als je thuis bent.
+Dat zou ik graag willen weten.|Dat wil ik graag weten.|Ik ben heel benieuwd.
+Ga zitten, ik maak het schoon.|Ga maar zitten, ik ruim het op.|Blijf zitten, ik maak het schoon.
+Ik vind het ook heerlijk|Dat vind ik ook heerlijk|Ik vind het ook heel fijn
+Gaat het goed met je?|Gaat het wel met je?|Is alles goed met je?
+Maar bij je dochter word je goed verzorgd.|Maar je dochter zal goed voor je zorgen.|Maar bij je dochter ben je in goede handen.
+Ik zal er net zo voor zorgen als jij al die jaren hebt gedaan.|Ik zorg er net zo goed voor als jij al die jaren hebt gedaan.|Ik ga er net zo voor zorgen als jij al die jaren deed.
+hier voel ik me thuis|ik voel me hier thuis|hier ben ik thuis
+Ik beloof dat ik je kom opzoeken.|Ik beloof dat ik bij je langskom.|Ik kom je opzoeken, dat beloof ik.
+zolang u het me op tijd laat weten|als u het me op tijd laat weten|als ik het op tijd hoor
+Zoiets zou ik eerlijk vinden.|Dat zou ik eerlijk vinden.|Zoiets lijkt me eerlijk.
+Zou u me het contract kunnen sturen|Kunt u me het contract sturen|Wilt u me het contract sturen
+Ik heb een opzegtermijn van twee weken|Mijn opzegtermijn is twee weken|Ik moet twee weken van tevoren opzeggen
+Van spoor drie, toch?|Het is spoor drie, toch?|Hij vertrekt van spoor drie, toch?
+een fles van die witte wijn|een fles van deze witte wijn|een fles witte wijn
+Veel werk vandaag?|Druk vandaag?|Heb je veel werk vandaag?
+Ja, heel graag.|Ja, dat lijkt me heel leuk.|Ja, graag.
+Hoe laat?|Om hoe laat?|Wanneer?
+Op je vader en op nog vele jaren lekker eten!|Op je vader en nog vele jaren lekker eten!|Proost, op je vader en op nog vele jaren lekker eten!
+Soms droom ik ervan|Ik droom er soms van|Af en toe droom ik ervan
+Hier voelen we ons altijd thuis.|We voelen ons hier altijd thuis.|Hier is het altijd een beetje thuis.

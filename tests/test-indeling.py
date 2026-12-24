@@ -127,7 +127,7 @@ with sync_playwright() as p:
     check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren", "Situaties oefenen hoort bij Leren")
     check(pg.evaluate("() => !document.querySelector('.sub-seg:not(.deel-tabs)')"), "Situaties oefenen: geen Vragen/Situaties-keuze")
     klik(pg, ".terug-hub")
-    check(pg.evaluate("() => document.querySelectorAll('.tegel').length") == 6, "terug naar Leren")
+    check(pg.evaluate("() => document.querySelectorAll('.tegel').length") == 8, "terug naar Leren")
     deel(pg, "vandaag"); klik(pg, ".lp-verder-knop")
     check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren", "Verder met leren: opent Leren")
 

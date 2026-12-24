@@ -1,0 +1,242 @@
+Je m'appelle |Mon nom est |Je suis 
+Ça me fait plaisir de te rencontrer|Je suis content de te rencontrer|Je suis contente de te rencontrer|Enchanté|Enchantée
+J'aime faire du vélo et cuisiner.|J'aime le vélo et la cuisine.|J'aime bien faire du vélo et cuisiner.
+C'est ma première fois à |C'est la première fois que je viens à |C'est mon premier séjour à 
+sont très gentils.|sont très sympas.|sont très aimables.
+Oui, avec plaisir.|Oui, volontiers.|Oui, bien sûr.
+À quelle heure on se retrouve ?|On se retrouve à quelle heure ?|À quelle heure on se voit ?
+Un billet pour |Je voudrais un billet pour |Un ticket pour 
+Un aller-retour|Je voudrais un aller-retour|Aller-retour
+Je reviens dimanche.|Je rentre dimanche.|Dimanche, je reviens.
+Merci beaucoup|Merci bien|Mille mercis
+Merci infiniment|Merci beaucoup|Merci mille fois
+Ce n'est rien.|Ce n'est pas grave.|Pas de problème.
+Quelle coïncidence !|C'est une coïncidence !|Quel hasard !
+Oui, je vais visiter la ville.|Oui, je veux visiter la ville.|Oui, je visite la ville.
+Qu'est-ce que vous me conseillez ?|Vous me conseillez quoi ?|Que me conseillez-vous ?
+Qu'est-ce que tu me conseilles ?|Tu me conseilles quoi ?|Qu'est-ce que tu recommandes ?
+Je reste une nuit.|Je reste seulement une nuit.|Je dors ici une nuit.
+Je reviens demain après-midi.|Je rentre demain après-midi.|Demain après-midi, je reviens.
+Je vais y goûter !|Je vais goûter ça !|Je vais essayer !
+Où est le |Où se trouve le |Vous savez où est le 
+Tout droit et à gauche au feu.|Tout droit, puis à gauche au feu.|Tout droit et au feu à gauche.
+C'est loin ?|Est-ce que c'est loin ?|C'est loin d'ici ?
+J'y vais à pied, il fait beau.|Je vais marcher, il fait beau.|J'y vais à pied, le temps est agréable.
+Je cherche le |Je voudrais aller au 
+Vous savez où il est ?|Vous savez où c'est ?|Savez-vous où il se trouve ?
+c'est très gentil.|c'est gentil à vous.|vous êtes gentil.
+C'est ma première fois.|C'est la première fois que je viens.|Je viens pour la première fois.
+Je suis là depuis hier.|Je suis ici depuis hier.|Je suis arrivé hier.|Je suis arrivée hier.
+Je lis surtout des romans.|Je lis principalement des romans.|Surtout des romans.
+Je passerai, c'est sûr.|Je passerai sûrement.|Je vais passer, c'est sûr.
+À l'hôtel Sol|Je voudrais aller à l'hôtel Sol|L'hôtel Sol
+rien ne presse|je ne suis pas pressé|je ne suis pas pressée|j'ai le temps
+On met combien de temps à peu près ?|Ça prend combien de temps à peu près ?|Il faut combien de temps environ ?
+Voilà vingt euros|Voici vingt euros|Tenez, vingt euros
+Gardez la monnaie|C'est bon comme ça|La monnaie est pour vous
+c'est la première fois|c'est ma première fois|c'est la première fois que je viens
+Et vous aimez vivre ici ?|Et ça vous plaît de vivre ici ?|Et vous vous plaisez ici ?
+Ça doit être difficile.|Ça doit être dur.|C'est sûrement difficile.
+Vous leur parlez souvent ?|Vous parlez souvent avec elles ?|Vous les appelez souvent ?
+De même.|Moi aussi.|Vous aussi.
+Saluez votre mère de ma part !|Le bonjour à votre mère !|Passez le bonjour à votre mère !
+Un café au lait|Je voudrais un café au lait|Un café avec du lait
+Je reste ici|Sur place|Je le bois ici
+une part de quiche|un morceau de quiche|je voudrais une part de quiche
+Je voudrais un café maison|Un café maison|Je prends un café maison
+Ça a l'air délicieux !|Ça a l'air très bon !|Ça a l'air bon !
+Ta grand-mère vit toujours en |Ta grand-mère habite toujours en |Ta grand-mère habite encore en 
+J'adorerais.|J'aimerais beaucoup.|Avec grand plaisir.
+J'espère pouvoir y aller un jour.|J'espère y aller un jour.|Un jour, j'espère y aller.
+Pour deux personnes|Une table pour deux|Nous sommes deux
+Une bouteille d'eau et deux verres de vin rouge|Une bouteille d'eau et deux vins rouges|On voudrait une bouteille d'eau et deux verres de vin rouge
+Deux coqs au vin|Deux fois le coq au vin|On prend deux coqs au vin
+On a beaucoup aimé.|Nous avons beaucoup aimé.|C'était très bon.
+Il y a une table pour deux ?|Vous avez une table pour deux ?|Avez-vous une table pour deux ?
+Alors on va prendre la sole meunière.|Alors on prend la sole meunière.|Alors nous prenons la sole meunière.
+on fête notre anniversaire de mariage|nous fêtons notre anniversaire de mariage|c'est notre anniversaire de mariage
+c'est tout|j'ai tout|ce sera tout
+Ça fait combien ?|C'est combien ?|Combien ça coûte ?
+Par carte|Avec la carte|Je paie par carte
+Je peux payer avec mon téléphone ?|On peut payer avec le téléphone ?|Est-ce que je peux payer avec mon téléphone ?
+Et un sac, si possible.|Et un sac, s'il vous plaît.|Et je peux avoir un sac ?
+je le prends|je prends ça|je vais le prendre
+Il sent très bon.|Ça sent très bon.|Ça sent bon.
+je paie en espèces|je vais payer en espèces|je paie en liquide
+Pas de souci|Pas de problème|Ce n'est pas grave
+Voilà vingt-cinq euros.|Voici vingt-cinq euros.|Tenez, vingt-cinq euros.
+Je viens des Pays-Bas.|J'habite aux Pays-Bas.|Je suis des Pays-Bas.
+J'apprends encore.|Je suis en train d'apprendre.|Je continue à apprendre.
+J'ai une réservation au nom d'|J'ai réservé au nom d'|J'ai une chambre au nom d'
+voici mon passeport|voilà mon passeport|c'est mon passeport
+Il y a le wifi dans la chambre ?|Est-ce qu'il y a le wifi dans la chambre ?|La chambre a le wifi ?
+Oui, un peu long, mais me voilà.|Oui, assez long, mais me voilà.|Oui, un peu long, mais je suis là.
+Et qu'est-ce que votre fille étudie ?|Et votre fille étudie quoi ?|Et elle fait quelles études, votre fille ?
+Vous êtes très gentille.|Vous êtes très aimable.|C'est très gentil.
+À demain et bonne nuit.|Bonne nuit et à demain.|À demain, bonne nuit.
+J'ai très mal à la gorge.|J'ai vraiment mal à la gorge.|La gorge me fait très mal.
+j'ai un peu de fièvre|j'ai une petite fièvre|j'ai de la fièvre, un peu
+Je ne prends rien.|Je ne prends pas de médicaments.|Non, je ne prends rien.
+Trois fois par jour.|Donc trois fois par jour.|D'accord, trois fois par jour.
+La gorge va mieux, mais maintenant je tousse.|Ma gorge va mieux, mais maintenant je tousse.|J'ai moins mal à la gorge, mais maintenant je tousse.
+Elle est sèche, et la nuit elle m'empêche de dormir.|C'est une toux sèche, et la nuit je ne dors pas.|Elle est sèche, et je ne peux pas dormir la nuit.
+Je viens de commencer un nouveau travail|J'ai commencé un nouveau travail|J'ai un nouveau travail
+je reprends rendez-vous|je prends un autre rendez-vous|je reviens
+Je voudrais prendre rendez-vous chez le dentiste|Je voudrais un rendez-vous chez le dentiste|J'aimerais prendre rendez-vous chez le dentiste
+Jeudi, je ne peux pas.|Je ne peux pas jeudi.|Jeudi, ce n'est pas possible.
+Vous avez quelque chose vendredi |Vous avez une place vendredi |Est-ce possible vendredi 
+Je voudrais un rendez-vous pour le contrôle.|Je voudrais prendre rendez-vous pour le contrôle.|J'aimerais un rendez-vous pour le contrôle.
+Jeudi, je travaille.|Je travaille jeudi.|Le jeudi, je travaille.
+On est allés sur la côte et on s'est bien reposés.|Nous sommes allés à la mer et on s'est bien reposés.|On était à la mer et on s'est bien reposés.
+À quelle heure ouvrez-vous demain ?|Vous ouvrez à quelle heure demain ?|Demain, vous ouvrez à quelle heure ?
+à quelle heure fermez-vous ?|vous fermez à quelle heure ?|quand fermez-vous ?
+Alors je viens dimanche après-midi.|Je viens dimanche après-midi.|Alors je viendrai dimanche après-midi.
+Vous êtes ouverts demain matin ?|C'est ouvert demain matin ?|Est-ce que vous êtes ouverts demain matin ?
+Je viens avec ma mère.|Ma mère vient avec moi.|Je serai avec ma mère.
+Il y a une réduction ?|Est-ce qu'il y a une réduction ?|Elle a droit à une réduction ?
+Ça va lui faire très plaisir.|Elle va être très contente.|Ça lui fera très plaisir.
+Vous avez été très aimable.|Vous avez été très gentil.|C'était très aimable.
+Je peux voir la chambre ?|Est-ce que je peux voir la chambre ?|On peut voir la chambre ?
+Ça va.|C'est bon.|D'accord.
+Et internet est compris aussi ?|Et internet est aussi inclus ?|Et est-ce qu'internet est compris ?
+Le premier mars, si ça te va.|Le premier mars, si c'est possible.|Le premier mars, si ça te convient.
+Oui, c'est moi.|Oui, c'est bien moi.|Oui, exact.
+j'adore les chats|j'aime beaucoup les chats|j'aime les chats
+À la maison, on en avait un aussi.|On en avait un aussi à la maison.|Chez nous, on en avait un aussi.
+surtout le matin|le matin surtout|principalement le matin
+Comme ça, on ne se dérange pas.|Comme ça, on ne se gêne pas.|Ainsi, on ne se dérange pas.
+Ça me va très bien.|Ça me convient très bien.|C'est très bien pour moi.
+J'aime beaucoup l'appartement.|L'appartement me plaît beaucoup.|L'appartement est très beau.
+Je peux emménager le premier mars ?|Je pourrais emménager le premier mars ?|Est-ce que je peux emménager le premier mars ?
+j'apporte un dessert|je vais apporter un dessert|je prends un dessert
+Tu aimes le chocolat ?|Est-ce que tu aimes le chocolat ?|Le chocolat, tu aimes ?
+Bien sûr que je viens.|Je viens, bien sûr.|Oui, je viens.
+J'ai hâte de la rencontrer aussi.|Moi aussi, j'ai envie de la rencontrer.|J'aimerais aussi la rencontrer.
+Je mange de tout.|Je mange tout.|J'aime tout.
+J'apporte quelque chose ?|Je peux apporter quelque chose ?|Est-ce que j'apporte quelque chose ?
+Un dessert ou des fleurs pour ta mère ?|Un dessert, ou des fleurs pour ta mère ?|Un gâteau ou des fleurs pour ta mère ?
+Avec la cathédrale derrière ?|Avec la cathédrale en arrière-plan ?|Avec la cathédrale sur la photo ?
+je suis en vacances|je suis ici en vacances|je suis en congé
+Je te le conseille.|Je te le recommande.|Ça vaut le coup.
+est magnifique.|est très beau.|est superbe.
+Quelle belle histoire !|C'est une belle histoire !|Quelle histoire magnifique !
+Tu as déjà trouvé sa maison ?|Tu as trouvé sa maison ?|Est-ce que tu as trouvé sa maison ?
+Je voyage avec une amie.|Je suis ici avec une amie.|Je suis en voyage avec une amie.
+Elle est au musée maintenant.|En ce moment, elle est au musée.|Maintenant, elle est au musée.
+Ça commence à quelle heure ?|À quelle heure ça commence ?|Ça commence quand ?
+il fait très chaud aujourd'hui|aujourd'hui, il fait très chaud|il fait vraiment chaud aujourd'hui
+Aujourd'hui, je suis en congé.|Je ne travaille pas aujourd'hui.|J'ai ma journée aujourd'hui.
+Je vais me promener dans le parc.|Je vais faire une promenade dans le parc.|Je vais marcher dans le parc.
+À plus tard.|À tout à l'heure.|À bientôt.
+J'ai passé une semaine chez mes parents.|J'étais une semaine chez mes parents.|Je suis resté une semaine chez mes parents.|Je suis restée une semaine chez mes parents.
+Mon père vient de prendre sa retraite|Mon père est à la retraite depuis peu|Mon père a pris sa retraite
+Tu es un amour.|Tu es adorable.|C'est gentil de ta part.
+Dimanche, je passe te voir.|Je passe te voir dimanche.|Dimanche, je viens te voir.
+J'apporte du chocolat chaud.|Je prends du chocolat chaud.|Je vais apporter du chocolat chaud.
+Merci pour l'invitation|Merci de m'avoir invité|Merci de m'avoir invitée|Merci de l'invitation
+Merci à vous pour l'invitation.|Merci pour l'invitation.|Merci à vous de m'inviter.
+J'ai travaillé trois ans dans un hôtel, à la réception.|J'ai travaillé trois ans à la réception d'un hôtel.|Pendant trois ans, j'ai travaillé à la réception d'un hôtel.
+J'aime travailler avec les gens|J'aime le contact avec les gens|J'aime bien travailler avec les gens
+J'ai pris le métro.|Je suis venu en métro.|Je suis venue en métro.
+Une fois, un client était très en colère.|Un jour, un client était très en colère.|Une fois, un client était très fâché.
+on a cherché une solution ensemble|on a trouvé une solution ensemble|nous avons cherché une solution ensemble
+Comment se passe une journée normale dans cette équipe ?|C'est comment, une journée normale dans cette équipe ?|À quoi ressemble une journée normale dans cette équipe ?
+puis j'ai marché un peu|et après j'ai marché un peu|et ensuite j'ai un peu marché
+la prof est très sympa|la prof est très gentille|le professeur est très sympa
+C'est encore difficile, mais je veux essayer.|C'est toujours difficile, mais je veux essayer.|C'est encore dur, mais je vais essayer.
+mais j'ai presque tout compris|mais j'ai compris presque tout|mais je comprenais presque tout
+Mais ici, je me sens de plus en plus chez moi.|Mais je me sens de plus en plus chez moi ici.|Mais ici, c'est de plus en plus chez moi.
+J'ai du mal quand les gens parlent vite|C'est difficile quand les gens parlent vite|C'est dur quand on parle vite
+Qu'est-ce que je peux lui offrir ?|Je peux lui offrir quoi ?|Qu'est-ce que je pourrais lui offrir ?
+Pareil pour moi|Moi aussi|C'est pareil pour moi
+Je préfère le bus, parce que j'ai un rendez-vous à midi.|Plutôt le bus, parce que j'ai un rendez-vous à midi.|Je préfère le bus, car j'ai rendez-vous à midi.
+Qu'est-ce que je dois remplir ?|Je dois remplir quoi ?|Qu'est-ce qu'il faut remplir ?
+J'y ai passé tout l'après-midi.|J'y suis resté tout l'après-midi.|J'y suis restée tout l'après-midi.
+Il y a un autre chemin, ou c'est mieux de prendre le métro ?|Il y a un autre chemin, ou je prends le métro ?|Est-ce qu'il y a un autre chemin, ou il vaut mieux prendre le métro ?
+On peut l'acheter au distributeur avec une carte de crédit ?|Je peux l'acheter au distributeur avec une carte de crédit ?|Est-ce qu'on peut l'acheter au distributeur par carte ?
+Je vais aller le voir, c'est sûr.|J'irai le voir, c'est sûr.|Je vais sûrement aller le voir.
+mon vol part à sept heures|mon avion part à sept heures|mon vol est à sept heures
+Je vous fais confiance.|J'ai confiance en vous.|Je vous fais entièrement confiance.
+Je rentre voir mes parents.|Je vais voir mes parents.|Je rentre chez mes parents.
+Ma mère a pleuré de joie à l'aéroport.|À l'aéroport, ma mère a pleuré de joie.|Ma mère pleurait de joie à l'aéroport.
+vous allez enfin être ensemble|vous serez enfin ensemble|enfin, vous allez être ensemble
+Petit à petit, je me suis fait des amis.|Peu à peu, je me suis fait des amis.|Petit à petit, j'ai trouvé des amis.
+Comme ça, votre mère connaîtra déjà quelqu'un en ville.|Votre mère connaîtra déjà quelqu'un en ville.|Ainsi, votre mère connaîtra déjà quelqu'un ici.
+Je vous appelle cette semaine pour qu'on se voie.|Je vous appellerai cette semaine pour qu'on se voie.|Je vous téléphone cette semaine pour qu'on se voie.
+mais j'ai pu répondre à presque toutes|mais j'ai répondu à presque toutes|mais je pouvais répondre à presque toutes
+Je reviens dans deux minutes.|Je suis de retour dans deux minutes.|J'arrive dans deux minutes.
+Enfin, je vais pouvoir la rencontrer.|Je vais enfin la rencontrer.|Enfin, je peux la rencontrer.
+les premiers mois, je ne connaissais personne|au début, je ne connaissais personne|pendant les premiers mois, je ne connaissais personne
+en cuisine, je suis une catastrophe|je suis une catastrophe en cuisine|je cuisine très mal
+Ça compte beaucoup pour moi.|C'est important pour moi.|Ça me touche beaucoup.
+C'est pour ça qu'on est revenus avec des amis.|C'est pourquoi on est revenus avec des amis.|Alors on est revenus avec des amis.
+Il y a des plats sans gluten ?|Vous avez des plats sans gluten ?|Est-ce qu'il y a des plats sans gluten ?
+Joyeux anniversaire à ton père !|Bon anniversaire à ton père !|Souhaite un bon anniversaire à ton père !
+Il doit être très fier de ce qu'il a construit.|Il est sûrement très fier de ce qu'il a construit.|Il peut être très fier de ce qu'il a construit.
+Parfois j'en rêve|J'en rêve parfois|J'en rêve de temps en temps
+Ici, on se sent toujours comme à la maison.|On se sent toujours comme à la maison ici.|Ici, on est toujours comme à la maison.
+demain, c'est l'anniversaire de ma colocataire|c'est l'anniversaire de ma colocataire demain|ma colocataire a son anniversaire demain
+je crois que vous m'avez compté le vin deux fois|je pense que vous avez compté le vin deux fois|je crois que le vin est compté deux fois
+J'ai réservé une chambre calme avec vue sur la mer.|J'ai réservé une chambre tranquille avec vue sur la mer.|J'avais réservé une chambre calme avec vue sur la mer.
+Je peux laisser mes valises ici|Est-ce que je peux laisser mes valises ici|Je peux laisser les bagages ici
+Quelle délicate attention !|C'est très gentil !|Quelle gentille attention !
+Tout va bien ?|Est-ce que tout va bien ?|Tout est en ordre ?
+Je n'ai pas beaucoup de temps pour cuisiner.|J'ai peu de temps pour cuisiner.|Je n'ai pas trop le temps de cuisiner.
+J'adore les lentilles|J'aime beaucoup les lentilles|Les lentilles, j'adore
+Je les prends pendant le repas ou à jeun ?|Je dois les prendre pendant le repas ou à jeun ?|On les prend avec le repas ou à jeun ?
+Mais ces derniers temps, je dors très mal.|Mais je dors très mal ces derniers temps.|Mais en ce moment, je dors très mal.
+Depuis un mois.|Depuis environ un mois.|Ça fait un mois.
+je vais essayer|je veux bien essayer|j'essaierai
+Parler avec eux m'aide.|Ça m'aide de parler avec eux.|Ça me fait du bien de parler avec eux.
+J'ai très mal aux dents depuis hier soir.|Depuis hier soir, j'ai très mal aux dents.|J'ai un fort mal de dents depuis hier soir.
+Je devrai quitter le travail plus tôt|Je dois quitter le travail plus tôt|Je vais devoir partir plus tôt du travail
+Ça m'a un peu aidé.|Ça a un peu aidé.|Ça m'a fait un peu de bien.
+Je voulais réserver une visite guidée|Je voudrais réserver une visite guidée|J'aimerais réserver une visite guidée
+Il y a un guide en anglais ou en français ?|Vous avez un guide en anglais ou en français ?|Est-ce qu'il y a un guide en anglais ou en français ?
+Ils doivent apporter leur carte d'étudiant ?|Est-ce qu'ils doivent apporter leur carte d'étudiant ?|Il faut apporter la carte d'étudiant ?
+J'ai déjà rangé toutes mes affaires|Toutes mes affaires sont déjà rangées|J'ai rangé toutes mes affaires
+On appelle le propriétaire ?|Est-ce qu'on appelle le propriétaire ?|On téléphone au propriétaire ?
+Je lui ouvrirai la porte.|Je vais lui ouvrir la porte.|Je lui ouvre la porte.
+Alors je m'occupe du dessert.|Alors j'apporte le dessert.|Et moi, je m'occupe du dessert.
+Ton travail est très important.|Tu fais un travail très important.|Ce que tu fais est très important.
+Mais vivre ici avec toi m'aide beaucoup.|Mais ça m'aide beaucoup de vivre ici avec toi.|Mais habiter ici avec toi m'aide beaucoup.
+Je lui demande ce soir.|Je lui demanderai ce soir.|Ce soir, je lui demande.
+C'est bien plus qu'un appartement.|C'est beaucoup plus qu'un appartement.|C'est plus qu'un appartement.
+C'était génial !|C'était super !|C'était très bien !
+C'est la fleuriste qui les a choisies avec moi.|La fleuriste les a choisies avec moi.|La fleuriste m'a aidé à les choisir.
+Bien sûr que je m'en souviens !|Oui, je m'en souviens !|Je m'en souviens très bien !
+Merci d'avoir pensé à moi|Merci de penser à moi|C'est gentil d'avoir pensé à moi
+Pour toi, j'ai toujours le temps.|J'ai toujours le temps pour toi.|J'ai toujours du temps pour toi.
+Tu vas beaucoup me manquer aussi|Toi aussi, tu vas beaucoup me manquer|Tu me manqueras beaucoup aussi
+Je crois que j'accepterais.|Je pense que j'accepterais.|Je crois que je dirais oui.
+Et comme ça, je goûte enfin la raclette en Savoie.|Et je pourrai enfin goûter la raclette en Savoie.|Comme ça, je goûterai enfin la raclette en Savoie.
+Je m'occupe de la musique et du dessert.|Je m'occuperai de la musique et du dessert.|La musique et le dessert, je m'en occupe.
+Elle achète quelque chose à boire.|Elle est partie acheter quelque chose à boire.|Elle prend quelque chose à boire.
+on est montés à la montagne et on a vu toute la vallée|nous sommes montés à la montagne et on a vu toute la vallée|on est allés à la montagne et on a vu toute la vallée
+Demain, on va à Paris en voiture.|On va à Paris en voiture demain.|Demain, nous allons à Paris en voiture.
+Neuf heures sur la place|À neuf heures sur la place|Sur la place à neuf heures
+C'était un plaisir de te rencontrer|J'ai été content de te rencontrer|J'ai été contente de te rencontrer|Ça m'a fait plaisir de te rencontrer
+Tu as réalisé son rêve de revenir.|Tu as accompli son rêve de revenir.|Son rêve de revenir, tu l'as réalisé.
+Comment était-elle ?|Elle était comment ?|Comment elle était ?
+J'ai toujours rêvé de découvrir le Québec.|Je rêve depuis toujours de découvrir le Québec.|J'ai toujours voulu découvrir le Québec.
+Écris-nous quand tu arrives chez toi.|Écris-nous quand tu es arrivé.|Envoie-nous un message quand tu arrives chez toi.
+C'est toi qui les fais ?|Tu les fais toi-même ?|Est-ce que c'est toi qui les fais ?
+J'aimerais beaucoup le savoir.|J'aimerais bien savoir.|Ça m'intéresse beaucoup.
+Assieds-toi, je nettoie.|Assieds-toi, je vais nettoyer.|Reste assise, je nettoie.
+Moi aussi, ça me fait plaisir|Ça me fait plaisir aussi|Moi aussi, j'aime ça
+Qu'est-ce qu'il y a ?|Qu'est-ce qui se passe ?|Il y a un problème ?
+J'en prendrai soin comme tu l'as fait toutes ces années.|Je m'en occuperai comme tu l'as fait toutes ces années.|Je vais en prendre soin comme toi toutes ces années.
+ici je me sens chez moi|je me sens chez moi ici|ici, c'est chez moi
+Je te promets que je viendrai te voir.|Je te promets de venir te voir.|Je viendrai te voir, c'est promis.
+Ça me fait très plaisir d'être de nouveau ici.|Je suis ravi d'être de nouveau ici.|Je suis ravie d'être de nouveau ici.
+à condition qu'on me prévienne à temps|si on me prévient à temps|si vous me prévenez à temps
+Quelque chose comme ça me semblerait juste.|Ça me semblerait juste.|Quelque chose comme ça me paraît juste.
+Pourriez-vous m'envoyer le contrat|Pouvez-vous m'envoyer le contrat|Vous pourriez m'envoyer le contrat
+Je dois prévenir mon employeur actuel deux semaines à l'avance|Il faut que je prévienne mon employeur actuel deux semaines à l'avance|J'ai un préavis de deux semaines chez mon employeur actuel
+Du quai trois, c'est bien ça ?|C'est le quai trois, c'est ça ?|Il part du quai trois, c'est bien ça ?
+une bouteille de ce vin blanc|une bouteille de vin blanc|une bouteille du vin blanc
+Beaucoup de travail aujourd'hui ?|Vous avez beaucoup de travail aujourd'hui ?|Il y a beaucoup de travail aujourd'hui ?
+Je viens d'|Je suis d'|J'habite à 
+L'idée était d'apprendre la langue|Je voulais apprendre la langue|Je suis venu apprendre la langue|Je suis venue apprendre la langue
+À ton père et à encore beaucoup d'années de bonne cuisine !|À ton père et à beaucoup d'autres années de bonne cuisine !|Santé, à ton père et à encore beaucoup d'années de bonne cuisine !
+Mais chez ta fille, on va bien s'occuper de toi.|Mais ta fille va bien s'occuper de toi.|Mais chez ta fille, tu seras bien entourée.

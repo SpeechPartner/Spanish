@@ -1,0 +1,22 @@
+# soort|id|waar|nl|en|de|fr|es   ({N} = naam). waar = beurten waar de zin past
+v|naam||Hoe heet je?|What's your name?|Wie heißt du?|Comment tu t'appelles ?|¿Cómo te llamas?
+v|werk||Wat doe je?|What do you do?|Was machst du beruflich?|Tu fais quoi dans la vie ?|¿A qué te dedicas?
+v|reis||Waarom ben je hier?|Why are you here?|Warum bist du hier?|Pourquoi tu es ici ?|¿Por qué estás aquí?
+naam|naam||Ik heet {N}.|My name is {N}.|Ich heiße {N}.|Je m'appelle {N}.|Me llamo {N}.
+werk|horeca|wonen/2/3|Ik werk in een restaurant.|I work in a restaurant.|Ich arbeite in einem Restaurant.|Je travaille dans un restaurant.|Trabajo en un restaurante.
+werk|hotel|wonen/2/3|Ik werk in een hotel.|I work in a hotel.|Ich arbeite in einem Hotel.|Je travaille dans un hôtel.|Trabajo en un hotel.
+werk|winkel|wonen/2/3|Ik werk in een winkel.|I work in a shop.|Ich arbeite in einem Geschäft.|Je travaille dans un magasin.|Trabajo en una tienda.
+werk|zorg|wonen/2/3|Ik werk in de zorg.|I work in healthcare.|Ich arbeite im Gesundheitswesen.|Je travaille dans le secteur de la santé.|Trabajo en el sector de la salud.
+werk|kantoor|wonen/2/3|Ik werk op kantoor.|I work in an office.|Ich arbeite im Büro.|Je travaille dans un bureau.|Trabajo en una oficina.
+werk|bouw|wonen/2/3|Ik werk in de bouw.|I work in construction.|Ich arbeite auf dem Bau.|Je travaille dans le bâtiment.|Trabajo en la construcción.
+werk|school|wonen/2/3|Ik werk op een school.|I work at a school.|Ich arbeite an einer Schule.|Je travaille dans une école.|Trabajo en una escuela.
+werk|studie|wonen/2/3|Ik studeer nog.|I'm still studying.|Ich studiere noch.|Je suis encore en études.|Todavía estoy estudiando.
+werk|zoekt|wonen/2/3|Ik zoek werk.|I'm looking for work.|Ich suche Arbeit.|Je cherche du travail.|Estoy buscando trabajo.
+werk|pensioen|wonen/2/3|Ik ben met pensioen.|I'm retired.|Ich bin in Rente.|Je suis à la retraite.|Ya no trabajo, disfruto de mi jubilación.
+reis|vakantie|toerist/1/2|Ik ben hier op vakantie.|I'm here on holiday.|Ich bin hier im Urlaub.|Je suis ici en vacances.|Estoy aquí de vacaciones.
+reis|werk|toerist/1/2 cafe/4/2 sollicitatie/2/2|Ik ben hier voor mijn werk.|I'm here for work.|Ich bin beruflich hier.|Je suis ici pour le travail.|Estoy aquí por trabajo.
+reis|taal|toerist/1/2 cafe/4/2 sollicitatie/2/2|Ik ben hier om de taal te leren.|I'm here to learn the language.|Ich bin hier, um die Sprache zu lernen.|Je suis ici pour apprendre la langue.|Estoy aquí para aprender el idioma.
+reis|familie|toerist/1/2 cafe/4/2 sollicitatie/2/2|Mijn familie woont hier.|My family lives here.|Meine Familie wohnt hier.|Ma famille habite ici.|Mi familia vive aquí.
+reis|vrienden|toerist/1/2|Ik ben hier bij vrienden.|I'm here visiting friends.|Ich besuche hier Freunde.|Je suis ici chez des amis.|Estoy aquí visitando a unos amigos.
+reis|woon|toerist/1/2|Ik woon hier sinds kort.|I moved here recently.|Ich wohne seit Kurzem hier.|J'habite ici depuis peu.|Vivo aquí desde hace poco.
+reis|studie|toerist/1/2 cafe/4/2 sollicitatie/2/2|Ik ben hier voor mijn studie.|I'm here for my studies.|Ich bin zum Studieren hier.|Je suis ici pour mes études.|Estoy aquí por mis estudios.

@@ -55,3 +55,5 @@ python3 /home/claude/werk/ronde1/patch-ronde1.py $DOEL
 python3 /home/claude/werk/ronde2/patch-ronde2.py $DOEL
 # Ronde 3: onverwachte wending, echt lezen, Mijn taaloverzicht (alleen testversie)
 python3 /home/claude/werk/ronde3/patch-ronde3.py $DOEL
+# Ronde 4: over jezelf, meebewegend niveau, meer goede antwoorden, hoor je vooruitgang, uitspraaktip (alleen testversie)
+python3 /home/claude/werk/ronde4/patch-ronde4.py $DOEL

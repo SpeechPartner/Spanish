@@ -677,3 +677,12 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .ov-o { font-weight: 700; margin-top: 12px; }
 .ov-r { margin: 3px 0; }
 .ov-n { font-size: 13px; margin-top: 8px; }
+
+/* Ronde 4: over jezelf, zo kan het ook, opnames, uitspraaktip */
+.zelf-ook { margin-top: 10px; }
+.zelf-ook summary { padding: 11px 0; cursor: pointer; font-weight: 700; }
+.zelf-eigen { margin-top: 8px; }
+.oj-keuzes .btn { white-space: normal; text-align: left; }
+.opn { margin: 10px 0; }
+.opn-rij .es { font-weight: 700; }
+.klank-tip .chips, .mee-kaart .chips { margin-top: 8px; }

@@ -1,0 +1,5 @@
+{"es":[["rr|^r","pero/perro"],["ñ","ano/año"],["j|g(?=[eéií])","jota/gota"],["ll","pollo/poyo"],["z|c(?=[eéií])","casa/caza"],["[bv]","vaca/baca"],["[aeiouáéíóú]r[aeiouáéíóú]","pero/perro"]],
+"de":[["ü","Kuchen/Küchen"],["ö","schon/schön"],["(^|[^s])ch","Dach/dich"],["ie","Mitte/Miete"],["ee|eh","Bett/Beet"],["aa|ah","Stadt/Staat"],["^w","Wein/fein"]],
+"fr":[["(?<![aeoqg])u(?![nm]([^aeiouyhnm]|$)|i)","roue/rue"],["on(?![aeiouyhnéè])|om(?=[pb])","bon/banc"],["(ain|ein|in|an|en|am|em)(?![aeiouyhnméè])","vin/vent"],["eu","deux/doux"],["ss|[aeiouyé]s[aeiouyé]","poisson/poison"]],
+"en":[["^(the|this|that|they|them|then|there|these|those|their|with|mother|father|other|brother|weather)$","they/day"],["thr","three/tree"],["th","thin/tin"],["ee|ea","ship/sheep"],["alk|work|wor[dl]","walk/work"],["^v|ve$","van/fan"],["^[^aeiou]+a[^aeiouwylr]+$","bad/bed"],["^[^aeiou]+i[^aeiouglr]+$","ship/sheep"]],
+"nl":[["ui","huis/hoes"],["eu","deuk/doek"],["ij|ei","lijk/leek"],["ee","vel/veel"],["oo","bot/boot"],["aa","man/maan"],["ie","pit/piet"]]}
