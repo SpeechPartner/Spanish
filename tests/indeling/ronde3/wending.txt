@@ -1,0 +1,114 @@
+# per onderwerp: p1 = de ander zegt iets onverwachts, g1 = past, a1 = het bekende antwoord (past nu niet), b1 = past niet, p2 = de ander weer, g2 = wat jij zelf zegt
+# nl|en|de|fr|es
+[kennismaken]
+p1|Wat leuk! Maar ik moet nu helaas weg. Heb je een telefoonnummer?|How nice! But I'm afraid I have to go now. Do you have a phone number?|Wie schön! Aber ich muss jetzt leider los. Hast du eine Telefonnummer?|Super ! Mais je dois malheureusement partir. Tu as un numéro de téléphone ?|¡Qué bien! Pero tengo que irme ya. ¿Tienes un número de teléfono?
+g1|Ja, natuurlijk. Zal ik het opschrijven?|Yes, of course. Shall I write it down?|Ja, klar. Soll ich sie aufschreiben?|Oui, bien sûr. Je te l'écris ?|Sí, claro. ¿Te lo escribo?
+a1|Ik kom uit Nederland.|I'm from the Netherlands.|Ich komme aus den Niederlanden.|Je viens des Pays-Bas.|Soy de los Países Bajos.
+b1|Ja, ik heb een broer.|Yes, I have a brother.|Ja, ich habe einen Bruder.|Oui, j'ai un frère.|Sí, tengo un hermano.
+p2|Dank je! Mag ik je vanavond een bericht sturen?|Thanks! Can I text you tonight?|Danke! Darf ich dir heute Abend schreiben?|Merci ! Je peux t'écrire ce soir ?|¡Gracias! ¿Puedo escribirte esta noche?
+g2|Ja, graag. Tot snel!|Yes, please. See you soon!|Ja, gern. Bis bald!|Oui, avec plaisir. À bientôt !|Sí, claro. ¡Hasta pronto!
+[station]
+p1|Het spijt me, de trein van tien uur is vol. De volgende gaat om twaalf uur.|I'm sorry, the ten o'clock train is full. The next one leaves at twelve.|Es tut mir leid, der Zug um zehn Uhr ist voll. Der nächste fährt um zwölf.|Je suis désolée, le train de dix heures est complet. Le prochain part à midi.|Lo siento, el tren de las diez está lleno. El próximo sale a las doce.
+g1|Dan neem ik de trein van twaalf uur.|Then I'll take the twelve o'clock train.|Dann nehme ich den Zug um zwölf.|Alors je prends le train de midi.|Entonces tomo el tren de las doce.
+a1|Een retour, alstublieft.|A return ticket, please.|Hin und zurück, bitte.|Un aller-retour, s'il vous plaît.|Ida y vuelta, por favor.
+b1|Nee, ik heb geen honger.|No, I'm not hungry.|Nein, ich habe keinen Hunger.|Non, je n'ai pas faim.|No, no tengo hambre.
+p2|Goed. U moet wel een keer overstappen.|Fine. But you have to change once.|Gut. Sie müssen aber einmal umsteigen.|Très bien. Mais il y a un changement.|Bien. Pero hay que hacer un transbordo.
+g2|Geen probleem. Waar moet ik overstappen?|No problem. Where do I have to change?|Kein Problem. Wo muss ich umsteigen?|Pas de problème. Où est-ce que je dois changer ?|No hay problema. ¿Dónde tengo que cambiar?
+[weg]
+p1|Het museum? Dat is vandaag helaas gesloten.|The museum? I'm afraid it's closed today.|Das Museum? Das ist heute leider geschlossen.|Le musée ? Il est malheureusement fermé aujourd'hui.|¿El museo? Lamentablemente está cerrado hoy.
+g1|Wat jammer! Is er iets anders in de buurt?|What a pity! Is there anything else nearby?|Wie schade! Gibt es etwas anderes in der Nähe?|Quel dommage ! Il y a autre chose dans le quartier ?|¡Qué pena! ¿Hay otra cosa cerca de aquí?
+a1|Rechtdoor en bij het stoplicht links.|Straight on and left at the traffic lights.|Geradeaus und an der Ampel links.|Tout droit et à gauche au feu.|Todo recto y a la izquierda en el semáforo.
+b1|Ik ben om zeven uur opgestaan.|I got up at seven.|Ich bin um sieben Uhr aufgestanden.|Je me suis levé à sept heures.|Me levanté a las siete.
+p2|Ja, er is een mooi park. U kunt erheen lopen.|Yes, there's a beautiful park. You can walk there.|Ja, es gibt einen schönen Park. Sie können zu Fuß gehen.|Oui, il y a un beau parc. Vous pouvez y aller à pied.|Sí, hay un parque muy bonito. Se puede ir a pie.
+g2|Goed idee. Hoe lang is het lopen?|Good idea. How long is the walk?|Gute Idee. Wie lange läuft man?|Bonne idée. C'est à combien de minutes à pied ?|Buena idea. ¿Cuánto se tarda a pie?
+[taxi]
+p1|Het spijt me, ik kan geen kaarten aannemen. Het apparaat is kapot.|I'm sorry, I can't take cards. The machine is broken.|Es tut mir leid, Kartenzahlung geht nicht. Das Gerät ist kaputt.|Je suis désolé, je ne peux pas prendre la carte. L'appareil est en panne.|Lo siento, no puedo cobrar con tarjeta. El aparato no funciona.
+g1|Geen probleem. Kunt u bij een geldautomaat stoppen?|No problem. Can you stop at a cash machine?|Kein Problem. Können Sie an einem Geldautomaten halten?|Pas de problème. Vous pouvez vous arrêter à un distributeur ?|No hay problema. ¿Puede parar en un cajero?
+a1|Nee, ik heb geen haast.|No, I'm not in a hurry.|Nein, ich habe es nicht eilig.|Non, je ne suis pas pressé.|No, no tengo prisa.
+b1|Ja, met kaas, alstublieft.|Yes, with cheese, please.|Ja, mit Käse, bitte.|Oui, avec du fromage, s'il vous plaît.|Sí, con queso, por favor.
+p2|Natuurlijk, er is er een op de hoek. Ik wacht hier.|Of course, there's one on the corner. I'll wait here.|Natürlich, an der Ecke ist einer. Ich warte hier.|Bien sûr, il y en a un au coin. J'attends ici.|Claro, hay uno en la esquina. Espero aquí.
+g2|Dank u wel. Ik ben zo terug.|Thank you. I'll be right back.|Vielen Dank. Ich bin gleich zurück.|Merci beaucoup. Je reviens tout de suite.|Muchas gracias. Vuelvo enseguida.
+[cafe]
+p1|O nee, de melk is op! Wil je iets anders?|Oh no, we're out of milk! Would you like something else?|Oh nein, die Milch ist alle! Möchtest du etwas anderes?|Oh non, il n'y a plus de lait ! Tu veux autre chose ?|¡Ay, no queda leche! ¿Quieres otra cosa?
+g1|Geeft niets. Dan neem ik een thee.|That's all right. I'll have a tea then.|Macht nichts. Dann nehme ich einen Tee.|Ce n'est pas grave. Alors je prends un thé.|No pasa nada. Entonces tomo un té.
+a1|Een koffie met melk, alsjeblieft.|A coffee with milk, please.|Einen Kaffee mit Milch, bitte.|Un café au lait, s'il te plaît.|Un café con leche, por favor.
+b1|Ja, mijn zus woont hier.|Yes, my sister lives here.|Ja, meine Schwester wohnt hier.|Oui, ma sœur habite ici.|Sí, mi hermana vive aquí.
+p2|Goed. Binnen is alles bezet. Is buiten ook goed?|Okay. Inside is full. Is outside all right?|Gut. Drinnen ist alles besetzt. Geht es auch draußen?|D'accord. À l'intérieur, c'est plein. Dehors, ça te va ?|Vale. Dentro está todo lleno. ¿Te va bien fuera?
+g2|Ja, buiten is prima.|Yes, outside is fine.|Ja, draußen ist gut.|Oui, dehors, c'est parfait.|Sí, fuera está bien.
+[restaurant]
+p1|Het spijt me, we zitten vol. Over een half uur komt er een tafel vrij.|I'm sorry, we're full. A table will be free in half an hour.|Es tut mir leid, wir sind voll. In einer halben Stunde wird ein Tisch frei.|Je suis désolée, nous sommes complets. Une table se libère dans une demi-heure.|Lo siento, estamos llenos. En media hora queda libre una mesa.
+g1|Dan wachten we. Kunnen we alvast iets drinken?|We'll wait then. Can we have a drink in the meantime?|Dann warten wir. Können wir schon etwas trinken?|Alors on attend. On peut déjà boire quelque chose ?|Entonces esperamos. ¿Podemos tomar algo mientras tanto?
+a1|Voor twee personen, alstublieft.|For two people, please.|Für zwei Personen, bitte.|Pour deux personnes, s'il vous plaît.|Para dos personas, por favor.
+b1|Mijn koffer is groen.|My suitcase is green.|Mein Koffer ist grün.|Ma valise est verte.|Mi maleta es verde.
+p2|Natuurlijk, aan de bar. Op welke naam mag ik de tafel zetten?|Of course, at the bar. What name shall I put the table under?|Natürlich, an der Bar. Auf welchen Namen darf ich den Tisch reservieren?|Bien sûr, au bar. Je mets la table à quel nom ?|Claro, en la barra. ¿A nombre de quién pongo la mesa?
+g2|Op naam van Jansen, alstublieft.|Under the name Jansen, please.|Auf den Namen Jansen, bitte.|Au nom de Jansen, s'il vous plaît.|A nombre de Jansen, por favor.
+[betalen]
+p1|Uw kaart is geweigerd. Hebt u een andere kaart?|Your card was declined. Do you have another card?|Ihre Karte wurde abgelehnt. Haben Sie eine andere Karte?|Votre carte est refusée. Vous avez une autre carte ?|La tarjeta no pasa. ¿Tiene otra?
+g1|Vreemd. Ik betaal wel contant.|That's strange. I'll pay cash.|Komisch. Dann zahle ich bar.|C'est bizarre. Je vais payer en espèces.|Qué raro. Pago en efectivo.
+a1|Met de kaart, alstublieft.|By card, please.|Mit Karte, bitte.|Par carte, s'il vous plaît.|Con tarjeta, por favor.
+b1|Nee, ik ben niet moe.|No, I'm not tired.|Nein, ich bin nicht müde.|Non, je ne suis pas fatigué.|No, no estoy cansado.
+p2|Dat is goed. Ik heb alleen geen klein geld terug.|That's fine. But I don't have any small change.|In Ordnung. Ich habe nur kein Kleingeld.|D'accord. Mais je n'ai pas de petite monnaie.|Está bien. Pero no tengo cambio.
+g2|Geen probleem. Ik heb het gepast.|No problem. I have the exact amount.|Kein Problem. Ich habe es passend.|Pas de problème. J'ai l'appoint.|No hay problema. Tengo el importe exacto.
+[hotel]
+p1|Het spijt me, uw kamer is nog niet klaar. Het duurt nog een uur.|I'm sorry, your room isn't ready yet. It will take another hour.|Es tut mir leid, Ihr Zimmer ist noch nicht fertig. Es dauert noch eine Stunde.|Je suis désolée, votre chambre n'est pas encore prête. Il faut encore une heure.|Lo siento, la habitación todavía no está lista. Falta una hora.
+g1|Dat geeft niet. Mag ik mijn koffer hier laten?|That's all right. Can I leave my suitcase here?|Das macht nichts. Darf ich meinen Koffer hierlassen?|Ce n'est pas grave. Je peux laisser ma valise ici ?|No pasa nada. ¿Puedo dejar la maleta aquí?
+a1|Natuurlijk, hier is mijn paspoort.|Of course, here's my passport.|Natürlich, hier ist mein Pass.|Bien sûr, voici mon passeport.|Claro, aquí tiene mi pasaporte.
+b1|Ja, ik speel graag gitaar.|Yes, I like playing the guitar.|Ja, ich spiele gern Gitarre.|Oui, j'aime jouer de la guitare.|Sí, me gusta tocar la guitarra.
+p2|Zeker. Wilt u ondertussen iets drinken?|Certainly. Would you like a drink while you wait?|Gern. Möchten Sie solange etwas trinken?|Certainement. Vous voulez boire quelque chose en attendant ?|Por supuesto. ¿Quiere tomar algo mientras espera?
+g2|Graag, een glas water, alstublieft.|Yes, a glass of water, please.|Gern, ein Glas Wasser, bitte.|Volontiers, un verre d'eau, s'il vous plaît.|Sí, un vaso de agua, por favor.
+[dokter]
+p1|Ik wil voor de zekerheid bloed laten prikken. Kan dat morgen?|I'd like you to have a blood test, just to be sure. Is tomorrow possible?|Ich möchte zur Sicherheit Ihr Blut untersuchen. Geht das morgen?|Je voudrais faire une prise de sang, par précaution. Demain, c'est possible ?|Quiero hacerle un análisis de sangre para estar seguros. ¿Puede ser mañana?
+g1|Ja, morgen kan ik. Hoe laat moet ik komen?|Yes, I can come tomorrow. What time should I come?|Ja, morgen kann ich. Wann soll ich kommen?|Oui, demain, je peux. À quelle heure je dois venir ?|Sí, mañana puedo. ¿A qué hora vengo?
+a1|Ik heb keelpijn.|I have a sore throat.|Ich habe Halsschmerzen.|J'ai mal à la gorge.|Me duele la garganta.
+b1|Twee kaartjes, alstublieft.|Two tickets, please.|Zwei Karten, bitte.|Deux billets, s'il vous plaît.|Dos entradas, por favor.
+p2|Om acht uur. U mag van tevoren niet eten.|At eight o'clock. You mustn't eat beforehand.|Um acht Uhr. Sie dürfen vorher nichts essen.|À huit heures. Il ne faut pas manger avant.|A las ocho. No puede comer antes.
+g2|Mag ik wel water drinken?|Can I drink water?|Darf ich Wasser trinken?|Je peux boire de l'eau ?|¿Puedo beber agua?
+[afspraak]
+p1|O, ik zie dat de tandarts vrijdag ziek is. Kan het ook maandag?|Oh, I see the dentist is ill on Friday. Would Monday work?|Oh, ich sehe, die Zahnärztin ist am Freitag krank. Geht es auch am Montag?|Oh, je vois que le dentiste est malade vendredi. Lundi, c'est possible ?|Ay, veo que el dentista está enfermo el viernes. ¿Puede ser el lunes?
+g1|Ja, maandag kan. Het liefst 's middags.|Yes, Monday is fine. Preferably in the afternoon.|Ja, Montag geht. Am liebsten am Nachmittag.|Oui, lundi, c'est possible. De préférence l'après-midi.|Sí, el lunes puedo. Mejor por la tarde.
+a1|Tot vrijdag om tien uur.|See you on Friday at ten.|Bis Freitag um zehn.|À vendredi, dix heures.|Hasta el viernes a las diez.
+b1|Ik wil graag de rekening.|I'd like the bill, please.|Ich möchte bitte zahlen.|Je voudrais l'addition.|Quisiera la cuenta.
+p2|Om vier uur dan. Hebt u nu pijn?|At four then. Are you in pain now?|Dann um vier. Haben Sie jetzt Schmerzen?|À seize heures, alors. Vous avez mal en ce moment ?|A las cuatro, entonces. ¿Tiene dolor ahora?
+g2|Een beetje, maar ik kan wel wachten.|A little, but I can wait.|Ein bisschen, aber ich kann warten.|Un peu, mais je peux attendre.|Un poco, pero puedo esperar.
+[openingstijden]
+p1|Let op: morgen sluiten we eerder, om drie uur.|Please note: tomorrow we close earlier, at three.|Achtung: Morgen schließen wir früher, um drei Uhr.|Attention : demain, nous fermons plus tôt, à quinze heures.|Atención: mañana cerramos antes, a las tres.
+g1|Goed dat u het zegt. Dan kom ik 's ochtends.|Thanks for telling me. Then I'll come in the morning.|Gut, dass Sie es sagen. Dann komme ich am Vormittag.|Merci de me prévenir. Alors je viens le matin.|Gracias por avisar. Entonces voy por la mañana.
+a1|Dan kom ik morgen om vijf uur.|Then I'll come tomorrow at five.|Dann komme ich morgen um fünf.|Alors je viens demain à dix-sept heures.|Entonces voy mañana a las cinco.
+b1|Ja, ik hou van honden.|Yes, I love dogs.|Ja, ich mag Hunde.|Oui, j'aime les chiens.|Sí, me gustan los perros.
+p2|Prima. 's Ochtends is het wel druk. Wilt u reserveren?|Great. It's busy in the morning, though. Would you like to book?|Gut. Am Vormittag ist aber viel los. Möchten Sie reservieren?|Très bien. Mais le matin, il y a du monde. Vous voulez réserver ?|Muy bien. Pero por la mañana hay mucha gente. ¿Quiere reservar?
+g2|Ja, graag. Voor één persoon.|Yes, please. For one person.|Ja, gern. Für eine Person.|Oui, volontiers. Pour une personne.|Sí, por favor. Para una persona.
+[wonen]
+p1|Er is nog iets: er wil nog iemand de kamer. Ik beslis morgen.|There's one more thing: someone else wants the room too. I'll decide tomorrow.|Noch etwas: Noch jemand möchte das Zimmer. Ich entscheide morgen.|Encore une chose : quelqu'un d'autre veut la chambre. Je décide demain.|Otra cosa: otra persona también quiere la habitación. Decido mañana.
+g1|Ik begrijp het. Ik wil de kamer heel graag. Bel je me morgen?|I understand. I'd really like the room. Will you call me tomorrow?|Ich verstehe. Ich möchte das Zimmer sehr gern. Rufst du mich morgen an?|Je comprends. La chambre me plaît beaucoup. Tu m'appelles demain ?|Entiendo. Me gusta mucho la habitación. ¿Me llamas mañana?
+a1|Op één maart, als dat kan.|On the first of March, if possible.|Am ersten März, wenn das geht.|Le premier mars, si c'est possible.|El uno de marzo, si puede ser.
+b1|De trein is te laat.|The train is late.|Der Zug ist zu spät.|Le train est en retard.|El tren llega tarde.
+p2|Dat doe ik. Heb je huisdieren of rook je?|I will. Do you have any pets, or do you smoke?|Mache ich. Hast du Haustiere oder rauchst du?|D'accord. Tu as des animaux ou tu fumes ?|Vale. ¿Tienes mascotas o fumas?
+g2|Nee, ik rook niet en ik heb geen huisdieren.|No, I don't smoke and I don't have any pets.|Nein, ich rauche nicht und ich habe keine Haustiere.|Non, je ne fume pas et je n'ai pas d'animaux.|No, no fumo y no tengo mascotas.
+[uitnodiging]
+p1|Ik heb slecht nieuws: ik ben ziek. Het etentje gaat niet door.|I have bad news: I'm ill. Dinner is cancelled.|Ich habe schlechte Nachrichten: Ich bin krank. Das Essen fällt aus.|J'ai une mauvaise nouvelle : je suis malade. Le dîner est annulé.|Tengo malas noticias: estoy enferma. Se cancela la cena.
+g1|Wat vervelend! Beterschap. Kan ik iets voor je doen?|Oh no! Get well soon. Can I do anything for you?|Oh nein! Gute Besserung. Kann ich etwas für dich tun?|Oh, mince ! Bon rétablissement. Je peux faire quelque chose pour toi ?|¡Qué pena! Que te mejores. ¿Puedo hacer algo por ti?
+a1|Natuurlijk, ik neem een toetje mee.|Of course, I'll bring a dessert.|Klar, ich bringe einen Nachtisch mit.|Bien sûr, j'apporte un dessert.|Claro, llevo un postre.
+b1|Het museum is om de hoek.|The museum is round the corner.|Das Museum ist um die Ecke.|Le musée est au coin de la rue.|El museo está a la vuelta de la esquina.
+p2|Lief van je, maar het gaat wel. Zullen we het volgende week doen?|That's sweet, but I'm fine. Shall we do it next week?|Lieb von dir, aber es geht schon. Machen wir es nächste Woche?|C'est gentil, mais ça va. On le fait la semaine prochaine ?|Qué amable, pero estoy bien. ¿Lo hacemos la semana que viene?
+g2|Ja, volgende week is goed. Rust goed uit!|Yes, next week is fine. Get some rest!|Ja, nächste Woche ist gut. Ruh dich aus!|Oui, la semaine prochaine, c'est bien. Repose-toi !|Sí, la semana que viene está bien. ¡Descansa!
+[toerist]
+p1|O nee, mijn telefoon is leeg! Kun jij de foto met jouw telefoon maken?|Oh no, my phone is dead! Can you take the photo with your phone?|Oh nein, mein Akku ist leer! Kannst du das Foto mit deinem Handy machen?|Oh non, je n'ai plus de batterie ! Tu peux prendre la photo avec ton téléphone ?|¡Ay, no tengo batería! ¿Puedes hacer la foto con tu móvil?
+g1|Ja hoor. Ik stuur hem je later.|Sure. I'll send it to you later.|Klar. Ich schicke es dir später.|Bien sûr. Je te l'envoie plus tard.|Claro. Te la mando después.
+a1|Met de kathedraal erachter?|With the cathedral behind you?|Mit dem Dom im Hintergrund?|Avec la cathédrale derrière ?|¿Con la catedral detrás?
+b1|Een kilo tomaten, alsjeblieft.|A kilo of tomatoes, please.|Ein Kilo Tomaten, bitte.|Un kilo de tomates, s'il te plaît.|Un kilo de tomates, por favor.
+p2|Super! Ik zoek ook een plek om mijn telefoon op te laden.|Great! I'm also looking for somewhere to charge my phone.|Super! Ich suche auch einen Ort, um mein Handy aufzuladen.|Super ! Je cherche aussi un endroit pour recharger mon téléphone.|¡Genial! También busco un sitio para cargar el móvil.
+g2|In het café daar kan het vast wel.|I'm sure you can do it in the café over there.|In dem Café dort geht das bestimmt.|Dans le café là-bas, c'est sûrement possible.|Seguro que puedes en esa cafetería.
+[praatjes]
+p1|O, de lift doet het niet! En ik heb zoveel tassen.|Oh, the lift isn't working! And I've got so many bags.|Oh, der Aufzug geht nicht! Und ich habe so viele Taschen.|Oh, l'ascenseur ne marche pas ! Et j'ai tellement de sacs.|¡Ay, el ascensor no funciona! Y tengo tantas bolsas.
+g1|Geen probleem, ik help je met de tassen.|No problem, I'll help you with the bags.|Kein Problem, ich helfe dir mit den Taschen.|Pas de problème, je t'aide avec les sacs.|No hay problema, te ayudo con las bolsas.
+a1|Ja, het is erg warm vandaag.|Yes, it's very hot today.|Ja, es ist sehr heiß heute.|Oui, il fait très chaud aujourd'hui.|Sí, hoy hace mucho calor.
+b1|Ik wil graag een afspraak maken.|I'd like to make an appointment.|Ich möchte einen Termin machen.|Je voudrais prendre rendez-vous.|Quisiera pedir una cita.
+p2|Wat aardig! Ik woon op de vierde verdieping. Is dat niet te ver?|How kind! I live on the fourth floor. Isn't that too far?|Wie nett! Ich wohne im vierten Stock. Ist das nicht zu weit?|C'est gentil ! J'habite au quatrième étage. Ce n'est pas trop loin ?|¡Qué amable! Vivo en el cuarto piso. ¿No está muy lejos?
+g2|Nee hoor, we doen het rustig aan.|Not at all, we'll take it slowly.|Nein, wir machen langsam.|Non, on y va doucement.|No, vamos despacio.
+[sollicitatie]
+p1|De baan is alleen in het weekend. Is dat een probleem voor u?|The job is only at weekends. Is that a problem for you?|Die Stelle ist nur am Wochenende. Ist das ein Problem für Sie?|Le poste est seulement le week-end. C'est un problème pour vous ?|El trabajo es solo los fines de semana. ¿Es un problema para usted?
+g1|Nee, in het weekend werken is geen probleem.|No, working at weekends isn't a problem.|Nein, am Wochenende zu arbeiten ist kein Problem.|Non, travailler le week-end n'est pas un problème.|No, trabajar los fines de semana no es un problema.
+a1|Ik heb drie jaar in een hotel gewerkt.|I worked in a hotel for three years.|Ich habe drei Jahre in einem Hotel gearbeitet.|J'ai travaillé trois ans dans un hôtel.|Trabajé tres años en un hotel.
+b1|Ja, met suiker, alstublieft.|Yes, with sugar, please.|Ja, mit Zucker, bitte.|Oui, avec du sucre, s'il vous plaît.|Sí, con azúcar, por favor.
+p2|Mooi. Kunt u volgende week al beginnen?|Good. Could you start next week?|Schön. Können Sie schon nächste Woche anfangen?|Très bien. Vous pouvez commencer dès la semaine prochaine ?|Muy bien. ¿Puede empezar ya la semana que viene?
+g2|Ja, ik kan zaterdag beginnen.|Yes, I can start on Saturday.|Ja, ich kann am Samstag anfangen.|Oui, je peux commencer samedi.|Sí, puedo empezar el sábado.

@@ -53,3 +53,5 @@ python3 /home/claude/werk/kern/patch-kern.py $DOEL
 python3 /home/claude/werk/ronde1/patch-ronde1.py $DOEL
 # Ronde 2: Wat zou jij zeggen?, Dit kan ik nu, patronen in fouten (alleen testversie)
 python3 /home/claude/werk/ronde2/patch-ronde2.py $DOEL
+# Ronde 3: onverwachte wending, echt lezen, Mijn taaloverzicht (alleen testversie)
+python3 /home/claude/werk/ronde3/patch-ronde3.py $DOEL

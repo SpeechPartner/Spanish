@@ -658,3 +658,22 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .proef-rij { border-left: 4px solid var(--line); padding: 4px 0 4px 10px; margin: 8px 0; }
 .proef-rij.nu { border-left-color: #1f8f4e; }
 .patroon .es { margin-top: 4px; }
+
+/* Ronde 3: wending, echt lezen, taaloverzicht */
+.ex .chat-b { width: fit-content; max-width: 90%; margin-bottom: 8px; }
+.ex .chat-b.me { margin-left: auto; }
+.ex-nu { margin-top: 14px; font-weight: 700; }
+.ex-vertaal { margin: 4px 0 10px; }
+.ex-vert { margin: 4px 0 10px; }
+.lees-tekst { font-size: 18px; line-height: 1.5; }
+.lees-regel { padding: 6px 0; border-top: 1px dashed var(--line); }
+.lees-regel.eerste { border-top: 0; font-weight: 700; }
+.lees-bord { border-width: 4px; text-align: center; }
+.lees-etiket { border-style: dashed; }
+.lees-bericht { border-radius: 18px 18px 18px 4px; }
+.lees-vraag { font-size: 18px; font-weight: 700; }
+.ov-naam { display: block; font-weight: 700; }
+.ov-naam input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 12px; min-height: 44px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: inherit; font: inherit; font-size: 16px; }
+.ov-o { font-weight: 700; margin-top: 12px; }
+.ov-r { margin: 3px 0; }
+.ov-n { font-size: 13px; margin-top: 8px; }

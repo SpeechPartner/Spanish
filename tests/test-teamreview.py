@@ -65,12 +65,12 @@ with sync_playwright() as p:
     kt = k.inner_text(); check("Woord voor woord" in kt and "= ?" not in kt and "afscheid" in kt and "Me ha gustado verte." in kt, "uitleg van de nieuwe zin compleet", kt)
     k.locator(".vlag").click(); pg.wait_for_timeout(300); check(pg.locator(".vlag-sheet").count() == 1, "⚑ op de kaart werkt"); pg.locator(".sheet-dicht").click()
     # Leren en Vandaag
-    pg.evaluate(ZET, "S.tab='leerpad';S.lpOpen=null"); check(pg.locator("main .tegels .tegel").count() == 5, "Leren: vijf tegels bij Los oefenen")
+    pg.evaluate(ZET, "S.tab='leerpad';S.lpOpen=null"); check(pg.locator("main .tegels .tegel").count() == 6, "Leren: zes tegels bij Los oefenen")
     for naam in ("Kaarten", "Quiz", "Situaties", "Uitspraak", "Voortgang"):
         pg.evaluate(ZET, "S.tab='leerpad';S.lpOpen=null;S.lp='kennismaken'"); pg.locator("main .tegel", has_text=naam).click(); pg.wait_for_timeout(700)
         actief = pg.locator(".deel-btn.active").get_attribute("data-deel"); terug = pg.locator(".terug-hub").first.inner_text()
         pg.locator(".terug-hub").first.click(); pg.wait_for_timeout(700)
-        check(actief == "leren" and terug == "← Leren" and pg.locator("main .tegels .tegel").count() == 5, naam + ": hoort bij Leren en gaat terug naar Leren", [actief, terug])
+        check(actief == "leren" and terug == "← Leren" and pg.locator("main .tegels .tegel").count() == 6, naam + ": hoort bij Leren en gaat terug naar Leren", [actief, terug])
     pg.evaluate(ZET, "S.tab='vandaag'"); check(pg.locator("main .tegels").count() == 0 and pg.locator(".dag-kaart").count() == 1 and pg.locator(".herhaal").count() == 1, "Vandaag: verder, dagdoel, herhalen en reis")
     # Wissen pas bij de tweede tik
     pg.evaluate(ZET, "S.tab='leren';S.lMode='kaarten'"); check(pg.locator("main button", has_text="Reset").count() == 0, "Kaarten: geen resetknop als er niets te wissen is")
