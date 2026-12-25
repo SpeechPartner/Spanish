@@ -13,15 +13,23 @@
     sel.onchange = function () { kies(+sel.value); };
     rij.appendChild(vor); rij.appendChild(sel); rij.appendChild(vol); w.appendChild(rij);
     w.appendChild(el("h2", "", (i + 1) + ". " + wkNaam(v)));
-    [["ik", m("Ik vertel of vraag", "I tell or ask", "Ich erzähle oder frage", "Je raconte ou je demande")], ["a", m("Gesprekspartner vertelt of vraagt", "The other person tells or asks", "Gesprächspartner erzählt oder fragt", "L'autre raconte ou demande")], ["r", m("Ik reageer", "I respond", "Ich reagiere", "Je réagis")]].forEach(function (d) {
-      var deel = el("div", "wk-deel"), lijst = el("div", "sit-gesprek"); deel.setAttribute("data-wk", d[0]);
-      deel.appendChild(el("h2", "wk-kop", L(d[1])));
-      v.z.forEach(function (r, k) {
-        if (r[0] !== d[0]) return;
-        var b = sitZin(r, d[0] === "a" ? "partner" : "me", d[0] === "r" ? "↩ " + sitDoelTx(v.z[k - 1]) : d[0] === "a" ? T("De ander") : T("Jij"), true);
-        lijst.appendChild(b);
-      });
-      deel.appendChild(lijst); w.appendChild(deel);
-    });
+    // Eén kaart met je eigen zinnen, daarna per zin van de ander één kaart met jouw reactie eronder
+    function wkRij(r, wie) {
+      var q = el("div", "wk-rij " + (r[0] === "a" ? "partner" : "me")), t = el("div", "txt"); q.setAttribute("data-wk", r[0]);
+      if (wie) t.appendChild(el("div", "sit-wie", wie));
+      t.appendChild(el("div", "es", sitDoelTx(r))); t.appendChild(el("div", "nl", sitEigenTx(r)));
+      q.appendChild(t); q.appendChild(speakBtn(sitDoelTx(r))); q.appendChild(sterKnop(sitDoelTx(r), sitEigenTx(r)));
+      return q;
+    }
+    function wkKaart(kop, cls, rijen) {
+      var c = el("div", "wk-kaart " + cls); c.appendChild(el("div", "sit-wie", kop));
+      rijen.forEach(function (x) { c.appendChild(wkRij(x[0], x[1])); });
+      vlagOp(c, rijen.map(function (x) { return [sitDoelTx(x[0]), sitEigenTx(x[0])]; }), "situatie");
+      return c;
+    }
+    w.appendChild(el("h2", "wk-kop", L(m("Ik vertel of vraag", "I tell or ask", "Ich erzähle oder frage", "Je raconte ou je demande"))));
+    w.appendChild(wkKaart(T("Jij"), "me", v.z.filter(function (r) { return r[0] === "ik"; }).map(function (r) { return [r, null]; })));
+    w.appendChild(el("h2", "wk-kop", L(m("Gesprekspartner en mijn reactie", "The other person and my response", "Gesprächspartner und meine Reaktion", "L'autre et ma réaction"))));
+    v.z.forEach(function (r, k) { if (r[0] === "a") w.appendChild(wkKaart(T("De ander"), "partner", [[r, null], [v.z[k + 1], L(m("Ik reageer", "I respond", "Ich reagiere", "Je réagis"))]])); });
     return w;
   }

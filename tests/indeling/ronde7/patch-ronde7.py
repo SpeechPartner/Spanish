@@ -27,6 +27,16 @@ regels("I","  { t: "+OUD,"  { t: m(\"Leren\", \"Learn\"","  { t: "+mm("filter")+
 v("A",'["reageren", '+OUD+']','["reageren", '+mm("filter")+']')
 for k in "AI":
     if "Wat zeg ik terug" in T[k]: sys.exit("patch-ronde7: oude naam staat nog in "+F[k])
-T["C"]+="\n/* Ronde 7: zinnen per werkwoord */\n.wk-deel { margin-top: 14px; }\n.wk-kop { margin: 0 0 8px; }\n"
+T["C"]+="""
+/* Ronde 7: zinnen per werkwoord */
+.wk-kop { margin: 14px 0 8px; }
+.wk-kaart { border: 3px solid var(--ink-k, #161616); border-radius: 16px; background: var(--card, #fff); margin: 0 0 10px; overflow: hidden; }
+.wk-kaart > .sit-wie { padding: 8px 12px 0; margin: 0; }
+.wk-kaart.me, .wk-rij.me { background: var(--acc-soft, #e4ebfa); }
+.wk-rij { display: flex; align-items: center; gap: 2px; padding: 6px 6px 8px 12px; }
+.wk-rij + .wk-rij { border-top: 2px solid rgba(0, 0, 0, .12); padding-top: 8px; }
+.wk-rij .txt { flex: 1; min-width: 0; }
+.wk-rij .es { font-weight: 700; }
+"""
 for k,p in F.items(): open(p,"w",encoding="utf8").write(T[k])
 print("patch-ronde7: klaar")

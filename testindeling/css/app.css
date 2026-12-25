@@ -695,5 +695,11 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .nl mark.oef-erbij { background: rgba(30, 132, 73, .18); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }
 
 /* Ronde 7: zinnen per werkwoord */
-.wk-deel { margin-top: 14px; }
-.wk-kop { margin: 0 0 8px; }
+.wk-kop { margin: 14px 0 8px; }
+.wk-kaart { border: 3px solid var(--ink-k, #161616); border-radius: 16px; background: var(--card, #fff); margin: 0 0 10px; overflow: hidden; }
+.wk-kaart > .sit-wie { padding: 8px 12px 0; margin: 0; }
+.wk-kaart.me, .wk-rij.me { background: var(--acc-soft, #e4ebfa); }
+.wk-rij { display: flex; align-items: center; gap: 2px; padding: 6px 6px 8px 12px; }
+.wk-rij + .wk-rij { border-top: 2px solid rgba(0, 0, 0, .12); padding-top: 8px; }
+.wk-rij .txt { flex: 1; min-width: 0; }
+.wk-rij .es { font-weight: 700; }
