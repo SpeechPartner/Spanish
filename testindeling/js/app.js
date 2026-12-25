@@ -493,7 +493,7 @@
   }
 
   // ---------- Zinnen ----------
-  var Z_FILTERS = [["situatie", m("Per situatie", "By situation", "Nach Situation", "Par situation")], ["onderwerp", m("Per onderwerp", "By topic", "Nach Thema", "Par thème")], ["reageren", m("Wat zeg ik terug?", "What do I say back?", "Was sage ich zurück?", "Que répondre ?")]];
+  var Z_FILTERS = [["situatie", m("Per situatie", "By situation", "Nach Situation", "Par situation")], ["onderwerp", m("Per onderwerp", "By topic", "Nach Thema", "Par thème")], ["reageren", m("Per werkwoord", "By verb", "Nach Verb", "Par verbe")]];
   function zFilter() { var f = S.zFilter || "situatie"; if (f === "situatie" && !sitOk()) f = "onderwerp"; return f; }
   function viewZinnen() {
     var top = el("div");
@@ -506,7 +506,7 @@
     top.appendChild(subSeg(Z_FILTERS.filter(function (x) { return x[0] !== "situatie" || sitOk(); }).map(function (x) { return [x[0], L(x[1])]; }), f, function (k) { S.zFilter = k; S.zinVast = false; }));
     top.lastChild.classList.add("z-filter");
     if (f === "situatie") { top.appendChild(viewSituaties()); return top; }
-    if (f === "reageren") { top.appendChild(viewReageren()); return top; }
+    if (f === "reageren") { top.appendChild(viewPerWerkwoord()); return top; }
     top.appendChild(viewZinnenLijst());
     return top;
   }
@@ -3827,50 +3827,30 @@
     return f;
   }
 
-  function viewReageren() {
-    var w = el("div");
-    var row = el("div", "chips");
-    [["vraag", "Ik vraag"], ["vertelt", "Vriend vertelt"]].forEach(function (k) {
-      row.appendChild(btn(T(k[1]), S.rKind === k[0] ? "primary small" : "small", function () {
-        S.rKind = k[0]; S.rOpen = null; S.rSub = null; render();
-      }));
-    });
-    w.appendChild(row);
-    REACT.forEach(function (e, gi) {
-      if (e.kind !== S.rKind || isUnderstood(e.es)) return;
-      var card = el("div", "card");
-      var head = el("div", "line-row");
-      var tx = el("div", "txt");
-      tx.appendChild(el("div", "es", e.es));
-      tx.appendChild(el("div", "nl", L(e.m)));
-      head.appendChild(tx);
-      head.appendChild(speakBtn(e.es));
-      head.appendChild(btn(S.rOpen === gi ? T("Sluit") : T("Reageer →"), "primary small", function () {
-        S.rOpen = S.rOpen === gi ? null : gi; S.rSub = null; render();
-      }));
-      card.appendChild(head);
-      vlagOp(card, [[e.es, L(e.m)]], "reageren");
-      card.appendChild(explainBox(e.es));
-      if (S.rOpen === gi) {
-        card.appendChild(el("h2", "", T("Jouw antwoord (stijl)")));
-        card.appendChild(styleList(e.styles));
-        if (e.vervolg && e.vervolg.length) {
-          card.appendChild(el("h2", "", T("Vervolg: wat zegt de ander daarna?")));
-          var vr = el("div", "chips");
-          e.vervolg.forEach(function (v, vi) {
-            vr.appendChild(btn(v.es, S.rSub === vi ? "primary small" : "small", function () {
-              S.rSub = S.rSub === vi ? null : vi; render();
-            }));
-          });
-          card.appendChild(vr);
-          if (S.rSub !== null) {
-            var v = e.vervolg[S.rSub];
-            card.appendChild(el("div", "nl", L(v.m)));
-            card.appendChild(styleList(v.styles));
-          }
-        }
-      }
-      w.appendChild(card);
+  // Zinnen > Per werkwoord: zelfde opbouw als Per situatie; drie delen met elk drie zinnen (js/werkwoorden.js)
+  function wkLijst() { return WERKWOORDEN.filter(function (w) { return !w.voor || w.voor === sitDoel(); }); }
+  function wkNaam(w) { var e = w.inf[lang] || w.inf.nl, d = w.inf[sitDoel()]; return e === d ? d : e + " · " + d; }
+  function viewPerWerkwoord() {
+    var w = el("div"), l = wkLijst(), n = l.length, i = Math.max(0, l.findIndex(function (x) { return x.id === S.wkSel; })), v = l[i];
+    function kies(k) { S.wkSel = l[(k + n) % n].id; render(); }
+    w.appendChild(el("div", "note", L(m("Kies een werkwoord. Lees de zinnen en luister naar elke zin.", "Choose a verb. Read the sentences and listen to each one.", "Wähle ein Verb. Lies die Sätze und hör dir jeden Satz an.", "Choisis un verbe. Lis les phrases et écoute-les une par une."))));
+    var rij = el("div", "sit-kies wk-kies"), vor = btn("◀", "small sit-pijl", function () { kies(i - 1); }), vol = btn("▶", "small sit-pijl", function () { kies(i + 1); }), sel = document.createElement("select");
+    vor.setAttribute("aria-label", L(m("Vorig werkwoord", "Previous verb", "Vorheriges Verb", "Verbe précédent")));
+    vol.setAttribute("aria-label", L(m("Volgend werkwoord", "Next verb", "Nächstes Verb", "Verbe suivant")));
+    sel.className = "sit-select"; sel.setAttribute("aria-label", L(m("Werkwoord", "Verb", "Verb", "Verbe")));
+    l.forEach(function (x, k) { var o = document.createElement("option"); o.value = String(k); o.textContent = (k + 1) + ". " + wkNaam(x); if (k === i) o.selected = true; sel.appendChild(o); });
+    sel.onchange = function () { kies(+sel.value); };
+    rij.appendChild(vor); rij.appendChild(sel); rij.appendChild(vol); w.appendChild(rij);
+    w.appendChild(el("h2", "", (i + 1) + ". " + wkNaam(v)));
+    [["ik", m("Ik vertel of vraag", "I tell or ask", "Ich erzähle oder frage", "Je raconte ou je demande")], ["a", m("Gesprekspartner vertelt of vraagt", "The other person tells or asks", "Gesprächspartner erzählt oder fragt", "L'autre raconte ou demande")], ["r", m("Ik reageer", "I respond", "Ich reagiere", "Je réagis")]].forEach(function (d) {
+      var deel = el("div", "wk-deel"), lijst = el("div", "sit-gesprek"); deel.setAttribute("data-wk", d[0]);
+      deel.appendChild(el("h2", "wk-kop", L(d[1])));
+      v.z.forEach(function (r, k) {
+        if (r[0] !== d[0]) return;
+        var b = sitZin(r, d[0] === "a" ? "partner" : "me", d[0] === "r" ? "↩ " + sitDoelTx(v.z[k - 1]) : d[0] === "a" ? T("De ander") : T("Jij"), true);
+        lijst.appendChild(b);
+      });
+      deel.appendChild(lijst); w.appendChild(deel);
     });
     return w;
   }
@@ -6821,7 +6801,7 @@
            "Ready-made sentences per situation, such as greeting, eating, work and holidays, with translation and explanation.",
            "Fertige Sätze pro Situation, zum Beispiel Begrüßen, Essen, Arbeit und Urlaub, mit Übersetzung und Erklärung.",
            "Phrases toutes prêtes par situation, comme saluer, manger, le travail et les vacances, avec traduction et explication."),
-      k: [m("Kies bovenaan: Per onderwerp, Per situatie of Wat zeg ik terug?", "Choose at the top: By topic, By situation or What do I say back?", "Wähle oben: Nach Thema, Nach Situation oder Was sage ich zurück?", "Choisis en haut : Par thème, Par situation ou Que répondre ?"),
+      k: [m("Kies bovenaan: Per situatie, Per onderwerp of Per werkwoord.", "Choose at the top: By situation, By topic or By verb.", "Wähle oben: Nach Situation, Nach Thema oder Nach Verb.", "Choisis en haut : Par situation, Par thème ou Par verbe."),
           m("Weet je even niets? Tik op 🤔 Ik loop vast, naast de tabjes van Praten.", "Lost for words? Tap 🤔 I'm stuck, next to the Talk tabs.", "Fällt dir nichts ein? Tippe auf 🤔 Ich hänge fest, neben den Tabs von Sprechen.", "Plus d'idée ? Touche 🤔 Je bloque, à côté des onglets de Parler."),
           m("Bij Per onderwerp kies je een groep.", "With By topic you choose a group.", "Bei Nach Thema wählst du eine Gruppe.", "Avec Par thème, tu choisis un groupe."),
           m("Tik op het luidsprekertje om een zin te horen.", "Tap the speaker icon to hear a sentence.", "Tippe auf das Lautsprechersymbol, um einen Satz zu hören.", "Touche le haut-parleur pour entendre une phrase."),
@@ -6856,11 +6836,11 @@
           m("Kies een verbindingswoord, wie het doet en wat die persoon doet.", "Choose a connecting word, who does it and what that person does.", "Wähle ein Bindewort, wer es tut und was die Person tut.", "Choisis un mot de liaison, qui le fait et ce que fait cette personne."),
           m("Werkwoorden: kies een situatie en een werkwoord, en zie de zinnen uit dat gesprek waarin het staat.", "Verbs: choose a situation and a verb, and see the sentences from that conversation that use it.", "Verben: Wähle eine Situation und ein Verb und sieh dir die Sätze aus dem Gespräch an, in denen es vorkommt.", "Verbes : choisis une situation et un verbe, et vois les phrases de la conversation où il apparaît."),
           m("Tik op het sterretje ☆ bij een gebouwde zin om hem te bewaren in Mijn zinnen.", "Tap the star ☆ next to a built sentence to keep it in My sentences.", "Tippe auf das Sternchen ☆ neben einem gebauten Satz, um ihn in Meine Sätze zu speichern.", "Touche l'étoile ☆ à côté d'une phrase construite pour la garder dans Mes phrases.")] },
-    { n: m("Wat zeg ik terug?", "What do I say back?", "Was sage ich zurück?", "Que répondre ?"),
-      w: m("Antwoorden op wat je gesprekspartner vraagt, of op wat een vriend vertelt.", "Answers to what your partner asks, or to what a friend tells you.", "Antworten auf das, was dein Gesprächspartner fragt, oder auf das, was ein Freund erzählt.", "Réponses à ce que ton interlocuteur demande, ou à ce qu'un ami raconte."),
-      k: [m("'Ik vraag': antwoorden op vragen van je partner.", "'I ask': answers to questions from your partner.", "'Ich frage': Antworten auf Fragen deines Partners.", "« Je demande » : réponses aux questions de ton interlocuteur."),
-          m("'Vriend vertelt': reageer op een verhaal.", "'A friend tells': respond to a story.", "'Freund erzählt': reagiere auf eine Geschichte.", "« L'ami raconte » : réagis à une histoire."),
-          m("Begrepen reacties verdwijnen uit de lijst.", "Understood responses disappear from the list.", "Verstandene Reaktionen verschwinden aus der Liste.", "Les réponses comprises disparaissent de la liste.")] },
+    { n: m("Per werkwoord", "By verb", "Nach Verb", "Par verbe"),
+      w: m("Zinnen met een werkwoord dat je vaak nodig hebt.", "Sentences with a verb you often need.", "Sätze mit einem Verb, das du oft brauchst.", "Des phrases avec un verbe dont tu as souvent besoin."),
+      k: [m("Bij Praten > Zinnen kies je Per werkwoord. De meest gebruikte werkwoorden staan bovenaan.", "In Talk > Sentences, choose By verb. The most used verbs come first.", "Unter Sprechen > Sätze wählst du Nach Verb. Die häufigsten Verben stehen oben.", "Dans Parler > Phrases, choisis Par verbe. Les verbes les plus utilisés sont en haut."),
+          m("Je ziet drie delen: wat jij vertelt of vraagt, wat je gesprekspartner vertelt of vraagt, en hoe jij reageert.", "You see three parts: what you tell or ask, what the other person tells or asks, and how you respond.", "Du siehst drei Teile: was du erzählst oder fragst, was dein Gesprächspartner erzählt oder fragt, und wie du reagierst.", "Tu vois trois parties : ce que tu racontes ou demandes, ce que l'autre raconte ou demande, et comment tu réagis."),
+          m("Bij elke reactie staat op welke zin die een antwoord is.", "Each response shows which sentence it answers.", "Bei jeder Reaktion steht, auf welchen Satz sie antwortet.", "Chaque réaction indique à quelle phrase elle répond.")] },
     { n: m("Leren", "Learn", "Lernen", "Apprendre"),
       w: m("Oefenen met kaarten, een quiz, grammatica en patronen.", "Practise with flashcards, a quiz, grammar and patterns.", "Üben mit Karteikarten, einem Quiz, Grammatik und Mustern.", "S'entraîner avec des cartes, un quiz, la grammaire et des modèles."),
       k: [m("Kaarten (bij Leren): markeer wat je al kent als 'gekend'.", "Flashcards (in Learn): mark what you already know with 'Known'.", "Karten (unter Lernen): markiere, was du schon kannst, mit 'Gekonnt'.", "Cartes (dans Apprendre) : marque ce que tu connais déjà avec « Acquis »."),
@@ -9202,7 +9182,7 @@
 
   var VIEWS = {
     zinnen: viewZinnen, onderwerpen: viewOnderwerpen, vastlopen: viewVastlopen, nood: viewNood,
-    bouwen: viewBouwen, reageren: viewReageren, leren: viewLeren,
+    bouwen: viewBouwen, reageren: viewPerWerkwoord, leren: viewLeren,
     regels: viewRegels, gesprek: viewGesprek, uitspraak: viewUitspraak, info: viewInfo, shop: viewShop,
     mijnzinnen: viewMijnZinnen, vandaag: viewVandaag, leerpad: viewLeerpad, naslag: viewNaslag, camera: viewCamera
   };

@@ -1,0 +1,112 @@
+# @id|nl|en|de|fr|es|alleen voor doeltaal   daarna per werkwoord 3x ik, en 3x ander + reactie (r hoort bij de a erboven)
+# volgorde kolommen: nl|en|de|fr|es
+@zijn|zijn|to be|sein|être|ser
+ik|Ik ben hier voor het eerst.|This is my first time here.|Ich bin zum ersten Mal hier.|C'est la première fois que je viens ici.|Es la primera vez que vengo aquí.
+ik|Dit is mijn telefoonnummer.|This is my phone number.|Das ist meine Telefonnummer.|C'est mon numéro de téléphone.|Este es mi número de teléfono.
+ik|Hoe laat is het?|What time is it?|Wie spät ist es?|Quelle heure est-il ?|¿Qué hora es?
+a|Is dit jouw tas?|Is this your bag?|Ist das deine Tasche?|C'est ton sac ?|¿Es tuyo este bolso?
+r|Nee, dat is niet mijn tas.|No, that's not my bag.|Nein, das ist nicht meine Tasche.|Non, ce n'est pas mon sac.|No, no es mi bolso.
+a|Dat is mijn zus.|That's my sister.|Das ist meine Schwester.|C'est ma sœur.|Esa es mi hermana.
+r|O, is zij jouw zus? Leuk!|Oh, is she your sister? How nice!|Ach, ist sie deine Schwester? Wie schön!|Ah, c'est ta sœur ? C'est sympa !|Ah, ¿es tu hermana? ¡Qué bien!
+a|Het is jouw beurt.|It's your turn.|Du bist dran.|C'est ton tour.|Es tu turno.
+r|Is het mijn beurt? Dank je.|Is it my turn? Thank you.|Bin ich dran? Danke.|C'est mon tour ? Merci.|¿Es mi turno? Gracias.
+@estar|zijn|to be|sein|être|estar|es
+ik|Ik ben in het hotel.|I'm at the hotel.|Ich bin im Hotel.|Je suis à l'hôtel.|Estoy en el hotel.
+ik|Waar is het toilet?|Where is the toilet?|Wo ist die Toilette?|Où sont les toilettes ?|¿Dónde está el baño?
+ik|Is het museum vandaag open?|Is the museum open today?|Ist das Museum heute geöffnet?|Le musée est ouvert aujourd'hui ?|¿Está abierto el museo hoy?
+a|Waar ben je?|Where are you?|Wo bist du?|Tu es où ?|¿Dónde estás?
+r|Ik ben bij de ingang.|I'm at the entrance.|Ich bin am Eingang.|Je suis à l'entrée.|Estoy en la entrada.
+a|Is deze plaats vrij?|Is this seat free?|Ist dieser Platz frei?|Cette place est libre ?|¿Está libre este asiento?
+r|Ja, die is vrij.|Yes, it's free.|Ja, der ist frei.|Oui, elle est libre.|Sí, está libre.
+a|Hoe is het eten?|How is the food?|Wie ist das Essen?|Comment est le repas ?|¿Qué tal está la comida?
+r|Het is heerlijk.|It's delicious.|Es ist köstlich.|C'est délicieux.|Está muy rica.
+@hebben|hebben|to have|haben|avoir|tener
+ik|Ik heb een vraag.|I have a question.|Ich habe eine Frage.|J'ai une question.|Tengo una pregunta.
+ik|Heb je even tijd?|Do you have a moment?|Hast du kurz Zeit?|Tu as un moment ?|¿Tienes un momento?
+ik|Ik heb geen internet.|I don't have internet.|Ich habe kein Internet.|Je n'ai pas internet.|No tengo internet.
+a|Heb je kinderen?|Do you have children?|Hast du Kinder?|Tu as des enfants ?|¿Tienes hijos?
+r|Ja, ik heb een dochter.|Yes, I have a daughter.|Ja, ich habe eine Tochter.|Oui, j'ai une fille.|Sí, tengo una hija.
+a|Heb je een reservering?|Do you have a reservation?|Hast du eine Reservierung?|Tu as une réservation ?|¿Tienes una reserva?
+r|Ja, ik heb een tafel voor twee.|Yes, I have a table for two.|Ja, ich habe einen Tisch für zwei.|Oui, j'ai une table pour deux.|Sí, tengo una mesa para dos.
+a|We hebben vandaag soep.|We have soup today.|Wir haben heute Suppe.|Aujourd'hui, on a de la soupe.|Hoy tenemos sopa.
+r|Lekker! Hebben jullie ook brood?|Nice! Do you have bread too?|Lecker! Habt ihr auch Brot?|Super ! Vous avez aussi du pain ?|¡Qué rico! ¿Tenéis también pan?
+@kunnen|kunnen|can|können|pouvoir|poder
+ik|Kun je me helpen?|Can you help me?|Kannst du mir helfen?|Tu peux m'aider ?|¿Puedes ayudarme?
+ik|Kan ik met de kaart betalen?|Can I pay by card?|Kann ich mit Karte zahlen?|Je peux payer par carte ?|¿Puedo pagar con tarjeta?
+ik|Ik kan morgen niet.|I can't tomorrow.|Morgen kann ich nicht.|Demain, je ne peux pas.|Mañana no puedo.
+a|Kun je om acht uur komen?|Can you come at eight?|Kannst du um acht kommen?|Tu peux venir à huit heures ?|¿Puedes venir a las ocho?
+r|Nee, ik kan pas om negen uur.|No, I can only come at nine.|Nein, ich kann erst um neun.|Non, je ne peux venir qu'à neuf heures.|No, solo puedo a las nueve.
+a|Je kunt hier wachten.|You can wait here.|Du kannst hier warten.|Tu peux attendre ici.|Puedes esperar aquí.
+r|Dank je. Kan ik hier zitten?|Thanks. Can I sit here?|Danke. Kann ich hier sitzen?|Merci. Je peux m'asseoir ici ?|Gracias. ¿Puedo sentarme aquí?
+a|Kun je het adres sturen?|Can you send the address?|Kannst du die Adresse schicken?|Tu peux envoyer l'adresse ?|¿Puedes enviar la dirección?
+r|Natuurlijk, ik kan het nu sturen.|Of course, I can send it now.|Klar, ich kann sie jetzt schicken.|Bien sûr, je peux l'envoyer maintenant.|Claro, puedo enviarla ahora.
+@willen|willen|to want|wollen|vouloir|querer
+ik|Ik wil de stad zien.|I want to see the city.|Ich will die Stadt sehen.|Je veux voir la ville.|Quiero ver la ciudad.
+ik|Wil je met me mee?|Do you want to come with me?|Willst du mitkommen?|Tu veux venir avec moi ?|¿Quieres venir conmigo?
+ik|Ik wil vandaag vroeg naar bed.|I want to go to bed early today.|Ich will heute früh schlafen gehen.|Je veux me coucher tôt aujourd'hui.|Hoy quiero acostarme temprano.
+a|Wil je koffie?|Do you want a coffee?|Willst du einen Kaffee?|Tu veux un café ?|¿Quieres un café?
+r|Ja, ik wil er graag een met melk.|Yes, I want one with milk, please.|Ja, ich will einen mit Milch, bitte.|Oui, j'en veux un avec du lait, s'il te plaît.|Sí, quiero uno con leche, por favor.
+a|Wat wil je morgen doen?|What do you want to do tomorrow?|Was willst du morgen machen?|Qu'est-ce que tu veux faire demain ?|¿Qué quieres hacer mañana?
+r|Ik wil naar het strand.|I want to go to the beach.|Ich will an den Strand.|Je veux aller à la plage.|Quiero ir a la playa.
+a|Ik wil een film kijken.|I want to watch a film.|Ich will einen Film sehen.|Je veux voir un film.|Quiero ver una película.
+r|Goed idee. Welke wil je zien?|Good idea. Which one do you want to see?|Gute Idee. Welchen willst du sehen?|Bonne idée. Tu veux voir lequel ?|Buena idea. ¿Cuál quieres ver?
+@gaan|gaan|to go|gehen|aller|ir
+ik|Ik ga naar huis.|I'm going home.|Ich gehe nach Hause.|Je vais à la maison.|Voy a casa.
+ik|Gaan we samen naar de markt?|Are we going to the market together?|Gehen wir zusammen auf den Markt?|On va au marché ensemble ?|¿Vamos juntos al mercado?
+ik|Ik ga vandaag niet naar mijn werk.|I'm not going to work today.|Ich gehe heute nicht zur Arbeit.|Je ne vais pas au travail aujourd'hui.|Hoy no voy al trabajo.
+a|Waar ga je heen?|Where are you going?|Wohin gehst du?|Tu vas où ?|¿Adónde vas?
+r|Ik ga naar de supermarkt.|I'm going to the supermarket.|Ich gehe in den Supermarkt.|Je vais au supermarché.|Voy al supermercado.
+a|Ga je naar het feest?|Are you going to the party?|Gehst du zur Party?|Tu vas à la fête ?|¿Vas a la fiesta?
+r|Ja, ik ga met een vriendin.|Yes, I'm going with a friend.|Ja, ich gehe mit einer Freundin.|Oui, j'y vais avec une amie.|Sí, voy con una amiga.
+a|We gaan morgen naar het museum.|We're going to the museum tomorrow.|Wir gehen morgen ins Museum.|Demain, on va au musée.|Mañana vamos al museo.
+r|Leuk! Hoe laat gaan jullie?|Nice! What time are you going?|Schön! Um wie viel Uhr geht ihr?|Super ! Vous y allez à quelle heure ?|¡Qué bien! ¿A qué hora vais?
+@moeten|moeten|to have to|müssen|devoir|tener que
+ik|Ik moet nu weg.|I have to leave now.|Ich muss jetzt los.|Je dois partir maintenant.|Tengo que irme ahora.
+ik|Moet ik hier overstappen?|Do I have to change here?|Muss ich hier umsteigen?|Je dois changer ici ?|¿Tengo que cambiar aquí?
+ik|Ik moet mijn moeder bellen.|I have to call my mother.|Ich muss meine Mutter anrufen.|Je dois appeler ma mère.|Tengo que llamar a mi madre.
+a|Je moet hier naar links.|You have to go left here.|Du musst hier nach links.|Tu dois aller à gauche ici.|Tienes que ir a la izquierda aquí.
+r|Moet ik daarna rechtdoor?|Do I have to go straight on after that?|Muss ich danach geradeaus?|Après, je dois aller tout droit ?|¿Después tengo que seguir recto?
+a|Moet je morgen werken?|Do you have to work tomorrow?|Musst du morgen arbeiten?|Tu dois travailler demain ?|¿Tienes que trabajar mañana?
+r|Ja, ik moet om acht uur beginnen.|Yes, I have to start at eight.|Ja, ich muss um acht anfangen.|Oui, je dois commencer à huit heures.|Sí, tengo que empezar a las ocho.
+a|Je moet dit formulier invullen.|You have to fill in this form.|Du musst dieses Formular ausfüllen.|Tu dois remplir ce formulaire.|Tienes que rellenar este formulario.
+r|Moet ik ook tekenen?|Do I have to sign it too?|Muss ich auch unterschreiben?|Je dois aussi signer ?|¿También tengo que firmar?
+@doen|doen|to do|machen|faire|hacer
+ik|Ik doe vandaag niets.|I'm not doing anything today.|Ich mache heute nichts.|Je ne fais rien aujourd'hui.|Hoy no hago nada.
+ik|Wat doe je in het weekend?|What do you do at the weekend?|Was machst du am Wochenende?|Tu fais quoi le week-end ?|¿Qué haces el fin de semana?
+ik|Ik doe een cursus.|I'm doing a course.|Ich mache einen Kurs.|Je fais une formation.|Hago un curso.
+a|Wat doe je vanavond?|What are you doing tonight?|Was machst du heute Abend?|Tu fais quoi ce soir ?|¿Qué haces esta noche?
+r|Niets. Zullen we samen iets doen?|Nothing. Shall we do something together?|Nichts. Machen wir etwas zusammen?|Rien. On fait quelque chose ensemble ?|Nada. ¿Hacemos algo juntos?
+a|Doe je aan sport?|Do you do any sport?|Machst du Sport?|Tu fais du sport ?|¿Haces deporte?
+r|Ja, ik doe twee keer per week yoga.|Yes, I do yoga twice a week.|Ja, ich mache zweimal pro Woche Yoga.|Oui, je fais du yoga deux fois par semaine.|Sí, hago yoga dos veces por semana.
+a|Ik doe vandaag de was.|I'm doing the laundry today.|Ich mache heute die Wäsche.|Je fais la lessive aujourd'hui.|Hoy hago la colada.
+r|Dan doe ik de boodschappen.|Then I'll do the shopping.|Dann mache ich den Einkauf.|Alors je fais les courses.|Entonces yo hago la compra.
+@komen|komen|to come|kommen|venir|venir
+ik|Ik kom voor de kamer.|I've come about the room.|Ich komme wegen des Zimmers.|Je viens pour la chambre.|Vengo por la habitación.
+ik|Kom je vanavond?|Are you coming tonight?|Kommst du heute Abend?|Tu viens ce soir ?|¿Vienes esta noche?
+ik|Ik kom hier elke dag.|I come here every day.|Ich komme jeden Tag hierher.|Je viens ici tous les jours.|Vengo aquí todos los días.
+a|Kom je hier vaak?|Do you come here often?|Kommst du oft hierher?|Tu viens souvent ici ?|¿Vienes mucho por aquí?
+r|Nee, ik kom hier voor het eerst.|No, I've never come here before.|Nein, ich komme zum ersten Mal hierher.|Non, je viens pour la première fois.|No, vengo por primera vez.
+a|Mijn ouders komen morgen.|My parents are coming tomorrow.|Meine Eltern kommen morgen.|Mes parents viennent demain.|Mis padres vienen mañana.
+r|Wat leuk! Komen ze met de auto?|How nice! Are they coming by car?|Wie schön! Kommen sie mit dem Auto?|Super ! Ils viennent en voiture ?|¡Qué bien! ¿Vienen en coche?
+a|Waar kom je vandaan?|Where do you come from?|Woher kommst du?|Tu viens d'où ?|¿De dónde vienes?
+r|Ik kom uit een klein dorp.|I come from a small village.|Ich komme aus einem kleinen Dorf.|Je viens d'un petit village.|Vengo de un pueblo pequeño.
+@weten|weten|to know|wissen|savoir|saber
+ik|Ik weet het niet.|I don't know.|Ich weiß es nicht.|Je ne sais pas.|No lo sé.
+ik|Weet je waar het station is?|Do you know where the station is?|Weißt du, wo der Bahnhof ist?|Tu sais où est la gare ?|¿Sabes dónde está la estación?
+ik|Ik weet al hoe laat we eten.|I already know what time we're eating.|Ich weiß schon, wann wir essen.|Je sais déjà à quelle heure on mange.|Ya sé a qué hora comemos.
+a|Weet je hoe laat de winkel sluit?|Do you know what time the shop closes?|Weißt du, wann das Geschäft schließt?|Tu sais à quelle heure ferme le magasin ?|¿Sabes a qué hora cierra la tienda?
+r|Ja, dat weet ik. Om zes uur.|Yes, I know. At six.|Ja, das weiß ich. Um sechs.|Oui, je sais. À six heures.|Sí, lo sé. A las seis.
+a|Weet je al wanneer je komt?|Do you know yet when you're coming?|Weißt du schon, wann du kommst?|Tu sais déjà quand tu viens ?|¿Ya sabes cuándo vienes?
+r|Nee, ik weet het morgen.|No, I'll know tomorrow.|Nein, ich weiß es morgen.|Non, je le saurai demain.|No, lo sabré mañana.
+a|Niemand weet waar de sleutel is.|Nobody knows where the key is.|Niemand weiß, wo der Schlüssel ist.|Personne ne sait où est la clé.|Nadie sabe dónde está la llave.
+r|Ik weet het! Hij ligt op tafel.|I know! It's on the table.|Ich weiß es! Er liegt auf dem Tisch.|Moi, je sais ! Elle est sur la table.|¡Yo lo sé! Está en la mesa.
+@nemen|nemen|to take|nehmen|prendre|tomar
+ik|Ik neem de soep.|I'll take the soup.|Ich nehme die Suppe.|Je prends la soupe.|Voy a tomar la sopa.
+ik|Neem je medicijnen?|Do you take any medicine?|Nimmst du Medikamente?|Tu prends des médicaments ?|¿Tomas medicamentos?
+ik|Ik neem elke dag de trein.|I take the train every day.|Ich nehme jeden Tag den Zug.|Je prends le train tous les jours.|Tomo el tren todos los días.
+a|Neem je de bus of de metro?|Are you taking the bus or the metro?|Nimmst du den Bus oder die U-Bahn?|Tu prends le bus ou le métro ?|¿Tomas el autobús o el metro?
+r|Ik neem de bus.|I'm taking the bus.|Ich nehme den Bus.|Je prends le bus.|Tomo el autobús.
+a|Ik neem altijd suiker in mijn koffie.|I always take sugar in my coffee.|Ich nehme immer Zucker in den Kaffee.|Je prends toujours du sucre dans mon café.|Siempre tomo el café con azúcar.
+r|Ik niet, ik neem alleen melk.|I don't, I just take milk.|Ich nicht, ich nehme nur Milch.|Moi non, je prends seulement du lait.|Yo no, solo lo tomo con leche.
+a|Neem deze pillen twee keer per dag.|Take these pills twice a day.|Nimm diese Tabletten zweimal am Tag.|Prends ces comprimés deux fois par jour.|Toma estas pastillas dos veces al día.
+r|Neem ik ze voor het eten?|Do I take them before meals?|Nehme ich sie vor dem Essen?|Je les prends avant le repas ?|¿Las tomo antes de comer?

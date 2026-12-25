@@ -8,8 +8,8 @@ for a in ${*:-german french english dutch}; do
   case $a in german) B=a70af3e;P=spde;; french) B=d79df66;P=spfr;; english) B=f529625;P=spen;; dutch) B=8ae1f18;P=spnl;; esac
   git -C /home/claude/$a archive $B | tar xf - -C $N; (cd $N && rm -rf tests testindeling testversie vertaaltest ocr ocr_testset hub hubtest)
   echo "== $a"
-  for p in teamreview samen titel banner niveau leerlijn niveau1 instellingen startblok inhoud regels stijf kern ronde1 ronde2 ronde3 ronde4 ronde5 ronde6; do [ -f $W/$p/patch-$p.py ] && python3 $W/$p/patch-$p.py $N; done
-  python3 $W/talen/es-ui.py $N; [ -f $W/talen/es-ui2.py ] && python3 $W/talen/es-ui2.py $N ; python3 $W/talen/es-ui3.py $N ; python3 $W/talen/es-ui4.py $N ; python3 $W/talen/es-ui5.py $N ; python3 $W/talen/es-ui6.py $N ; python3 $W/talen/es-ui7.py $N ; python3 $W/talen/es-ui8.py $N ; python3 $W/talen/es-ui9.py $N
+  for p in teamreview samen titel banner niveau leerlijn niveau1 instellingen startblok inhoud regels stijf kern ronde1 ronde2 ronde3 ronde4 ronde5 ronde6 ronde7; do [ -f $W/$p/patch-$p.py ] && python3 $W/$p/patch-$p.py $N; done
+  python3 $W/talen/es-ui.py $N; [ -f $W/talen/es-ui2.py ] && python3 $W/talen/es-ui2.py $N ; python3 $W/talen/es-ui3.py $N ; python3 $W/talen/es-ui4.py $N ; python3 $W/talen/es-ui5.py $N ; python3 $W/talen/es-ui6.py $N ; python3 $W/talen/es-ui7.py $N ; python3 $W/talen/es-ui8.py $N ; python3 $W/talen/es-ui9.py $N ; python3 $W/talen/es-ui10.py $N
   (cd $N && sed -i "s/${P}_/ti${P}_/g" index.html webshop.html js/*.js)
   sed -i 's/IS_ES ? "gg_" : "sp" + DOELC + "_"/IS_ES ? "gg_" : "tisp" + DOELC + "_"/' $N/js/app.js; grep -q '"tisp" + DOELC' $N/js/app.js || { echo "opslagprefix niet aangepast"; exit 1; }
   sed -i "s/^const CACHE_VERSION = \".*\"/const CACHE_VERSION = \"sp-testindeling-$P-v$NR\"/" $N/sw.js

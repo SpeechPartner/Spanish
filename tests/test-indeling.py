@@ -42,12 +42,12 @@ with sync_playwright() as p:
     # 1. Zinnen met drie filters
     klik(pg, ".deel-tabs [data-tab=zinnen]")
     fl = pg.evaluate("() => [...document.querySelectorAll('.z-filter .sub-tab')].map(b => b.innerText)")
-    check(fl == ["Per situatie", "Per onderwerp", "Wat zeg ik terug?"], "Zinnen: drie filters", fl)
+    check(fl == ["Per situatie", "Per onderwerp", "Per werkwoord"], "Zinnen: drie filters", fl)
     shot(pg, "1b-zinnen.png")
     klik(pg, ".z-filter .sub-tab", 1)
     check(pg.evaluate("() => document.querySelectorAll('#view .heeft-vlag').length") > 0 and pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "praten", "filter Per situatie: situaties met vlaggetjes, binnen Praten")
     klik(pg, ".z-filter .sub-tab", 2)
-    check(pg.evaluate("() => document.querySelectorAll('#view .heeft-vlag').length") > 0, "filter Wat zeg ik terug?: reacties")
+    check(pg.evaluate("() => document.querySelectorAll('#view .heeft-vlag').length") > 0, "filter Per werkwoord: zinnen")
     shot(pg, "1c-reageren.png")
     # 7. Ik loop vast
     klik(pg, ".deel-tabs [data-tab=gesprek]"); klik(pg, ".vast-knop")

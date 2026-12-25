@@ -693,3 +693,7 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .zelf-wacht .oef-uitleg { margin: 10px 0; }
 .nl mark.oef-weg { background: rgba(192, 57, 43, .16); color: inherit; text-decoration: line-through; border-radius: 4px; padding: 0 2px; }
 .nl mark.oef-erbij { background: rgba(30, 132, 73, .18); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }
+
+/* Ronde 7: zinnen per werkwoord */
+.wk-deel { margin-top: 14px; }
+.wk-kop { margin: 0 0 8px; }

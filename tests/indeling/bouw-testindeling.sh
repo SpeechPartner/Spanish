@@ -61,3 +61,5 @@ python3 /home/claude/werk/ronde4/patch-ronde4.py $DOEL
 python3 /home/claude/werk/ronde5/patch-ronde5.py $DOEL
 # Ronde 6: kiezen tussen goede zin en bekende fout bij Zeg het zelf (alleen testversie)
 python3 /home/claude/werk/ronde6/patch-ronde6.py $DOEL
+# Ronde 7: Zinnen > Per werkwoord in plaats van Wat zeg ik terug? (alleen testversie)
+python3 /home/claude/werk/ronde7/patch-ronde7.py $DOEL
