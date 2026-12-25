@@ -240,3 +240,4 @@ Je viens d'|Je suis d'|J'habite à
 L'idée était d'apprendre la langue|Je voulais apprendre la langue|Je suis venu apprendre la langue|Je suis venue apprendre la langue
 À ton père et à encore beaucoup d'années de bonne cuisine !|À ton père et à beaucoup d'autres années de bonne cuisine !|Santé, à ton père et à encore beaucoup d'années de bonne cuisine !
 Mais chez ta fille, on va bien s'occuper de toi.|Mais ta fille va bien s'occuper de toi.|Mais chez ta fille, tu seras bien entourée.
+J'ai une réservation au nom de |J'ai réservé au nom de |J'ai une chambre au nom de 

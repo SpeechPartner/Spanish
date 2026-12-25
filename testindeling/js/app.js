@@ -1000,12 +1000,12 @@
     return ws.map(function (x, i) { return i < Math.ceil(ws.length / 3) ? x : x.replace(/[\p{L}\p{N}]/gu, function (c, p) { return p === 0 || !/[\p{L}\p{N}]/u.test(x.slice(0, p)) ? c : "·"; }); }).join(" ");
   }
   // Inspreken of typen; geeft de onderdelen terug (eerst de knoppen, dan het typveld)
-  function zegInvoer(z, klaar, knop, typTekst) {
+  function zegInvoer(z, klaar, knop, typTekst, x) {
     var boven = el("div"), r = el("div", "chips");
     if (S.listening) r.appendChild(btn("⏹ " + L(m("Stop", "Stop", "Stopp", "Arrêter")), "primary zelf-stop", function () { stopMic(); }));
     else r.appendChild(btn("🎤 " + L(m("Zeg het", "Say it", "Sag es", "Dis-le")), "primary zelf-mic", function () {
       if (heeftSpraakmodelNodig() && !store.get("whModel", null)) { S.whAsk = true; render(); return; }
-      S.note = ""; startMic({ onText: function (t) { z.hoor = ((z.hoor || "") + " " + t).trim(); }, blijf: function () { if (z.hoor) { var t = z.hoor; z.hoor = ""; z.spraak = true; klaar(t); } else render(); } }); render();
+      S.note = ""; startMic({ onText: function (t) { z.hoor = ((z.hoor || "") + " " + t).trim(); }, blijf: function () { if (z.hoor) { var t = z.hoor; z.hoor = ""; z.spraak = true; klaar(t); } else render(); }, kies: x ? zelfKiesVoor(z, x) : null }); render();
     }));
     if (knop) r.appendChild(knop);
     boven.appendChild(r);
@@ -1027,7 +1027,7 @@
         z.t = t; zelfOordeel(z, x, t); misTel(z, x); dagPunt(); if (!z.bijna && !z.wacht) mascotte(z.goed);
         if (!z.res && !z.wacht) { z.res = !(z.goed || z.bijna) || tip > 2 ? "fout" : tip || z.bijna ? "hulp" : "goed"; na(z.res); }   // de eerste poging telt
         render();
-      }, tip < 3 ? btn("💡 " + (tip === 0 && !z.over && meeStand().m > 0 ? L(m("Ik kom er niet uit", "I can't figure it out", "Ich komme nicht weiter", "Je n'y arrive pas")) : tip === 0 ? L(m("Hulp", "Hint", "Hilfe", "Aide")) : tip === 1 ? L(m("Meer hulp", "More help", "Mehr Hilfe", "Plus d'aide")) : L(m("Toon de zin", "Show the sentence", "Satz zeigen", "Voir la phrase"))), "small zelf-tip", function () { z.tip = tip + 1; render(); }) : null);
+      }, tip < 3 ? btn("💡 " + (tip === 0 && !z.over && meeStand().m > 0 ? L(m("Ik kom er niet uit", "I can't figure it out", "Ich komme nicht weiter", "Je n'y arrive pas")) : tip === 0 ? L(m("Hulp", "Hint", "Hilfe", "Aide")) : tip === 1 ? L(m("Meer hulp", "More help", "Mehr Hilfe", "Plus d'aide")) : L(m("Toon de zin", "Show the sentence", "Satz zeigen", "Voir la phrase"))), "small zelf-tip", function () { z.tip = tip + 1; render(); }) : null, null, x);
       w.appendChild(inv[0]);
       if (tip) w.appendChild(el("div", "nl zelf-hint", zelfHint(x)));
       if (tip === 2) w.appendChild(el("div", "es zelf-begin", zelfBegin(x.doel)));
@@ -1445,6 +1445,60 @@
     } catch (e) { S.ovFout = L(m("De pdf maken lukte niet. Maak een schermafdruk of probeer het opnieuw.", "The PDF couldn't be made. Take a screenshot or try again.", "Die PDF konnte nicht erstellt werden. Mach einen Screenshot oder versuch es noch einmal.", "Impossible de créer le PDF. Fais une capture d'écran ou réessaie.")); render(); }
   }
   function ovBewaar(by, naam) { var a = document.createElement("a"), u = URL.createObjectURL(new Blob([by], { type: "application/pdf" })); a.href = u; a.download = naam; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
+  // ---- Ronde 6: bij Zeg het zelf kiest Whisper (iPhone) tussen de goede zin en de bekende fout; de herkenning zelf blijft gelijk ----
+  // Grenzen geijkt op opnames in vijf talen (25-12-2026): g = gemiddelde per teken, w = zwakste woord, twijfel = klein verschil tussen goed en fout
+  var KIES = { g: -2.0, w: -5.0, twijfel: 2, wacht: 12000, meer: 6 };
+  function whKies(audio, zinnen) {
+    return new Promise(function (ok, nee) {
+      if (!WH.ready || !WH.worker) { nee(new Error("niet klaar")); return; }
+      var id = ++WH.jobId; WH.jobs[id] = [ok, nee];
+      setTimeout(function () { if (WH.jobs[id]) { delete WH.jobs[id]; nee(new Error("te lang")); } }, KIES.wacht);
+      WH.worker.postMessage({ type: "kies", id: id, audio: audio, code: opdDoel(), zinnen: zinnen });
+    });
+  }
+  // Alle hoorbare bekende fouten bij deze zin, als hele zin met de naam van de gebruiker
+  function zsFouten(x) {
+    var uit = [], wie = String(x.wie || "").trim().split(/\s+/), ik = wie[0] ? { voor: wie[0], achter: wie.slice(1).join(" ") || wie[0] } : null, nu = function (s) { return ik ? oefNaamIk(ik, s) : s; };
+    if (x.id) OEFEN.SCENES.forEach(function (sc) { Object.keys(sc.versies).forEach(function (v) { sc.versies[v].forEach(function (b) {
+      if (!b.opts || opdGoed(b).es !== x.id) return;
+      b.opts.forEach(function (y) {
+        if (y.k !== "fout" || !y.echt || y.echt.soort === "mis" || !y.echt.goed || !zsHoorbaar(zsWoorden(y.echt.goed), zsWoorden(y.es)) || uit.some(function (u) { return u.zin === nu(y.es); })) return;
+        uit.push({ zin: nu(y.es), echt: Object.assign({}, y.echt, { goed: nu(y.echt.goed) }), uitleg: null });
+      });
+    }); }); });
+    return uit;
+  }
+  function kiesPast(u) { return u.g >= KIES.g && u.w >= KIES.w; }
+  // Uitkomst: { soort: goed | fout | twijfel, zin, d, fk } of null (dan geldt het gewone oordeel)
+  function zelfKies(x, audio, t) {
+    var oud = { spraak: true }; if (t) zelfOordeel(oud, x, t);
+    if (audio.length > 30 * 16000 || oud.ander || oud.kort || oud.fk) return Promise.resolve(null);
+    var F = zsFouten(x);
+    return whKies(audio, [x.doel].concat(F.map(function (f) { return f.zin; }))).then(function (u) {
+      var b = 1; for (var i = 2; i < u.length; i++) if (u[i].s > u[b].s) b = i;
+      var d = u.length > 1 ? u[b].s - u[0].s : -99;
+      if (kiesPast(d > 0 ? u[b] : u[0])) return { soort: d >= KIES.twijfel ? "fout" : d > -KIES.twijfel ? "twijfel" : "goed", zin: d > 0 ? F[b - 1].zin : x.doel, d: d, fk: d > 0 ? F[b - 1] : null };
+      if (oud.goed) return null;
+      var dl = altDelen(x.doel), meer = (x.kort ? [x.kort] : []).concat(x.ook || []);
+      [0, 1].forEach(function (n) { dl.forEach(function (_, k) { if (dl[k].a[n]) meer.push(altZin(x.doel, dl, dl.map(function (_, j) { return j === k ? n : -1; }))); }); });
+      meer = meer.slice(0, KIES.meer); if (!meer.length) return null;
+      return whKies(audio, meer).then(function (v) {
+        var k = -1; v.forEach(function (y, j) { if (kiesPast(y) && (k < 0 || y.g > v[k].g)) k = j; });
+        return k < 0 ? null : { soort: "goed", zin: meer[k], d: -99, fk: null };
+      });
+    });
+  }
+  // Voor de microfoon: geeft de tekst terug die in beeld komt, of null
+  function zelfKiesVoor(z, x) {
+    return function (audio, t) { z.keus = null; return zelfKies(x, audio, t).then(function (k) { z.keus = k; return k ? k.zin : null; }); };
+  }
+  function zelfKeus(z, x, k, t) {
+    z.score = zelfScore(x.doel, t, x.wie); z.bijna = z.wacht = z.twijfel = z.kort = z.goed = false; z.ander = null; z.fk = null;
+    var eerst = !z.res && !z.bf;
+    if (k.soort === "twijfel" && eerst) { z.bf = z.wacht = z.twijfel = true; return; }
+    if (k.soort === "goed" || (k.soort === "twijfel" && k.d <= 0)) { z.goed = true; if (k.zin !== x.doel) z.ander = k.zin; return; }
+    z.fk = k.fk; if (eerst) z.bf = z.wacht = true;
+  }
   // ---- Ronde 5: nauwkeuriger beoordelen bij Zeg het zelf. Typen: woord voor woord. Spreken: bekende fouten eerst nog eens laten zeggen ----
   function zsNorm(t) {
     t = String(t).toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss");
@@ -1510,6 +1564,8 @@
   }
   // Oordeel over een poging: vult z (goed, kort, ander, bijna, fk, wacht)
   function zelfOordeel(z, x, t) {
+    var keus = z.spraak ? z.keus : null; z.keus = null; z.twijfel = false;
+    if (keus) { zelfKeus(z, x, keus, t); return; }
     var s = zelfScore(x.doel, t, x.wie), pr = z.spraak ? null : zsPrecies(x, t);
     z.score = s; z.bijna = z.wacht = false; z.kort = false; z.ander = null; z.fk = null;
     if (pr) { z.goed = true; z.kort = pr === "kort"; if (pr === "ander") z.ander = t; return; }
@@ -1522,9 +1578,12 @@
   }
   function zelfWacht(z, na) {
     var c = el("div", "card zelf-wacht"), k = el("div", "chips");
-    c.appendChild(el("div", "", "👂 " + L(m("Ik hoorde iets wat vaak misgaat. Misschien verstond de app je verkeerd. Zeg het nog eens.", "I heard something that often goes wrong. The app may have misheard you. Say it again.", "Ich habe etwas gehört, das oft falsch ist. Vielleicht hat die App dich falsch verstanden. Sag es noch einmal.", "J'ai entendu une erreur fréquente. L'application t'a peut-être mal compris. Redis-le."))));
-    c.appendChild(el("div", "nl", L(m("Ik hoorde", "I heard", "Ich habe gehört", "J'ai entendu")) + ": «" + z.t + "»"));
-    c.appendChild(zsKaart(z));
+    if (z.twijfel) c.appendChild(el("div", "", "👂 " + L(m("Ik weet het niet zeker. Zeg het nog eens, rustig en dicht bij de microfoon.", "I'm not sure. Say it again, calmly and close to the microphone.", "Ich bin nicht sicher. Sag es noch einmal, ruhig und nah am Mikrofon.", "Je ne suis pas sûr. Redis-le, calmement et près du micro."))));
+    else {
+      c.appendChild(el("div", "", "👂 " + L(m("Ik hoorde iets wat vaak misgaat. Misschien verstond de app je verkeerd. Zeg het nog eens.", "I heard something that often goes wrong. The app may have misheard you. Say it again.", "Ich habe etwas gehört, das oft falsch ist. Vielleicht hat die App dich falsch verstanden. Sag es noch einmal.", "J'ai entendu une erreur fréquente. L'application t'a peut-être mal compris. Redis-le."))));
+      c.appendChild(el("div", "nl", L(m("Ik hoorde", "I heard", "Ich habe gehört", "J'ai entendu")) + ": «" + z.t + "»"));
+      c.appendChild(zsKaart(z));
+    }
     k.appendChild(btn("🎤 " + L(m("Nog eens zeggen", "Say it again", "Noch einmal sagen", "Redire")), "primary small zelf-nogeens", function () { z.t = null; z.wacht = false; render(); }));
     k.appendChild(btn(L(m("Ik zei het goed", "I said it right", "Ich habe es richtig gesagt", "Je l'ai bien dit")) + " ✓", "small zelf-welgoed", function () { z.wacht = false; na("fout"); z.zelfGoed = true; z.res = "hulp"; na("hulp", true); render(); }));
     c.appendChild(k); return c;
@@ -6235,6 +6294,8 @@
           resolve(true);
         } else if (d.type === "result") {
           if (WH.jobs[d.id]) { WH.jobs[d.id][0](d.text); delete WH.jobs[d.id]; }
+        } else if (d.type === "keus") {
+          if (WH.jobs[d.id]) { WH.jobs[d.id][0](d.uit); delete WH.jobs[d.id]; }
         } else if (d.type === "error") {
           if (d.phase === "load") reject(new Error(d.message));
           else if (WH.jobs[d.id]) { WH.jobs[d.id][1](new Error(d.message)); delete WH.jobs[d.id]; }
@@ -6508,7 +6569,11 @@
       whLog(secs + " s, volume " + Math.round(peak * 100) + "%; naar model");
       var info = " (" + T("opname") + " " + secs + " s, " + T("volume") + " " + Math.round(peak * 100) + "%";
       try { WH.toon = window.ZINSOORT ? ZINSOORT.toon(out, 16000) : null; } catch (e) { WH.toon = null; }
+      var kies6 = micDoel && micDoel.kies, kopie6 = kies6 ? out.slice() : null;   // alleen Zeg het zelf
       return whRun(out).then(function (res) {
+        if (!kies6) return res;
+        return kies6(kopie6, String(res || "").trim()).then(function (t) { return t || res; }, function (e) { whLog("kiezen overgeslagen: " + (e && e.message)); return res; });
+      }).then(function (res) {
         var text = String(res || "").trim();
         whLog("model antwoord: \"" + text.slice(0, 60) + "\"");
         S.note = "";
@@ -6729,6 +6794,7 @@
           m("Echt lezen: bij elk onderwerp een bord, menukaart, bericht of etiket met twee vragen. Na de vragen zie je de vertaling.", "Real-life reading: each topic has a sign, menu, message or label with two questions. After the questions you see the translation.", "Echte Texte lesen: Bei jedem Thema gibt es ein Schild, eine Karte, eine Nachricht oder ein Etikett mit zwei Fragen. Nach den Fragen siehst du die Übersetzung.", "Lire pour de vrai : chaque thème propose un panneau, une carte, un message ou une étiquette avec deux questions. Après les questions, tu vois la traduction."),
           m("Mijn taaloverzicht (bij Leren): een pagina met wat je zelf zonder hulp zei en wat je haalde, met de datum. Je bewaart of deelt hem als pdf. De app maakt de pdf op je toestel en stuurt niets op.", "My language overview (in Learn): a page with what you said without help and what you passed, with dates. You save or share it as a PDF. The app makes the PDF on your device and sends nothing.", "Meine Sprachübersicht (bei Lernen): eine Seite mit dem, was du ohne Hilfe gesagt und geschafft hast, mit Datum. Du speicherst oder teilst sie als PDF. Die App erstellt die PDF auf deinem Gerät und verschickt nichts.", "Mon bilan de langue (dans Apprendre) : une page avec ce que tu as dit sans aide et ce que tu as réussi, avec les dates. Tu l'enregistres ou la partages en PDF. L'application crée le PDF sur ton appareil et n'envoie rien."),
           m("Zo kan het ook: bij Zeg het zelf telt ook een andere goede zin. Onder Zo kan het ook staan voorbeelden. De app kent niet elke goede zin; zei je het goed, dan mag je dat zelf aangeven.", "You can also say: in Say it yourself, a different correct sentence counts too. Under You can also say you see examples. The app doesn't know every correct sentence; if you said it right, you can say so yourself.", "So geht es auch: Bei Sag es selbst zählt auch ein anderer richtiger Satz. Unter So geht es auch stehen Beispiele. Die App kennt nicht jeden richtigen Satz; war deiner richtig, kannst du das selbst angeben.", "On peut aussi dire : dans Dis-le toi-même, une autre phrase correcte compte aussi. Tu trouves des exemples sous On peut aussi dire. L'application ne connaît pas toutes les phrases correctes ; si la tienne était bonne, tu peux l'indiquer."),
+          m("Beter luisteren op de iPhone: bij Zeg het zelf vergelijkt de app je opname met de goede zin en met een bekende fout. Bij twijfel vraagt de app je de zin nog eens te zeggen. Dat gebeurt op je toestel, zonder extra download. De app kan zich nog steeds vergissen; zei je het goed, dan mag je dat aangeven.", "Better listening on the iPhone: in Say it yourself, the app compares your recording with the correct sentence and with a common mistake. If in doubt, it asks you to say the sentence again. This happens on your device, with no extra download. The app can still be wrong; if you said it right, you can say so.", "Besseres Zuhören auf dem iPhone: Bei Sag es selbst vergleicht die App deine Aufnahme mit dem richtigen Satz und mit einem bekannten Fehler. Im Zweifel bittet sie dich, den Satz noch einmal zu sagen. Das passiert auf deinem Gerät, ohne zusätzlichen Download. Die App kann sich trotzdem irren; war es richtig, kannst du das angeben.", "Meilleure écoute sur l'iPhone : dans Dis-le toi-même, l'application compare ton enregistrement avec la phrase correcte et avec une erreur fréquente. En cas de doute, elle te demande de redire la phrase. Tout se passe sur ton appareil, sans téléchargement en plus. L'application peut encore se tromper ; si c'était juste, tu peux l'indiquer."),
           m("Streng op kleine fouten: typ je bij Zeg het zelf een zin, dan moet elk woord kloppen. Is er iets anders dan in de goede zinnen, dan staat er Bijna goed en komt de zin terug. Bij inspreken vraagt de app je een bekende fout eerst nog eens te zeggen, want de herkenning kan zich vergissen.", "Strict on small mistakes: if you type a sentence in Say it yourself, every word has to be right. If something differs from the correct sentences, you see Almost right and the sentence comes back. When you speak, the app first asks you to repeat a common mistake, because the recognition can be wrong.", "Genau bei kleinen Fehlern: Tippst du bei Sag es selbst einen Satz, muss jedes Wort stimmen. Weicht etwas von den richtigen Sätzen ab, steht dort Fast richtig und der Satz kommt zurück. Beim Sprechen bittet dich die App, einen bekannten Fehler erst noch einmal zu sagen, denn die Erkennung kann sich irren.", "Précis sur les petites fautes : si tu écris une phrase dans Dis-le toi-même, chaque mot doit être juste. Si quelque chose diffère des phrases correctes, tu vois Presque juste et la phrase revient. À l'oral, l'application te demande d'abord de répéter une erreur fréquente, car la reconnaissance peut se tromper."),
           m("Over jezelf (bij Leren): maak drie zinnen over je naam, je werk en je reis. Je naam komt terug in de oefengesprekken en je zinnen staan daar als extra antwoord.", "About you (in Learn): make three sentences about your name, your work and your trip. Your name appears in the practice conversations and your sentences are an extra answer there.", "Über dich (bei Lernen): Bilde drei Sätze über deinen Namen, deine Arbeit und deine Reise. Dein Name kommt in den Übungsgesprächen vor und deine Sätze stehen dort als zusätzliche Antwort.", "À propos de toi (dans Apprendre) : fais trois phrases sur ton prénom, ton travail et ton voyage. Ton prénom revient dans les conversations et tes phrases y sont une réponse en plus."),
           m("Meebewegend niveau: gaat Zeg het zelf twee keer heel makkelijk of twee keer moeilijk, dan stelt de app iets anders voor. Jij beslist. Je kiest het ook zelf bij Instellingen, Leren en gesprekken.", "Level that adapts: if Say it yourself goes very easily twice or is hard twice, the app suggests a change. You decide. You can also choose it in Settings, Learning and conversations.", "Mitwachsendes Niveau: Geht Sag es selbst zweimal sehr leicht oder zweimal schwer, schlägt die App etwas anderes vor. Du entscheidest. Du kannst es auch bei Einstellungen, Lernen und Gespräche wählen.", "Niveau qui s'adapte : si Dis-le toi-même est deux fois très facile ou deux fois difficile, l'application propose un changement. C'est toi qui décides. Tu peux aussi le choisir dans Réglages, Apprentissage et conversations."),
@@ -8246,7 +8312,7 @@
     });
     return w;
   }
-  window.OPD_TEST = { oordeel: function (id, d, t, sp, kort) { var z = { spraak: !!sp, tip: 0 }, x = { id: id, doel: d, kort: kort || "", wie: "Anna Jansen" }; zelfOordeel(z, x, t); return { goed: z.goed, bijna: z.bijna, fk: !!z.fk, wacht: z.wacht, kort: z.kort, ander: !!z.ander }; }, alt: altDelen, altZin: altZin, S: function () { return S; }, anders: function (d, t, w) { return zelfAnders({ id: d, doel: d, wie: w || "" }, t); }, score: function (d, t, w) { return zelfScore(d, t, w || "").score; }, voorbeelden: altVoorbeelden, opnBewaar: opnBewaar, opnAlles: opnAlles, klankPaar: klankPaar, zeg: function (z, x, t) { z.spraak = true; z.score = zelfScore(x.doel, t, ""); misTel(z, x); return z.tipw; }, pdf: function () { var o = ovRegels(); return Array.from(pdfMaak(o.r, o.r[0][1])); }, doelStand: doelStand, foutErbij: function (e, gl) { mijnFout(e, gl); }, refVan: refVan, render: function () { render(); }, tab: function () { return S.tab; }, naam: opdNaam, naamL: opdNaamL, stappen: OPD_STAPPEN, volgorde: opdVolgordeZinnen, beurten: opdBeurten, st: function () { return S.opd; },
+  window.OPD_TEST = { zelfKies: zelfKies, zsFouten: zsFouten, whLoad: whLoad, KIES: KIES, oordeel: function (id, d, t, sp, kort) { var z = { spraak: !!sp, tip: 0 }, x = { id: id, doel: d, kort: kort || "", wie: "Anna Jansen" }; zelfOordeel(z, x, t); return { goed: z.goed, bijna: z.bijna, fk: !!z.fk, wacht: z.wacht, kort: z.kort, ander: !!z.ander }; }, alt: altDelen, altZin: altZin, S: function () { return S; }, anders: function (d, t, w) { return zelfAnders({ id: d, doel: d, wie: w || "" }, t); }, score: function (d, t, w) { return zelfScore(d, t, w || "").score; }, voorbeelden: altVoorbeelden, opnBewaar: opnBewaar, opnAlles: opnAlles, klankPaar: klankPaar, zeg: function (z, x, t) { z.spraak = true; z.score = zelfScore(x.doel, t, ""); misTel(z, x); return z.tipw; }, pdf: function () { var o = ovRegels(); return Array.from(pdfMaak(o.r, o.r[0][1])); }, doelStand: doelStand, foutErbij: function (e, gl) { mijnFout(e, gl); }, refVan: refVan, render: function () { render(); }, tab: function () { return S.tab; }, naam: opdNaam, naamL: opdNaamL, stappen: OPD_STAPPEN, volgorde: opdVolgordeZinnen, beurten: opdBeurten, st: function () { return S.opd; },
     plekNu: function () { var x = S.opd && S.opd.item; return x ? opdFoutPlek(opdNaam(x.goed.es), opdNaam(x.fout.es)) : null; },
     open: function () { S.opd = null; S.tab = "leren"; S.lMode = "opdrachten"; render(); },
     ga: function (naam) { if (S.opd) { opdStart(S.opd.scene, OPD_STAPPEN.indexOf(naam), S.opd.niv); render(); } }, start: opdStart, fouten: opdFouten, vast: opdVast };   // voor de test

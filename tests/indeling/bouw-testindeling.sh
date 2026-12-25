@@ -59,3 +59,5 @@ python3 /home/claude/werk/ronde3/patch-ronde3.py $DOEL
 python3 /home/claude/werk/ronde4/patch-ronde4.py $DOEL
 # Ronde 5: Zeg het zelf nauwkeuriger beoordelen (alleen testversie)
 python3 /home/claude/werk/ronde5/patch-ronde5.py $DOEL
+# Ronde 6: kiezen tussen goede zin en bekende fout bij Zeg het zelf (alleen testversie)
+python3 /home/claude/werk/ronde6/patch-ronde6.py $DOEL
