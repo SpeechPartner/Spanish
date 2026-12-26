@@ -3828,7 +3828,44 @@
   }
 
   // Zinnen > Per werkwoord: zelfde opbouw als Per situatie; drie delen met elk drie zinnen (js/werkwoorden.js)
-  function wkLijst() { return WERKWOORDEN.filter(function (w) { return !w.voor || w.voor === sitDoel(); }); }
+  // Welke werkwoorden gebruik je zelf? Alleen aantallen, op het toestel. Bron: wat je zegt, typt of vertaalt.
+  var WK_MAX = 10, WK_VANAF = 2, WK_HULP = ["zijn", "estar", "hebben", "kunnen", "willen", "moeten", "gaan"], WK_RE = {},
+    WK_NIET = { nl: / (een|geen|de|mijn|jouw|je|nog een) (vraag|bel) | (het|mijn|je|jouw|lekker) eten | (mijn|het|jouw|je|naar|van|geen) werk | (de|geen) kosten /g, en: / (a|the|my|your|no) (question|call|book|drink|work|walk|look) | (at|to|from) work /g, de: / (eine|die|meine|deine|keine) (frage|kosten) /g, fr: / (le|mon|ton|une?|la) (travail|aide|demande) | d aide | est ce /g, es: / (una|la|mi|tu|ninguna) (reserva|pregunta|comida|ayuda|cuenta|compra) | (el|al|mi|tu|un|nuevo) trabajo /g };
+  function wkSchoon(t) { return " " + String(t).toLowerCase().replace(/[’']/g, " ").replace(/[^a-z0-9\u00c0-\u024f]+/g, " ") + " "; }
+  function wkIn(tekst, l) {
+    var k = ["nl", "en", "de", "fr", "es"].indexOf(l) + 1, uit = []; if (!k) return uit;
+    var t = wkSchoon(tekst).replace(WK_NIET[l], " "); if (l === "en") t = t.replace(/ (would|d) (really )?like /g, " want ");
+    if (!WK_RE[l]) WK_RE[l] = WERKVORMEN.map(function (r) { return [r[0], new RegExp(" (?:" + r[k].split(" ").map(function (w) { return w.replace(/_/g, " ").replace(/…/g, "(?: .*?)? "); }).join("|") + ") ")]; });
+    WK_RE[l].forEach(function (r) {
+      if (r[0] === "estar" && l !== "es") return;
+      if (r[1].test(t)) { uit.push(r[0]); t = t.replace(r[1], " "); }
+    });
+    // "Ik wil een kaartje kopen" telt voor kopen, niet voor willen
+    var hulp = l === "en" ? WK_HULP.concat("doen") : WK_HULP, echt = uit.filter(function (x) { return hulp.indexOf(x) < 0; });
+    if (!echt.length && l === "en" && uit.length > 1) echt = uit.filter(function (x) { return x !== "doen"; });
+    return echt.length ? echt : uit;
+  }
+  function wkTel(tekst, l) {
+    var s = wkSchoon(tekst); if (!s.trim() || S.wkLaatst === s) return; S.wkLaatst = s;
+    var ids = wkIn(tekst, l); if (!ids.length) return;
+    var tel = store.get("werkwoordTel", {}); ids.forEach(function (x) { tel[x] = (tel[x] || 0) + 1; }); store.set("werkwoordTel", tel);
+  }
+  // Jouw werkwoorden eerst (hoogstens 10, vanaf twee keer), daarna de vaste volgorde
+  function wkEigen(l) {
+    var tel = store.get("werkwoordTel", {}) || {};
+    return l.map(function (w, i) { return [tel[w.id] || 0, i, w]; }).filter(function (x) { return x[0] >= WK_VANAF; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).slice(0, WK_MAX).map(function (x) { return x[2]; });
+  }
+  function wkLijst() {
+    var l = WERKWOORDEN.filter(function (w) { return !w.voor || w.voor === sitDoel(); }), e = wkEigen(l), uit = e.concat(l.filter(function (w) { return e.indexOf(w) < 0; }));
+    uit.eigen = e.length; return uit;
+  }
+  function wkOpties(sel, l, i) {
+    var maak = function (doel, x, k) { var o = document.createElement("option"); o.value = String(k); o.textContent = (k + 1) + ". " + wkNaam(x); if (k === i) o.selected = true; doel.appendChild(o); };
+    if (!l.eigen) { l.forEach(function (x, k) { maak(sel, x, k); }); return; }
+    var a = document.createElement("optgroup"), b = document.createElement("optgroup");
+    a.label = L(m("Jouw werkwoorden", "Your verbs", "Deine Verben", "Tes verbes")); b.label = L(m("Meest gebruikt", "Most used", "Am häufigsten", "Les plus utilisés"));
+    l.forEach(function (x, k) { maak(k < l.eigen ? a : b, x, k); }); sel.appendChild(a); sel.appendChild(b);
+  }
   function wkNaam(w) { var e = w.inf[lang] || w.inf.nl, d = w.inf[sitDoel()]; return e === d ? d : e + " · " + d; }
   function viewPerWerkwoord() {
     var w = el("div"), l = wkLijst(), n = l.length, i = Math.max(0, l.findIndex(function (x) { return x.id === S.wkSel; })), v = l[i];
@@ -3838,7 +3875,7 @@
     vor.setAttribute("aria-label", L(m("Vorig werkwoord", "Previous verb", "Vorheriges Verb", "Verbe précédent")));
     vol.setAttribute("aria-label", L(m("Volgend werkwoord", "Next verb", "Nächstes Verb", "Verbe suivant")));
     sel.className = "sit-select"; sel.setAttribute("aria-label", L(m("Werkwoord", "Verb", "Verb", "Verbe")));
-    l.forEach(function (x, k) { var o = document.createElement("option"); o.value = String(k); o.textContent = (k + 1) + ". " + wkNaam(x); if (k === i) o.selected = true; sel.appendChild(o); });
+    wkOpties(sel, l, i);
     sel.onchange = function () { kies(+sel.value); };
     rij.appendChild(vor); rij.appendChild(sel); rij.appendChild(vol); w.appendChild(rij);
     w.appendChild(el("h2", "", (i + 1) + ". " + wkNaam(v)));
@@ -5624,7 +5661,7 @@
   function showTranslation() {
     if (S.tab === "gesprek") { startChatFromTop(); return; }
     var box = document.getElementById("transOut");
-    var r = translateText(document.getElementById("vtxt").value);
+    var r = translateText(document.getElementById("vtxt").value); if (r) wkTel(document.getElementById("vtxt").value, lang);
     box.hidden = false;
     box.innerHTML = "";
     var close = el("button", "close", "×");
@@ -6842,7 +6879,8 @@
           m("Tik op het sterretje ☆ bij een gebouwde zin om hem te bewaren in Mijn zinnen.", "Tap the star ☆ next to a built sentence to keep it in My sentences.", "Tippe auf das Sternchen ☆ neben einem gebauten Satz, um ihn in Meine Sätze zu speichern.", "Touche l'étoile ☆ à côté d'une phrase construite pour la garder dans Mes phrases.")] },
     { n: m("Per werkwoord", "By verb", "Nach Verb", "Par verbe"),
       w: m("Zinnen met een werkwoord dat je vaak nodig hebt.", "Sentences with a verb you often need.", "Sätze mit einem Verb, das du oft brauchst.", "Des phrases avec un verbe dont tu as souvent besoin."),
-      k: [m("Bij Praten > Zinnen kies je Per werkwoord. De meest gebruikte werkwoorden staan bovenaan.", "In Talk > Sentences, choose By verb. The most used verbs come first.", "Unter Sprechen > Sätze wählst du Nach Verb. Die häufigsten Verben stehen oben.", "Dans Parler > Phrases, choisis Par verbe. Les verbes les plus utilisés sont en haut."),
+      k: [m("Bij Praten > Zinnen kies je Per werkwoord. Je kiest uit 50 werkwoorden die je vaak nodig hebt.", "In Talk > Sentences, choose By verb. You choose from 50 verbs you often need.", "Unter Sprechen > Sätze wählst du Nach Verb. Du wählst aus 50 Verben, die du oft brauchst.", "Dans Parler > Phrases, choisis Par verbe. Tu choisis parmi 50 verbes dont tu as souvent besoin."),
+          m("Werkwoorden die je zelf vaak zegt of vertaalt, komen bovenaan bij Jouw werkwoorden. De app telt dit alleen op je telefoon en bewaart alleen aantallen, geen zinnen.", "Verbs you often say or translate yourself appear at the top under Your verbs. The app only counts this on your phone and only keeps numbers, not sentences.", "Verben, die du selbst oft sagst oder übersetzt, stehen oben unter Deine Verben. Die App zählt das nur auf deinem Handy und speichert dafür nur Zahlen, keine Sätze.", "Les verbes que tu dis ou traduis souvent apparaissent en haut, sous Tes verbes. L'application compte cela uniquement sur ton téléphone et ne garde que des nombres, pas de phrases."),
           m("Eerst zie je wat jij kunt vertellen of vragen. Daaronder staat telkens een zin van de ander, met jouw reactie eronder.", "First you see what you can tell or ask. Below that, each time a sentence from the other person, with your response under it.", "Zuerst siehst du, was du erzählen oder fragen kannst. Darunter steht jeweils ein Satz der anderen Person, mit deiner Reaktion darunter.", "D'abord, tu vois ce que tu peux raconter ou demander. En dessous, chaque fois une phrase de l'autre personne, avec ta réaction."),
           m("Tik op het luidsprekertje om te luisteren, op ☆ om een zin te bewaren en op ⚑ als een vertaling niet klopt.", "Tap the speaker to listen, ☆ to save a sentence and ⚑ if a translation is wrong.", "Tippe auf den Lautsprecher zum Anhören, auf ☆ zum Speichern und auf ⚑, wenn eine Übersetzung nicht stimmt.", "Touche le haut-parleur pour écouter, ☆ pour garder une phrase et ⚑ si une traduction est fausse.")] },
     { n: m("Leren", "Learn", "Lernen", "Apprendre"),
@@ -7148,6 +7186,7 @@
   function gIkZegt(raw) {
     raw = String(raw || "").trim();
     if (!raw) return false;
+    wkTel(raw, lang);
     // Komt de getypte zin overeen met een snel antwoord bij de laatste beurt? Dan dat antwoord ("Heel goed, en met jou?" = "Muy bien, ¿y tú?")
     var lastP = null;
     for (var li = S.convo.length - 1; li >= 0; li--) { if (!S.convo[li].me) { lastP = S.convo[li]; break; } }
@@ -7195,6 +7234,7 @@
   function gZeg(t, o) {
     if (t && t.help) { pickHelp(t, o); return; }
     if (gOpen(o)) return;
+    wkTel(o.es, sitDoel());
     if (typeof SIT !== "undefined") SIT.zet(o.es, sitDoel());
     S.convo.push({ me: true, es: o.es, m: o.m });
     if (o.gond) gondGezegd(o.gond);

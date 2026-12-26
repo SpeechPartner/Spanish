@@ -1,0 +1,40 @@
+{
+"oud": [
+"Bij Praten > Zinnen kies je Per werkwoord. De meest gebruikte werkwoorden staan bovenaan.",
+"In Talk > Sentences, choose By verb. The most used verbs come first.",
+"Unter Sprechen > Sätze wählst du Nach Verb. Die häufigsten Verben stehen oben.",
+"Dans Parler > Phrases, choisis Par verbe. Les verbes les plus utilisés sont en haut."
+],
+"h1": [
+"Bij Praten > Zinnen kies je Per werkwoord. Je kiest uit 50 werkwoorden die je vaak nodig hebt.",
+"In Talk > Sentences, choose By verb. You choose from 50 verbs you often need.",
+"Unter Sprechen > Sätze wählst du Nach Verb. Du wählst aus 50 Verben, die du oft brauchst.",
+"Dans Parler > Phrases, choisis Par verbe. Tu choisis parmi 50 verbes dont tu as souvent besoin.",
+"En Hablar > Frases, elige Por verbo. Eliges entre 50 verbos que necesitas a menudo."
+],
+"h2": [
+"Werkwoorden die je zelf vaak zegt of vertaalt, komen bovenaan bij Jouw werkwoorden. De app telt dit alleen op je telefoon en bewaart alleen aantallen, geen zinnen.",
+"Verbs you often say or translate yourself appear at the top under Your verbs. The app only counts this on your phone and only keeps numbers, not sentences.",
+"Verben, die du selbst oft sagst oder übersetzt, stehen oben unter Deine Verben. Die App zählt das nur auf deinem Handy und speichert dafür nur Zahlen, keine Sätze.",
+"Les verbes que tu dis ou traduis souvent apparaissent en haut, sous Tes verbes. L'application compte cela uniquement sur ton téléphone et ne garde que des nombres, pas de phrases.",
+"Los verbos que dices o traduces a menudo aparecen arriba, en Tus verbos. La aplicación solo lo cuenta en tu teléfono y solo guarda números, no frases."
+],
+"privacy": [
+[
+"<li>je voortgang en de zinnen die je als begrepen of gekend hebt aangemerkt;</li>",
+"<li>hoe vaak je veelgebruikte werkwoorden zegt of vertaalt: alleen aantallen, geen zinnen;</li>"
+],
+[
+"<li>your progress and the sentences you have marked as understood or known;</li>",
+"<li>how often you say or translate common verbs: only numbers, no sentences;</li>"
+],
+[
+"<li>deinen Fortschritt und die Sätze, die du als verstanden oder gekonnt markiert hast;</li>",
+"<li>wie oft du häufige Verben sagst oder übersetzt: nur Zahlen, keine Sätze;</li>"
+],
+[
+"<li>ta progression et les phrases que tu as marquées comme comprises ou connues ;</li>",
+"<li>combien de fois tu dis ou traduis des verbes courants : seulement des nombres, aucune phrase ;</li>"
+]
+]
+}

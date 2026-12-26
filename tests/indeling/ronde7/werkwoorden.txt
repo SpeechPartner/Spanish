@@ -110,3 +110,403 @@ a|Ik neem altijd suiker in mijn koffie.|I always take sugar in my coffee.|Ich ne
 r|Ik niet, ik neem alleen melk.|I don't, I just take milk.|Ich nicht, ich nehme nur Milch.|Moi non, je prends seulement du lait.|Yo no, solo lo tomo con leche.
 a|Neem deze pillen twee keer per dag.|Take these pills twice a day.|Nimm diese Tabletten zweimal am Tag.|Prends ces comprimés deux fois par jour.|Toma estas pastillas dos veces al día.
 r|Neem ik ze voor het eten?|Do I take them before meals?|Nehme ich sie vor dem Essen?|Je les prends avant le repas ?|¿Las tomo antes de comer?
+@zeggen|zeggen|to say|sagen|dire|decir
+ik|Hoe zeg je dat in jouw taal?|How do you say that in your language?|Wie sagt man das in deiner Sprache?|Comment on dit ça dans ta langue ?|¿Cómo se dice eso en tu idioma?
+ik|Ik zeg het nog een keer.|I'll say it again.|Ich sage es noch einmal.|Je le dis encore une fois.|Lo digo otra vez.
+ik|Wat zegt hij?|What is he saying?|Was sagt er?|Qu'est-ce qu'il dit ?|¿Qué dice él?
+a|Wat zeg je?|What did you say?|Was hast du gesagt?|Qu'est-ce que tu dis ?|¿Qué dices?
+r|Ik zeg dat het koud is.|I'm saying it's cold.|Ich sage, dass es kalt ist.|Je dis qu'il fait froid.|Digo que hace frío.
+a|Zeg het als je hulp nodig hebt.|Say so if you need help.|Sag es, wenn du Hilfe brauchst.|Dis-le si tu as besoin d'aide.|Dilo si necesitas ayuda.
+r|Dank je, ik zeg het meteen.|Thanks, I'll say so right away.|Danke, ich sage es sofort.|Merci, je le dis tout de suite.|Gracias, lo digo enseguida.
+a|Mijn broer zegt dat het regent.|My brother says it's raining.|Mein Bruder sagt, dass es regnet.|Mon frère dit qu'il pleut.|Mi hermano dice que llueve.
+r|Zegt hij ook hoelang nog?|Does he say how much longer?|Sagt er auch, wie lange noch?|Il dit aussi pour combien de temps ?|¿Dice también cuánto tiempo más?
+@zien|zien|to see|sehen|voir|ver
+ik|Ik zie de bus al.|I can see the bus already.|Ich sehe den Bus schon.|Je vois déjà le bus.|Ya veo el autobús.
+ik|Zie je dat gebouw?|Do you see that building?|Siehst du das Gebäude?|Tu vois ce bâtiment ?|¿Ves ese edificio?
+ik|Ik zie het niet goed.|I can't see it well.|Ich sehe es nicht gut.|Je ne le vois pas bien.|No lo veo bien.
+a|Zie je de kerk daar?|Do you see the church there?|Siehst du die Kirche dort?|Tu vois l'église là-bas ?|¿Ves la iglesia allí?
+r|Ja, ik zie hem.|Yes, I see it.|Ja, ich sehe sie.|Oui, je la vois.|Sí, la veo.
+a|Wanneer zien we elkaar weer?|When will we see each other again?|Wann sehen wir uns wieder?|Quand est-ce qu'on se voit ?|¿Cuándo nos vemos otra vez?
+r|We zien elkaar zaterdag.|We'll see each other on Saturday.|Wir sehen uns am Samstag.|On se voit samedi.|Nos vemos el sábado.
+a|Ik zie mijn vrienden vaak.|I see my friends often.|Ich sehe meine Freunde oft.|Je vois souvent mes amis.|Veo mucho a mis amigos.
+r|Zie je ze ook vandaag?|Are you seeing them today too?|Siehst du sie heute auch?|Tu les vois aussi aujourd'hui ?|¿Los ves también hoy?
+@geven|geven|to give|geben|donner|dar
+ik|Ik geef je mijn adres.|I'll give you my address.|Ich gebe dir meine Adresse.|Je te donne mon adresse.|Te doy mi dirección.
+ik|Geef je mij het zout?|Will you give me the salt?|Gibst du mir das Salz?|Tu me donnes le sel ?|¿Me das la sal?
+ik|Ik geef vanavond een feestje.|I'm giving a party tonight.|Ich gebe heute Abend eine Party.|Je donne une fête ce soir.|Esta noche doy una fiesta.
+a|Geef je mij je nummer?|Will you give me your number?|Gibst du mir deine Nummer?|Tu me donnes ton numéro ?|¿Me das tu número?
+r|Ja, ik geef het je zo.|Yes, I'll give it to you in a moment.|Ja, ich gebe sie dir gleich.|Oui, je te le donne tout de suite.|Sí, ahora te lo doy.
+a|Wat geef je haar voor haar verjaardag?|What are you giving her for her birthday?|Was gibst du ihr zum Geburtstag?|Tu lui donnes quoi pour son anniversaire ?|¿Qué le das por su cumpleaños?
+r|Ik geef haar een boek.|I'm giving her a book.|Ich gebe ihr ein Buch.|Je lui donne un livre.|Le doy un libro.
+a|Ik geef je mijn jas.|I'll give you my coat.|Ich gebe dir meine Jacke.|Je te donne ma veste.|Te doy mi chaqueta.
+r|Dank je, ik geef hem morgen terug.|Thanks, I'll give it back tomorrow.|Danke, ich gebe sie morgen zurück.|Merci, je te la donne demain.|Gracias, te la doy mañana.
+@vinden|vinden|to find|finden|trouver|encontrar
+ik|Ik vind mijn sleutels niet.|I can't find my keys.|Ich finde meine Schlüssel nicht.|Je ne trouve pas mes clés.|No encuentro mis llaves.
+ik|Waar vind ik een apotheek?|Where can I find a pharmacy?|Wo finde ich eine Apotheke?|Où est-ce que je trouve une pharmacie ?|¿Dónde encuentro una farmacia?
+ik|Ik vind de straat niet.|I can't find the street.|Ich finde die Straße nicht.|Je ne trouve pas la rue.|No encuentro la calle.
+a|Kun je het makkelijk vinden?|Can you find it easily?|Kannst du es leicht finden?|Tu le trouves facilement ?|¿Lo encuentras fácilmente?
+r|Nee, ik vind de ingang niet.|No, I can't find the entrance.|Nein, ich finde den Eingang nicht.|Non, je ne trouve pas l'entrée.|No, no encuentro la entrada.
+a|Ik vind mijn bril nergens.|I can't find my glasses anywhere.|Ich finde meine Brille nirgends.|Je ne trouve mes lunettes nulle part.|No encuentro mis gafas en ningún sitio.
+r|Kijk, zo vind je hem wel.|Look, this way you'll find them.|Schau, so findest du sie bestimmt.|Regarde, comme ça tu les trouves.|Mira, así las encuentras.
+a|Hier vind je goedkope kleren.|You can find cheap clothes here.|Hier findest du billige Kleidung.|Ici, tu trouves des vêtements pas chers.|Aquí encuentras ropa barata.
+r|Fijn. Vind ik hier ook schoenen?|Great. Can I find shoes here too?|Schön. Finde ich hier auch Schuhe?|Super. Je trouve aussi des chaussures ici ?|Qué bien. ¿Encuentro aquí también zapatos?
+@denken|denken|to think|denken|penser|pensar
+ik|Ik denk aan je.|I'm thinking of you.|Ich denke an dich.|Je pense à toi.|Pienso en ti.
+ik|Wat denk je?|What do you think?|Was denkst du?|Qu'est-ce que tu penses ?|¿Qué piensas?
+ik|Ik denk vaak aan thuis.|I often think of home.|Ich denke oft an zu Hause.|Je pense souvent à la maison.|Pienso mucho en mi casa.
+a|Waar denk je aan?|What are you thinking about?|Woran denkst du?|À quoi tu penses ?|¿En qué piensas?
+r|Ik denk aan de vakantie.|I'm thinking about the holidays.|Ich denke an den Urlaub.|Je pense aux vacances.|Pienso en las vacaciones.
+a|Denk je dat het goed is?|Do you think it's right?|Denkst du, dass es richtig ist?|Tu penses que c'est bien ?|¿Piensas que está bien?
+r|Ja, ik denk van wel.|Yes, I think so.|Ja, ich denke schon.|Oui, je pense.|Sí, pienso que sí.
+a|Ik denk dat de winkel dicht is.|I think the shop is closed.|Ich denke, dass der Laden zu ist.|Je pense que le magasin est fermé.|Pienso que la tienda está cerrada.
+r|Echt? Ik denk dat hij open is.|Really? I think it's open.|Wirklich? Ich denke, er ist offen.|Vraiment ? Je pense qu'il est ouvert.|¿De verdad? Pienso que está abierta.
+@houden|houden van|to like|mögen|aimer|gustar
+ik|Ik hou van muziek.|I like music.|Ich mag Musik.|J'aime la musique.|Me gusta la música.
+ik|Hou je van films?|Do you like films?|Magst du Filme?|Tu aimes les films ?|¿Te gustan las películas?
+ik|Ik hou niet van vis.|I don't like fish.|Ich mag keinen Fisch.|Je n'aime pas le poisson.|No me gusta el pescado.
+a|Hou je van voetbal?|Do you like football?|Magst du Fußball?|Tu aimes le foot ?|¿Te gusta el fútbol?
+r|Nee, ik hou meer van tennis.|No, I like tennis better.|Nein, ich mag lieber Tennis.|Non, j'aime mieux le tennis.|No, me gusta más el tenis.
+a|Van welk eten hou je?|What food do you like?|Welches Essen magst du?|Tu aimes quels plats ?|¿Qué comida te gusta?
+r|Ik hou van pasta en salade.|I like pasta and salad.|Ich mag Nudeln und Salat.|J'aime les pâtes et la salade.|Me gusta la pasta con ensalada.
+a|Mijn kinderen houden van dieren.|My children like animals.|Meine Kinder mögen Tiere.|Mes enfants aiment les animaux.|A mis hijos les gustan los animales.
+r|Houden ze ook van honden?|Do they like dogs too?|Mögen sie auch Hunde?|Ils aiment aussi les chiens ?|¿Les gustan también los perros?
+@praten|praten|to talk|sprechen|parler|hablar
+ik|Ik praat met mijn baas.|I'm talking to my boss.|Ich spreche mit meinem Chef.|Je parle avec mon chef.|Hablo con mi jefe.
+ik|Kunnen we even praten?|Can we talk for a moment?|Können wir kurz sprechen?|On peut parler un moment ?|¿Podemos hablar un momento?
+ik|Je praat te snel voor mij.|You talk too fast for me.|Du sprichst zu schnell für mich.|Tu parles trop vite pour moi.|Hablas demasiado rápido para mí.
+a|Met wie praat je?|Who are you talking to?|Mit wem sprichst du?|Tu parles avec qui ?|¿Con quién hablas?
+r|Ik praat met de buurvrouw.|I'm talking to the neighbour.|Ich spreche mit der Nachbarin.|Je parle avec la voisine.|Hablo con la vecina.
+a|Praat je vaak met je familie?|Do you often talk to your family?|Sprichst du oft mit deiner Familie?|Tu parles souvent avec ta famille ?|¿Hablas mucho con tu familia?
+r|Ja, we praten elke zondag.|Yes, we talk every Sunday.|Ja, wir sprechen jeden Sonntag.|Oui, on se parle tous les dimanches.|Sí, hablamos todos los domingos.
+a|Ze praten over het weer.|They're talking about the weather.|Sie sprechen über das Wetter.|Ils parlent de la météo.|Hablan del tiempo.
+r|O, daar praat ik ook graag over!|Oh, I like to talk about that too!|Oh, darüber spreche ich auch gern!|Oh, moi aussi, j'aime bien en parler !|¡Ah, a mí también me gusta hablar de eso!
+@vragen|vragen|to ask|fragen|demander|preguntar
+ik|Ik vraag het aan mijn collega.|I'll ask my colleague.|Ich frage meinen Kollegen.|Je demande à mon collègue.|Le pregunto a mi compañero.
+ik|Vraag jij de weg?|Will you ask for directions?|Fragst du nach dem Weg?|Tu demandes le chemin ?|¿Preguntas tú por el camino?
+ik|Ik vraag naar de prijs.|I'll ask about the price.|Ich frage nach dem Preis.|Je demande le prix.|Pregunto el precio.
+a|Mag ik je iets vragen?|Can I ask you something?|Darf ich dich etwas fragen?|Je peux te demander quelque chose ?|¿Te puedo preguntar algo?
+r|Natuurlijk, vraag maar.|Of course, just ask.|Natürlich, frag nur.|Bien sûr, demande.|Claro, pregunta.
+a|Ze vraagt hoe laat je komt.|She's asking what time you're coming.|Sie fragt, wann du kommst.|Elle demande à quelle heure tu arrives.|Pregunta a qué hora vienes.
+r|Waarom vraagt ze dat?|Why is she asking that?|Warum fragt sie das?|Pourquoi elle demande ça ?|¿Por qué pregunta eso?
+a|Wie vraagt het aan de ober?|Who's going to ask the waiter?|Wer fragt den Kellner?|Qui demande au serveur ?|¿Quién le pregunta al camarero?
+r|Ik vraag het wel.|I'll ask.|Ich frage ihn.|C'est moi qui demande.|Le pregunto yo.
+@kennen|kennen|to know|kennen|connaître|conocer
+ik|Ik ken deze stad niet.|I don't know this city.|Ich kenne diese Stadt nicht.|Je ne connais pas cette ville.|No conozco esta ciudad.
+ik|Ken je een goed restaurant?|Do you know a good restaurant?|Kennst du ein gutes Restaurant?|Tu connais un bon restaurant ?|¿Conoces un buen restaurante?
+ik|We kennen elkaar van het werk.|We know each other from work.|Wir kennen uns von der Arbeit.|On se connaît du travail.|Nos conocemos del trabajo.
+a|Ken je mijn man?|Do you know my husband?|Kennst du meinen Mann?|Tu connais mon mari ?|¿Conoces a mi marido?
+r|Nee, ik ken hem nog niet.|No, I don't know him yet.|Nein, ich kenne ihn noch nicht.|Non, je ne le connais pas encore.|No, todavía no lo conozco.
+a|Ken je dit liedje?|Do you know this song?|Kennst du dieses Lied?|Tu connais cette chanson ?|¿Conoces esta canción?
+r|Ja, ik ken het van de radio.|Yes, I know it from the radio.|Ja, ich kenne es aus dem Radio.|Oui, je la connais de la radio.|Sí, la conozco de la radio.
+a|Ik ken iedereen in deze straat.|I know everyone in this street.|Ich kenne jeden in dieser Straße.|Je connais tout le monde dans cette rue.|Conozco a todos en esta calle.
+r|Ken je dan ook de bakker?|Do you know the baker too?|Kennst du dann auch den Bäcker?|Tu connais aussi le boulanger ?|¿Conoces también al panadero?
+@begrijpen|begrijpen|to understand|verstehen|comprendre|entender
+ik|Ik begrijp de vraag niet.|I don't understand the question.|Ich verstehe die Frage nicht.|Je ne comprends pas la question.|No entiendo la pregunta.
+ik|Begrijp je wat ik bedoel?|Do you understand what I mean?|Verstehst du, was ich meine?|Tu comprends ce que je veux dire ?|¿Entiendes lo que quiero decir?
+ik|Ik begrijp maar een paar woorden.|I only understand a few words.|Ich verstehe nur ein paar Wörter.|Je comprends seulement quelques mots.|Solo entiendo algunas palabras.
+a|Begrijp je mij goed?|Do you understand me well?|Verstehst du mich gut?|Tu me comprends bien ?|¿Me entiendes bien?
+r|Ja, ik begrijp je goed.|Yes, I understand you well.|Ja, ich verstehe dich gut.|Oui, je te comprends bien.|Sí, te entiendo bien.
+a|Ik begrijp dit formulier niet.|I don't understand this form.|Ich verstehe dieses Formular nicht.|Je ne comprends pas ce formulaire.|No entiendo este formulario.
+r|Welk deel begrijp je niet?|Which part don't you understand?|Welchen Teil verstehst du nicht?|Tu ne comprends pas quelle partie ?|¿Qué parte no entiendes?
+a|Begrijp je de regels?|Do you understand the rules?|Verstehst du die Regeln?|Tu comprends les règles ?|¿Entiendes las reglas?
+r|Nee, ik begrijp ze nog niet.|No, I don't understand them yet.|Nein, ich verstehe sie noch nicht.|Non, je ne les comprends pas encore.|No, todavía no las entiendo.
+@nodig|nodig hebben|to need|brauchen|avoir besoin de|necesitar
+ik|Ik heb hulp nodig.|I need help.|Ich brauche Hilfe.|J'ai besoin d'aide.|Necesito ayuda.
+ik|Heb je nog iets nodig?|Do you need anything else?|Brauchst du noch etwas?|Tu as encore besoin de quelque chose ?|¿Necesitas algo más?
+ik|Ik heb een dokter nodig.|I need a doctor.|Ich brauche einen Arzt.|J'ai besoin d'un médecin.|Necesito un médico.
+a|Heb je een tas nodig?|Do you need a bag?|Brauchst du eine Tüte?|Tu as besoin d'un sac ?|¿Necesitas una bolsa?
+r|Nee, ik heb geen tas nodig.|No, I don't need a bag.|Nein, ich brauche keine Tüte.|Non, je n'ai pas besoin de sac.|No, no necesito bolsa.
+a|Hoeveel tijd heb je nodig?|How much time do you need?|Wie viel Zeit brauchst du?|Tu as besoin de combien de temps ?|¿Cuánto tiempo necesitas?
+r|Ik heb tien minuten nodig.|I need ten minutes.|Ich brauche zehn Minuten.|J'ai besoin de dix minutes.|Necesito diez minutos.
+a|We hebben nog melk nodig.|We still need milk.|Wir brauchen noch Milch.|On a encore besoin de lait.|Todavía necesitamos leche.
+r|Hebben we ook eieren nodig?|Do we need eggs too?|Brauchen wir auch Eier?|On a aussi besoin d'œufs ?|¿Necesitamos también huevos?
+@eten|eten|to eat|essen|manger|comer
+ik|Ik eet geen vlees.|I don't eat meat.|Ich esse kein Fleisch.|Je ne mange pas de viande.|No como carne.
+ik|Wat eten we vandaag?|What are we eating today?|Was essen wir heute?|On mange quoi aujourd'hui ?|¿Qué comemos hoy?
+ik|Ik eet meestal om één uur.|I usually eat at one.|Ich esse meistens um eins.|Je mange d'habitude à une heure.|Normalmente como a la una.
+a|Eet je mee?|Are you eating with us?|Isst du mit?|Tu manges avec nous ?|¿Comes con nosotros?
+r|Graag, ik eet alles.|Yes please, I eat everything.|Gern, ich esse alles.|Volontiers, je mange de tout.|Con gusto, como de todo.
+a|Eet je graag pittig?|Do you like to eat spicy food?|Isst du gern scharf?|Tu aimes manger épicé ?|¿Te gusta comer picante?
+r|Nee, ik eet liever mild.|No, I prefer to eat mild food.|Nein, ich esse lieber mild.|Non, je préfère manger doux.|No, prefiero comer suave.
+a|Wij eten altijd laat.|We always eat late.|Wir essen immer spät.|On mange toujours tard.|Siempre comemos tarde.
+r|Hoe laat eten jullie dan?|So what time do you eat?|Wann esst ihr denn?|Vous mangez à quelle heure alors ?|¿A qué hora coméis entonces?
+@drinken|drinken|to drink|trinken|boire|beber
+ik|Ik drink geen alcohol.|I don't drink alcohol.|Ich trinke keinen Alkohol.|Je ne bois pas d'alcool.|No bebo alcohol.
+ik|Wat drink jij?|What are you drinking?|Was trinkst du?|Tu bois quoi ?|¿Qué bebes?
+ik|Ik drink graag thee.|I like to drink tea.|Ich trinke gern Tee.|J'aime boire du thé.|Me gusta beber té.
+a|Wat wil je drinken?|What would you like to drink?|Was möchtest du trinken?|Qu'est-ce que tu veux boire ?|¿Qué quieres beber?
+r|Ik drink alleen water.|I'm just drinking water.|Ich trinke nur Wasser.|Je bois seulement de l'eau.|Solo bebo agua.
+a|Drink je melk?|Do you drink milk?|Trinkst du Milch?|Tu bois du lait ?|¿Bebes leche?
+r|Nee, ik drink nooit melk.|No, I never drink milk.|Nein, ich trinke nie Milch.|Non, je ne bois jamais de lait.|No, nunca bebo leche.
+a|Je moet veel drinken vandaag.|You have to drink a lot today.|Du musst heute viel trinken.|Tu dois boire beaucoup aujourd'hui.|Hoy tienes que beber mucho.
+r|Ja, ik drink al de hele dag water.|Yes, I've been drinking water all day.|Ja, ich trinke schon den ganzen Tag Wasser.|Oui, je bois de l'eau toute la journée.|Sí, bebo agua todo el día.
+@kopen|kopen|to buy|kaufen|acheter|comprar
+ik|Ik koop een kaartje.|I'm buying a ticket.|Ich kaufe eine Fahrkarte.|J'achète un billet.|Compro un billete.
+ik|Waar koop je dat?|Where do you buy that?|Wo kaufst du das?|Tu achètes ça où ?|¿Dónde compras eso?
+ik|Ik wil een cadeau kopen.|I want to buy a present.|Ich will ein Geschenk kaufen.|Je veux acheter un cadeau.|Quiero comprar un regalo.
+a|Koop je deze trui?|Are you buying this jumper?|Kaufst du diesen Pullover?|Tu achètes ce pull ?|¿Compras este jersey?
+r|Ja, ik koop de blauwe.|Yes, I'm buying the blue one.|Ja, ich kaufe den blauen.|Oui, j'achète le bleu.|Sí, compro el azul.
+a|Wie koopt het brood?|Who's buying the bread?|Wer kauft das Brot?|Qui achète le pain ?|¿Quién compra el pan?
+r|Ik koop het onderweg.|I'll buy it on the way.|Ich kaufe es unterwegs.|Je l'achète en chemin.|Lo compro de camino.
+a|Wij kopen een nieuw huis.|We're buying a new house.|Wir kaufen ein neues Haus.|On achète une nouvelle maison.|Compramos una casa nueva.
+r|Wat leuk! Waar kopen jullie het?|How nice! Where are you buying it?|Wie schön! Wo kauft ihr es?|Super ! Vous l'achetez où ?|¡Qué bien! ¿Dónde la compráis?
+@betalen|betalen|to pay|bezahlen|payer|pagar
+ik|Ik betaal met de kaart.|I'll pay by card.|Ich bezahle mit Karte.|Je paie par carte.|Pago con tarjeta.
+ik|Waar moet ik betalen?|Where do I have to pay?|Wo muss ich bezahlen?|Où est-ce que je dois payer ?|¿Dónde tengo que pagar?
+ik|Ik betaal voor ons allebei.|I'm paying for both of us.|Ich bezahle für uns beide.|Je paie pour nous deux.|Pago por los dos.
+a|Betaal je contant?|Are you paying in cash?|Bezahlst du bar?|Tu paies en liquide ?|¿Pagas en efectivo?
+r|Nee, ik betaal met mijn telefoon.|No, I'm paying with my phone.|Nein, ich bezahle mit dem Handy.|Non, je paie avec mon téléphone.|No, pago con el móvil.
+a|Vandaag betaal ik.|I'm paying today.|Heute bezahle ich.|Aujourd'hui, c'est moi qui paie.|Hoy pago yo.
+r|Dank je! Dan betaal ik morgen.|Thank you! Then I'll pay tomorrow.|Danke! Dann bezahle ich morgen.|Merci ! Alors demain, je paie.|¡Gracias! Entonces mañana pago yo.
+a|Jullie betalen bij de uitgang.|You pay at the exit.|Ihr bezahlt am Ausgang.|Vous payez à la sortie.|Pagáis en la salida.
+r|Betalen we samen of apart?|Do we pay together or separately?|Bezahlen wir zusammen oder getrennt?|On paie ensemble ou séparément ?|¿Pagamos juntos o por separado?
+@kosten|kosten|to cost|kosten|coûter|costar
+ik|Hoeveel kost dit?|How much does this cost?|Wie viel kostet das?|Combien ça coûte ?|¿Cuánto cuesta esto?
+ik|Wat kost een kaartje?|What does a ticket cost?|Was kostet eine Fahrkarte?|Combien coûte un billet ?|¿Cuánto cuesta un billete?
+ik|Dat kost te veel.|That costs too much.|Das kostet zu viel.|Ça coûte trop cher.|Eso cuesta demasiado.
+a|Wat kost jouw kamer?|How much does your room cost?|Was kostet dein Zimmer?|Combien coûte ta chambre ?|¿Cuánto cuesta tu habitación?
+r|Die kost vijftig euro per nacht.|It costs fifty euros a night.|Es kostet fünfzig Euro pro Nacht.|Elle coûte cinquante euros la nuit.|Cuesta cincuenta euros por noche.
+a|De appels kosten twee euro.|The apples cost two euros.|Die Äpfel kosten zwei Euro.|Les pommes coûtent deux euros.|Las manzanas cuestan dos euros.
+r|En wat kosten de peren?|And what do the pears cost?|Und was kosten die Birnen?|Et combien coûtent les poires ?|¿Y cuánto cuestan las peras?
+a|Het kost niets.|It doesn't cost anything.|Es kostet nichts.|Ça ne coûte rien.|No cuesta nada.
+r|Echt? Kost het echt niets?|Really? Does it really cost nothing?|Wirklich? Kostet es wirklich nichts?|Vraiment ? Ça ne coûte vraiment rien ?|¿De verdad? ¿No cuesta nada?
+@zoeken|zoeken|to look for|suchen|chercher|buscar
+ik|Ik zoek het station.|I'm looking for the station.|Ich suche den Bahnhof.|Je cherche la gare.|Busco la estación.
+ik|Zoek je iets?|Are you looking for something?|Suchst du etwas?|Tu cherches quelque chose ?|¿Buscas algo?
+ik|Ik zoek een kamer voor twee nachten.|I'm looking for a room for two nights.|Ich suche ein Zimmer für zwei Nächte.|Je cherche une chambre pour deux nuits.|Busco una habitación para dos noches.
+a|Wat zoek je?|What are you looking for?|Was suchst du?|Tu cherches quoi ?|¿Qué buscas?
+r|Ik zoek mijn telefoon.|I'm looking for my phone.|Ich suche mein Handy.|Je cherche mon téléphone.|Busco mi móvil.
+a|Zoek je werk?|Are you looking for work?|Suchst du Arbeit?|Tu cherches du travail ?|¿Buscas trabajo?
+r|Ja, ik zoek een baan in de zorg.|Yes, I'm looking for a job in care.|Ja, ich suche eine Stelle in der Pflege.|Oui, je cherche un emploi dans la santé.|Sí, busco un empleo en la sanidad.
+a|We zoeken nog een speler.|We're still looking for a player.|Wir suchen noch einen Spieler.|On cherche encore un joueur.|Todavía buscamos un jugador.
+r|Zoeken jullie iemand voor vandaag?|Are you looking for someone for today?|Sucht ihr jemanden für heute?|Vous cherchez quelqu'un pour aujourd'hui ?|¿Buscáis a alguien para hoy?
+@helpen|helpen|to help|helfen|aider|ayudar
+ik|Ik help je graag.|I'm happy to help you.|Ich helfe dir gern.|Je t'aide avec plaisir.|Te ayudo con gusto.
+ik|Help je mij met de tassen?|Will you help me with the bags?|Hilfst du mir mit den Taschen?|Tu m'aides avec les sacs ?|¿Me ayudas con las bolsas?
+ik|Wie kan mij helpen?|Who can help me?|Wer kann mir helfen?|Qui peut m'aider ?|¿Quién me puede ayudar?
+a|Kan ik je helpen?|Can I help you?|Kann ich dir helfen?|Je peux t'aider ?|¿Te puedo ayudar?
+r|Ja, help me even, alsjeblieft.|Yes, help me for a moment, please.|Ja, hilf mir bitte kurz.|Oui, aide-moi un instant, s'il te plaît.|Sí, ayúdame un momento, por favor.
+a|Helpt dit medicijn?|Does this medicine help?|Hilft dieses Medikament?|Ce médicament t'aide ?|¿Te ayuda este medicamento?
+r|Ja, het helpt een beetje.|Yes, it helps a little.|Ja, es hilft ein bisschen.|Oui, il m'aide un peu.|Sí, me ayuda un poco.
+a|Ik help morgen bij de verhuizing.|I'm helping with the move tomorrow.|Ich helfe morgen beim Umzug.|Demain, j'aide au déménagement.|Mañana ayudo con la mudanza.
+r|Leuk, dan help ik ook.|Nice, then I'll help too.|Schön, dann helfe ich auch.|Super, alors j'aide aussi.|Qué bien, entonces yo también ayudo.
+@werken|werken|to work|arbeiten|travailler|trabajar
+ik|Ik werk in een ziekenhuis.|I work in a hospital.|Ich arbeite in einem Krankenhaus.|Je travaille dans un hôpital.|Trabajo en un hospital.
+ik|Waar werk je?|Where do you work?|Wo arbeitest du?|Tu travailles où ?|¿Dónde trabajas?
+ik|Ik werk vier dagen per week.|I work four days a week.|Ich arbeite vier Tage pro Woche.|Je travaille quatre jours par semaine.|Trabajo cuatro días por semana.
+a|Werk je in het weekend?|Do you work at the weekend?|Arbeitest du am Wochenende?|Tu travailles le week-end ?|¿Trabajas el fin de semana?
+r|Soms werk ik op zaterdag.|Sometimes I work on Saturdays.|Manchmal arbeite ich am Samstag.|Parfois, je travaille le samedi.|A veces trabajo los sábados.
+a|Mijn vrouw werkt thuis.|My wife works from home.|Meine Frau arbeitet zu Hause.|Ma femme travaille à la maison.|Mi mujer trabaja en casa.
+r|Werkt ze elke dag thuis?|Does she work from home every day?|Arbeitet sie jeden Tag zu Hause?|Elle travaille à la maison tous les jours ?|¿Trabaja en casa todos los días?
+a|Hoelang werk je hier al?|How long have you worked here?|Wie lange arbeitest du schon hier?|Tu travailles ici depuis quand ?|¿Desde cuándo trabajas aquí?
+r|Ik werk hier sinds mei.|I've worked here since May.|Ich arbeite seit Mai hier.|Je travaille ici depuis mai.|Trabajo aquí desde mayo.
+@wonen|wonen|to live|wohnen|habiter|vivir
+ik|Ik woon in een dorp.|I live in a village.|Ich wohne in einem Dorf.|J'habite dans un village.|Vivo en un pueblo.
+ik|Waar woon je?|Where do you live?|Wo wohnst du?|Tu habites où ?|¿Dónde vives?
+ik|Ik woon samen met mijn vriend.|I live with my boyfriend.|Ich wohne mit meinem Freund zusammen.|J'habite avec mon copain.|Vivo con mi novio.
+a|Woon je alleen?|Do you live alone?|Wohnst du allein?|Tu habites seul ?|¿Vives solo?
+r|Nee, ik woon bij mijn ouders.|No, I live with my parents.|Nein, ich wohne bei meinen Eltern.|Non, j'habite chez mes parents.|No, vivo con mis padres.
+a|Wij wonen op de derde verdieping.|We live on the third floor.|Wir wohnen im dritten Stock.|On habite au troisième étage.|Vivimos en el tercer piso.
+r|Wonen jullie daar al lang?|Have you lived there long?|Wohnt ihr schon lange dort?|Vous habitez là depuis longtemps ?|¿Vivís allí desde hace mucho?
+a|Woon je graag in de stad?|Do you like to live in the city?|Wohnst du gern in der Stadt?|Tu aimes habiter en ville ?|¿Te gusta vivir en la ciudad?
+r|Ja, maar ik woon liever aan zee.|Yes, but I'd rather live by the sea.|Ja, aber ich wohne lieber am Meer.|Oui, mais je préfère habiter à la mer.|Sí, pero prefiero vivir junto al mar.
+@heten|heten|to be called|heißen|s'appeler|llamarse
+ik|Ik heet Sam.|I'm called Sam.|Ich heiße Sam.|Je m'appelle Sam.|Me llamo Sam.
+ik|Hoe heet je?|What's your name?|Wie heißt du?|Tu t'appelles comment ?|¿Cómo te llamas?
+ik|Hoe heet deze straat?|What's this street called?|Wie heißt diese Straße?|Comment s'appelle cette rue ?|¿Cómo se llama esta calle?
+a|Hoe heet je dochter?|What's your daughter's name?|Wie heißt deine Tochter?|Comment s'appelle ta fille ?|¿Cómo se llama tu hija?
+r|Ze heet Emma.|Her name is Emma.|Sie heißt Emma.|Elle s'appelle Emma.|Se llama Emma.
+a|Heet jij ook Alex?|Is your name Alex too?|Heißt du auch Alex?|Tu t'appelles aussi Alex ?|¿Tú también te llamas Alex?
+r|Nee, ik heet Robin.|No, my name is Robin.|Nein, ich heiße Robin.|Non, je m'appelle Robin.|No, me llamo Robin.
+a|Het hotel heet Central.|The hotel is called Central.|Das Hotel heißt Central.|L'hôtel s'appelle Central.|El hotel se llama Central.
+r|En hoe heet het restaurant?|And what's the restaurant called?|Und wie heißt das Restaurant?|Et comment s'appelle le restaurant ?|¿Y cómo se llama el restaurante?
+@wachten|wachten|to wait|warten|attendre|esperar
+ik|Ik wacht op de bus.|I'm waiting for the bus.|Ich warte auf den Bus.|J'attends le bus.|Espero el autobús.
+ik|Wacht je even op mij?|Will you wait for me?|Wartest du kurz auf mich?|Tu m'attends un instant ?|¿Me esperas un momento?
+ik|Hoelang moeten we wachten?|How long do we have to wait?|Wie lange müssen wir warten?|On doit attendre combien de temps ?|¿Cuánto tenemos que esperar?
+a|Waar wacht je op?|What are you waiting for?|Worauf wartest du?|Tu attends quoi ?|¿A qué esperas?
+r|Ik wacht op mijn zus.|I'm waiting for my sister.|Ich warte auf meine Schwester.|J'attends ma sœur.|Espero a mi hermana.
+a|Ik wacht buiten op je.|I'll wait for you outside.|Ich warte draußen auf dich.|Je t'attends dehors.|Te espero fuera.
+r|Goed, wacht bij de deur.|Fine, wait by the door.|Gut, warte an der Tür.|D'accord, attends à la porte.|Vale, espera en la puerta.
+a|Wachten jullie al lang?|Have you been waiting long?|Wartet ihr schon lange?|Vous attendez depuis longtemps ?|¿Esperáis desde hace mucho?
+r|Ja, we wachten al een uur.|Yes, we've been waiting for an hour.|Ja, wir warten schon eine Stunde.|Oui, on attend depuis une heure.|Sí, esperamos desde hace una hora.
+@blijven|blijven|to stay|bleiben|rester|quedarse
+ik|Ik blijf drie dagen.|I'm staying for three days.|Ich bleibe drei Tage.|Je reste trois jours.|Me quedo tres días.
+ik|Blijf je nog even?|Are you staying a bit longer?|Bleibst du noch kurz?|Tu restes encore un peu ?|¿Te quedas un poco más?
+ik|Ik blijf vandaag thuis.|I'm staying at home today.|Ich bleibe heute zu Hause.|Je reste à la maison aujourd'hui.|Hoy me quedo en casa.
+a|Hoelang blijf je hier?|How long are you staying here?|Wie lange bleibst du hier?|Tu restes ici combien de temps ?|¿Cuánto tiempo te quedas aquí?
+r|Ik blijf tot vrijdag.|I'm staying until Friday.|Ich bleibe bis Freitag.|Je reste jusqu'à vendredi.|Me quedo hasta el viernes.
+a|Blijf je eten?|Are you staying for dinner?|Bleibst du zum Essen?|Tu restes manger ?|¿Te quedas a comer?
+r|Ja, ik blijf graag.|Yes, I'd love to stay.|Ja, ich bleibe gern.|Oui, je reste avec plaisir.|Sí, me quedo con gusto.
+a|Wij blijven in een hotel.|We're staying in a hotel.|Wir bleiben in einem Hotel.|On reste à l'hôtel.|Nos quedamos en un hotel.
+r|Blijven jullie de hele week?|Are you staying all week?|Bleibt ihr die ganze Woche?|Vous restez toute la semaine ?|¿Os quedáis toda la semana?
+@bellen|bellen|to call|anrufen|appeler|llamar
+ik|Ik bel je morgen.|I'll call you tomorrow.|Ich rufe dich morgen an.|Je t'appelle demain.|Te llamo mañana.
+ik|Bel je mij later?|Will you call me later?|Rufst du mich später an?|Tu m'appelles plus tard ?|¿Me llamas más tarde?
+ik|Ik bel een taxi.|I'll call a taxi.|Ich rufe ein Taxi an.|J'appelle un taxi.|Llamo a un taxi.
+a|Wie belt er zo laat?|Who's calling so late?|Wer ruft so spät an?|Qui appelle si tard ?|¿Quién llama tan tarde?
+r|Mijn moeder belt.|My mother is calling.|Meine Mutter ruft an.|C'est ma mère qui appelle.|Llama mi madre.
+a|Bel me als je er bent.|Call me when you're there.|Ruf mich an, wenn du da bist.|Appelle-moi quand tu es là.|Llámame cuando estés allí.
+r|Goed, ik bel je vanavond.|Okay, I'll call you tonight.|Gut, ich rufe dich heute Abend an.|D'accord, je t'appelle ce soir.|Vale, te llamo esta noche.
+a|Kun je de dokter bellen?|Can you call the doctor?|Kannst du den Arzt anrufen?|Tu peux appeler le médecin ?|¿Puedes llamar al médico?
+r|Ja, ik bel hem nu.|Yes, I'm calling him now.|Ja, ich rufe ihn jetzt an.|Oui, je l'appelle maintenant.|Sí, lo llamo ahora.
+@leren|leren|to learn|lernen|apprendre|aprender
+ik|Ik leer elke dag nieuwe woorden.|I learn new words every day.|Ich lerne jeden Tag neue Wörter.|J'apprends de nouveaux mots tous les jours.|Aprendo palabras nuevas todos los días.
+ik|Leer je ook een taal?|Are you learning a language too?|Lernst du auch eine Sprache?|Tu apprends aussi une langue ?|¿Tú también aprendes un idioma?
+ik|Ik wil leren zwemmen.|I want to learn to swim.|Ich will schwimmen lernen.|Je veux apprendre à nager.|Quiero aprender a nadar.
+a|Waarom leer je deze taal?|Why are you learning this language?|Warum lernst du diese Sprache?|Pourquoi tu apprends cette langue ?|¿Por qué aprendes este idioma?
+r|Ik leer hem voor mijn werk.|I'm learning it for work.|Ich lerne sie für die Arbeit.|Je l'apprends pour le travail.|Lo aprendo para el trabajo.
+a|Je leert snel!|You learn fast!|Du lernst schnell!|Tu apprends vite !|¡Aprendes rápido!
+r|Dank je, ik leer veel van jou.|Thanks, I'm learning a lot from you.|Danke, ich lerne viel von dir.|Merci, j'apprends beaucoup avec toi.|Gracias, aprendo mucho de ti.
+a|Mijn zoon leert fietsen.|My son is learning to ride a bike.|Mein Sohn lernt Fahrrad fahren.|Mon fils apprend à faire du vélo.|Mi hijo aprende a montar en bicicleta.
+r|Leuk! Leert hij het van jou?|Nice! Is he learning it from you?|Schön! Lernt er es von dir?|Super ! Il apprend avec toi ?|¡Qué bien! ¿Lo aprende contigo?
+@gebruiken|gebruiken|to use|benutzen|utiliser|usar
+ik|Ik gebruik deze app elke dag.|I use this app every day.|Ich benutze diese App jeden Tag.|J'utilise cette appli tous les jours.|Uso esta aplicación todos los días.
+ik|Mag ik het toilet gebruiken?|Can I use the toilet?|Darf ich die Toilette benutzen?|Je peux utiliser les toilettes ?|¿Puedo usar el baño?
+ik|Hoe gebruik je dit apparaat?|How do you use this device?|Wie benutzt man dieses Gerät?|Comment on utilise cet appareil ?|¿Cómo se usa este aparato?
+a|Gebruik je deze stoel?|Are you using this chair?|Benutzt du diesen Stuhl?|Tu utilises cette chaise ?|¿Usas esta silla?
+r|Nee, ik gebruik hem niet.|No, I'm not using it.|Nein, ich benutze ihn nicht.|Non, je ne l'utilise pas.|No, no la uso.
+a|Je kunt mijn oplader gebruiken.|You can use my charger.|Du kannst mein Ladegerät benutzen.|Tu peux utiliser mon chargeur.|Puedes usar mi cargador.
+r|Fijn, ik gebruik hem maar even.|Great, I'll only use it for a moment.|Super, ich benutze es nur kurz.|Super, je l'utilise juste un moment.|Qué bien, lo uso solo un momento.
+a|Wij gebruiken weinig zout.|We use little salt.|Wir benutzen wenig Salz.|On utilise peu de sel.|Usamos poca sal.
+r|Gebruiken jullie wel peper?|Do you use pepper?|Benutzt ihr denn Pfeffer?|Vous utilisez du poivre ?|¿Usáis pimienta?
+@brengen|brengen|to bring|bringen|apporter|traer
+ik|Ik breng iets lekkers.|I'll bring something tasty.|Ich bringe etwas Leckeres.|J'apporte quelque chose de bon.|Traigo algo rico.
+ik|Breng je mij een glas water?|Will you bring me a glass of water?|Bringst du mir ein Glas Wasser?|Tu m'apportes un verre d'eau ?|¿Me traes un vaso de agua?
+ik|Ik breng het boek morgen.|I'll bring the book tomorrow.|Ich bringe das Buch morgen.|J'apporte le livre demain.|Mañana traigo el libro.
+a|Wat breng jij naar het feest?|What are you bringing to the party?|Was bringst du zur Party?|Tu apportes quoi à la fête ?|¿Qué traes a la fiesta?
+r|Ik breng een taart.|I'm bringing a cake.|Ich bringe einen Kuchen.|J'apporte un gâteau.|Traigo una tarta.
+a|De ober brengt zo de kaart.|The waiter will bring the menu soon.|Der Kellner bringt gleich die Karte.|Le serveur apporte bientôt la carte.|El camarero trae ahora la carta.
+r|Brengt hij ook brood?|Will he bring bread too?|Bringt er auch Brot?|Il apporte aussi du pain ?|¿Trae también pan?
+a|Zij brengen de stoelen.|They're bringing the chairs.|Sie bringen die Stühle.|Ils apportent les chaises.|Ellos traen las sillas.
+r|Mooi, dan breng ik de tafel.|Good, then I'll bring the table.|Gut, dann bringe ich den Tisch.|Bien, alors j'apporte la table.|Bien, entonces yo traigo la mesa.
+@sturen|sturen|to send|schicken|envoyer|enviar
+ik|Ik stuur je een bericht.|I'll send you a message.|Ich schicke dir eine Nachricht.|Je t'envoie un message.|Te envío un mensaje.
+ik|Stuur je mij de foto?|Will you send me the photo?|Schickst du mir das Foto?|Tu m'envoies la photo ?|¿Me envías la foto?
+ik|Ik wil dit pakket sturen.|I want to send this parcel.|Ich will dieses Paket schicken.|Je veux envoyer ce colis.|Quiero enviar este paquete.
+a|Stuur je mij je adres?|Will you send me your address?|Schickst du mir deine Adresse?|Tu m'envoies ton adresse ?|¿Me envías tu dirección?
+r|Ja, ik stuur het meteen.|Yes, I'll send it right away.|Ja, ich schicke sie sofort.|Oui, je l'envoie tout de suite.|Sí, la envío enseguida.
+a|Ik stuur je de rekening per mail.|I'll send you the bill by email.|Ich schicke dir die Rechnung per Mail.|Je t'envoie la facture par mail.|Te envío la factura por correo.
+r|Goed, stuur hem naar dit adres.|Fine, send it to this address.|Gut, schick sie an diese Adresse.|D'accord, envoie-la à cette adresse.|Vale, envíala a esta dirección.
+a|Mijn oma stuurt altijd een kaart.|My grandma always sends a card.|Meine Oma schickt immer eine Karte.|Ma grand-mère envoie toujours une carte.|Mi abuela siempre envía una tarjeta.
+r|Wat lief! Stuur jij er ook een?|How sweet! Do you send one too?|Wie lieb! Schickst du auch eine?|C'est gentil ! Tu en envoies une aussi ?|¡Qué bonito! ¿Tú también envías una?
+@beginnen|beginnen|to start|anfangen|commencer|empezar
+ik|Hoe laat begint de film?|What time does the film start?|Wann fängt der Film an?|Le film commence à quelle heure ?|¿A qué hora empieza la película?
+ik|Ik begin morgen om negen uur.|I start at nine tomorrow.|Ich fange morgen um neun an.|Je commence demain à neuf heures.|Mañana empiezo a las nueve.
+ik|Zullen we beginnen?|Shall we start?|Wollen wir anfangen?|On commence ?|¿Empezamos?
+a|Wanneer begin je met je nieuwe baan?|When do you start your new job?|Wann fängst du mit deiner neuen Arbeit an?|Tu commences ton nouveau travail quand ?|¿Cuándo empiezas en tu nuevo trabajo?
+r|Ik begin volgende week.|I start next week.|Ich fange nächste Woche an.|Je commence la semaine prochaine.|Empiezo la semana que viene.
+a|De les begint zo.|The lesson starts soon.|Der Unterricht fängt gleich an.|Le cours commence bientôt.|La clase empieza ahora.
+r|Begint hij altijd op tijd?|Does it always start on time?|Fängt er immer pünktlich an?|Il commence toujours à l'heure ?|¿Empieza siempre a tiempo?
+a|Wie begint?|Who starts?|Wer fängt an?|Qui commence ?|¿Quién empieza?
+r|Begin jij maar.|You start.|Fang du an.|Commence, toi.|Empieza tú.
+@slapen|slapen|to sleep|schlafen|dormir|dormir
+ik|Ik slaap slecht.|I'm sleeping badly.|Ich schlafe schlecht.|Je dors mal.|Duermo mal.
+ik|Waar slaap jij vannacht?|Where are you sleeping tonight?|Wo schläfst du heute Nacht?|Tu dors où cette nuit ?|¿Dónde duermes esta noche?
+ik|Ik wil nu slapen.|I want to sleep now.|Ich will jetzt schlafen.|Je veux dormir maintenant.|Quiero dormir ahora.
+a|Slaap je goed hier?|Do you sleep well here?|Schläfst du gut hier?|Tu dors bien ici ?|¿Duermes bien aquí?
+r|Ja, ik slaap hier heel goed.|Yes, I sleep very well here.|Ja, ich schlafe hier sehr gut.|Oui, je dors très bien ici.|Sí, aquí duermo muy bien.
+a|De baby slaapt.|The baby is sleeping.|Das Baby schläft.|Le bébé dort.|El bebé duerme.
+r|Slaapt hij de hele nacht?|Does he sleep all night?|Schläft es die ganze Nacht?|Il dort toute la nuit ?|¿Duerme toda la noche?
+a|Je kunt bij ons slapen.|You can sleep at our place.|Du kannst bei uns schlafen.|Tu peux dormir chez nous.|Puedes dormir en nuestra casa.
+r|Dank je! Ik slaap graag op de bank.|Thanks! I'm happy to sleep on the sofa.|Danke! Ich schlafe gern auf dem Sofa.|Merci ! Je dors volontiers sur le canapé.|¡Gracias! Duermo con gusto en el sofá.
+@openen|openen|to open|öffnen|ouvrir|abrir
+ik|Hoe laat opent de winkel?|What time does the shop open?|Wann öffnet der Laden?|Le magasin ouvre à quelle heure ?|¿A qué hora abre la tienda?
+ik|Ik open het raam.|I'll open the window.|Ich öffne das Fenster.|J'ouvre la fenêtre.|Abro la ventana.
+ik|Ik kan de deur niet openen.|I can't open the door.|Ich kann die Tür nicht öffnen.|Je ne peux pas ouvrir la porte.|No puedo abrir la puerta.
+a|Open je de deur voor mij?|Will you open the door for me?|Öffnest du mir die Tür?|Tu m'ouvres la porte ?|¿Me abres la puerta?
+r|Ja, ik open hem nu.|Yes, I'm opening it now.|Ja, ich öffne sie jetzt.|Oui, je l'ouvre maintenant.|Sí, la abro ahora.
+a|Het museum opent om tien uur.|The museum opens at ten.|Das Museum öffnet um zehn.|Le musée ouvre à dix heures.|El museo abre a las diez.
+r|Opent het ook op zondag?|Does it open on Sundays too?|Öffnet es auch am Sonntag?|Il ouvre aussi le dimanche ?|¿Abre también los domingos?
+a|Open je cadeau!|Open your present!|Öffne dein Geschenk!|Ouvre ton cadeau !|¡Abre tu regalo!
+r|Goed, ik open het meteen.|Okay, I'll open it right away.|Gut, ich öffne es sofort.|D'accord, je l'ouvre tout de suite.|Vale, lo abro enseguida.
+@sluiten|sluiten|to close|schließen|fermer|cerrar
+ik|Hoe laat sluit het restaurant?|What time does the restaurant close?|Wann schließt das Restaurant?|Le restaurant ferme à quelle heure ?|¿A qué hora cierra el restaurante?
+ik|Ik sluit de deur.|I'll close the door.|Ich schließe die Tür.|Je ferme la porte.|Cierro la puerta.
+ik|Kun je het raam sluiten?|Can you close the window?|Kannst du das Fenster schließen?|Tu peux fermer la fenêtre ?|¿Puedes cerrar la ventana?
+a|We sluiten over tien minuten.|We're closing in ten minutes.|Wir schließen in zehn Minuten.|On ferme dans dix minutes.|Cerramos en diez minutos.
+r|O, sluiten jullie vandaag eerder?|Oh, are you closing earlier today?|Oh, schließt ihr heute früher?|Oh, vous fermez plus tôt aujourd'hui ?|Ah, ¿cerráis antes hoy?
+a|Sluit je de poort?|Will you close the gate?|Schließt du das Tor?|Tu fermes le portail ?|¿Cierras el portón?
+r|Ja, ik sluit hem altijd.|Yes, I always close it.|Ja, ich schließe es immer.|Oui, je le ferme toujours.|Sí, siempre lo cierro.
+a|De bank sluit om vijf uur.|The bank closes at five.|Die Bank schließt um fünf.|La banque ferme à cinq heures.|El banco cierra a las cinco.
+r|Sluit hij morgen ook zo vroeg?|Does it close that early tomorrow too?|Schließt sie morgen auch so früh?|Elle ferme aussi tôt demain ?|¿Cierra mañana también tan pronto?
+@vertrekken|vertrekken|to leave|abfahren|partir|salir
+ik|Hoe laat vertrekt de trein?|What time does the train leave?|Wann fährt der Zug ab?|Le train part à quelle heure ?|¿A qué hora sale el tren?
+ik|Ik vertrek morgenochtend.|I'm leaving tomorrow morning.|Ich fahre morgen früh ab.|Je pars demain matin.|Salgo mañana por la mañana.
+ik|Van welk spoor vertrekken we?|Which platform do we leave from?|Von welchem Gleis fahren wir ab?|On part de quel quai ?|¿De qué andén salimos?
+a|Wanneer vertrek je?|When are you leaving?|Wann fährst du ab?|Tu pars quand ?|¿Cuándo sales?
+r|Ik vertrek over een uur.|I'm leaving in an hour.|Ich fahre in einer Stunde ab.|Je pars dans une heure.|Salgo dentro de una hora.
+a|De boot vertrekt om drie uur.|The boat leaves at three.|Das Schiff fährt um drei ab.|Le bateau part à trois heures.|El barco sale a las tres.
+r|Vertrekt er ook een later?|Does one leave later too?|Fährt später auch noch eins ab?|Il y en a un qui part plus tard ?|¿Sale también uno más tarde?
+a|We vertrekken met z'n vieren.|There are four of us leaving.|Wir fahren zu viert ab.|On part à quatre.|Salimos los cuatro.
+r|Vertrekken jullie vanaf het station?|Are you leaving from the station?|Fahrt ihr vom Bahnhof ab?|Vous partez de la gare ?|¿Salís de la estación?
+@aankomen|aankomen|to arrive|ankommen|arriver|llegar
+ik|Hoe laat komen we aan?|What time do we arrive?|Wann kommen wir an?|On arrive à quelle heure ?|¿A qué hora llegamos?
+ik|Ik kom om acht uur aan.|I arrive at eight.|Ich komme um acht an.|J'arrive à huit heures.|Llego a las ocho.
+ik|Mijn koffer is niet aangekomen.|My suitcase hasn't arrived.|Mein Koffer ist nicht angekommen.|Ma valise n'est pas arrivée.|Mi maleta no ha llegado.
+a|Hoe laat kom je aan?|What time do you arrive?|Wann kommst du an?|Tu arrives à quelle heure ?|¿A qué hora llegas?
+r|Ik kom rond de middag aan.|I arrive around noon.|Ich komme gegen Mittag an.|J'arrive vers midi.|Llego sobre el mediodía.
+a|De bus komt later aan.|The bus is arriving later.|Der Bus kommt später an.|Le bus arrive plus tard.|El autobús llega más tarde.
+r|Hoeveel later komt hij aan?|How much later does it arrive?|Wie viel später kommt er an?|Il arrive avec combien de retard ?|¿Cuánto más tarde llega?
+a|Ben je goed aangekomen?|Did you arrive safely?|Bist du gut angekommen?|Tu es bien arrivé ?|¿Has llegado bien?
+r|Ja, ik ben net aangekomen.|Yes, I've just arrived.|Ja, ich bin gerade angekommen.|Oui, je suis arrivé à l'instant.|Sí, he llegado ahora mismo.
+@lezen|lezen|to read|lesen|lire|leer
+ik|Ik lees de krant.|I'm reading the newspaper.|Ich lese die Zeitung.|Je lis le journal.|Leo el periódico.
+ik|Lees je graag?|Do you like to read?|Liest du gern?|Tu aimes lire ?|¿Te gusta leer?
+ik|Ik kan dit niet lezen.|I can't read this.|Ich kann das nicht lesen.|Je ne peux pas lire ça.|No puedo leer esto.
+a|Wat lees je?|What are you reading?|Was liest du?|Tu lis quoi ?|¿Qué lees?
+r|Ik lees een spannend boek.|I'm reading an exciting book.|Ich lese ein spannendes Buch.|Je lis un livre passionnant.|Leo un libro muy interesante.
+a|Lees je mijn berichten?|Do you read my messages?|Liest du meine Nachrichten?|Tu lis mes messages ?|¿Lees mis mensajes?
+r|Ja, ik lees ze altijd.|Yes, I always read them.|Ja, ich lese sie immer.|Oui, je les lis toujours.|Sí, siempre los leo.
+a|Lees eerst de regels.|Read the rules first.|Lies zuerst die Regeln.|Lis d'abord les règles.|Lee primero las reglas.
+r|Goed, ik lees ze nu.|Okay, I'm reading them now.|Gut, ich lese sie jetzt.|D'accord, je les lis maintenant.|Vale, las leo ahora.
+@schrijven|schrijven|to write|schreiben|écrire|escribir
+ik|Hoe schrijf je dat?|How do you write that?|Wie schreibt man das?|Comment on écrit ça ?|¿Cómo se escribe eso?
+ik|Ik schrijf het op.|I'll write it down.|Ich schreibe es auf.|Je l'écris.|Lo escribo.
+ik|Ik schrijf een mail.|I'm writing an email.|Ich schreibe eine Mail.|J'écris un mail.|Escribo un correo.
+a|Schrijf je mij als je thuis bent?|Will you write to me when you're home?|Schreibst du mir, wenn du zu Hause bist?|Tu m'écris quand tu es chez toi ?|¿Me escribes cuando estés en casa?
+r|Ja, ik schrijf je vanavond.|Yes, I'll write to you tonight.|Ja, ich schreibe dir heute Abend.|Oui, je t'écris ce soir.|Sí, te escribo esta noche.
+a|Schrijf hier je naam.|Write your name here.|Schreib hier deinen Namen.|Écris ton nom ici.|Escribe aquí tu nombre.
+r|Schrijf ik mijn hele naam?|Do I write my full name?|Schreibe ich meinen ganzen Namen?|J'écris mon nom complet ?|¿Escribo mi nombre completo?
+a|Zij schrijft een brief aan haar oma.|She's writing a letter to her grandma.|Sie schreibt einen Brief an ihre Oma.|Elle écrit une lettre à sa grand-mère.|Escribe una carta a su abuela.
+r|Schrijft ze vaak brieven?|Does she often write letters?|Schreibt sie oft Briefe?|Elle écrit souvent des lettres ?|¿Escribe cartas a menudo?
+@luisteren|luisteren|to listen|hören|écouter|escuchar
+ik|Ik luister naar muziek.|I'm listening to music.|Ich höre Musik.|J'écoute de la musique.|Escucho música.
+ik|Luister je naar mij?|Are you listening to me?|Hörst du mir zu?|Tu m'écoutes ?|¿Me escuchas?
+ik|Ik luister vaak naar podcasts.|I often listen to podcasts.|Ich höre oft Podcasts.|J'écoute souvent des podcasts.|Escucho podcasts a menudo.
+a|Waar luister je naar?|What are you listening to?|Was hörst du?|Tu écoutes quoi ?|¿Qué escuchas?
+r|Ik luister naar de radio.|I'm listening to the radio.|Ich höre Radio.|J'écoute la radio.|Escucho la radio.
+a|Luister goed, dit is belangrijk.|Listen carefully, this is important.|Hör gut zu, das ist wichtig.|Écoute bien, c'est important.|Escucha bien, esto es importante.
+r|Ja, ik luister.|Yes, I'm listening.|Ja, ich höre zu.|Oui, j'écoute.|Sí, te escucho.
+a|De kinderen luisteren niet.|The children aren't listening.|Die Kinder hören nicht zu.|Les enfants n'écoutent pas.|Los niños no escuchan.
+r|Luisteren ze wel naar de juf?|Do they listen to the teacher?|Hören sie der Lehrerin zu?|Ils écoutent la maîtresse ?|¿Escuchan a la profesora?
+@reserveren|reserveren|to book|reservieren|réserver|reservar
+ik|Ik wil een tafel reserveren.|I want to book a table.|Ich will einen Tisch reservieren.|Je veux réserver une table.|Quiero reservar una mesa.
+ik|Ik heb een kamer gereserveerd.|I've booked a room.|Ich habe ein Zimmer reserviert.|J'ai réservé une chambre.|He reservado una habitación.
+ik|Moet ik van tevoren reserveren?|Do I have to book in advance?|Muss ich vorher reservieren?|Je dois réserver à l'avance ?|¿Tengo que reservar antes?
+a|Heb je gereserveerd?|Have you booked?|Hast du reserviert?|Tu as réservé ?|¿Has reservado?
+r|Ja, ik heb gisteren gereserveerd.|Yes, I booked yesterday.|Ja, ich habe gestern reserviert.|Oui, j'ai réservé hier.|Sí, reservé ayer.
+a|Voor hoeveel personen reserveer je?|How many people are you booking for?|Für wie viele Personen reservierst du?|Tu réserves pour combien de personnes ?|¿Para cuántas personas reservas?
+r|Ik reserveer voor zes personen.|I'm booking for six people.|Ich reserviere für sechs Personen.|Je réserve pour six personnes.|Reservo para seis personas.
+a|Ik reserveer de stoelen online.|I'm booking the seats online.|Ich reserviere die Plätze online.|Je réserve les places en ligne.|Reservo los asientos por internet.
+r|Fijn, reserveer er ook een voor mij.|Great, book one for me too.|Super, reservier auch einen für mich.|Super, réserve-en une pour moi aussi.|Qué bien, reserva uno también para mí.
+@vergeten|vergeten|to forget|vergessen|oublier|olvidar
+ik|Ik ben mijn paraplu vergeten.|I forgot my umbrella.|Ich habe meinen Schirm vergessen.|J'ai oublié mon parapluie.|He olvidado mi paraguas.
+ik|Vergeet je vaak dingen?|Do you often forget things?|Vergisst du oft Dinge?|Tu oublies souvent des choses ?|¿Olvidas cosas a menudo?
+ik|Ik vergeet altijd namen.|I always forget names.|Ich vergesse immer Namen.|J'oublie toujours les noms.|Siempre olvido los nombres.
+a|Ben je iets vergeten?|Did you forget something?|Hast du etwas vergessen?|Tu as oublié quelque chose ?|¿Has olvidado algo?
+r|Ja, ik ben mijn jas vergeten.|Yes, I forgot my coat.|Ja, ich habe meine Jacke vergessen.|Oui, j'ai oublié ma veste.|Sí, he olvidado mi chaqueta.
+a|Vergeet de afspraak niet.|Don't forget the appointment.|Vergiss den Termin nicht.|N'oublie pas le rendez-vous.|No olvides la cita.
+r|Nee, ik vergeet hem niet.|No, I won't forget it.|Nein, ich vergesse ihn nicht.|Non, je ne l'oublie pas.|No, no la olvido.
+a|Ik vergeet steeds mijn wachtwoord.|I keep forgetting my password.|Ich vergesse ständig mein Passwort.|J'oublie tout le temps mon mot de passe.|Siempre olvido mi contraseña.
+r|Ik ook, ik vergeet het elke week.|Me too, I forget it every week.|Ich auch, ich vergesse es jede Woche.|Moi aussi, je l'oublie toutes les semaines.|Yo también, la olvido cada semana.
+@verliezen|verliezen|to lose|verlieren|perdre|perder
+ik|Ik heb mijn paspoort verloren.|I've lost my passport.|Ich habe meinen Pass verloren.|J'ai perdu mon passeport.|He perdido mi pasaporte.
+ik|Ik verlies vaak mijn sleutels.|I often lose my keys.|Ich verliere oft meine Schlüssel.|Je perds souvent mes clés.|Pierdo las llaves a menudo.
+ik|Heb jij iets verloren?|Have you lost something?|Hast du etwas verloren?|Tu as perdu quelque chose ?|¿Has perdido algo?
+a|Wat heb je verloren?|What have you lost?|Was hast du verloren?|Tu as perdu quoi ?|¿Qué has perdido?
+r|Ik heb een oorbel verloren.|I've lost an earring.|Ich habe einen Ohrring verloren.|J'ai perdu une boucle d'oreille.|He perdido un pendiente.
+a|Ons team verliest weer.|Our team is losing again.|Unser Team verliert wieder.|Notre équipe perd encore.|Nuestro equipo pierde otra vez.
+r|Verliezen ze elke week?|Do they lose every week?|Verlieren sie jede Woche?|Ils perdent toutes les semaines ?|¿Pierden todas las semanas?
+a|Verlies dit kaartje niet.|Don't lose this ticket.|Verlier dieses Ticket nicht.|Ne perds pas ce ticket.|No pierdas este billete.
+r|Nee, ik verlies nooit iets.|No, I never lose anything.|Nein, ich verliere nie etwas.|Non, je ne perds jamais rien.|No, nunca pierdo nada.

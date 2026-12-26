@@ -67,3 +67,4 @@ python3 /home/claude/werk/ronde7/patch-ronde7.py $DOEL
 python3 /home/claude/werk/ronde8/patch-ronde8.py $DOEL
 # Ronde 9: Praten betrouwbaar (alleen testversie)
 python3 /home/claude/werk/ronde9/patch-ronde9.py $DOEL
+python3 /home/claude/werk/ronde10/patch-ronde10.py $DOEL

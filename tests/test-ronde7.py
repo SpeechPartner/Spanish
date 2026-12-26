@@ -5,7 +5,7 @@ U,P,DOEL=sys.argv[1:4]; fout=[]
 def check(ok,w,i=""):
     print(("  ok  " if ok else "  FOUT ")+w+("" if ok else "  ("+str(i)[:400]+")"))
     if not ok: fout.append(w)
-NAAM=dict(nl="Per werkwoord",en="By verb",de="Nach Verb",fr="Par verbe",es="Por verbo"); KOP=dict(nl="Ik reageer",en="I respond",de="Ich reagiere",fr="Je réagis",es="Yo reacciono"); N=11 if DOEL=="es" else 10
+NAAM=dict(nl="Per werkwoord",en="By verb",de="Nach Verb",fr="Par verbe",es="Por verbo"); KOP=dict(nl="Ik reageer",en="I respond",de="Ich reagiere",fr="Je réagis",es="Yo reacciono"); N=51 if DOEL=="es" else 50
 with sync_playwright() as p:
     b=p.chromium.launch(channel="chrome",headless=True,args=["--ignore-certificate-errors","--disable-3d-apis"])
     for taal in [t for t in NAAM if t!=DOEL]:
