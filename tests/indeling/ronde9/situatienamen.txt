@@ -1,0 +1,60 @@
+# n|nl|en|de|fr|es: wat deze situatie onderscheidt van de andere met dezelfde naam
+1000|hulp aanbieden (je)|offering help|Hilfe anbieten (du)|proposer de l'aide (tu)|ofrecer ayuda (tú)
+1001|hulp aanbieden (u)|offering help politely|Hilfe anbieten (Sie)|proposer de l'aide (vous)|ofrecer ayuda (usted)
+1002|vragen of hulp nodig is|asking if help is needed|fragen, ob Hilfe nötig ist|demander s'il faut de l'aide|preguntar si hace falta ayuda
+1003|hoe gaat het|how are you|wie geht's|comment ça va|qué tal
+1004|gaat alles goed|is everything all right|ist alles in Ordnung|est-ce que tout va bien|si todo va bien
+1005|beleefd begroeten|polite greeting|höflich begrüßen|saluer poliment|saludar con cortesía
+1006|namen uitwisselen|exchanging names|Namen austauschen|échanger les prénoms|decir los nombres
+1007|waar je vandaan komt|where you come from|woher du kommst|d'où tu viens|de dónde vienes
+1008|hoe lang je hier bent|how long you've been here|wie lange du hier bist|depuis quand tu es ici|cuánto tiempo llevas aquí
+1009|met wie je hier bent|who you're here with|mit wem du hier bist|avec qui tu es ici|con quién estás aquí
+1010|broers en zussen|brothers and sisters|Geschwister|frères et sœurs|hermanos
+1011|kinderen|children|Kinder|enfants|hijos
+1012|je familie missen|missing your family|die Familie vermissen|la famille qui manque|echar de menos a la familia
+1013|vrije tijd|free time|Freizeit|temps libre|tiempo libre
+1014|ideaal weekend|ideal weekend|ideales Wochenende|week-end idéal|fin de semana ideal
+1015|sportclub|sports club|Sportverein|club de sport|club deportivo
+1016|muziek en films|music and films|Musik und Filme|musique et films|música y películas
+1017|hoe het je bevalt|how you like it|wie es dir gefällt|si tu te plais|si te gusta
+1018|leuke plekken|nice places|schöne Orte|endroits agréables|sitios agradables
+1019|supermarkt of park|supermarket or park|Supermarkt oder Park|supermarché ou parc|supermercado o parque
+1020|veilig in de avond|safe in the evening|abends sicher|sûr le soir|seguro por la noche
+1021|naar het station|to the station|zum Bahnhof|aller à la gare|a la estación
+1022|trein vertraagd|delayed train|Zug verspätet|train en retard|tren con retraso
+1023|waar uitstappen|where to get off|wo aussteigen|où descendre|dónde bajar
+1024|in welke wijk|which neighbourhood|in welchem Viertel|dans quel quartier|en qué barrio
+1025|huur en kosten|rent and bills|Miete und Kosten|loyer et charges|alquiler y gastos
+1026|inschrijven op het adres|registering at the address|Anmeldung an der Adresse|s'inscrire à l'adresse|empadronarse en la dirección
+1027|vuilnis ophalen|rubbish collection|Müllabfuhr|collecte des ordures|recogida de basura
+1028|nieuwe buren|new neighbours|neue Nachbarn|nouveaux voisins|vecinos nuevos
+1029|wat voor werk|what kind of work|welcher Beruf|quel métier|qué profesión
+1030|werk zoeken|looking for work|Arbeit suchen|chercher du travail|buscar trabajo
+1031|werktijden|working hours|Arbeitszeiten|horaires de travail|horario de trabajo
+1032|ervaring en motivatie|experience and motivation|Erfahrung und Motivation|expérience et motivation|experiencia y motivación
+1033|salaris en inwerken|salary and training|Gehalt und Einarbeitung|salaire et intégration|sueldo y formación
+1034|werkvergunning|work permit|Arbeitserlaubnis|permis de travail|permiso de trabajo
+1035|afronden|closing the interview|Abschluss|conclusion|cierre
+1036|broek in jouw maat|trousers in your size|Hose in deiner Größe|pantalon à ta taille|pantalón de tu talla
+1037|maat groter|a size bigger|eine Größe größer|une taille au-dessus|una talla más
+1038|maat kleiner|a size smaller|eine Größe kleiner|une taille en dessous|una talla menos
+1039|andere kleur en passen|other colour and fitting|andere Farbe und anprobieren|autre couleur et essayage|otro color y probadores
+1040|schoenmaat|shoe size|Schuhgröße|pointure|número de zapato
+1041|jas past goed|the coat fits|Jacke passt|la veste va bien|el abrigo queda bien
+1042|ruilen|exchanging|umtauschen|échanger|cambiar
+1043|welke taal spreken we|which language to speak|welche Sprache|quelle langue parler|en qué idioma hablar
+1044|langzamer praten|speaking more slowly|langsamer sprechen|parler plus lentement|hablar más despacio
+1045|compliment|compliment|Kompliment|compliment|cumplido
+1046|iets zoeken|finding something|etwas suchen|chercher un produit|buscar algo
+1047|bestellen aan de toonbank|ordering at the counter|an der Theke bestellen|commander au comptoir|pedir en el mostrador
+1048|zelfscankassa|self-checkout|Selbstbedienungskasse|caisse automatique|caja automática
+1049|afrekenen en de bon|paying and the receipt|bezahlen und Kassenbon|payer et ticket|pagar y el recibo
+1050|tafel op het terras|table outside|Tisch auf der Terrasse|table en terrasse|mesa en la terraza
+1051|gescheiden betalen|paying separately|getrennt zahlen|payer séparément|pagar por separado
+1052|bestellen|ordering|bestellen|commander|pedir
+1054|koorts en buikpijn|fever and stomach ache|Fieber und Bauchschmerzen|fièvre et mal de ventre|fiebre y dolor de barriga
+1055|insectenbeet|insect bite|Insektenstich|piqûre d'insecte|picadura de insecto
+1056|kiespijn|toothache|Zahnschmerzen|mal de dents|dolor de muelas
+1057|zorgpas en verzekering|health card and insurance|Gesundheitskarte und Versicherung|carte de santé et assurance|tarjeta sanitaria y seguro
+1058|school of opvang|school or childcare|Schule oder Kita|école ou crèche|colegio o guardería
+1059|taalles|language class|Sprachkurs|cours de langue|clases de idioma

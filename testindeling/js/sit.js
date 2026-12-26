@@ -209,5 +209,5 @@ var SIT = (function () {
     });
     return out;
   }
-  return { zet: zet, wis: wis, vertaal: vertaal, alleVertalingen: alleVertalingen, antwoorden: antwoorden, vind: vind, sleutel: sleutel, zinnen: zinnen, KOL: KOL };
+  return { bezig: function () { return !!(CTX && CTX.zeker); }, zet: zet, wis: wis, vertaal: vertaal, alleVertalingen: alleVertalingen, antwoorden: antwoorden, vind: vind, sleutel: sleutel, zinnen: zinnen, KOL: KOL };
 })();

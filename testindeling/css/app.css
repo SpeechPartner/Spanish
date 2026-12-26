@@ -703,3 +703,12 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .wk-rij + .wk-rij { border-top: 2px solid rgba(0, 0, 0, .12); padding-top: 8px; }
 .wk-rij .txt { flex: 1; min-width: 0; }
 .wk-rij .es { font-weight: 700; }
+
+/* Ronde 9: Gesprek */
+.g-auto { display: block; font-size: 12px; opacity: .75; }
+.chat-tr .berg-mini { font-size: 12px; opacity: .75; font-weight: 400; }
+.g-of { margin-top: 4px; font-size: .92em; }
+.g-download { margin: 10px 0; }
+.g-download .btn { margin-top: 8px; }
+.g-mis { margin: 6px 0 10px; }
+.chat-tr .note, .tolk-tr .note { margin: 6px 0 0; }

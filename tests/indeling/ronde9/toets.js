@@ -1,0 +1,11 @@
+// Controle: elke voorbeeldzin wordt in elke taal als de eigen soort herkend, en een vreemde zin niet
+const fs=require("fs"),vm=require("vm"),c=vm.createContext({console,window:{}}),J=__dirname+"/../../testindeling/js/";
+for(const f of ["startblok.js","situaties.js","situaties-taalgids.js"]) vm.runInContext(fs.readFileSync(J+f,"utf8"),c);
+vm.runInContext("if(typeof STARTBLOK==='undefined'&&window.STARTBLOK)var STARTBLOK=window.STARTBLOK;",c);
+vm.runInContext(fs.readFileSync(__dirname+"/hulp.js","utf8"),c);const G=vm.runInContext("GESPREKHULP",c),T=["es","nl","en","de","fr"];let mis=0;
+G.data.forEach(d=>d.z.forEach(z=>z.forEach((x,i)=>{const s=G.soort(x,T[i]);if(s!==d.id){mis++;console.log("SOORT",T[i],d.id,"->",s,"|",x)}
+ const R=G.data.find(q=>new RegExp(q.r).test(G.sleutel(x)));if(!R||R.id!==d.id){console.log("  regel",T[i],d.id,"->",R&&R.id,"|",x)}})));
+for(const [t,l] of [["Son quince con ochenta.","es"],["Son doce euros con cincuenta.","es"],["Son doce euros.","es"],["Es una.","es"],["Son dos.","es"],["Son las tres.","es"],["Tengo dos.","es"],["Das macht fünfzehn achtzig.","de"],["Das sind zwölf Euro fünfzig.","de"],["Ça fait quinze euros quatre-vingts.","fr"],["That's fifteen eighty.","en"],["That's twelve euros fifty.","en"],["Dat is dan vijftien tachtig.","nl"],["Dat is twaalf euro vijftig.","nl"],["C'est dix.","fr"],["Es ist drei.","de"],["Het is vijf.","nl"],["Cuesta 12 euros.","es"],["Cuesta 12,50 euros.","es"],["Vale, son veintitrés con cinco.","es"]]) console.log(l,t,"=>",G.prijs(t,l)&&JSON.stringify(G.prijs(t,l)),G.vertaal(t,l,l==="nl"?"en":"nl"));
+for(const [t,l] of [["¿Quiere azúcar?","es"],["¿Cuándo sale el barco?","es"],["El museo abre los lunes.","es"],["Möchten Sie Zucker?","de"],["Mag ik iets vragen?","nl"],["Hoy he comprado pan.","es"],["Je t'appelle demain.","fr"],["We hebben geen suiker.","nl"],["I like your shoes.","en"],["¿Qué quieres decir?","es"],["¿Tienes hermanos?","es"]]) console.log(l,t,"=>",G.soort(t,l),"|",G.algemeen(t,l,"t").map(x=>x.es).join(" / "));
+console.log("namen",vm.runInContext("SITUATIES.filter(s=>s.sub).length",c)); console.log("mis",mis);
+vm.runInContext("SITUATIES",c).forEach(s=>s.r.forEach((r,i)=>{if(i&&s.n<1060){const m={nl:r[2]};if(process.argv[2]&&!G.persoonlijk(m))console.log("blijft",r[2])}}));

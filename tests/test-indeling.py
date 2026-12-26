@@ -42,7 +42,7 @@ with sync_playwright() as p:
     # 1. Zinnen met drie filters
     klik(pg, ".deel-tabs [data-tab=zinnen]")
     fl = pg.evaluate("() => [...document.querySelectorAll('.z-filter .sub-tab')].map(b => b.innerText)")
-    check(fl == ["Per situatie", "Per onderwerp", "Per werkwoord"], "Zinnen: drie filters", fl)
+    check(fl == ["Per situatie", "Per doel", "Per werkwoord"], "Zinnen: drie filters", fl)
     shot(pg, "1b-zinnen.png")
     klik(pg, ".z-filter .sub-tab", 1)
     check(pg.evaluate("() => document.querySelectorAll('#view .heeft-vlag').length") > 0 and pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "praten", "filter Per situatie: situaties met vlaggetjes, binnen Praten")

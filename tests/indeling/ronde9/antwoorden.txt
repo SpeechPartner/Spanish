@@ -1,0 +1,503 @@
+# Wat de ander vaak zegt (z), waaraan je dat herkent (r, zonder accenten en leestekens) en wat je kunt antwoorden (a).
+# Volgorde overal: es | nl | en | de | fr. De eerste soort die past, telt.
+@verkeerd_perron
+z|Se ha equivocado de andén.|U staat op het verkeerde perron.|You're on the wrong platform.|Sie sind auf dem falschen Gleis.|Vous vous êtes trompé de quai.
+r|equivocado de (anden|tren|parada)|verkeerde (perron|spoor|trein|halte)|wrong (platform|train|stop)|falschen (gleis|zug|bahnsteig)|trompee? de (quai|train|arret)
+a|¿A qué andén tengo que ir?|Naar welk perron moet ik?|Which platform do I need?|Zu welchem Gleis muss ich?|Je dois aller à quel quai ?
+a|Gracias por avisarme.|Bedankt voor het zeggen.|Thanks for telling me.|Danke für den Hinweis.|Merci de me l'avoir dit.
+@wisselgeld
+z|¿Tiene cambio?|Heeft u kleingeld?|Do you have change?|Haben Sie Kleingeld?|Vous avez de la monnaie ?
+z|¿Tiene suelto?|Heeft u het gepast?|Do you have the exact change?|Haben Sie es passend?|Vous avez l'appoint ?
+r|tienes? (cambio|suelto)|(kleingeld|wisselgeld|gepast)|(do|have) you (have |got )?(any |the exact )?change|haben sie (kleingeld|es passend)|(la monnaie|l appoint)
+a|Sí, un momento.|Ja, een momentje.|Yes, one moment.|Ja, einen Moment.|Oui, un instant.
+a|No, solo tengo un billete.|Nee, ik heb alleen een briefje.|No, I only have a note.|Nein, ich habe nur einen Schein.|Non, je n'ai qu'un billet.
+@reserva
+z|¿Tiene reserva?|Heeft u gereserveerd?|Do you have a reservation?|Haben Sie reserviert?|Vous avez réservé ?
+z|¿Tienen reserva?|Hebben jullie gereserveerd?|Do you have a booking?|Haben Sie eine Reservierung?|Vous avez une réservation ?
+r|^(tienes?|tienen|teneis) (una )?reserva|(ha|has|han) reservado|^(heeft|heb|hebben) (u|je|jij|jullie) (een )?(gereserveerd|reservering)|^(do|did) you (have a |make a )?(reservation|booking|book)|^haben sie (reserviert|eine reservierung)|^hast du reserviert|(vous avez|avez vous|tu as) (reserve|une reservation)
+a|Sí, a nombre de …|Ja, op naam van …|Yes, under the name …|Ja, auf den Namen …|Oui, au nom de …
+a|No, no tengo reserva.|Nee, ik heb niet gereserveerd.|No, I don't have a reservation.|Nein, ich habe nicht reserviert.|Non, je n'ai pas réservé.
+@naam_op
+z|¿A qué nombre?|Op welke naam?|Under what name?|Auf welchen Namen?|À quel nom ?
+r|^a que nombre|op welke naam|(what|which) name|(auf|unter) welche[nm] namen|a quel nom
+a|A nombre de …|Op naam van …|Under the name …|Auf den Namen …|Au nom de …
+a|¿Se lo deletreo?|Zal ik het spellen?|Shall I spell it?|Soll ich es buchstabieren?|Je vous l'épelle ?
+@naam
+z|¿Cómo te llamas?|Hoe heet je?|What's your name?|Wie heißt du?|Comment tu t'appelles ?
+z|¿Cómo se llama usted?|Hoe heet u?|What is your name, please?|Wie heißen Sie?|Comment vous appelez-vous ?
+r|^(y )?(tu )?como (te llamas|se llama)|cual es (tu|su) nombre|^hoe heet (je|jij|u)|wat is (je|jouw|uw) naam|what s your name|what is your name|wie heisst du|wie heissen sie|wie ist (dein|ihr) name|comment (tu t|t) ?appelles|comment vous appelez|quel est (ton|votre) nom
+a|Me llamo …|Ik heet …|My name is …|Ich heiße …|Je m'appelle …
+@algo_mas
+z|¿Algo más?|Anders nog iets?|Anything else?|Sonst noch etwas?|Autre chose ?
+z|¿Quiere algo más?|Wilt u nog iets?|Would you like anything else?|Möchten Sie noch etwas?|Vous voulez autre chose ?
+r|algo mas$|anders nog iets|nog iets( anders)?$|anything else|sonst noch|noch etwas$|autre chose|avec ceci
+a|No, gracias, eso es todo.|Nee, dank u, dat is alles.|No thanks, that's all.|Nein, danke, das ist alles.|Non merci, c'est tout.
+a|Sí, también quiero …|Ja, ik wil ook graag …|Yes, I'd also like …|Ja, ich möchte auch …|Oui, je voudrais aussi …
+@meenemen
+z|¿Para llevar o para tomar aquí?|Om mee te nemen of voor hier?|To take away or to eat in?|Zum Mitnehmen oder zum Hieressen?|À emporter ou sur place ?
+z|¿Es para tomar aquí?|Is het voor hier?|Is it to eat in?|Ist das für hier?|C'est pour manger ici ?
+r|para llevar|para tomar aqui|mee te nemen|meenemen of|voor hier|take away|for here|eat in|^to go$|or to go$|zum mitnehmen|zum hier|fur hier|a emporter|sur place|manger ici
+a|Para llevar, por favor.|Om mee te nemen, graag.|To take away, please.|Zum Mitnehmen, bitte.|À emporter, s'il vous plaît.
+a|Para tomar aquí, por favor.|Voor hier, graag.|To eat in, please.|Für hier, bitte.|Sur place, s'il vous plaît.
+@keuken_dicht
+z|La cocina ya está cerrada.|De keuken is al dicht.|The kitchen is already closed.|Die Küche ist schon geschlossen.|La cuisine est déjà fermée.
+r|cocina.*cerrad|keuken.*(dicht|gesloten)|kitchen.*closed|kuche.*(geschlossen|zu)$|cuisine.*fermee
+a|¿Qué puedo pedir todavía?|Wat kan ik nog bestellen?|What can I still order?|Was kann ich noch bestellen?|Qu'est-ce que je peux encore commander ?
+a|Entonces solo algo de beber, por favor.|Dan alleen iets te drinken, graag.|Just something to drink then, please.|Dann nur etwas zu trinken, bitte.|Alors juste une boisson, s'il vous plaît.
+@gesloten
+z|Lo siento, está cerrado.|Sorry, het is gesloten.|Sorry, it's closed.|Es tut mir leid, es ist geschlossen.|Désolé, c'est fermé.
+z|Estamos cerrados.|We zijn gesloten.|We're closed.|Wir haben geschlossen.|Nous sommes fermés.
+z|Ya está cerrado.|Het is al gesloten.|It's already closed.|Es ist schon geschlossen.|C'est déjà fermé.
+r|(esta|estan|estamos) (ya )?cerrad|ya cerramos|(is|zijn|we) (al |nu )?(gesloten|dicht)\b|(is|are|re|s) (already |now )?closed|geschlossen|(est|sommes|c est) (deja )?ferme
+a|¿A qué hora abren mañana?|Hoe laat gaat u morgen open?|What time do you open tomorrow?|Um wie viel Uhr öffnen Sie morgen?|À quelle heure ouvrez-vous demain ?
+a|Vale, gracias. Vuelvo mañana.|Oké, dank u. Ik kom morgen terug.|OK, thanks. I'll come back tomorrow.|Okay, danke. Ich komme morgen wieder.|D'accord, merci. Je reviendrai demain.
+@vol
+z|Lo siento, no quedan mesas.|Sorry, er zijn geen tafels meer vrij.|Sorry, there are no tables left.|Es tut mir leid, es ist kein Tisch mehr frei.|Désolé, il n'y a plus de table.
+z|Lo siento, está completo.|Sorry, we zitten vol.|Sorry, we're full.|Es tut mir leid, wir sind voll.|Désolé, c'est complet.
+r|no quedan? (mesas|habitaciones|sitio|plazas)|(esta|estamos) (completo|completos|lleno|llenos)|geen (tafels?|kamers?|plaats|plek).*(vrij|meer)|(zitten|zijn) (helaas )?vol|no (tables?|rooms?) (left|available|free)|(we re|are|is) (fully booked|full)|kein(e|en)? (tisch|zimmer|platz).*frei|ausgebucht|sind (leider )?voll|plus de (table|chambre|place)|complet
+a|¿Cuánto hay que esperar?|Hoe lang moeten we wachten?|How long is the wait?|Wie lange müssen wir warten?|Il faut attendre combien de temps ?
+a|¿Conoce otro sitio por aquí cerca?|Kent u hier in de buurt iets anders?|Do you know another place nearby?|Kennen Sie hier in der Nähe etwas anderes?|Vous connaissez un autre endroit près d'ici ?
+@op
+z|No nos queda en su talla.|We hebben het niet meer in uw maat.|We don't have it in your size any more.|Wir haben es nicht mehr in Ihrer Größe.|Nous ne l'avons plus dans votre taille.
+z|Lo siento, no nos queda.|Sorry, we hebben het niet meer.|Sorry, we don't have any left.|Es tut mir leid, das haben wir nicht mehr.|Désolé, nous n'en avons plus.
+r|no nos queda|se ha agotado|esta agotado|(hebben|heb).* niet meer( in|$)|uitverkocht|don t have (it|any).*(left|any more|your size)|sold out|haben (wir )?.*nicht mehr|ausverkauft|avons plus|epuise
+a|¿Lo tiene en otro color?|Heeft u het in een andere kleur?|Do you have it in another colour?|Haben Sie es in einer anderen Farbe?|Vous l'avez dans une autre couleur ?
+a|¿Cuándo llega otra vez?|Wanneer komt het weer binnen?|When will it be back in stock?|Wann kommt es wieder rein?|Quand est-ce que ça revient ?
+@route
+z|Siga recto y gire a la izquierda.|Ga rechtdoor en sla linksaf.|Go straight on and turn left.|Gehen Sie geradeaus und biegen Sie links ab.|Allez tout droit et tournez à gauche.
+z|Siga recto y gire a la derecha.|Ga rechtdoor en sla rechtsaf.|Go straight on and turn right.|Gehen Sie geradeaus und biegen Sie rechts ab.|Allez tout droit et tournez à droite.
+z|Siga todo recto.|Ga steeds rechtdoor.|Go straight ahead.|Gehen Sie immer geradeaus.|Allez toujours tout droit.
+z|Siga todo recto y luego a la izquierda.|Ga steeds rechtdoor en dan naar links.|Go straight ahead and then left.|Gehen Sie immer geradeaus und dann nach links.|Continuez tout droit, puis à gauche.
+z|Siga todo recto y luego a la derecha.|Ga steeds rechtdoor en dan naar rechts.|Go straight ahead and then right.|Gehen Sie immer geradeaus und dann nach rechts.|Continuez tout droit, puis à droite.
+z|Al fondo a la derecha.|Achterin rechts.|At the back on the right.|Hinten rechts.|Au fond à droite.
+z|Al fondo a la izquierda.|Achterin links.|At the back on the left.|Hinten links.|Au fond à gauche.
+z|Está a la vuelta de la esquina.|Het is om de hoek.|It's round the corner.|Es ist um die Ecke.|C'est au coin de la rue.
+r|(siga|sigue|todo|vaya|ve) (todo )?recto|(gire|gira|doble) |(tome|toma) (la|el|primera|segunda) |(a la (izquierda|derecha)|a la vuelta)|rechtdoor|(links|rechts)(af)?$|sla .*(links|rechts)|om de hoek|straight (on|ahead)|turn (left|right)|on the (left|right)|round the corner|geradeaus|(links|rechts) ab|(nach|auf der) (links|rechts|linken|rechten)|um die ecke|tout droit|tournez|a (gauche|droite)|au coin
+a|¿Está lejos?|Is het ver?|Is it far?|Ist es weit?|C'est loin ?
+a|¿Me lo puede enseñar en el mapa?|Kunt u het op de kaart laten zien?|Can you show me on the map?|Können Sie es mir auf der Karte zeigen?|Vous pouvez me le montrer sur le plan ?
+a|Muchas gracias.|Heel erg bedankt.|Thank you very much.|Vielen Dank.|Merci beaucoup.
+@afstand
+z|Está a cinco minutos andando.|Het is vijf minuten lopen.|It's a five-minute walk.|Es sind fünf Minuten zu Fuß.|C'est à cinq minutes à pied.
+z|Está a diez minutos andando.|Het is tien minuten lopen.|It's a ten-minute walk.|Es sind zehn Minuten zu Fuß.|C'est à dix minutes à pied.
+z|Está cerca.|Het is dichtbij.|It's nearby.|Es ist in der Nähe.|C'est tout près.
+z|Está bastante lejos.|Het is best ver.|It's quite far.|Es ist ziemlich weit.|C'est assez loin.
+r|minutos (andando|a pie)|^esta (muy |bastante )?(cerca|lejos)|minuten lopen|is (best|vrij|erg|heel)? ?(ver|dichtbij)$|in der nahe$|minutes? walk|it s (quite |very )?(far|near|close)|minuten zu fuss|(ist|sehr|ziemlich) (weit|nah)|minutes a pied|(tout pres|assez loin|tres loin)
+a|¿Hay un autobús?|Gaat er een bus?|Is there a bus?|Fährt ein Bus?|Il y a un bus ?
+a|Perfecto, gracias.|Perfect, dank u.|Perfect, thanks.|Perfekt, danke.|Parfait, merci.
+@vertraging
+z|El autobús lleva retraso.|De bus heeft vertraging.|The bus is delayed.|Der Bus hat Verspätung.|Le bus a du retard.
+z|El tren lleva retraso.|De trein heeft vertraging.|The train is delayed.|Der Zug hat Verspätung.|Le train a du retard.
+z|El vuelo tiene retraso.|De vlucht heeft vertraging.|The flight is delayed.|Der Flug hat Verspätung.|Le vol a du retard.
+r|retras(o|ado)|vertraging|delay|verspat|retard
+a|¿Cuánto retraso lleva?|Hoeveel vertraging is er?|How long is the delay?|Wie viel Verspätung hat er?|Il y a combien de retard ?
+a|¿Hay otra opción?|Is er een andere mogelijkheid?|Is there another option?|Gibt es eine andere Möglichkeit?|Il y a une autre solution ?
+@spoor
+z|El tren sale del andén cuatro.|De trein vertrekt van spoor vier.|The train leaves from platform four.|Der Zug fährt von Gleis vier ab.|Le train part de la voie quatre.
+r|\banden\b|\bspoor\b|perron|platform|gleis|bahnsteig|\bvoie\b|\bquai\b
+a|¿A qué hora sale?|Hoe laat vertrekt hij?|What time does it leave?|Wann fährt er ab?|À quelle heure part-il ?
+a|¿Tengo que hacer transbordo?|Moet ik overstappen?|Do I have to change?|Muss ich umsteigen?|Je dois changer ?
+@retour
+z|¿Solo ida o ida y vuelta?|Enkele reis of retour?|Single or return?|Einfach oder hin und zurück?|Aller simple ou aller-retour ?
+r|ida y vuelta|enkele reis|retour(tje)?$|single or return|one way or|hin und zuruck|aller (simple|retour)
+a|Ida y vuelta, por favor.|Retour, graag.|Return, please.|Hin und zurück, bitte.|Aller-retour, s'il vous plaît.
+a|Solo ida, por favor.|Enkele reis, graag.|Single, please.|Einfach, bitte.|Aller simple, s'il vous plaît.
+@waarheen
+z|¿A dónde va?|Waar gaat u naartoe?|Where are you going?|Wohin möchten Sie?|Où allez-vous ?
+z|¿Adónde vamos?|Waar gaan we naartoe?|Where to?|Wohin geht es?|On va où ?
+r|^(a donde|adonde) (va|vas|van|vamos|quiere|quieres)|^waar (wilt|wil|gaat|ga|gaan|moet) (u|je|jij|we|jullie).*(naartoe|heen)|^where (are you going|to|do you want to go)|^wohin|(ou allez vous|tu vas ou|vous allez ou|on va ou)
+a|A esta dirección, por favor.|Naar dit adres, graag.|To this address, please.|Zu dieser Adresse, bitte.|À cette adresse, s'il vous plaît.
+a|Al centro, por favor.|Naar het centrum, graag.|To the city centre, please.|Ins Zentrum, bitte.|Au centre-ville, s'il vous plaît.
+@herkomst
+z|¿De dónde eres?|Waar kom je vandaan?|Where are you from?|Woher kommst du?|Tu viens d'où ?
+z|¿De dónde es usted?|Waar komt u vandaan?|Where do you come from?|Woher kommen Sie?|D'où venez-vous ?
+r|de donde (eres|es|sois|son|vienes|viene)|waar (kom|komt|komen) (je|jij|u|jullie) (eigenlijk )?vandaan|where (are you|do you come) from|woher (kommst|kommen)|(viens|venez|es) d ou|d ou (viens|venez|es)
+a|Soy de … ¿Y tú?|Ik kom uit … En jij?|I'm from … And you?|Ich komme aus … Und du?|Je viens de … Et toi ?
+a|Soy de …, pero estoy aquí de vacaciones.|Ik kom uit …, maar ik ben hier op vakantie.|I'm from …, but I'm here on holiday.|Ich komme aus …, aber ich bin hier im Urlaub.|Je viens de …, mais je suis ici en vacances.
+@bevalt
+z|¿Te gusta la ciudad?|Vind je de stad leuk?|Do you like the city?|Gefällt dir die Stadt?|Tu aimes la ville ?
+z|¿Le gusta la ciudad?|Vindt u de stad leuk?|How do you like the city?|Gefällt Ihnen die Stadt?|La ville vous plaît ?
+z|¿Te gusta estar aquí?|Vind je het leuk hier?|Do you like it here?|Gefällt es dir hier?|Tu te plais ici ?
+r|(te|le) gusta (la ciudad|estar aqui|vivir aqui|este sitio|espana)|bevalt het|(vind|vindt) (je|u) (het|de stad).*(leuk|hier)|do you like (it here|the city|living here)|how do you like|gefallt (es )?(dir|ihnen)|(tu te plais|vous plaisez vous|tu aimes) (la ville|ici|vivre)|la ville vous plait
+a|Sí, me gusta mucho.|Ja, heel leuk.|Yes, I like it a lot.|Ja, sehr gut.|Oui, ça me plaît beaucoup.
+a|Sí, la gente es muy amable.|Ja, de mensen zijn heel aardig.|Yes, the people are very friendly.|Ja, die Leute sind sehr nett.|Oui, les gens sont très gentils.
+@hoelang_blijven
+z|¿Cuánto tiempo te quedas?|Hoe lang blijf je?|How long are you staying?|Wie lange bleibst du?|Tu restes combien de temps ?
+z|¿Cuánto tiempo se queda?|Hoe lang blijft u?|How long will you be staying?|Wie lange bleiben Sie?|Vous restez combien de temps ?
+r|cuanto(s)? (tiempo|dias) (te quedas|se queda|os quedais|vas a estar)|hoe lang (blijf|blijft|blijven)|how long are you (staying|here)|how long will you|wie lange (bleibst|bleiben)|combien de temps (restes|restez|tu|vous)|(restes|restez) combien
+a|Me quedo … días.|Ik blijf … dagen.|I'm staying for … days.|Ich bleibe … Tage.|Je reste … jours.
+a|Todavía no lo sé.|Dat weet ik nog niet.|I don't know yet.|Das weiß ich noch nicht.|Je ne sais pas encore.
+@hier_lang
+z|¿Hace mucho que vives aquí?|Woon je hier al lang?|Have you lived here long?|Wohnst du schon lange hier?|Tu habites ici depuis longtemps ?
+z|¿Cuánto tiempo llevas aquí?|Hoe lang ben je hier al?|How long have you been here?|Wie lange bist du schon hier?|Tu es ici depuis combien de temps ?
+r|cuanto tiempo (llevas|lleva)|hace (mucho|cuanto) que (vives|vive|estas|esta)|hoe lang (ben|bent|woon|woont) .*(hier|al)|(woon|woont) (je|u) hier al|have you (lived|been) here|how long have you (been|lived)|wie lange (bist|sind|wohnst|wohnen)|schon lange hier|depuis (longtemps|combien)
+a|Llevo aquí …|Ik ben hier al …|I've been here for …|Ich bin seit … hier.|Je suis ici depuis …
+a|No, solo estoy de visita.|Nee, ik ben hier alleen op bezoek.|No, I'm just visiting.|Nein, ich bin nur zu Besuch.|Non, je suis juste en visite.
+@werk
+z|¿A qué te dedicas?|Wat voor werk doe je?|What do you do for a living?|Was machst du beruflich?|Tu fais quoi dans la vie ?
+z|¿A qué se dedica?|Wat voor werk doet u?|What do you do?|Was machen Sie beruflich?|Vous faites quoi dans la vie ?
+z|¿En qué trabajas?|Waar werk je?|What's your job?|Was arbeitest du?|Tu travailles dans quoi ?
+r|a que (te dedicas|se dedica)|(en que|donde) trabaja|cual es (tu|su) (profesion|trabajo)|wat voor (werk|beroep)|wat doe (je|jij) voor werk|waar werk(t)? (je|u)|what (do you do( for a living)?|s your job)$|was machen? (sie )?beruflich|was machst du beruflich|was arbeite|dans la vie|travailles? (dans quoi|ou)
+a|Trabajo en …|Ik werk in …|I work in …|Ich arbeite in …|Je travaille dans …
+a|Todavía estudio.|Ik studeer nog.|I'm still studying.|Ich studiere noch.|Je suis encore étudiant.
+a|Ahora no trabajo.|Ik werk op dit moment niet.|I'm not working at the moment.|Ich arbeite zurzeit nicht.|Je ne travaille pas en ce moment.
+@eerste_keer
+z|¿Es la primera vez que vienes?|Is het de eerste keer dat je hier komt?|Is it your first time here?|Bist du zum ersten Mal hier?|C'est la première fois que tu viens ?
+z|¿Es la primera vez que viene?|Is het de eerste keer dat u hier komt?|Is this your first visit?|Sind Sie zum ersten Mal hier?|C'est la première fois que vous venez ?
+r|(es )?(la|tu|su) primera vez|(de|je|uw) eerste keer|(your|the) first (time|visit)|zum ersten mal|premiere fois
+a|Sí, es la primera vez.|Ja, het is de eerste keer.|Yes, it's the first time.|Ja, zum ersten Mal.|Oui, c'est la première fois.
+a|No, ya he estado aquí antes.|Nee, ik ben hier al eens geweest.|No, I've been here before.|Nein, ich war schon einmal hier.|Non, je suis déjà venu.
+@sinds
+z|¿Desde cuándo le duele?|Sinds wanneer heeft u pijn?|How long has it been hurting?|Seit wann haben Sie Schmerzen?|Depuis quand avez-vous mal ?
+r|desde cuando|sinds wanneer|since when|how long has it|seit wann|depuis quand
+a|Desde ayer.|Sinds gisteren.|Since yesterday.|Seit gestern.|Depuis hier.
+a|Desde hace … días.|Al … dagen.|For … days.|Seit … Tagen.|Depuis … jours.
+@pijn_hier
+z|¿Le duele aquí?|Doet het hier pijn?|Does it hurt here?|Tut es hier weh?|Vous avez mal ici ?
+z|¿Dónde le duele?|Waar heeft u pijn?|Where does it hurt?|Wo tut es weh?|Où avez-vous mal ?
+r|(le|te) duele|(doet|heeft|heb) .*pijn|where does it hurt|does it hurt|tut (es|das) .*weh|(avez vous|vous avez|tu as) mal
+a|Sí, me duele aquí.|Ja, hier doet het pijn.|Yes, it hurts here.|Ja, hier tut es weh.|Oui, j'ai mal ici.
+a|No, ahí no me duele.|Nee, daar niet.|No, not there.|Nein, da nicht.|Non, pas là.
+@allergie
+z|¿Tiene alergia a algún medicamento?|Bent u allergisch voor medicijnen?|Are you allergic to any medication?|Sind Sie gegen Medikamente allergisch?|Vous êtes allergique à un médicament ?
+z|¿Tiene alguna alergia?|Heeft u een allergie?|Do you have any allergies?|Haben Sie eine Allergie?|Vous avez des allergies ?
+r|(tiene|tienes) (alguna )?alergia|(es|eres) alergic|(heeft|heb|bent|ben) (u|je) .*allergi|(allergic|any allergies)|haben sie .*allergi|(sind sie|bist du) .*allergisch|(avez|etes|es) .*allergi
+a|Que yo sepa, no.|Nee, niet dat ik weet.|No, not that I know of.|Nein, nicht dass ich wüsste.|Non, pas que je sache.
+a|Sí, tengo alergia a …|Ja, ik ben allergisch voor …|Yes, I'm allergic to …|Ja, ich bin allergisch gegen …|Oui, je suis allergique à …
+@dosis
+z|Tome una pastilla cada ocho horas.|Neem elke acht uur één pil.|Take one pill every eight hours.|Nehmen Sie alle acht Stunden eine Tablette.|Prenez un comprimé toutes les huit heures.
+r|pastilla|comprimido|\bpil(len)?\b|\btablet(ten)?\b|\bpills?\b|\btablets?\b|tablette|comprime
+a|¿Antes o después de comer?|Voor of na het eten?|Before or after meals?|Vor oder nach dem Essen?|Avant ou après le repas ?
+a|¿Cuántos días?|Hoeveel dagen?|For how many days?|Wie viele Tage?|Pendant combien de jours ?
+a|¿Me lo puede escribir, por favor?|Kunt u het voor me opschrijven?|Could you write it down, please?|Können Sie es bitte aufschreiben?|Vous pouvez me l'écrire, s'il vous plaît ?
+@wat_scheelt
+z|¿Qué le pasa?|Wat is er aan de hand?|What's the matter?|Was fehlt Ihnen?|Qu'est-ce qui ne va pas ?
+r|^que (le|te) pasa|^wat (is er( aan de hand)?|scheelt)|what s (wrong|the matter)|^was (fehlt|ist los)|qu est ce qui (ne va pas|t arrive|vous arrive)
+a|No me encuentro bien.|Ik voel me niet goed.|I don't feel well.|Mir geht es nicht gut.|Je ne me sens pas bien.
+a|Me duele …|Ik heb pijn aan …|My … hurts.|Mir tut … weh.|J'ai mal à …
+@formulier
+z|Tiene que rellenar este formulario.|U moet dit formulier invullen.|You need to fill in this form.|Sie müssen dieses Formular ausfüllen.|Vous devez remplir ce formulaire.
+z|Rellene este formulario, por favor.|Vult u dit formulier in, alstublieft.|Please fill in this form.|Füllen Sie bitte dieses Formular aus.|Remplissez ce formulaire, s'il vous plaît.
+r|formulari|formulier|\bform\b|formular|formulaire
+a|¿Me puede ayudar con el formulario?|Kunt u me helpen met het formulier?|Can you help me with the form?|Können Sie mir mit dem Formular helfen?|Vous pouvez m'aider à le remplir ?
+a|¿Tiene un bolígrafo?|Heeft u een pen?|Do you have a pen?|Haben Sie einen Kugelschreiber?|Vous avez un stylo ?
+@tekenen
+z|Firme aquí, por favor.|Tekent u hier, alstublieft.|Please sign here.|Unterschreiben Sie bitte hier.|Signez ici, s'il vous plaît.
+r|firm(e|a|ar) aqui|hier (even )?teken(en)?|teken(t)? (u )?hier|sign here|unterschreib|signez|signer ici
+a|Claro, un momento.|Natuurlijk, een moment.|Sure, one moment.|Natürlich, einen Moment.|Bien sûr, un instant.
+a|¿Qué estoy firmando?|Wat teken ik precies?|What am I signing?|Was unterschreibe ich da?|Qu'est-ce que je signe ?
+@paspoort
+z|¿Me enseña su pasaporte?|Mag ik uw paspoort zien?|May I see your passport?|Darf ich Ihren Pass sehen?|Je peux voir votre passeport ?
+z|¿Me puede enseñar su pasaporte?|Kunt u mij uw paspoort laten zien?|Can you show me your passport?|Können Sie mir Ihren Pass zeigen?|Vous pouvez me montrer votre passeport ?
+z|Su documentación, por favor.|Uw papieren, alstublieft.|Your documents, please.|Ihre Papiere, bitte.|Vos papiers, s'il vous plaît.
+r|pasaporte|documentacion|(su|tu) dni|paspoort|identiteitsbewijs|legitimatie|passport|your (documents|id)|\bpass\b|ausweis|papiere|passeport|papiers|piece d identite
+a|Sí, aquí lo tiene.|Ja, alstublieft.|Yes, here you are.|Ja, hier bitte.|Oui, le voici.
+a|Un momento, lo busco.|Een moment, ik zoek het even.|One moment, let me find it.|Einen Moment, ich suche ihn.|Un instant, je le cherche.
+a|Lo tengo en el hotel.|Het ligt in het hotel.|It's at the hotel.|Er ist im Hotel.|Il est à l'hôtel.
+@kamer_niet_klaar
+z|La habitación no está lista todavía.|De kamer is nog niet klaar.|The room isn't ready yet.|Das Zimmer ist noch nicht fertig.|La chambre n'est pas encore prête.
+r|habitacion.*no esta|kamer.*niet klaar|room.*(isn t|not) ready|zimmer.*nicht fertig|chambre.*pas .*prete
+a|¿Cuándo estará lista?|Wanneer is hij klaar?|When will it be ready?|Wann ist es fertig?|Elle sera prête quand ?
+a|¿Puedo dejar aquí el equipaje?|Kan ik mijn bagage hier laten?|Can I leave my luggage here?|Kann ich mein Gepäck hier lassen?|Je peux laisser mes bagages ici ?
+@ontbijt
+z|El desayuno es de siete a diez.|Het ontbijt is van zeven tot tien uur.|Breakfast is from seven to ten.|Frühstück gibt es von sieben bis zehn Uhr.|Le petit-déjeuner est servi de sept heures à dix heures.
+r|^el desayuno|^het ontbijt|^breakfast is|^(das )?fruhstuck (ist|gibt)|petit dejeuner est
+a|¿Dónde se desayuna?|Waar is het ontbijt?|Where is breakfast?|Wo gibt es Frühstück?|Où est servi le petit-déjeuner ?
+a|Perfecto, gracias.|Perfect, dank u.|Perfect, thanks.|Perfekt, danke.|Parfait, merci.
+@kamersleutel
+z|Aquí tiene la llave.|Hier is uw sleutel.|Here is your key.|Hier ist Ihr Schlüssel.|Voici votre clé.
+r|(tiene|esta) (la|su) llave|(is|hier) (uw|je|de) sleutel|(is|here s) (your|the) key|(ihr|dein|der) schlussel|voici (votre|ta|la) cle
+a|Gracias. ¿En qué piso está?|Dank u. Op welke verdieping is het?|Thank you. Which floor is it on?|Danke. In welchem Stock ist es?|Merci. C'est à quel étage ?
+a|¿Cuál es la clave del wifi?|Wat is het wifi-wachtwoord?|What's the wifi password?|Wie ist das WLAN-Passwort?|Quel est le mot de passe du wifi ?
+@betaalwijze
+z|¿Efectivo o tarjeta?|Contant of met pin?|Cash or card?|Bar oder mit Karte?|En espèces ou par carte ?
+z|¿Va a pagar en efectivo o con tarjeta?|Betaalt u contant of met pin?|Are you paying by cash or card?|Zahlen Sie bar oder mit Karte?|Vous payez en espèces ou par carte ?
+z|¿Cómo quiere pagar?|Hoe wilt u betalen?|How would you like to pay?|Wie möchten Sie zahlen?|Comment voulez-vous payer ?
+r|efectivo o|o (en )?efectivo|como (quiere|va a|desea) pagar|contant of|(pin|pinnen) of|of (met )?pin|hoe wilt u betalen|cash or|or cash|how would you like to pay|bar oder|oder bar|wie mochten sie (be)?zahlen|(especes|liquide) ou|ou (en )?(especes|liquide)|comment (voulez|souhaitez) vous payer
+a|Con tarjeta, por favor.|Met pin, graag.|By card, please.|Mit Karte, bitte.|Par carte, s'il vous plaît.
+a|En efectivo.|Contant.|In cash.|Bar.|En espèces.
+@pas_werkt_niet
+z|La tarjeta no funciona.|De pas werkt niet.|The card isn't working.|Die Karte funktioniert nicht.|La carte ne fonctionne pas.
+z|No aceptamos tarjetas.|We accepteren geen pinpassen.|We don't take cards.|Wir nehmen keine Karten.|Nous ne prenons pas la carte.
+r|tarjeta.*(no funciona|rechazad)|no (aceptamos|admitimos) tarjeta|(pas|kaart).*(werkt niet|geweigerd)|geen (pin|kaart|creditcard)|card.*(isn t working|doesn t work|declined)|don t (take|accept) cards|karte.*(nicht|abgelehnt)|keine karten|carte.*(ne (fonctionne|marche|passe) pas|refusee)|pas la carte
+a|¿Puedo probar otra vez?|Mag ik het nog een keer proberen?|Can I try again?|Kann ich es noch einmal versuchen?|Je peux réessayer ?
+a|¿Puedo pagar en efectivo?|Kan ik contant betalen?|Can I pay in cash?|Kann ich bar zahlen?|Je peux payer en espèces ?
+a|¿Hay un cajero por aquí cerca?|Is hier een geldautomaat in de buurt?|Is there a cash machine nearby?|Gibt es hier in der Nähe einen Geldautomaten?|Il y a un distributeur près d'ici ?
+@pincode
+z|Introduzca el pin, por favor.|Toets uw pincode in, alstublieft.|Please enter your PIN.|Geben Sie bitte Ihre PIN ein.|Tapez votre code, s'il vous plaît.
+r|\bpin\b.*por favor|(marque|introduzca|ponga).*(pin|numero)|pincode|your pin|(ihre|die) pin|(votre|le) code
+a|Ya está.|Het is gelukt.|Done.|Fertig.|C'est fait.
+a|¿Me da el recibo, por favor?|Mag ik de bon?|Can I have the receipt, please?|Kann ich bitte den Beleg haben?|Je peux avoir le reçu, s'il vous plaît ?
+@bon
+z|¿Quiere el recibo?|Wilt u de bon?|Would you like the receipt?|Möchten Sie den Beleg?|Vous voulez le ticket ?
+r|(quiere|necesita) (el |un )?(recibo|ticket|tique)|(wilt|wil) (u|je) (de|een) bon|(want|like) (the|a|your) receipt|(den|einen) (beleg|bon)|(voulez|veux) .*(ticket|recu)
+a|Sí, por favor.|Ja, graag.|Yes, please.|Ja, bitte.|Oui, s'il vous plaît.
+a|No hace falta, gracias.|Hoeft niet, dank u.|No need, thanks.|Nicht nötig, danke.|Pas besoin, merci.
+@tas
+z|¿Quiere una bolsa?|Wilt u een tasje?|Would you like a bag?|Möchten Sie eine Tüte?|Vous voulez un sac ?
+r|(quiere|quieres|necesita) (una )?bolsa|(wilt|wil) (u|je) (er )?een tas|(want|like|need) a bag|eine (tute|tasche)$|un sac$
+a|Sí, por favor.|Ja, graag.|Yes, please.|Ja, bitte.|Oui, s'il vous plaît.
+a|No, gracias, tengo una.|Nee, dank u, ik heb er een.|No thanks, I have one.|Nein, danke, ich habe eine.|Non merci, j'en ai un.
+@maat
+z|¿Qué talla usa?|Welke maat heeft u?|What size are you?|Welche Größe haben Sie?|Quelle taille faites-vous ?
+z|¿Qué talla tienes?|Welke maat heb je?|What size do you wear?|Welche Größe hast du?|Tu fais quelle taille ?
+z|¿Qué número calza?|Welke schoenmaat heeft u?|What shoe size are you?|Welche Schuhgröße haben Sie?|Quelle est votre pointure ?
+r|que (talla|numero) (usa|tiene|lleva|calza)|(welke|wat is (uw|je)) (schoen)?maat|what (shoe )?size|welche (schuh)?grosse|quelle (taille|est votre (taille|pointure)|pointure)
+a|La talla …|Maat …|Size …|Größe …|Taille …
+a|No lo sé. ¿Me lo puedo probar?|Ik weet het niet. Mag ik het passen?|I don't know. Can I try it on?|Ich weiß es nicht. Kann ich es anprobieren?|Je ne sais pas. Je peux l'essayer ?
+@bestellen
+z|¿Qué desea?|Wat mag het zijn?|What can I get you?|Was darf es sein?|Vous désirez ?
+z|¿Qué quiere beber?|Wat wilt u drinken?|What would you like to drink?|Was möchten Sie trinken?|Que voulez-vous boire ?
+z|¿Ya saben qué van a tomar?|Weten jullie al wat jullie willen?|Are you ready to order?|Haben Sie schon gewählt?|Vous avez choisi ?
+r|^que (desea|van a (tomar|beber|comer|pedir)|va a (tomar|beber|comer|pedir)|quieren?\b|quieres|le pongo|te pongo|os pongo)(?! (decir|hacer|saber))|saben (ya )?que|wat (mag het|wilt|wil|willen) (zijn|u|je|jullie)(?! (doen|zeggen|weten))|al (gekozen|een keuze|wat jullie)|what (can i get|would you like)|ready to order|was (darf es|mochten|mochtest|nehmen)|schon gewahlt|vous desirez|(que|qu est ce que) (voulez|vous voulez|tu veux)|avez (vous )?choisi
+a|Quiero …, por favor.|Ik wil graag …|I'd like …, please.|Ich möchte …, bitte.|Je voudrais …, s'il vous plaît.
+a|¿Qué me recomienda?|Wat raadt u aan?|What do you recommend?|Was empfehlen Sie?|Qu'est-ce que vous me conseillez ?
+a|Un momento, por favor.|Een momentje, alstublieft.|Just a moment, please.|Einen Moment, bitte.|Un instant, s'il vous plaît.
+@personen
+z|¿Cuántas personas son?|Met hoeveel personen bent u?|How many people?|Für wie viele Personen?|Vous êtes combien ?
+z|¿Para cuántas personas?|Voor hoeveel personen?|For how many people?|Wie viele Personen sind Sie?|Pour combien de personnes ?
+r|cuant[ao]s (personas|son|sois)|hoeveel personen|how many (people|of you)|wie viele (personen|sind)|(etes|sommes) combien|combien (de personnes|etes)
+a|Somos dos.|We zijn met z'n tweeën.|There are two of us.|Wir sind zu zweit.|Nous sommes deux.
+a|Solo yo.|Alleen ik.|Just me.|Nur ich.|Juste moi.
+@smaakt
+z|¿Está todo bien?|Is alles naar wens?|Is everything all right?|Ist alles in Ordnung?|Tout se passe bien ?
+z|¿Le ha gustado?|Heeft het gesmaakt?|Did you enjoy it?|Hat es Ihnen geschmeckt?|Ça vous a plu ?
+r|(esta )?todo bien$|(le|te|les) ha gustado|naar wens|(heeft|smaakt) het( u| je)?( gesmaakt)?$|everything (all right|ok|okay)|did you (enjoy|like) it|alles in ordnung|geschmeckt|schmeckt es|tout (se passe|va) bien|(vous|t) a plu
+a|Sí, muy rico, gracias.|Ja, heel lekker, dank u.|Yes, delicious, thank you.|Ja, sehr lecker, danke.|Oui, c'est délicieux, merci.
+a|Perdone, esto no es lo que he pedido.|Sorry, dit heb ik niet besteld.|Excuse me, this isn't what I ordered.|Entschuldigung, das habe ich nicht bestellt.|Excusez-moi, ce n'est pas ce que j'ai commandé.
+@deze_kant
+z|Por aquí, por favor.|Deze kant op, alstublieft.|This way, please.|Hier entlang, bitte.|Par ici, s'il vous plaît.
+z|Siéntese, por favor.|Gaat u zitten.|Please take a seat.|Nehmen Sie bitte Platz.|Asseyez-vous, je vous en prie.
+r|^por aqui|sigame|^pasen?$|sientese|sientate|deze kant op|gaat u zitten|ga zitten|^this way|follow me|take a seat|hier entlang|platz|folgen sie|^par ici|suivez moi|asseyez|assieds
+a|Gracias.|Dank u.|Thank you.|Danke.|Merci.
+a|¿Podemos sentarnos fuera?|Kunnen we buiten zitten?|Can we sit outside?|Können wir draußen sitzen?|On peut s'asseoir dehors ?
+@wachten
+z|Espere un momento, por favor.|Een momentje, alstublieft.|Please wait a moment.|Einen Moment, bitte.|Attendez un instant, s'il vous plaît.
+z|Un momento, por favor.|Een moment, alstublieft.|One moment, please.|Moment, bitte.|Un instant, s'il vous plaît.
+r|^(espere|espera|esperen)|^un (momento|segundo)|^(een )?moment(je)?|wacht(t)? (u )?(even|eens)|(wait a|one|just a) (moment|minute|second)|^(einen )?moment|warten sie|^(un (instant|moment)|une (seconde|minute))|attend(s|ez)
+a|Claro, sin prisa.|Natuurlijk, geen haast.|Sure, no rush.|Natürlich, kein Stress.|Bien sûr, prenez votre temps.
+a|¿Cuánto tiempo más o menos?|Hoe lang ongeveer?|About how long?|Wie lange ungefähr?|Combien de temps à peu près ?
+@verboden
+z|Aquí no se puede fumar.|Hier mag je niet roken.|You can't smoke here.|Hier darf man nicht rauchen.|On ne peut pas fumer ici.
+z|Aquí no se puede aparcar.|Hier mag je niet parkeren.|You can't park here.|Hier darf man nicht parken.|On ne peut pas se garer ici.
+r|no se puede|esta prohibido|no (esta )?permitido|(mag|mogen) .*niet|verboden|(can t|cannot|not allowed)|darf man nicht|durfen sie .*nicht|verboten|(peut|pouvez) pas|interdit
+a|Perdone, no lo sabía.|Sorry, dat wist ik niet.|Sorry, I didn't know.|Entschuldigung, das wusste ich nicht.|Pardon, je ne savais pas.
+a|¿Dónde se puede?|Waar mag het wel?|Where can I do that?|Wo darf man das?|Où est-ce que c'est possible ?
+@kapot
+z|No funciona el ascensor.|De lift werkt niet.|The lift isn't working.|Der Aufzug funktioniert nicht.|L'ascenseur ne fonctionne pas.
+z|El ascensor no funciona.|De lift doet het niet.|The lift is out of order.|Der Aufzug ist kaputt.|L'ascenseur est en panne.
+z|No hay internet.|Er is geen internet.|There's no internet.|Es gibt kein Internet.|Il n'y a pas d'internet.
+r|no hay (internet|wifi|luz|agua caliente)|geen (internet|wifi|warm water)|no (internet|wifi|hot water)$|kein (internet|wlan|warmes wasser)|pas d (internet|eau chaude)|pas de wifi|no funciona|esta (roto|estropead|averiad)|(werkt|doet het) niet|(is|zijn) (stuk|kapot)|(isn t|not) working|doesn t work|out of order|broken|funktioniert nicht|kaputt|ne (fonctionne|marche) pas|en panne|casse
+a|¿Hay otra solución?|Is er een andere oplossing?|Is there another solution?|Gibt es eine andere Lösung?|Il y a une autre solution ?
+a|¿Cuándo lo arreglan?|Wanneer wordt het gemaakt?|When will it be fixed?|Wann wird das repariert?|C'est réparé quand ?
+@uitnodiging
+z|¿Quieres venir a cenar mañana?|Wil je morgen komen eten?|Do you want to come for dinner tomorrow?|Möchtest du morgen zum Essen kommen?|Tu veux venir dîner demain ?
+z|¿Te apetece tomar algo?|Heb je zin om iets te drinken?|Do you fancy a drink?|Hast du Lust, etwas trinken zu gehen?|Ça te dit de boire un verre ?
+z|¿Quedamos mañana?|Zullen we morgen afspreken?|Shall we meet tomorrow?|Treffen wir uns morgen?|On se voit demain ?
+z|¿Vienes con nosotros?|Ga je met ons mee?|Are you coming with us?|Kommst du mit?|Tu viens avec nous ?
+r|(quieres|quiere|te apetece|os apetece) (venir|ir|tomar|cenar|comer|salir|quedar)|^quedamos|^vienes|(wil|heb) je (zin|.*(komen|mee))|^zullen we|ga je (met ons )?mee|do you (want to (come|go|join)|fancy)|would you like to (come|go|join)|^shall we|are you coming|(mochtest|willst) du .*(kommen|gehen|mit)|hast du lust|treffen wir|kommst du mit|(tu veux|ca te dit|vous voulez) .*(venir|aller|boire|manger|diner)|on se voit|tu viens
+a|¡Sí, me apetece mucho! ¿A qué hora?|Ja, leuk! Hoe laat?|Yes, I'd love to! What time?|Ja, gern! Um wie viel Uhr?|Oui, avec plaisir ! À quelle heure ?
+a|Gracias, pero no puedo.|Dank je, maar ik kan niet.|Thanks, but I can't.|Danke, aber ich kann nicht.|Merci, mais je ne peux pas.
+a|Te digo algo más tarde, ¿vale?|Ik laat het je later weten, goed?|I'll let you know later, OK?|Ich sage dir später Bescheid, okay?|Je te dis ça plus tard, d'accord ?
+@langzamer
+z|¿Puedes hablar más despacio?|Kun je langzamer praten?|Can you speak more slowly?|Kannst du langsamer sprechen?|Tu peux parler plus lentement ?
+z|¿Puede hablar más despacio?|Kunt u langzamer praten?|Could you speak more slowly?|Können Sie langsamer sprechen?|Vous pouvez parler plus lentement ?
+r|mas despacio|langzamer|more slowly|slower|langsamer|(plus|moins) (lentement|vite)
+a|Sí, claro. Lo digo otra vez.|Ja, natuurlijk. Ik zeg het nog een keer.|Yes, of course. I'll say it again.|Ja, klar. Ich sage es noch einmal.|Oui, bien sûr. Je répète.
+@begrijpt_niet
+z|No te entiendo.|Ik begrijp je niet.|I don't understand you.|Ich verstehe dich nicht.|Je ne te comprends pas.
+z|No le entiendo.|Ik begrijp u niet.|I'm afraid I don't understand you.|Ich verstehe Sie nicht.|Je ne vous comprends pas.
+z|¿Cómo?|Wat zegt u?|Sorry?|Wie bitte?|Pardon ?
+z|¿Puede repetir, por favor?|Kunt u dat herhalen?|Could you repeat that, please?|Können Sie das bitte wiederholen?|Vous pouvez répéter, s'il vous plaît ?
+r|que quieres? decir|wat bedoel|^wat zegt? (u|je)$|what do you mean|was (meinst|meinen)|(veux tu|voulez vous|tu veux|vous voulez) dire|no (te |le |lo |os )?(entiendo|comprendo)|^como$|(puede|puedes) repetir|(begrijp|versta) (ik )?(je|u|het|dat|er)? ?niet|(kunt|kun) (u|je) (dat |het )?herhalen|don t understand|(can|could) you repeat|verstehe .*nicht|^wie bitte|wiederholen|(ne|n) .*comprends pas|(pouvez|peux) .*repeter|^pardon$
+a|Perdón, lo digo de otra manera.|Sorry, ik zeg het anders.|Sorry, let me say it differently.|Entschuldigung, ich sage es anders.|Pardon, je le dis autrement.
+a|Mire, está escrito aquí.|Kijk, hier staat het.|Look, it's written here.|Schauen Sie, hier steht es.|Regardez, c'est écrit ici.
+@compliment
+z|Hablas muy bien español.|Je spreekt heel goed Spaans.|Your Spanish is very good.|Du sprichst sehr gut Spanisch.|Tu parles très bien espagnol.
+z|Hablas muy bien.|Je spreekt het heel goed.|You speak very well.|Du sprichst sehr gut.|Tu parles très bien.
+r|hablas? (muy |bastante )?bien|(spreekt|praat) .*(goed|knap)|speak .*(well|good)|your (spanish|english|dutch|german|french) is|(sprichst|sprechen sie) .*gut|parle[sz] .*bien
+a|¡Gracias! Todavía estoy aprendiendo.|Dank je! Ik ben nog aan het leren.|Thank you! I'm still learning.|Danke! Ich lerne noch.|Merci ! J'apprends encore.
+a|Entiendo más de lo que hablo.|Ik begrijp meer dan ik kan zeggen.|I understand more than I can say.|Ich verstehe mehr, als ich sagen kann.|Je comprends plus que je ne parle.
+@spreekt_taal
+z|¿Hablas español?|Spreek je Spaans?|Do you speak Spanish?|Sprichst du Spanisch?|Tu parles espagnol ?
+z|¿Habla inglés?|Spreekt u Engels?|Do you speak English?|Sprechen Sie Englisch?|Vous parlez anglais ?
+r|^(tu |usted )?hablas? \w+$|^(spreek|spreekt) (je|u|jij) \w+$|do you speak|^(sprichst du|sprechen sie) \w+$|^(tu parles|vous parlez|parlez vous) \w+$
+a|Un poco. Hable despacio, por favor.|Een beetje. Praat alstublieft langzaam.|A little. Please speak slowly.|Ein bisschen. Sprechen Sie bitte langsam.|Un peu. Parlez lentement, s'il vous plaît.
+a|No, lo siento.|Nee, sorry.|No, sorry.|Nein, tut mir leid.|Non, désolé.
+@hoe_gaat_het
+z|¿Qué tal?|Hoe gaat het?|How are you?|Wie geht's?|Ça va ?
+z|¿Cómo estás?|Hoe gaat het met je?|How are you doing?|Wie geht es dir?|Comment vas-tu ?
+z|¿Cómo está usted?|Hoe gaat het met u?|How are you today?|Wie geht es Ihnen?|Comment allez-vous ?
+r|^(hola )?que tal( estas| esta)?$|^(hola )?como (estas|esta|te va|le va)( usted| hoy)?$|^(hallo |hoi )?hoe (gaat het|is het)( met (je|jou|u))?$|^(hi |hello )?how (are you|is it going)( doing| today)?$|^(hallo )?wie geht( s| es dir| es ihnen)$|^(salut |bonjour )?(comment )?(ca va|vas tu|allez vous|tu vas)( bien)?$
+a|Muy bien, ¿y tú?|Heel goed, en jij?|Very well, and you?|Sehr gut, und dir?|Très bien, et toi ?
+a|Bien, gracias. ¿Y usted?|Goed, dank u. En u?|Fine, thank you. And you?|Gut, danke. Und Ihnen?|Bien, merci. Et vous ?
+a|Un poco cansado, pero bien.|Een beetje moe, maar goed.|A bit tired, but fine.|Ein bisschen müde, aber gut.|Un peu fatigué, mais ça va.
+@moe
+z|Estoy muy cansado hoy.|Ik ben vandaag erg moe.|I'm very tired today.|Ich bin heute sehr müde.|Je suis très fatigué aujourd'hui.
+z|Estoy muy cansada hoy.|Vandaag ben ik erg moe.|I'm really tired today.|Heute bin ich sehr müde.|Je suis très fatiguée aujourd'hui.
+r|(estoy|estamos) .*cansad|ik ben .*moe|ben ik .*moe|i m .*tired|i am .*tired|bin (ich )?.*mude|suis .*fatigue
+a|¿Has dormido mal?|Heb je slecht geslapen?|Did you sleep badly?|Hast du schlecht geschlafen?|Tu as mal dormi ?
+a|Descansa un poco.|Rust even uit.|Get some rest.|Ruh dich ein bisschen aus.|Repose-toi un peu.
+@slecht_nieuws
+z|He perdido mi trabajo.|Ik ben mijn baan kwijt.|I've lost my job.|Ich habe meine Arbeit verloren.|J'ai perdu mon travail.
+z|Ha muerto mi abuelo.|Mijn opa is overleden.|My grandfather has died.|Mein Opa ist gestorben.|Mon grand-père est mort.
+z|Mi madre está enferma.|Mijn moeder is ziek.|My mother is ill.|Meine Mutter ist krank.|Ma mère est malade.
+z|Mi perro está enfermo.|Mijn hond is ziek.|My dog is ill.|Mein Hund ist krank.|Mon chien est malade.
+r|he perdido (mi|el) trabajo|(ha|han) muerto|fallecido|\bmi \w+ esta (muy )?enferm|(baan|werk) (kwijt|verloren)|overleden|\bmijn \w+ is (erg |heel )?ziek|lost my job|(has|have) died|passed away|\bmy \w+ is (very )?(ill|sick)|(arbeit|job|stelle) verloren|gestorben|\bmeine? \w+ ist (sehr )?krank|perdu mon (travail|emploi)|(est|sont) (mort|decede)|\b(mon|ma) \w+ est (tres )?malade
+a|Lo siento mucho.|Wat naar voor je.|I'm so sorry.|Das tut mir sehr leid.|Je suis vraiment désolé.
+a|¿Puedo ayudarte en algo?|Kan ik iets voor je doen?|Is there anything I can do?|Kann ich etwas für dich tun?|Je peux faire quelque chose pour toi ?
+@verjaardag
+z|Mañana es mi cumpleaños.|Morgen ben ik jarig.|Tomorrow is my birthday.|Morgen habe ich Geburtstag.|Demain, c'est mon anniversaire.
+z|Hoy es mi cumpleaños.|Vandaag ben ik jarig.|Today is my birthday.|Heute habe ich Geburtstag.|Aujourd'hui, c'est mon anniversaire.
+r|cumpleanos|jarig|verjaardag|birthday|geburtstag|anniversaire
+a|¡Qué bien! ¿Lo vas a celebrar?|Wat leuk! Ga je het vieren?|How nice! Are you going to celebrate?|Wie schön! Feierst du?|Super ! Tu vas le fêter ?
+a|¿Cuántos años cumples?|Hoe oud word je?|How old will you be?|Wie alt wirst du?|Tu vas avoir quel âge ?
+@goed_nieuws
+z|¡He aprobado el examen!|Ik ben geslaagd voor het examen!|I passed the exam!|Ich habe die Prüfung bestanden!|J'ai réussi l'examen !
+z|¡Tengo trabajo nuevo!|Ik heb een nieuwe baan!|I have a new job!|Ich habe eine neue Arbeit!|J'ai un nouveau travail !
+z|¡Me caso!|Ik ga trouwen!|I'm getting married!|Ich heirate!|Je me marie !
+r|he aprobado|trabajo nuevo|nuevo trabajo|^me caso|(estoy|esta) embarazada|geslaagd|nieuwe baan|(ga|gaan) trouwen|zwanger|i passed|new job|getting married|pregnant|prufung bestanden|neue (arbeit|stelle)|neuen job|^ich heirate|schwanger|reussi|nouveau (travail|job)|me marie|enceinte
+a|¡Enhorabuena!|Gefeliciteerd!|Congratulations!|Herzlichen Glückwunsch!|Félicitations !
+a|¡Qué alegría! Cuéntame más.|Wat fijn! Vertel eens meer.|That's great! Tell me more.|Wie schön! Erzähl mir mehr.|Quelle bonne nouvelle ! Raconte-moi.
+@kinderen_vraag
+z|¿Tienes hijos?|Heb je kinderen?|Do you have children?|Hast du Kinder?|Tu as des enfants ?
+z|¿Tiene hijos?|Heeft u kinderen?|Do you have any children?|Haben Sie Kinder?|Vous avez des enfants ?
+r|^(tu |y )?(tienes?|teneis|tienen) (hijos|ninos)|^(heb|heeft|hebben) (je|jij|u|jullie) kinderen|do you have (any )?(children|kids)|^(hast du|haben sie) kinder|(tu as|vous avez|avez vous) des enfants
+a|Sí, tengo …|Ja, ik heb er …|Yes, I have …|Ja, ich habe …|Oui, j'en ai …
+a|No, no tengo hijos. ¿Y tú?|Nee, ik heb geen kinderen. En jij?|No, I don't have children. And you?|Nein, ich habe keine Kinder. Und du?|Non, je n'ai pas d'enfants. Et toi ?
+@kinderen
+z|Tengo dos hijos.|Ik heb twee kinderen.|I have two children.|Ich habe zwei Kinder.|J'ai deux enfants.
+z|Tengo un hijo y una hija.|Ik heb een zoon en een dochter.|I have a son and a daughter.|Ich habe einen Sohn und eine Tochter.|J'ai un fils et une fille.
+r|^tengo .*(hij[oa]s?|ninos|niet[oa]s?)|^ik heb .*(kind(eren)?|zoon|dochter|zoons|dochters)|^i (have|ve got) .*(child|children|kids?|son|daughter|sons|daughters)|^ich habe .*(kind(er)?|sohn|tochter)|^j ai .*(enfants?|fils|filles?)
+a|¿Qué edad tienen?|Hoe oud zijn ze?|How old are they?|Wie alt sind sie?|Ils ont quel âge ?
+a|¡Qué bien! ¿Cómo se llaman?|Wat leuk! Hoe heten ze?|How nice! What are their names?|Wie schön! Wie heißen sie?|Super ! Comment ils s'appellent ?
+@getrouwd
+z|¿Estás casado?|Ben je getrouwd?|Are you married?|Bist du verheiratet?|Tu es marié ?
+z|¿Tienes pareja?|Heb je een relatie?|Do you have a partner?|Hast du einen Partner?|Tu as quelqu'un ?
+r|(estas|esta) (casad|solter)|tienes? (pareja|novi)|(ben|bent) (je|u) (getrouwd|vrijgezel)|heb je een (relatie|vriend(in)?|partner)|are you (married|single)|do you have a (partner|boyfriend|girlfriend)|(bist du|sind sie) (verheiratet|single)|hast du ein(en|e) (partner|freund)|(tu es|vous etes) (marie|celibataire)|tu as (quelqu un|un copain|une copine)
+a|Sí, ¿y tú?|Ja, en jij?|Yes, and you?|Ja, und du?|Oui, et toi ?
+a|No, ¿y tú?|Nee, en jij?|No, and you?|Nein, und du?|Non, et toi ?
+a|Prefiero no decirlo.|Dat houd ik liever voor me.|I'd rather not say.|Das möchte ich lieber nicht sagen.|Je préfère ne pas le dire.
+@leeftijd
+z|¿Cuántos años tienes?|Hoe oud ben je?|How old are you?|Wie alt bist du?|Tu as quel âge ?
+r|cuantos anos (tienes?|tiene usted)|hoe oud (ben|bent) (je|jij|u)|how old are you|wie alt (bist|sind sie)|quel age (as|avez)|(tu as|vous avez) quel age
+a|Tengo … años. ¿Y tú?|Ik ben … jaar. En jij?|I'm … years old. And you?|Ich bin … Jahre alt. Und du?|J'ai … ans. Et toi ?
+@woonplaats
+z|¿Dónde vives?|Waar woon je?|Where do you live?|Wo wohnst du?|Tu habites où ?
+z|¿Dónde vive usted?|Waar woont u?|Where are you living?|Wo wohnen Sie?|Où habitez-vous ?
+r|donde vives?|waar woont? (je|jij|u)|where do you live|where are you living|wo wohn(st|en)|habit(es|ez) .*ou$|ou habit
+a|Vivo en …|Ik woon in …|I live in …|Ich wohne in …|J'habite à …
+a|Estoy en un hotel.|Ik zit in een hotel.|I'm staying at a hotel.|Ich bin in einem Hotel.|Je suis à l'hôtel.
+@vrije_tijd
+z|¿Qué te gusta hacer?|Wat doe je graag?|What do you like doing?|Was machst du gern?|Qu'est-ce que tu aimes faire ?
+z|¿Qué haces en tu tiempo libre?|Wat doe je in je vrije tijd?|What do you do in your free time?|Was machst du in deiner Freizeit?|Tu fais quoi pendant ton temps libre ?
+r|que (te|le) gusta hacer|tiempo libre|aficiones|hobbies|wat doe (je|jij) graag|vrije tijd|hobby|what do you like (doing|to do)|free time|was machst du gern|freizeit|tu aimes faire|temps libre|loisirs
+a|Me gusta …|Ik houd van …|I like …|Ich mag …|J'aime …
+a|Me gusta pasear. ¿Y a ti?|Ik wandel graag. En jij?|I like walking. And you?|Ich gehe gern spazieren. Und du?|J'aime me promener. Et toi ?
+@weer
+z|Hace mucho calor.|Het is erg warm.|It's very hot.|Es ist sehr heiß.|Il fait très chaud.
+z|Hace mucho frío.|Het is erg koud.|It's very cold.|Es ist sehr kalt.|Il fait très froid.
+z|Está lloviendo.|Het regent.|It's raining.|Es regnet.|Il pleut.
+z|Hace buen tiempo.|Het is mooi weer.|The weather is nice.|Das Wetter ist schön.|Il fait beau.
+r|^hace .*(calor|frio|sol|viento|tiempo)|(esta lloviendo|llueve)|^(het|wat) is .*(warm|koud|weer)|het regent|^it s .*(hot|cold|raining|sunny|windy)|weather is|^es ist .*(heiss|warm|kalt|windig)|es regnet|wetter ist|il fait .*(chaud|froid|beau|mauvais)|il pleut
+a|Sí, ¿siempre es así aquí?|Ja, is het hier altijd zo?|Yes, is it always like this here?|Ja, ist das hier immer so?|Oui, c'est toujours comme ça ici ?
+a|¿Qué tiempo va a hacer mañana?|Wat voor weer wordt het morgen?|What will the weather be like tomorrow?|Wie wird das Wetter morgen?|Quel temps fera-t-il demain ?
+@help_mij
+z|¿Me puede ayudar?|Kunt u mij helpen?|Can you help me?|Können Sie mir helfen?|Vous pouvez m'aider ?
+z|¿Me puedes ayudar?|Kun je me helpen?|Could you help me?|Kannst du mir helfen?|Tu peux m'aider ?
+r|(me|puede|puedes) .*ayudar(me)?$|(kunt|kun) (u|je) (mij|me) .*helpen|(can|could) you help me|(konnen sie|kannst du) mir .*helfen|(pouvez|peux) .*m aider
+a|Claro, ¿qué necesita?|Natuurlijk, wat heeft u nodig?|Of course, what do you need?|Natürlich, was brauchen Sie?|Bien sûr, de quoi avez-vous besoin ?
+a|Lo siento, ahora no puedo.|Sorry, nu lukt het niet.|Sorry, I can't right now.|Es tut mir leid, gerade geht es nicht.|Désolé, je ne peux pas maintenant.
+@kan_ik_helpen
+z|¿Puedo ayudarle?|Kan ik u helpen?|Can I help you?|Kann ich Ihnen helfen?|Je peux vous aider ?
+z|¿Puedo ayudarte?|Kan ik je helpen?|May I help you?|Kann ich dir helfen?|Je peux t'aider ?
+r|puedo ayudar|(le|te) puedo ayudar|le atienden|kan ik (u|je|jou) (ergens (mee|bij) )?helpen|(can|may) i help you|kann ich (ihnen|dir) .*helfen|peux (vous|t) aider
+a|Sí, busco …|Ja, ik zoek …|Yes, I'm looking for …|Ja, ich suche …|Oui, je cherche …
+a|No, gracias, solo estoy mirando.|Nee, dank u, ik kijk alleen even.|No thanks, I'm just looking.|Nein, danke, ich schaue nur.|Non merci, je regarde seulement.
+@weg_vragen
+z|¿Dónde está la estación?|Waar is het station?|Where is the station?|Wo ist der Bahnhof?|Où est la gare ?
+z|¿Dónde está el baño?|Waar is het toilet?|Where is the toilet?|Wo ist die Toilette?|Où sont les toilettes ?
+r|^(perdon |perdone |disculpe )?donde esta(n)? |^(pardon |sorry )?waar (is|zijn) (het|de) |^(excuse me )?where (is|are) the |^(entschuldigung )?wo (ist|sind) (der|die|das) |^(pardon |excusez moi )?ou (est|sont) (le|la|les|l) 
+a|No lo sé, no soy de aquí.|Dat weet ik niet, ik kom hier niet vandaan.|I don't know, I'm not from here.|Das weiß ich nicht, ich bin nicht von hier.|Je ne sais pas, je ne suis pas d'ici.
+a|Lo miro en el mapa.|Ik kijk even op de kaart.|Let me look at the map.|Ich schaue auf der Karte nach.|Je regarde sur le plan.
+@hoe_laat
+z|¿Qué hora es?|Hoe laat is het?|What time is it?|Wie spät ist es?|Quelle heure est-il ?
+z|¿A qué hora?|Hoe laat?|What time?|Um wie viel Uhr?|À quelle heure ?
+r|que hora (es|tiene)|a que hora$|hoe laat( is het)?$|what time( is it)?$|wie spat|wie viel uhr$|quelle heure( est il)?$
+a|Son las …|Het is … uur.|It's … o'clock.|Es ist … Uhr.|Il est … heures.
+a|A las …|Om … uur.|At … o'clock.|Um … Uhr.|À … heures.
+@telefoon
+z|¿Me da su número de teléfono?|Mag ik uw telefoonnummer?|Can I have your phone number?|Geben Sie mir Ihre Telefonnummer?|Je peux avoir votre numéro de téléphone ?
+r|numero de telefono|telefoonnummer|phone number|(telefon|handy)nummer|numero de telephone
+a|Sí, es el …|Ja, het is …|Yes, it's …|Ja, es ist die …|Oui, c'est le …
+a|Prefiero no darlo.|Dat geef ik liever niet.|I'd rather not give it.|Das möchte ich lieber nicht geben.|Je préfère ne pas le donner.
+@adres
+z|¿Cuál es su dirección?|Wat is uw adres?|What is your address?|Wie ist Ihre Adresse?|Quelle est votre adresse ?
+r|(su|tu) direccion|(uw|je) adres|your address|(ihre|deine) adresse|(votre|ton) adresse
+a|Mi dirección es …|Mijn adres is …|My address is …|Meine Adresse ist …|Mon adresse est …
+a|Se la escribo.|Ik schrijf het even op.|I'll write it down.|Ich schreibe sie auf.|Je vous l'écris.
+@bedankt
+z|Muchas gracias.|Heel erg bedankt.|Thank you very much.|Vielen Dank.|Merci beaucoup.
+z|Gracias por tu ayuda.|Bedankt voor je hulp.|Thanks for your help.|Danke für deine Hilfe.|Merci pour ton aide.
+r|^(muchas |muchisimas |mil )?gracias( por.*)?$|^(heel (erg )?|hartelijk )?(bedankt|dank)( je| u)?( wel)?( voor.*)?$|^(many )?thank(s| you)( very much| so much| a lot)?( for.*)?$|^(vielen |tausend )?dank(e)?( schon| dir| ihnen)?( fur.*)?$|^merci( beaucoup| bien)?( pour.*)?$
+a|De nada.|Graag gedaan.|You're welcome.|Gern geschehen.|De rien.
+a|No hay de qué.|Geen dank.|Don't mention it.|Keine Ursache.|Je vous en prie.
+@graag_gedaan
+z|De nada.|Graag gedaan.|You're welcome.|Gern geschehen.|De rien.
+r|^de nada$|^no hay de que$|^graag gedaan$|^geen dank$|^you re welcome$|^(gern geschehen|bitte schon|keine ursache)$|^(de rien|je (vous|t) en prie)$
+a|¡Que tenga un buen día!|Nog een fijne dag!|Have a nice day!|Einen schönen Tag noch!|Bonne journée !
+a|Adiós, hasta luego.|Dag, tot ziens.|Goodbye, see you later.|Tschüss, bis später.|Au revoir, à bientôt.
+@aangenaam
+z|Encantado de conocerte.|Leuk je te ontmoeten.|Nice to meet you.|Schön, dich kennenzulernen.|Enchanté de te connaître.
+z|Mucho gusto.|Aangenaam.|Pleased to meet you.|Freut mich.|Enchanté.
+r|^encantad|mucho gusto|leuk (je|u) te ontmoeten|aangenaam|(nice|pleased) to meet|kennenzulernen|^freut mich|^enchante
+a|Igualmente.|Insgelijks.|Likewise.|Gleichfalls.|Moi de même.
+a|Encantado. Me llamo …|Aangenaam. Ik heet …|Nice to meet you. I'm …|Freut mich. Ich heiße …|Enchanté. Je m'appelle …
+@goede_reis
+z|Que tengas un buen viaje.|Goede reis.|Have a good trip.|Gute Reise.|Bon voyage.
+z|Que tengas un buen día.|Nog een fijne dag.|Have a nice day.|Einen schönen Tag noch.|Bonne journée.
+z|Que lo pases bien.|Veel plezier.|Have fun.|Viel Spaß.|Amuse-toi bien.
+r|buen viaje|buen dia$|(lo )?pas(es|e) bien|buen fin de semana|goede reis|(fijne|prettige) (dag|avond|vakantie|reis|weekend)|veel plezier|have a (good|nice|great|lovely)|have fun|gute reise|schon(en|es|e) (tag|abend|urlaub|wochenende)|viel spass|^(bon voyage|bonne (journee|soiree)|bon week end|bonnes vacances)|amuse(z)? (toi|vous)
+a|Gracias, igualmente.|Dank je, jij ook.|Thank you, you too.|Danke, gleichfalls.|Merci, toi aussi.
+a|¡Gracias! Hasta la próxima.|Dank je! Tot de volgende keer.|Thanks! See you next time.|Danke! Bis zum nächsten Mal.|Merci ! À la prochaine.
+@afscheid
+z|Hasta luego.|Tot ziens.|See you later.|Bis später.|À bientôt.
+z|Hasta mañana.|Tot morgen.|See you tomorrow.|Bis morgen.|À demain.
+z|Adiós.|Dag.|Goodbye.|Auf Wiedersehen.|Au revoir.
+z|Me tengo que ir.|Ik moet gaan.|I have to go.|Ich muss gehen.|Je dois partir.
+r|^(adios|chao|hasta (luego|manana|pronto|la vista))|(me tengo que ir|tengo que irme)$|^(doei|dag|tot (ziens|morgen|straks|later|snel))$|ik moet (nu )?gaan$|^(goodbye|bye|see you.*)$|i have to go$|^(tschuss|auf wiedersehen|bis (morgen|spater|bald|dann))$|ich muss (jetzt )?gehen$|^(au revoir|a (bientot|demain|plus tard|tout a l heure)|salut)$|je dois (partir|y aller)$
+a|Adiós, hasta luego.|Dag, tot ziens.|Goodbye, see you later.|Tschüss, bis später.|Au revoir, à bientôt.
+a|Ha sido un placer hablar contigo.|Het was leuk om met je te praten.|It was nice talking to you.|Es war schön, mit dir zu reden.|C'était un plaisir de parler avec toi.
+@hallo
+z|Buenos días.|Goedemorgen.|Good morning.|Guten Morgen.|Bonjour.
+z|Buenas tardes.|Goedemiddag.|Good afternoon.|Guten Tag.|Bon après-midi.
+z|Buenas noches.|Goedenavond.|Good evening.|Guten Abend.|Bonsoir.
+r|^(hola|buenos dias|buenas( tardes| noches)?)$|^(hallo|hoi|goede(morgen|middag|navond|n avond|ndag))$|^(hi|hello|good (morning|afternoon|evening))$|^guten (morgen|tag|abend)$|^(bonjour|bonsoir|bon apres midi)$
+a|Hola, ¿qué tal?|Hallo, hoe gaat het?|Hello, how are you?|Hallo, wie geht's?|Bonjour, ça va ?
+a|Hola, ¿me puede ayudar?|Hallo, kunt u mij helpen?|Hello, can you help me?|Hallo, können Sie mir helfen?|Bonjour, vous pouvez m'aider ?
+@sorry
+z|Lo siento.|Het spijt me.|I'm sorry.|Es tut mir leid.|Je suis désolé.
+z|Perdón.|Sorry.|Excuse me.|Entschuldigung.|Excusez-moi.
+r|^(lo siento( mucho)?|perdon(e|a)?|disculpe)$|^(het spijt me|sorry|pardon)$|^(i m (so |very )?sorry|sorry|excuse me)$|^(es )?tut mir (sehr )?leid$|^entschuldigung$|^(je suis )?(vraiment )?desolee?$|^excusez moi$
+a|No pasa nada.|Geeft niets.|It's fine.|Macht nichts.|Ce n'est pas grave.
+a|Tranquilo, no te preocupes.|Rustig maar, maak je geen zorgen.|Don't worry about it.|Schon gut, mach dir keine Sorgen.|Ne t'inquiète pas.
+@akkoord
+z|Vale.|Oké.|OK.|Okay.|D'accord.
+z|Sí, claro.|Ja, natuurlijk.|Yes, of course.|Ja, klar.|Oui, bien sûr.
+z|No hay problema.|Geen probleem.|No problem.|Kein Problem.|Pas de problème.
+r|^(vale|de acuerdo|claro|si claro|si|perfecto|sin problema|no hay problema|muy bien)$|^(oke|ok|ja|ja (hoor|natuurlijk|zeker)|prima|goed|geen probleem|natuurlijk)$|^(ok|okay|yes|sure|yes of course|of course|no problem|fine)$|^(okay|ja|ja klar|klar|kein problem|gut|naturlich)$|^(d accord|oui|bien sur|oui bien sur|pas de probleme|parfait)$
+a|Perfecto, gracias.|Perfect, dank u.|Perfect, thanks.|Perfekt, danke.|Parfait, merci.
+@nee
+z|No, lo siento.|Nee, sorry.|No, sorry.|Nein, tut mir leid.|Non, désolé.
+r|^(no|no gracias|no lo siento)$|^(nee|nee (dank je|dank u|sorry|helaas))$|^(no|no (thanks|thank you|sorry))$|^(nein|nein (danke|tut mir leid|leider nicht))$|^(non|non (merci|desolee?))$
+a|Vale, no pasa nada.|Oké, geeft niet.|OK, no problem.|Okay, macht nichts.|D'accord, ce n'est pas grave.
+a|¿Por qué no?|Waarom niet?|Why not?|Warum nicht?|Pourquoi pas ?
+@weetniet
+z|No lo sé.|Dat weet ik niet.|I don't know.|Das weiß ich nicht.|Je ne sais pas.
+r|^no (lo )?se$|^(dat )?(weet ik niet|ik weet het niet)$|^i don t know$|^(das |ich )?weiss (ich |es )?(es )?nicht$|^je ne sais pas$
+a|No pasa nada, gracias.|Geeft niets, dank u.|That's all right, thanks.|Macht nichts, danke.|Ce n'est pas grave, merci.
+a|¿Quién lo puede saber?|Wie zou het kunnen weten?|Who might know?|Wer könnte das wissen?|Qui pourrait le savoir ?
+@waarom_leren
+z|¿Por qué aprendes español?|Waarom leer je Spaans?|Why are you learning Spanish?|Warum lernst du Spanisch?|Pourquoi apprends-tu l'espagnol ?
+r|por que (aprendes?|estudias?)|waarom (leer|leert) (je|u)|why are you learning|warum lern(st|en)|pourquoi (apprends|apprenez|tu apprends)
+a|Para hablar con la gente.|Om met mensen te kunnen praten.|To talk to people.|Um mit Leuten zu reden.|Pour parler avec les gens.
+a|Me gusta el idioma.|Ik vind de taal mooi.|I like the language.|Mir gefällt die Sprache.|J'aime la langue.

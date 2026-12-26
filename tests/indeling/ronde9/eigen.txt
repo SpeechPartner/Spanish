@@ -1,0 +1,38 @@
+# Wat jij vaak zegt: es|nl|en|de|fr (heel vaste zinnen; tellen als nagekeken in de app, niet door moedertaalsprekers)
+¿Puede repetirlo, por favor?|Kunt u dat nog een keer zeggen?|Could you say that again, please?|Können Sie das noch einmal sagen?|Vous pouvez répéter, s'il vous plaît ?
+¿Puedes repetirlo, por favor?|Kun je dat nog een keer zeggen?|Can you say that again, please?|Kannst du das noch einmal sagen?|Tu peux répéter, s'il te plaît ?
+¿Puede hablar más despacio?|Kunt u langzamer praten?|Could you speak more slowly?|Können Sie langsamer sprechen?|Vous pouvez parler plus lentement ?
+¿Puede escribirlo?|Kunt u het opschrijven?|Could you write it down?|Können Sie es aufschreiben?|Vous pouvez l'écrire ?
+Todavía no hablo muy bien español.|Ik spreek nog niet zo goed Spaans.|I don't speak Spanish very well yet.|Ich spreche noch nicht so gut Spanisch.|Je ne parle pas encore très bien espagnol.
+Todavía no hablo muy bien inglés.|Ik spreek nog niet zo goed Engels.|I don't speak English very well yet.|Ich spreche noch nicht so gut Englisch.|Je ne parle pas encore très bien anglais.
+Todavía no hablo muy bien alemán.|Ik spreek nog niet zo goed Duits.|I don't speak German very well yet.|Ich spreche noch nicht so gut Deutsch.|Je ne parle pas encore très bien allemand.
+Todavía no hablo muy bien francés.|Ik spreek nog niet zo goed Frans.|I don't speak French very well yet.|Ich spreche noch nicht so gut Französisch.|Je ne parle pas encore très bien français.
+Todavía no hablo muy bien neerlandés.|Ik spreek nog niet zo goed Nederlands.|I don't speak Dutch very well yet.|Ich spreche noch nicht so gut Niederländisch.|Je ne parle pas encore très bien néerlandais.
+No estoy seguro, quizás mañana.|Ik weet het niet zeker, misschien morgen.|I'm not sure, maybe tomorrow.|Ich bin nicht sicher, vielleicht morgen.|Je ne suis pas sûr, peut-être demain.
+Quiero dos cafés y un agua, por favor.|Ik wil graag twee koffie en een water.|I'd like two coffees and a water, please.|Ich möchte bitte zwei Kaffee und ein Wasser.|Je voudrais deux cafés et une eau, s'il vous plaît.
+¿Me puede ayudar con la maleta?|Kunt u me helpen met de koffer?|Could you help me with the suitcase?|Können Sie mir mit dem Koffer helfen?|Vous pouvez m'aider avec la valise ?
+¿Me puedes ayudar con la maleta?|Kun je me helpen met de koffer?|Can you help me with the suitcase?|Kannst du mir mit dem Koffer helfen?|Tu peux m'aider avec la valise ?
+¿Lo tiene en una talla más grande?|Heeft u dit in een maat groter?|Do you have this in a bigger size?|Haben Sie das eine Nummer größer?|Vous l'avez dans une taille au-dessus ?
+¿Lo tiene en una talla más pequeña?|Heeft u dit in een maat kleiner?|Do you have this in a smaller size?|Haben Sie das eine Nummer kleiner?|Vous l'avez dans une taille en dessous ?
+¿Podemos dejar la habitación más tarde?|Kunnen we later uitchecken?|Can we check out later?|Können wir später auschecken?|On peut quitter la chambre plus tard ?
+¿Podemos dejar aquí las maletas?|Kunnen we de koffers hier laten?|Can we leave our suitcases here?|Können wir die Koffer hier lassen?|On peut laisser les valises ici ?
+He pedido otra cosa.|Ik heb iets anders besteld.|I ordered something else.|Ich habe etwas anderes bestellt.|J'ai commandé autre chose.
+Estaba muy rico.|Het was heel lekker.|It was delicious.|Es war sehr lecker.|C'était très bon.
+Lo he pasado muy bien, gracias.|Het was erg gezellig, dank je wel.|I had a lovely time, thank you.|Es war sehr schön, danke.|J'ai passé un très bon moment, merci.
+¿Te apetece tomar algo?|Heb je zin om iets te drinken?|Do you fancy a drink?|Hast du Lust, etwas zu trinken?|Tu as envie de boire quelque chose ?
+¿Quedamos mañana?|Zullen we morgen afspreken?|Shall we meet tomorrow?|Wollen wir uns morgen treffen?|On se voit demain ?
+Mañana vamos a la playa.|Morgen gaan we naar het strand.|We're going to the beach tomorrow.|Morgen gehen wir an den Strand.|Demain, on va à la plage.
+Nos conocimos ayer.|We hebben elkaar gisteren ontmoet.|We met yesterday.|Wir haben uns gestern kennengelernt.|On s'est rencontrés hier.
+¿Cuánto cuesta este abrigo?|Hoeveel kost deze jas?|How much is this coat?|Wie viel kostet dieser Mantel?|Combien coûte ce manteau ?
+¿Cuánto cuesta esto?|Hoeveel kost dit?|How much is this?|Wie viel kostet das?|Combien ça coûte ?
+Me gusta la música y toco la guitarra.|Ik hou van muziek en ik speel gitaar.|I love music and I play the guitar.|Ich mag Musik und spiele Gitarre.|J'aime la musique et je joue de la guitare.
+Solo llevo tres meses aprendiendo español.|Ik leer pas drie maanden Spaans.|I've only been learning Spanish for three months.|Ich lerne erst seit drei Monaten Spanisch.|J'apprends l'espagnol depuis trois mois seulement.
+Solo estoy mirando, gracias.|Ik kijk alleen even, dank u.|I'm just looking, thanks.|Ich schaue nur, danke.|Je regarde seulement, merci.
+¿Me puede dar una bolsa?|Mag ik een tasje?|Can I have a bag?|Kann ich eine Tüte haben?|Je peux avoir un sac ?
+¿Puede hacerme una foto?|Kunt u een foto van mij maken?|Could you take a photo of me?|Können Sie ein Foto von mir machen?|Vous pouvez me prendre en photo ?
+¿Dónde puedo cargar el móvil?|Waar kan ik mijn telefoon opladen?|Where can I charge my phone?|Wo kann ich mein Handy aufladen?|Où est-ce que je peux recharger mon téléphone ?
+¿A qué hora cierran?|Hoe laat gaat u dicht?|What time do you close?|Wann schließen Sie?|Vous fermez à quelle heure ?
+¿Está incluido el desayuno?|Is het ontbijt inbegrepen?|Is breakfast included?|Ist das Frühstück inklusive?|Le petit-déjeuner est compris ?
+La cuenta no está bien.|De rekening klopt niet.|The bill isn't right.|Die Rechnung stimmt nicht.|Il y a une erreur dans l'addition.
+Quisiera pagar, por favor.|Ik wil graag betalen.|I'd like to pay, please.|Ich möchte bitte zahlen.|Je voudrais payer, s'il vous plaît.
+Un momento, por favor.|Een momentje, alstublieft.|One moment, please.|Einen Moment, bitte.|Un instant, s'il vous plaît.
