@@ -1,0 +1,140 @@
+# Vervangt de reactie uit Per werkwoord als die iemands eigen gegevens bevat of een feit beweert. "= zin van de ander", daarna nl|en|de|fr|es. … = open plek
+= Waar ben je?
+Ik ben bij …|I'm at …|Ich bin bei …|Je suis à …|Estoy en …
+= Heb je kinderen?
+Ja, ik heb …|Yes, I have …|Ja, ich habe …|Oui, j'ai …|Sí, tengo …
+Nee, ik heb geen kinderen.|No, I don't have any children.|Nein, ich habe keine Kinder.|Non, je n'ai pas d'enfants.|No, no tengo hijos.
+= Heb je een reservering?
+Ja, op naam van …|Yes, under the name …|Ja, auf den Namen …|Oui, au nom de …|Sí, a nombre de …
+Nee, ik heb geen reservering.|No, I don't have a reservation.|Nein, ich habe keine Reservierung.|Non, je n'ai pas de réservation.|No, no tengo reserva.
+= Kun je om acht uur komen?
+Ja, dat kan.|Yes, I can.|Ja, das geht.|Oui, c'est possible.|Sí, puedo.
+Nee, ik kan pas om …|No, I can only come at …|Nein, ich kann erst um …|Non, je ne peux venir qu'à …|No, solo puedo a las …
+= Wil je koffie?
+Ja, ik wil er graag een met melk.|Yes, I want one with milk, please.|Ja, ich will einen mit Milch, bitte.|Oui, j'en veux un avec du lait, s'il te plaît.|Sí, quiero uno con leche, por favor.
+Ja, graag.|Yes, please.|Ja, gern.|Oui, volontiers.|Sí, por favor.
+Nee, bedankt.|No, thank you.|Nein, danke.|Non, merci.|No, gracias.
+= Wat wil je morgen doen?
+Ik wil …|I want to …|Ich will …|Je veux …|Quiero …
+= Waar ga je heen?
+Ik ga naar …|I'm going to …|Ich gehe zu …|Je vais à …|Voy a …
+= Ga je naar het feest?
+Ja, ik ga ook.|Yes, I'm going too.|Ja, ich gehe auch.|Oui, j'y vais aussi.|Sí, yo también voy.
+Nee, ik ga niet.|No, I'm not going.|Nein, ich gehe nicht.|Non, je n'y vais pas.|No, no voy.
+= Moet je morgen werken?
+Ja, ik moet om … beginnen.|Yes, I have to start at …|Ja, ich muss um … anfangen.|Oui, je dois commencer à …|Sí, tengo que empezar a las …
+Nee, morgen ben ik vrij.|No, I'm off tomorrow.|Nein, morgen habe ich frei.|Non, demain je suis en congé.|No, mañana tengo libre.
+= Doe je aan sport?
+Ja, ik doe aan …|Yes, I do …|Ja, ich mache …|Oui, je fais …|Sí, hago …
+Nee, ik doe niet aan sport.|No, I don't do any sport.|Nein, ich mache keinen Sport.|Non, je ne fais pas de sport.|No, no hago deporte.
+= Kom je hier vaak?
+Nee, ik kom hier voor het eerst.|No, I've never come here before.|Nein, ich komme zum ersten Mal hierher.|Non, je viens pour la première fois.|No, vengo por primera vez.
+Ja, ik kom hier vaak.|Yes, I come here often.|Ja, ich komme oft hierher.|Oui, je viens souvent ici.|Sí, vengo mucho.
+= Waar kom je vandaan?
+Ik kom uit …|I come from …|Ich komme aus …|Je viens de …|Vengo de …
+= Weet je hoe laat de winkel sluit?
+Ja, om …|Yes, at …|Ja, um …|Oui, à …|Sí, a las …
+Nee, dat weet ik niet.|No, I don't know.|Nein, das weiß ich nicht.|Non, je ne sais pas.|No, no lo sé.
+= Niemand weet waar de sleutel is.
+Ik weet het ook niet.|I don't know either.|Ich weiß es auch nicht.|Moi non plus, je ne sais pas.|Yo tampoco lo sé.
+= Neem je de bus of de metro?
+Ik neem …|I'm taking …|Ich nehme …|Je prends …|Tomo …
+= Wat zeg je?
+Ik zeg dat …|I'm saying that …|Ich sage, dass …|Je dis que …|Digo que …
+= Wanneer zien we elkaar weer?
+We zien elkaar op …|We'll see each other on …|Wir sehen uns am …|On se voit …|Nos vemos el …
+= Geef je mij je nummer?
+Ja, ik geef het je zo.|Yes, I'll give it to you in a moment.|Ja, ich gebe sie dir gleich.|Oui, je te le donne tout de suite.|Sí, ahora te lo doy.
+Nee, liever niet.|No, I'd rather not.|Nein, lieber nicht.|Non, je préfère pas.|No, prefiero que no.
+= Wat geef je haar voor haar verjaardag?
+Ik geef haar …|I'm giving her …|Ich gebe ihr …|Je lui donne …|Le doy …
+= Ik vind mijn bril nergens.
+Zal ik je helpen zoeken?|Shall I help you look?|Soll ich dir suchen helfen?|Je t'aide à chercher ?|¿Te ayudo a buscarlas?
+= Waar denk je aan?
+Ik denk aan …|I'm thinking about …|Ich denke an …|Je pense à …|Pienso en …
+= Ik denk dat de winkel dicht is.
+Echt? Weet je het zeker?|Really? Are you sure?|Wirklich? Bist du sicher?|Vraiment ? C'est sûr ?|¿De verdad? ¿Seguro?
+= Hou je van voetbal?
+Ja, heel erg.|Yes, very much.|Ja, sehr.|Oui, beaucoup.|Sí, mucho.
+Nee, ik hou meer van …|No, I like … better.|Nein, ich mag lieber …|Non, j'aime mieux …|No, me gusta más …
+= Van welk eten hou je?
+Ik hou van …|I like …|Ich mag …|J'aime …|Me gusta …
+= Met wie praat je?
+Ik praat met …|I'm talking to …|Ich spreche mit …|Je parle avec …|Hablo con …
+= Praat je vaak met je familie?
+Ja, elke week.|Yes, every week.|Ja, jede Woche.|Oui, toutes les semaines.|Sí, todas las semanas.
+= Ken je dit liedje?
+Ja, ik ken het.|Yes, I know it.|Ja, ich kenne es.|Oui, je la connais.|Sí, la conozco.
+Nee, ik ken het niet.|No, I don't know it.|Nein, ich kenne es nicht.|Non, je ne la connais pas.|No, no la conozco.
+= Heb je een tas nodig?
+Ja, graag.|Yes, please.|Ja, gern.|Oui, volontiers.|Sí, por favor.
+Nee, ik heb geen tas nodig.|No, I don't need a bag.|Nein, ich brauche keine Tüte.|Non, je n'ai pas besoin de sac.|No, no necesito bolsa.
+= Hoeveel tijd heb je nodig?
+Ik heb … minuten nodig.|I need … minutes.|Ich brauche … Minuten.|J'ai besoin de … minutes.|Necesito … minutos.
+= Je moet veel drinken vandaag.
+Ja, dat doe ik.|Yes, I will.|Ja, das mache ich.|Oui, je le fais.|Sí, lo hago.
+= Koop je deze trui?
+Ja, ik koop hem.|Yes, I'm buying it.|Ja, ich kaufe ihn.|Oui, je l'achète.|Sí, lo compro.
+= Betaal je contant?
+Ja, contant.|Yes, cash.|Ja, bar.|Oui, en liquide.|Sí, en efectivo.
+Nee, ik betaal met de kaart.|No, I'm paying by card.|Nein, ich bezahle mit Karte.|Non, je paie par carte.|No, pago con tarjeta.
+= Wat kost jouw kamer?
+Die kost … per nacht.|It costs … a night.|Es kostet … pro Nacht.|Elle coûte … la nuit.|Cuesta … por noche.
+= Wat zoek je?
+Ik zoek …|I'm looking for …|Ich suche …|Je cherche …|Busco …
+= Zoek je werk?
+Ja, ik zoek werk als …|Yes, I'm looking for work as …|Ja, ich suche Arbeit als …|Oui, je cherche un travail de …|Sí, busco trabajo de …
+= Kan ik je helpen?
+Ja, help me even, alsjeblieft.|Yes, help me for a moment, please.|Ja, hilf mir bitte kurz.|Oui, aide-moi un instant, s'il te plaît.|Sí, ayúdame un momento, por favor.
+Ja, graag.|Yes, please.|Ja, gern.|Oui, volontiers.|Sí, por favor.
+Nee, bedankt.|No, thank you.|Nein, danke.|Non, merci.|No, gracias.
+= Werk je in het weekend?
+Ja, soms.|Yes, sometimes.|Ja, manchmal.|Oui, parfois.|Sí, a veces.
+= Hoelang werk je hier al?
+Ik werk hier sinds …|I've worked here since …|Ich arbeite hier seit …|Je travaille ici depuis …|Trabajo aquí desde …
+= Woon je alleen?
+Nee, ik woon met …|No, I live with …|Nein, ich wohne mit …|Non, j'habite avec …|No, vivo con …
+= Woon je graag in de stad?
+Ja, heel graag.|Yes, I love it.|Ja, sehr gern.|Oui, beaucoup.|Sí, me encanta.
+= Hoe heet je dochter?
+Ze heet …|Her name is …|Sie heißt …|Elle s'appelle …|Se llama …
+= Heet jij ook Alex?
+Nee, ik heet …|No, my name is …|Nein, ich heiße …|Non, je m'appelle …|No, me llamo …
+= Waar wacht je op?
+Ik wacht op …|I'm waiting for …|Ich warte auf …|J'attends …|Espero a …
+= Wachten jullie al lang?
+Ja, we wachten al …|Yes, we've been waiting for …|Ja, wir warten schon …|Oui, on attend depuis …|Sí, esperamos desde hace …
+Nee, nog niet zo lang.|No, not that long.|Nein, noch nicht so lange.|Non, pas très longtemps.|No, no mucho.
+= Hoelang blijf je hier?
+Ik blijf tot …|I'm staying until …|Ich bleibe bis …|Je reste jusqu'à …|Me quedo hasta …
+= Blijf je eten?
+Ja, ik blijf graag.|Yes, I'd love to stay.|Ja, ich bleibe gern.|Oui, je reste avec plaisir.|Sí, me quedo con gusto.
+Nee, bedankt. Ik moet gaan.|No, thank you. I have to go.|Nein, danke. Ich muss gehen.|Non, merci. Je dois y aller.|No, gracias. Tengo que irme.
+= Wie belt er zo laat?
+Dat is …|That's …|Das ist …|C'est …|Es …
+= Waarom leer je deze taal?
+Ik leer hem voor …|I'm learning it for …|Ich lerne sie für …|Je l'apprends pour …|Lo aprendo para …
+= Wat breng jij naar het feest?
+Ik breng …|I'm bringing …|Ich bringe …|J'apporte …|Traigo …
+= Wanneer begin je met je nieuwe baan?
+Ik begin op …|I start on …|Ich fange am … an.|Je commence le …|Empiezo el …
+= Wanneer vertrek je?
+Ik vertrek om …|I'm leaving at …|Ich fahre um … ab.|Je pars à …|Salgo a las …
+= Hoe laat kom je aan?
+Ik kom om … aan.|I arrive at …|Ich komme um … an.|J'arrive à …|Llego a las …
+= Ben je goed aangekomen?
+Ja, dank je.|Yes, thank you.|Ja, danke.|Oui, merci.|Sí, gracias.
+= Wat lees je?
+Ik lees …|I'm reading …|Ich lese …|Je lis …|Leo …
+= Waar luister je naar?
+Ik luister naar …|I'm listening to …|Ich höre …|J'écoute …|Escucho …
+= Heb je gereserveerd?
+Ja, op naam van …|Yes, under the name …|Ja, auf den Namen …|Oui, au nom de …|Sí, a nombre de …
+Nee, ik heb niet gereserveerd.|No, I haven't booked.|Nein, ich habe nicht reserviert.|Non, je n'ai pas réservé.|No, no he reservado.
+= Voor hoeveel personen reserveer je?
+Voor … personen.|For … people.|Für … Personen.|Pour … personnes.|Para … personas.
+= Ben je iets vergeten?
+Ja, ik ben … vergeten.|Yes, I forgot …|Ja, ich habe … vergessen.|Oui, j'ai oublié …|Sí, he olvidado …
+Nee, ik heb alles.|No, I have everything.|Nein, ich habe alles.|Non, j'ai tout.|No, lo tengo todo.
+= Wat heb je verloren?
+Ik heb … verloren.|I've lost …|Ich habe … verloren.|J'ai perdu …|He perdido …

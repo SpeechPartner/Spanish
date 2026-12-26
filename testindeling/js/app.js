@@ -2583,7 +2583,7 @@
       var ander = A && A.test(text), afs = st.id && gondO(st.id) && gondO(st.id).afscheid;
       if (A && !ander && !afs && S.convo.length < 12) {
         opts = opts.map(function (o) {
-          if (!A.test(o.es)) return o;
+          if (o.wk || !A.test(o.es)) return o;
           var es2 = gondZonder(o.es, d); if (!es2) return null;
           var hoe = R.hoe[gondVorm()], m2 = null;
           if (o.m) { m2 = {}; Object.keys(o.m).forEach(function (k) { m2[k] = (gondZonder(o.m[k], k) + " " + (hoe[k] || "")).trim(); }); }
@@ -6881,6 +6881,7 @@
       w: m("Zinnen met een werkwoord dat je vaak nodig hebt.", "Sentences with a verb you often need.", "Sätze mit einem Verb, das du oft brauchst.", "Des phrases avec un verbe dont tu as souvent besoin."),
       k: [m("Bij Praten > Zinnen kies je Per werkwoord. Je kiest uit 50 werkwoorden die je vaak nodig hebt.", "In Talk > Sentences, choose By verb. You choose from 50 verbs you often need.", "Unter Sprechen > Sätze wählst du Nach Verb. Du wählst aus 50 Verben, die du oft brauchst.", "Dans Parler > Phrases, choisis Par verbe. Tu choisis parmi 50 verbes dont tu as souvent besoin."),
           m("Werkwoorden die je zelf vaak zegt of vertaalt, komen bovenaan bij Jouw werkwoorden. De app telt dit alleen op je telefoon en bewaart alleen aantallen, geen zinnen.", "Verbs you often say or translate yourself appear at the top under Your verbs. The app only counts this on your phone and only keeps numbers, not sentences.", "Verben, die du selbst oft sagst oder übersetzt, stehen oben unter Deine Verben. Die App zählt das nur auf deinem Handy und speichert dafür nur Zahlen, keine Sätze.", "Les verbes que tu dis ou traduis souvent apparaissent en haut, sous Tes verbes. L'application compte cela uniquement sur ton téléphone et ne garde que des nombres, pas de phrases."),
+          m("Zegt de ander in Gesprek een zin uit Per werkwoord, dan stelt de app een passende reactie voor. Staat er een open plek (…), vul die dan eerst zelf in.", "If the other person says a sentence from By verb in Conversation, the app suggests a suitable response. If there is a gap (…), fill it in yourself first.", "Sagt die andere Person im Gespräch einen Satz aus Nach Verb, schlägt die App eine passende Reaktion vor. Steht dort eine Lücke (…), fülle sie zuerst selbst aus.", "Si l'autre personne dit une phrase de Par verbe dans Conversation, l'application propose une réaction adaptée. S'il y a un blanc (…), complète-le d'abord."),
           m("Eerst zie je wat jij kunt vertellen of vragen. Daaronder staat telkens een zin van de ander, met jouw reactie eronder.", "First you see what you can tell or ask. Below that, each time a sentence from the other person, with your response under it.", "Zuerst siehst du, was du erzählen oder fragen kannst. Darunter steht jeweils ein Satz der anderen Person, mit deiner Reaktion darunter.", "D'abord, tu vois ce que tu peux raconter ou demander. En dessous, chaque fois une phrase de l'autre personne, avec ta réaction."),
           m("Tik op het luidsprekertje om te luisteren, op ☆ om een zin te bewaren en op ⚑ als een vertaling niet klopt.", "Tap the speaker to listen, ☆ to save a sentence and ⚑ if a translation is wrong.", "Tippe auf den Lautsprecher zum Anhören, auf ☆ zum Speichern und auf ⚑, wenn eine Übersetzung nicht stimmt.", "Touche le haut-parleur pour écouter, ☆ pour garder une phrase et ⚑ si une traduction est fausse.")] },
     { n: m("Leren", "Learn", "Lernen", "Apprendre"),
@@ -7272,7 +7273,7 @@
   var G_VOEG = [["y", "en", "and", "und", "et"], ["pero", "maar", "but", "aber", "mais"], ["porque", "want", "because", "denn", "car"], ["así que", "dus", "so", "also", "donc"]], G_TV = ["es", "nl", "en", "de", "fr"];
   // Je eigen zin vertalen; een halve vertaling (met woorden uit je eigen taal erin) telt niet als vertaling
   function gVertaalIk(raw) {
-    var r = translateText(raw), d = gDoelCode(), ez = r && r.learned ? null : GESPREKHULP.vertaalEigen(raw, lang, d);
+    var r = translateText(raw), d = gDoelCode(), ez = r && r.learned ? null : GESPREKHULP.vertaalEigen(raw, lang, d) || WKREACT.eigen(raw, lang, d);
     if (ez && !(r && r.text && gVast(r))) return { text: ez, whole: true, hulp: true, missing: [] };
     if (r && r.text) {
       r = Object.assign({}, r, { maak: !gVast(r), text: gVast(r) ? r.text : GESPREKHULP.herstel(r.text, d, raw) });
@@ -7303,7 +7304,8 @@
   function gTwijfelIk(b) { return !!(b.onzeker || (b.mist && b.mist.length) || (b.vreemd && b.vreemd.length)); }
   // Vertaling van wat de ander zegt: { text, soort: "vast" | "eigen" | "geen", lijkt }
   function gVertAnder(es) {
-    var r = esToLang(es);
+    var r = esToLang(es), wv = r && r.text && !r.about && !r.unsupported && gVast(r) ? null : WKREACT.vertaal(es, sitDoel(), lang);
+    if (wv) return { text: wv, soort: "vast" };
     if (r && r.text && r.about) return { text: "", soort: "geen", lijkt: r.es && r.tk !== true ? { es: r.es, m: r.text } : null };
     if (!r || !r.text || r.unsupported) return { text: "", soort: "geen" };
     return gVast(r) ? { text: r.text, soort: "vast" } : { text: sitDoel() === "es" ? GESPREKHULP.netjes(es, GESPREKHULP.beleefd(es, r.text, lang), lang) : GESPREKHULP.netjes(es, r.text, lang), soort: "eigen" };
@@ -7389,11 +7391,18 @@
   }
   // "¿Con hielo o sin hielo?" wel, "¿Viene solo o acompañado?" niet: het eerste deel mag geen werkwoord hebben
   function gKeuzeKan(x) { var w = GESPREKHULP.sleutel(x).split(" "); w = w.slice(0, -(GESPREKHULP.sleutel(KEUZE[sitDoel()][1]).split(" ").length)); return w.length === 1 || /^(con|sin|para|en|a|de|un|una|el|la|los|las|met|zonder|om|in|op|voor|een|de|het|with|without|to|for|on|a|an|the|mit|ohne|zum|zur|im|am|fur|ein|eine|einen|der|die|das|avec|sans|pour|sur|au|une|le|les|du)$/.test(w[0]); }
+  // Bij een reactie uit Per werkwoord: ook het tegenovergestelde (ja of nee) en om herhaling vragen
+  function gAanvul(text, d, wk) {
+    var begint = function (re) { return wk.some(function (o) { return re.test(o.m.nl); }); }, v = WKREACT.zoek(text, d);
+    return GESPREKHULP.algemeen(text, d, v && v.u ? "u" : gondVorm()).filter(function (o) { return !(o.m.nl === "Ja." && begint(/^(Ja|Natuurlijk|Graag)\b/)) && !(o.m.nl === "Nee." && begint(/^Nee\b/)); });
+  }
   // Voorstellen voor een antwoord. zeker: de soort zin is herkend; anders antwoorden die altijd kunnen
   function gAntwoorden(text, boek, inGesprek, oud) {
     var d = sitDoel(), z = GESPREKHULP.zeker(text, d), b = boek.filter(function (o) { return !GESPREKHULP.persoonlijk(o.m); }), nr = function (l) { var g = {}; return l.filter(function (o) { var k = norm(o.es); if (g[k]) return false; g[k] = 1; return true; }).slice(0, 4); };
     var A = UI["Antwoord"], lab = function (o) { return { label: A, es: o.es, m: o.m, hulp: true }; };
-    if (inGesprek && b.length) return nr(b.concat(z.map(lab)));
+    var wk = WKREACT.antwoorden(text, d), wl = wk.map(function (o) { return Object.assign(lab(o), { wk: true }); });
+    if (inGesprek && b.length) return nr((wk.length ? b.slice(0, 2) : b).concat(wl, z.map(lab)));
+    if (wk.length) return nr(wl.concat((z.length ? z : gAanvul(text, d, wk)).map(lab)));
     if (z.length) return nr(z.map(lab));
     if (b.length) return nr(b);
     if (oud.length && !GESPREKHULP.ontkent(text, d)) return nr(oud);
