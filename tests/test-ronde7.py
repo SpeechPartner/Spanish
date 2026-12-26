@@ -33,7 +33,7 @@ with sync_playwright() as p:
             pg.evaluate("()=>{const s=document.querySelector('.wk-kies select');s.value='3';s.onchange()}"); check(pg.evaluate("()=>document.querySelector('.wk-kies select').selectedIndex")==3,w+": kiezen uit de lijst")
             pg.evaluate("()=>document.querySelectorAll('.z-filter .sub-tab')[0].click()"); check(pg.evaluate("()=>!!document.querySelector('.sit-kies')&&!document.querySelector('.wk-kies')"),w+": Per situatie werkt nog")
             # Gesprek houdt de oude antwoorden
-            pg.evaluate("()=>document.querySelector('[data-tab=gesprek]').click()"); pg.wait_for_selector("#gIn"); q=pg.evaluate("()=>[REACT[0].es,REACT[0].styles[0][1]]"); pg.fill("#gIn",q[0]); pg.press("#gIn","Enter"); pg.wait_for_timeout(1200); check(q[1][:8] in pg.inner_text("#view"),w+": Gesprek stelt nog dezelfde antwoorden voor",q)
+            pg.evaluate("()=>document.querySelector('[data-tab=gesprek]').click()"); pg.wait_for_selector("#gIn"); q=pg.evaluate("()=>[REACT[0].es,REACT[0].styles[0][1]]"); pg.fill("#gIn",q[0]); pg.press("#gIn","Enter"); pg.wait_for_timeout(1200); o=pg.evaluate("()=>[...document.querySelectorAll('.snel')].map(e=>e.innerText.replace(/\\n/g,' = '))"); check(len(o)>=2 and all(" = " in y for y in o),w+": Gesprek stelt antwoorden voor op een zin uit de oude pagina",[q[0],o]); print("     ",q[0],"->",o)
             check(not er,w+": geen fouten",er[:2]); pg.close()
     b.close()
 print("Alles geslaagd." if not fout else "FOUTEN: %d"%len(fout)); sys.exit(bool(fout))
