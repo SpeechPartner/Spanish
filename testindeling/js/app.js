@@ -6272,10 +6272,11 @@
     var d = new Date();
     WH_LOG.push(("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2) + " " + msg);
     if (WH_LOG.length > 40) WH_LOG.shift();
+    if (MERK && Object.keys(MERK).length) merkSchrijf();
   }
   function whReport() {
     return "SpeechPartner v" + APP_VERSION + "\n" + navigator.userAgent + "\n" +
-      "standalone: " + (!!navigator.standalone) + " | model: " + store.get("whModel", "-") + " | ready: " + WH.ready + "\n" +
+      "standalone: " + (!!navigator.standalone) + " | model: " + store.get("whModel", "-") + " | ready: " + WH.ready + " | zuinig: " + ZUINIG + "\n" +
       (WH_LOG.length ? WH_LOG.join("\n") : "(nog geen stappen)");
   }
   // Knop onder "Geen spraak gehoord (opname 0 s)": het stappenverslag van de opname kopiëren, om mee te sturen
@@ -6290,6 +6291,70 @@
   window.addEventListener("error", function (e) { whLog("JS-fout: " + (e && e.message)); });
   window.addEventListener("unhandledrejection", function (e) { whLog("Promise-fout: " + (e && e.reason && (e.reason.message || e.reason))); });
 
+  // ---- Geheugen op de iPhone ----
+  // Raakt het werkgeheugen vol, dan sluit de iPhone de pagina en opent hem opnieuw. Tijdens zwaar werk (opnemen, laden,
+  // vertalen) staat er daarom een merkteken op het toestel. Staat het er nog bij het openen, dan is de app onderbroken:
+  // het gesprek komt terug en de app gaat over op de zuinige stand.
+  var MERK = {}, ZUINIG = !!store.get("zuinig", false), MERK_OUD = null;
+  function merkSchrijf() {
+    if (!isIOS()) return;
+    var k = Object.keys(MERK);
+    if (!k.length || document.visibilityState === "hidden") { if (store.get("whBezig", null)) store.set("whBezig", null); return; }
+    var b = { t: Date.now(), wat: k.join("+"), z: ZUINIG, tab: S.tab, mode: S.gMode || "", log: WH_LOG.slice(-25) };
+    try { store.set("whBezig", Object.assign({ c: S.convo.slice(-20), tk: (S.tolk || []).slice(-20) }, b)); } catch (e) { try { store.set("whBezig", b); } catch (x) {} }
+  }
+  function merk(k, aan) { if (!isIOS() || !!MERK[k] === !!aan) return; if (aan) MERK[k] = 1; else delete MERK[k]; merkSchrijf(); }
+  window.addEventListener("pagehide", function () { if (isIOS() && store.get("whBezig", null)) store.set("whBezig", null); });
+  document.addEventListener("visibilitychange", merkSchrijf);
+  (function () {
+    var b = isIOS() ? store.get("whBezig", null) : null;
+    if (b) store.set("whBezig", null);
+    if (b && Date.now() - b.t < 15 * 60000) { MERK_OUD = b; ZUINIG = true; store.set("zuinig", true); }
+    window.SP_ZUINIG = ZUINIG;
+  })();
+  // De vertaler (berg.js) meldt wanneer hij begint en klaar is. In de zuinige stand staat er maar één zwaar onderdeel tegelijk klaar.
+  window.SP_GEHEUGEN = {
+    iphone: isIOS,
+    voor: function () { merk("vertalen", true); if (ZUINIG && !S.listening && !S.whLoading && !MERK.opname) whReset(); },
+    na: function () { merk("vertalen", false); }
+  };
+  // Is het spraakmodel echt op de telefoon bewaard? Bij een volle opslag lukt dat niet en zou het telkens opnieuw downloaden.
+  function whBewaard() {
+    if (typeof caches === "undefined") return;
+    caches.open("transformers-cache").then(function (c) { return c.keys(); }).then(function (l) {
+      if (l.some(function (r) { return /whisper/.test(r.url); })) return;
+      whLog("spraakmodel niet bewaard (opslag vol?)");
+      S.note = L(m("Het spraakmodel is niet op je telefoon bewaard. Waarschijnlijk is de opslag vol. Maak ruimte vrij, anders downloadt de app het elke keer opnieuw.", "The speech model was not saved on your phone. The storage is probably full. Free up some space, otherwise the app downloads it again every time.", "Das Sprachmodell wurde nicht auf deinem Handy gespeichert. Wahrscheinlich ist der Speicher voll. Mach Platz frei, sonst lädt die App es jedes Mal neu herunter.", "Le modèle vocal n'a pas été enregistré sur ton téléphone. Le stockage est sans doute plein. Libère de la place, sinon l'application le retélécharge à chaque fois."));
+      if (S.tab === "gesprek") render();
+    }).catch(function () {});
+  }
+  function merkHerstel() {
+    var b = MERK_OUD; if (!b) return; MERK_OUD = null;
+    WH_LOG = (b.log || []).concat(["--- app opnieuw gestart door het toestel, tijdens: " + b.wat + (b.z ? " (zuinige stand)" : "")]);
+    var gsp = b.tab === "gesprek" && b.mode !== "oefen";
+    if (gsp) { S.convo = b.c || []; S.tolk = b.tk || []; S.gMode = b.mode; }
+    try { go(gsp ? "gesprek" : (b.mode === "oefen" || b.tab === "leerpad" ? "leerpad" : b.tab)); } catch (e) {}
+    var box = el("div", "card reinstall-note geheugen-kaart");
+    box.setAttribute("role", "status");
+    box.appendChild(el("b", "", L(m("Je iPhone heeft de app opnieuw gestart", "Your iPhone restarted the app", "Dein iPhone hat die App neu gestartet", "Ton iPhone a redémarré l'application"))));
+    box.appendChild(el("div", "", L(gsp ? m("Waarschijnlijk was het werkgeheugen vol. Je gesprek staat er nog, maar je laatste opname niet.", "The memory was probably full. Your conversation is still here, but your last recording is not.", "Wahrscheinlich war der Arbeitsspeicher voll. Dein Gespräch ist noch da, deine letzte Aufnahme aber nicht.", "La mémoire était sans doute pleine. Ta conversation est toujours là, mais pas ton dernier enregistrement.") : m("Waarschijnlijk was het werkgeheugen vol. Je laatste opname is niet bewaard.", "The memory was probably full. Your last recording was not saved.", "Wahrscheinlich war der Arbeitsspeicher voll. Deine letzte Aufnahme wurde nicht gespeichert.", "La mémoire était sans doute pleine. Ton dernier enregistrement n'a pas été gardé."))));
+    box.appendChild(el("div", "", L(b.z ? m("Sluit andere apps en probeer het nog eens. Gebeurt het weer, kopieer dan het foutrapport en stuur het op.", "Close other apps and try again. If it happens again, copy the error report and send it.", "Schließe andere Apps und versuche es noch einmal. Passiert es wieder, kopiere den Fehlerbericht und schick ihn.", "Ferme les autres applications et réessaie. Si cela se reproduit, copie le rapport d'erreur et envoie-le.") : m("De app gebruikt vanaf nu minder geheugen. Probeer het nog eens. Je kunt dit wijzigen bij Instellingen > Geluid en stem.", "From now on the app uses less memory. Try again. You can change this in Settings > Sound and voice.", "Die App braucht ab jetzt weniger Speicher. Versuche es noch einmal. Du kannst das unter Einstellungen > Ton und Stimme ändern.", "L'application utilise maintenant moins de mémoire. Réessaie. Tu peux changer cela dans Réglages > Son et voix."))));
+    var rij = el("div", "chips"), weg = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+    rij.appendChild(btn(L(m("Begrepen", "Got it", "Verstanden", "Compris")), "primary small", weg));
+    if (b.z && store.get("whModel", "") === "base") rij.appendChild(btn(L(m("Kies het kleine spraakmodel (40 MB)", "Choose the small speech model (40 MB)", "Kleines Sprachmodell wählen (40 MB)", "Choisir le petit modèle vocal (40 Mo)")), "small", function () { store.set("whModel", "tiny"); whReset(); weg(); render(); }));
+    rij.appendChild(whRapportKnop());
+    box.appendChild(rij); document.body.appendChild(box);
+  }
+  // Instellingen > Geluid en stem (alleen op de iPhone)
+  function zuinigInstelling() {
+    var rij = document.getElementById("zuinigRij"), c = document.getElementById("zuinigOk"); if (!rij || !c) return;
+    rij.hidden = !isIOS(); c.checked = ZUINIG;
+    c.onchange = function () {
+      ZUINIG = window.SP_ZUINIG = c.checked; store.set("zuinig", ZUINIG);
+      if (window.PiperTTS && PiperTTS.setAllowed) PiperTTS.setAllowed(!ZUINIG && !!store.get("piperOk", false));
+      var n = document.getElementById("zuinigNote"); n.hidden = false; n.textContent = L(m("Sluit de app en open hem opnieuw. Dan geldt het helemaal.", "Close the app and open it again. Then it fully applies.", "Schließe die App und öffne sie neu. Dann gilt es ganz.", "Ferme l'application et rouvre-la. Ce sera alors entièrement actif."));
+    };
+  }
   function whSetStatus(text) {
     S.whStatus = text;
     var n = document.getElementById("whStatus");
@@ -6301,6 +6366,9 @@
     if (WH.pending) return WH.pending;
     var model = WH_MODELS[store.get("whModel", "tiny")] || WH_MODELS.tiny;
     S.whLoading = true;
+    if (window.BERG && BERG.loslaten) BERG.loslaten();
+    merk("laden", true);
+    try { if (isIOS() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
     whLog("model laden: " + model);
     whSetStatus(T("Spraakmodel laden…"));
     WH.pending = new Promise(function (resolve, reject) {
@@ -6326,10 +6394,12 @@
       w.postMessage({ type: "load", model: model });
     }).then(function () {
       WH.ready = true; S.whLoading = false; whSetStatus("");
+      merk("laden", false); setTimeout(whBewaard, 400);
       whLog("model klaar");
       return true;
     }, function (e) {
       WH.pending = null; WH.ready = false; S.whLoading = false; whSetStatus("");
+      merk("laden", false);
       whLog("model FOUT: " + (e && e.message));
       if (WH.worker) { try { WH.worker.terminate(); } catch (x) {} WH.worker = null; }
       throw e;
@@ -6442,6 +6512,8 @@
     }
     if (WH.starting) return;
     WH.opnieuw = false; WH.pcm = [];
+    if (window.BERG && BERG.loslaten) BERG.loslaten();
+    merk("opname", true);
     whLog("opname gevraagd" + whSessie());
     whVang();
   }
@@ -6501,6 +6573,7 @@
       updateMic(); render();
     }).catch(function (e) {
       WH.starting = false;
+      merk("opname", false);
       whLog("microfoon FOUT: " + (e && (e.name + " " + e.message)));
       if (WH.opnieuw) {
         // de tweede poging mislukte: netjes stoppen zodat de gebruiker het opnieuw kan proberen
@@ -6577,7 +6650,7 @@
       if (!out || out.length < 16000 * 0.3) {
         whLog("geen bruikbaar geluid uit beide routes");
         S.note = T("Geen spraak gehoord. Probeer het opnieuw.") + " (" + T("opname") + " 0 s)";
-        S.whRapport = true;
+        S.whRapport = true; merk("opname", false);
         naarMic(); return null;
       }
       // Eerst achtergrondgeluid dempen (brom, ruis), daarna pas het volume gelijkmaken.
@@ -6597,7 +6670,7 @@
       }).then(function (res) {
         var text = String(res || "").trim();
         whLog("model antwoord: \"" + text.slice(0, 60) + "\"");
-        S.note = "";
+        S.note = ""; merk("opname", false);
         // Whisper zet stilte of ruis soms om in (música) of [Music]: dat telt niet als zin.
         var junk = /^[\(\[\{].*[\)\]\}]$/.test(text) || /^[\W_]+$/.test(text);
         if (text.length >= 2 && !junk) micResult(text);
@@ -6606,7 +6679,7 @@
       });
     }).catch(function (e) {
       release();
-      whLog("verwerken FOUT: " + (e && e.message));
+      whLog("verwerken FOUT: " + (e && e.message)); merk("opname", false);
       S.note = whErr(e);
       naarMic();
     });
@@ -6909,7 +6982,8 @@
           m("Boven het gesprek (op een breed scherm ernaast) staan onderwerpen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Bedanken, Afscheid). Tik erop voor drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "Above the conversation (beside it on a wide screen) are topics (You, Home, Work, Family, Hobbies, Travel, Food, Here, Thanks, Goodbye). Tap one for three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Über dem Gespräch (auf einem breiten Bildschirm daneben) stehen Themen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Danken, Abschied). Tippe darauf für drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "Au-dessus de la conversation (à côté sur un grand écran), il y a des sujets (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Merci, Au revoir). Touche-en un pour trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'app propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
           m("In de tolkmodus stelt de app na een zin van de ander ook antwoorden voor (onder Praat verder), net als in de chat. Tik erop: de app zegt het antwoord in de taal van de ander.", "In interpreter mode, the app also suggests answers after the other person speaks (under Keep talking), just like in the chat. Tap one: the app says the answer in the other person's language.", "Im Dolmetschmodus schlägt die App nach einem Satz des anderen auch Antworten vor (unter Sprich weiter), wie im Chat. Tippe darauf: Die App sagt die Antwort in der Sprache des anderen.", "En mode interprète, l'app propose aussi des réponses après une phrase de l'autre (sous Continue), comme dans le chat. Touche-en une : l'app dit la réponse dans la langue de l'autre."),
           m("Leestekens bij wat de microfoon hoort: de app leidt ze af uit de zin (een vraagwoord of werkwoord vooraan maakt een vraag), uit bekende zinnen en uit het gesprek. Op de iPhone en Android luistert de app ook naar de toon: stijgt je stem aan het eind, dan wordt het een vraag (ook in het Spaans: ¿Tienes un perro?).", "Punctuation for what the microphone hears: the app works it out from the sentence (a question word or verb at the start makes a question), from known sentences and from the conversation. On iPhone and Android the app also listens to your tone: if your voice goes up at the end, it becomes a question (also in Spanish: ¿Tienes un perro?).", "Satzzeichen bei dem, was das Mikrofon hört: Die App leitet sie aus dem Satz ab (ein Fragewort oder Verb am Anfang macht eine Frage), aus bekannten Sätzen und aus dem Gespräch. Auf dem iPhone und Android hört die App auch auf den Ton: Steigt deine Stimme am Ende, wird es eine Frage (auch im Spanischen: ¿Tienes un perro?).", "La ponctuation de ce que le micro entend : l'app la déduit de la phrase (un mot interrogatif ou un verbe au début fait une question), des phrases connues et de la conversation. Sur iPhone et Android, l'app écoute aussi le ton : si ta voix monte à la fin, ça devient une question (aussi en espagnol : ¿Tienes un perro?)."),
-          m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord.")] },
+          m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord."),
+          m("Start de app op de iPhone opnieuw tijdens het inspreken, dan is meestal het werkgeheugen vol. De app gaat dan vanzelf over op Minder geheugen gebruiken. Je vindt dit bij Instellingen > Geluid en stem.", "If the app restarts on your iPhone while you are speaking, the memory is usually full. The app then switches to Use less memory by itself. You can find this in Settings > Sound and voice.", "Startet die App auf dem iPhone beim Sprechen neu, ist meist der Arbeitsspeicher voll. Die App wechselt dann von selbst zu Weniger Speicher verwenden. Du findest das unter Einstellungen > Ton und Stimme.", "Si l'application redémarre sur ton iPhone pendant que tu parles, la mémoire est en général pleine. L'application passe alors d'elle-même à Utiliser moins de mémoire. Tu trouves cela dans Réglages > Son et voix.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
       w: m("Oefen je uitspraak met opnemen en vergelijken, met woorden die bijna gelijk klinken en met nazeggen.", "Practise your pronunciation by recording and comparing, with words that sound alike and by repeating along.", "Übe deine Aussprache mit Aufnehmen und Vergleichen, mit ähnlich klingenden Wörtern und mit Nachsprechen.", "Entraîne ta prononciation en enregistrant et en comparant, avec des mots aux sons proches et en répétant."),
       k: [m("Luister, herhaal en neem jezelf op.", "Listen, repeat and record yourself.", "Hör zu, wiederhole und nimm dich auf.", "Écoute, répète et enregistre-toi."),
@@ -8591,7 +8665,7 @@
     // Spraakmodel op de iPhone
     if (isIOS()) {
       if (S.whAsk) w.appendChild(whConsentCard());
-      else if (store.get("whModel", null) && !WH.ready && !WH.pending) whLoadWithNote();
+      else if (store.get("whModel", null) && !WH.ready && !WH.pending && !ZUINIG) whLoadWithNote();
       var ws = el("div", "note", S.whStatus || "");
       ws.id = "whStatus";
       if (!S.whStatus) ws.style.display = "none";
@@ -8885,7 +8959,7 @@
     var gmb = gMisBlok(); if (gmb) w.appendChild(gmb);
     if (isIOS()) {
       if (S.whAsk) w.appendChild(whConsentCard());
-      else if (store.get("whModel", null) && !WH.ready && !WH.pending) whLoadWithNote();
+      else if (store.get("whModel", null) && !WH.ready && !WH.pending && !ZUINIG) whLoadWithNote();
       var ws = el("div", "note", S.whStatus || "");
       ws.id = "whStatus";
       if (!S.whStatus) ws.style.display = "none";
@@ -9783,7 +9857,8 @@
     }
     // Natuurlijke stem (Piper): alleen na toestemming
     var pOk = document.getElementById("piperOk");
-    if (window.PiperTTS && PiperTTS.setAllowed) PiperTTS.setAllowed(!!store.get("piperOk", false));
+    if (window.PiperTTS && PiperTTS.setAllowed) PiperTTS.setAllowed(!ZUINIG && !!store.get("piperOk", false));
+    zuinigInstelling();
     if (pOk) {
       pOk.checked = !!store.get("piperOk", false);
       pOk.onchange = function () { store.set("piperOk", pOk.checked); if (window.PiperTTS && PiperTTS.setAllowed) PiperTTS.setAllowed(pOk.checked); if (pOk.checked) piperDownload(); else piperStatus(""); };
@@ -9801,7 +9876,7 @@
         if (!ok && pOk) { pOk.checked = false; store.set("piperOk", false); PiperTTS.setAllowed(false); }
       });
     }
-    if (store.get("piperOk", false)) piperDownload();
+    if (store.get("piperOk", false) && !ZUINIG) piperDownload();
     // Automatische vertaling (vertaalmodel op het toestel): alleen na toestemming
     var bOk = document.getElementById("bergOk");
     if (bOk) bOk.onchange = function () {
@@ -9913,8 +9988,8 @@
     document.body.appendChild(box);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
-  else setup();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setup(); merkHerstel(); });
+  else { setup(); merkHerstel(); }
 
   // Offline werken via de service worker
   // Automatisch bijwerken: zodra er een nieuwe versie is, wordt die actief en ververst de pagina zelf.
@@ -9927,7 +10002,10 @@
         if (sessionStorage.getItem("sp-reloaded") === APP_VERSION) return;
         sessionStorage.setItem("sp-reloaded", APP_VERSION);
       } catch (e) {}
-      window.location.reload();
+      (function ververs() {
+        if (S.listening || S.whLoading || Object.keys(MERK).length || S.convo.length || (S.tolk && S.tolk.length) || S.ex || S.tab === "gesprek") { setTimeout(ververs, 5000); return; }
+        window.location.reload();
+      })();
     });
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").then(function (reg) {

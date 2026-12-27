@@ -206,12 +206,27 @@
     return past(vb.soort, vu && vu.soort) ? null : vb.woord;
   }
 
-  var bezig = {};
+  var bezig = {}, wegNa = null, losWens = false;
+  function klaarMet(k) {
+    delete bezig[k]; if (Object.keys(bezig).length) return;
+    var g = root.SP_GEHEUGEN; if (g) g.na();
+    clearTimeout(wegNa);
+    if (losWens) loslaten(); else if (g && g.iphone()) wegNa = setTimeout(loslaten, root.SP_ZUINIG ? 500 : 5000);
+  }
+  // De vertaler uit het werkgeheugen halen; bij de volgende zin laadt hij opnieuw uit de opslag van het toestel
+  function loslaten() {
+    if (root.SP_GEHEUGEN && !root.SP_GEHEUGEN.iphone()) return;
+    clearTimeout(wegNa);
+    if (Object.keys(bezig).length) { losWens = true; return; }
+    losWens = false; var oud = vertaler; vertaler = null;
+    if (oud) try { var p = oud.delete(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
   function vertaal(tekst, van, naar) {
     tekst = String(tekst || "").trim();
     var k = sleutel(tekst, van, naar);
     if (geh[k]) return Promise.resolve(geh[k]);
     if (bezig[k]) return bezig[k];
+    if (root.SP_GEHEUGEN) root.SP_GEHEUGEN.voor();
     bezig[k] = (async function () {
       var en = van === "en" ? tekst : await stap(van, "en", tekst);
       var ruw = naar === "en" ? en : await stap("en", naar, en);
@@ -223,14 +238,14 @@
       if (res.text) bewaar(k, res);
       return res;
     })();
-    bezig[k].then(function () { delete bezig[k]; }, function () { delete bezig[k]; });
+    bezig[k].then(function () { klaarMet(k); }, function () { klaarMet(k); });
     return bezig[k];
   }
   function bekend(tekst, van, naar) { return geh[sleutel(String(tekst || "").trim(), van, naar)] || null; }
 
   root.BERG = {
     aan: aan, zet: zet, staat: function () { return st; }, controleer: controleer, download: download,
-    vertaal: vertaal, bekend: bekend, herstel: herstel, aanspreek: aanspreek, paren: paren,
+    vertaal: vertaal, loslaten: loslaten, geladen: function () { return !!vertaler; }, bekend: bekend, herstel: herstel, aanspreek: aanspreek, paren: paren,
     opWijziging: function (f) { luisteraars.push(f); },
     mb: function (n) { return Math.round((n || 0) / 1048576); }
   };
