@@ -1,6 +1,14 @@
 // Spraakherkenning in een aparte werker, zodat de app zelf niet vastloopt tijdens laden en verwerken.
 let pipe = null, lib6 = null;
 const files = {};
+// Kansen per teken voor een hele zin, zonder de rest van wat de decoder kan teruggeven
+async function kansen(eo, inp) {
+  const ses = pipe.model.sessions.decoder_model_merged, invoer = { input_ids: new lib6.Tensor("int64", BigInt64Array.from(inp.map(BigInt)), [1, inp.length]), encoder_hidden_states: eo };
+  if (ses.inputNames.includes("use_cache_branch")) invoer.use_cache_branch = new lib6.Tensor("bool", [false], [1]);
+  pipe.model.addPastKeyValues(invoer, null);
+  const f = {}; for (const n of ses.inputNames) f[n] = invoer[n].ort_tensor || invoer[n];
+  return ses.run(f, ["logits"]);
+}
 self.onmessage = async (ev) => {
   const d = ev.data || {};
   try {
@@ -11,7 +19,8 @@ self.onmessage = async (ev) => {
       const lib = await import(base + "transformers.min.js");
       lib6 = lib;
       lib.env.allowLocalModels = false;
-      lib.env.backends.onnx.wasm.wasmPaths = base;
+      // De uitvoering zonder de onderdelen voor videokaarten (die de app niet gebruikt): zelfde uitkomst, minder geheugen.
+      lib.env.backends.onnx.wasm.wasmPaths = { mjs: base + "ort-wasm-simd-threaded.mjs", wasm: base + "ort-wasm-simd-threaded.wasm" };
       pipe = await lib.pipeline("automatic-speech-recognition", d.model, {
         dtype: "q8",
         device: "wasm",
@@ -39,7 +48,7 @@ self.onmessage = async (ev) => {
         const ids = [], bij = [];
         zin.split(/\s+/).forEach((w, k) => tk.encode(" " + w, { add_special_tokens: false }).forEach((n) => { ids.push(n); bij.push(k); }));
         ids.push(eind);
-        const inp = kop.concat(ids.slice(0, -1)), r = await pipe.model({ encoder_outputs: eo, decoder_input_ids: new lib6.Tensor("int64", BigInt64Array.from(inp.map(BigInt)), [1, inp.length]) });
+        const inp = kop.concat(ids.slice(0, -1)), r = await kansen(eo, inp);
         const V = r.logits.dims[2], L = r.logits.data, per = {}; let s = 0;
         ids.forEach((n, i) => {
           const o = (kop.length - 1 + i) * V; let m = -Infinity, q = 0;

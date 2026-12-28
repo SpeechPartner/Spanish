@@ -712,3 +712,9 @@ span.note { display: inline-block; max-width: 100%; box-sizing: border-box; }
 .g-download .btn { margin-top: 8px; }
 .g-mis { margin: 6px 0 10px; }
 .chat-tr .note, .tolk-tr .note { margin: 6px 0 0; }
+
+/* Ronde 13: Bedoelde de ander…? en keuze van het spraakmodel */
+.bedoel-kaart { margin: 10px 0; }
+.bedoel-rij { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
+.bedoel-rij .snel { max-width: 100%; width: 100%; min-height: 48px; }
+.wh-keuze { display: grid; gap: 6px; margin: 0 0 6px 28px; }

@@ -34,6 +34,7 @@ var ACHTERGROND = (function () {
         var cx = cv.getContext("2d");
         cx.drawImage(img, 0, 0);
         map = cx.getImageData(0, 0, W, H).data;
+        cv.width = cv.height = 0;
         resolve();
       };
       img.onerror = reject;
@@ -65,7 +66,7 @@ var ACHTERGROND = (function () {
       }
       cx.putImageData(out, 0, 0);
       return new Promise(function (res) {
-        if (cv.toBlob) cv.toBlob(function (blob) { res(cache[key] = blob ? URL.createObjectURL(blob) : cv.toDataURL("image/jpeg", 0.85)); }, "image/jpeg", 0.85);
+        if (cv.toBlob) cv.toBlob(function (blob) { res(cache[key] = blob ? URL.createObjectURL(blob) : cv.toDataURL("image/jpeg", 0.85)); cv.width = cv.height = 0; map = null; loading = null; }, "image/jpeg", 0.85);
         else res(cache[key] = cv.toDataURL("image/jpeg", 0.85));
       });
     });

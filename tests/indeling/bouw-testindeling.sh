@@ -70,3 +70,4 @@ python3 /home/claude/werk/ronde9/patch-ronde9.py $DOEL
 python3 /home/claude/werk/ronde10/patch-ronde10.py $DOEL
 python3 /home/claude/werk/ronde11/patch-ronde11.py $DOEL
 python3 /home/claude/werk/ronde12/patch-ronde12.py $DOEL
+python3 /home/claude/werk/ronde13/patch-ronde13.py $DOEL
