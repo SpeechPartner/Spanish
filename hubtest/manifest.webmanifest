@@ -1,6 +1,6 @@
 {
-  "name": "SpeechPartner",
-  "short_name": "SpeechPartner",
+  "name": "SpeechPartner Test",
+  "short_name": "SP Test",
   "description": "Spreek Spaans, Duits, Frans, Engels of Nederlands. Gratis en offline.",
   "start_url": "./",
   "scope": "/",

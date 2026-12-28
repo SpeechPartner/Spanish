@@ -121,7 +121,7 @@ with sync_playwright() as p:
     voor = len(mz(pg))
     klik(pg, ".g-leer-alles"); pg.wait_for_timeout(300)
     na = mz(pg)
-    check(len(na) == voor + zinnen - 1 and all(z.get("due") for z in na), "Alles naar Herhalen bewaart de rest (met herhaaldatum)", [voor, len(na)])
+    check(len(na) == voor + zinnen - 1 and all(z.get("due") for z in na), "Alles bewaren bewaart de rest", [voor, len(na)])
     check(pg.evaluate("() => document.querySelector('.g-leer-alles').disabled"), "daarna is er niets meer te bewaren")
     lp = pg.evaluate("() => (document.querySelector('.g-leer-onderwerp') || {}).dataset ? document.querySelector('.g-leer-onderwerp').dataset.lp : null")
     check(lp == "cafe", "passend onderwerp gevonden (Café)", lp)

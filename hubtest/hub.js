@@ -1,4 +1,5 @@
-// SpeechPartner hoofdpagina (testversie): één beginpunt voor alle talen.
+// SpeechPartner™ hoofdpagina: één beginpunt voor alle talen. Werk HUB_VERSIE (en CACHE in sw.js) bij bij elke release van de apps.
+var HUB_VERSIE = "test 52/18";
 // Eerste keer: introductie (eigen taal → taal die je wilt leren → doel), daarna opent de gekozen app,
 // die de introductie voortzet. Daarna: de ara met de logo's van alle talen; tik op een logo om die app te openen.
 (function () {
@@ -7,11 +8,11 @@
   var EIGEN_NAAM = { nl: "Nederlands", en: "English", de: "Deutsch", fr: "Français", es: "Español" };
   // De apps: doeltaal → adres, opslagprefix en of de nieuwe introductie er al in zit
   var APPS = {
-    es: { url: "../testversie/", pfx: "gt_", intro: true },
-    de: { url: "/German/", pfx: "spde_" },
-    fr: { url: "/French/", pfx: "spfr_" },
-    en: { url: "/English/", pfx: "spen_" },
-    nl: { url: "/Dutch/", pfx: "spnl_" }
+    es: { url: "/Spanish/testindeling/", pfx: "ti_", intro: true },
+    de: { url: "/German/testindeling/", pfx: "tispde_", intro: true },
+    fr: { url: "/French/testindeling/", pfx: "tispfr_", intro: true },
+    en: { url: "/English/testindeling/", pfx: "tispen_", intro: true },
+    nl: { url: "/Dutch/testindeling/", pfx: "tispnl_", intro: true }
   };
   var VOLGORDE = ["es", "de", "fr", "en", "nl"];
   // Naam van elke doeltaal in elke eigen taal
@@ -23,7 +24,7 @@
     es: { es: "Español", de: "Alemán", fr: "Francés", en: "Inglés", nl: "Neerlandés" }
   };
   var TX = {
-    welkom: { nl: "Welkom bij SpeechPartner!", en: "Welcome to SpeechPartner!", de: "Willkommen bei SpeechPartner!", fr: "Bienvenue dans SpeechPartner !", es: "¡Bienvenido a SpeechPartner!" },
+    welkom: { nl: "Welkom bij SpeechPartner™!", en: "Welcome to SpeechPartner™!", de: "Willkommen bei SpeechPartner™!", fr: "Bienvenue dans SpeechPartner™ !", es: "¡Bienvenido a SpeechPartner™!" },
     welkomTekst: { nl: "Spreek een andere taal, ook als je die nog niet goed kent. Gratis, zonder account, en je gegevens blijven op je telefoon.", en: "Speak another language, even if you don't know it well yet. Free, no account, and your data stays on your phone.", de: "Sprich eine andere Sprache, auch wenn du sie noch nicht gut kannst. Kostenlos, ohne Konto, und deine Daten bleiben auf deinem Telefon.", fr: "Parle une autre langue, même si tu ne la connais pas encore bien. Gratuit, sans compte, et tes données restent sur ton téléphone.", es: "Habla otro idioma, aunque todavía no lo domines. Gratis, sin cuenta, y tus datos se quedan en tu teléfono." },
     eigenVraag: { nl: "Welke taal spreek je zelf?", en: "Which language do you speak?", de: "Welche Sprache sprichst du?", fr: "Quelle langue parles-tu ?", es: "¿Qué idioma hablas?" },
     leerVraag: { nl: "Welke taal wil je spreken?", en: "Which language do you want to speak?", de: "Welche Sprache möchtest du sprechen?", fr: "Quelle langue veux-tu parler ?", es: "¿Qué idioma quieres hablar?" },
@@ -37,7 +38,6 @@
     eigenLabel: { nl: "jouw taal", en: "your language", de: "deine Sprache", fr: "ta langue", es: "tu idioma" },
     laatst: { nl: "laatst", en: "last used", de: "zuletzt", fr: "dernière", es: "última" },
     introOpnieuw: { nl: "Introductie opnieuw", en: "Introduction again", de: "Einführung noch einmal", fr: "Revoir l'introduction", es: "Ver la introducción otra vez" },
-    noot: { nl: "Testversie: alleen Spaans heeft de nieuwe introductie al. De andere logo's openen de huidige apps.", en: "Test version: only Spanish has the new introduction so far. The other logos open the current apps.", de: "Testversion: Nur Spanisch hat schon die neue Einführung. Die anderen Logos öffnen die aktuellen Apps.", fr: "Version de test : seul l'espagnol a déjà la nouvelle introduction. Les autres logos ouvrent les applis actuelles.", es: "Versión de prueba: por ahora solo el español tiene la nueva introducción. Los demás logotipos abren las apps actuales." },
     eigenNiet: { nl: "Dit is je eigen taal. Kies een andere taal, of wissel bovenaan je eigen taal.", en: "This is your own language. Pick another one, or change your own language at the top.", de: "Das ist deine eigene Sprache. Wähle eine andere oder ändere oben deine Sprache.", fr: "C'est ta propre langue. Choisis-en une autre, ou change ta langue en haut.", es: "Este es tu propio idioma. Elige otro o cambia tu idioma arriba." }
   };
   var DOELEN = [
@@ -52,8 +52,8 @@
   // ---- opslag (gedeeld met de apps: zelfde adres) ----
   function lees(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function schrijf(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var H = lees("sphub", null) || {};
-  function bewaar() { schrijf("sphub", H); }
+  var H = lees("sphubtest", null) || {};
+  function bewaar() { schrijf("sphubtest", H); }
   function systeemTaal() {
     var l = (navigator.languages && navigator.languages[0]) || navigator.language || "nl";
     l = String(l).slice(0, 2).toLowerCase();
@@ -79,6 +79,7 @@
     H.laatst = code; bewaar();
     schrijf(a.pfx + "lang", H.eigen);
     if (H.doel) schrijf(a.pfx + "doel", H.doel);
+    if (lees(a.pfx + "toegevoegd", null) === null) schrijf(a.pfx + "toegevoegd", "7.2");   // via de hub hoeft de app zelf niet op het beginscherm
     var verder = a.intro && (naIntro || lees(a.pfx + "introKlaar", false) !== true);
     location.href = a.url + (verder ? "?hub=1" : "");
   }
@@ -175,7 +176,6 @@
     });
     document.getElementById("hubUitleg").textContent = t("uitleg");
     var io2 = document.getElementById("introOpnieuw"); io2.textContent = "↺ " + t("introOpnieuw"); io2.onclick = function () { introOpen(0); };
-    document.getElementById("hubNoot").textContent = t("noot");
   }
   var mt = null;
   function melding(tekst) {

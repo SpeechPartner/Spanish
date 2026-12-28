@@ -1109,7 +1109,7 @@
   }
   function zinnenNu() {
     var v = vandaagDag();
-    return zinnenLijst().filter(function (y) { return y.due <= v && !isBewaard(y.es); }).sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; }).slice(0, Math.max(0, ZH_DAG - zhGedaan()));
+    return zinnenLijst().filter(function (y) { return y.due <= v; }).sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; }).slice(0, Math.max(0, ZH_DAG - zhGedaan()));
   }
   function zinnenKaart() {
     if (!zinnenLijst().length && !S.zh) return null;
@@ -2336,7 +2336,7 @@
     var b = LP_BASIS[sc.id], w = el("div", "leerpad lp-basis-view");
     w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(sc.naam), "small terug-basis", function () { S.lpBasis = null; render(); window.scrollTo(0, 0); }));
     w.appendChild(el("h2", "", "🌱 " + L(m("Eerst de basis", "The basics first", "Erst die Grundlagen", "D'abord les bases")) + ": " + L(sc.naam)));
-    w.appendChild(el("div", "note", L(m("Lees elke zin en tik op 🔊 om hem te horen. Onder de zin zie je wat elk woord betekent. Tik op ☆ om een zin te bewaren; dan komt hij terug bij Vandaag > Herhalen.", "Read each sentence and tap 🔊 to hear it. Below the sentence you see what each word means. Tap ☆ to save a sentence; it then comes back in Today > Review.", "Lies jeden Satz und tippe auf 🔊, um ihn zu hören. Unter dem Satz siehst du, was jedes Wort bedeutet. Tippe auf ☆, um einen Satz zu speichern; er kommt dann unter Heute > Wiederholen zurück.", "Lis chaque phrase et touche 🔊 pour l'entendre. Sous la phrase, tu vois ce que veut dire chaque mot. Touche ☆ pour garder une phrase ; elle revient dans Aujourd'hui > Réviser."))));
+    w.appendChild(el("div", "note", L(m("Lees elke zin en tik op 🔊 om hem te horen. Onder de zin zie je wat elk woord betekent. Ben je klaar, dan komen de zinnen terug bij Vandaag > Herhalen.", "Read each sentence and tap 🔊 to hear it. Below the sentence you see what each word means. Once you're done, the sentences come back in Today > Review.", "Lies jeden Satz und tippe auf 🔊, um ihn zu hören. Unter dem Satz siehst du, was jedes Wort bedeutet. Bist du fertig, kommen die Sätze unter Heute > Wiederholen zurück.", "Lis chaque phrase et touche 🔊 pour l'entendre. Sous la phrase, tu vois ce que veut dire chaque mot. Quand tu as fini, les phrases reviennent dans Aujourd'hui > Réviser."))));
     w.appendChild(el("h3", "", "💬 " + L(m("Zinnen", "Sentences", "Sätze", "Phrases"))));
     b.z.forEach(function (z) {
       var c = el("div", "card basis-zin"), line = el("div", "line-row"), tx = el("div", "txt");
@@ -2474,13 +2474,13 @@
     w.appendChild(el("h2", "", "📚 " + L(m("Oefen dit gesprek", "Practise this conversation", "Dieses Gespräch üben", "S'entraîner sur cette conversation"))));
     var items = gLeerItems();
     if (!items.length) { w.appendChild(el("div", "note", L(m("Er staat nog niets in het gesprek.", "There is nothing in the conversation yet.", "Im Gespräch steht noch nichts.", "Il n'y a encore rien dans la conversation.")))); return w; }
-    w.appendChild(el("div", "note", L(m("Dit zijn de zinnen uit je gesprek. Tik op ☆ om een zin te bewaren, of bewaar alles in één keer. Bewaarde zinnen komen terug bij Vandaag > Herhalen. Zinnen die je hebt opgezocht, staan er al in.", "These are the sentences from your conversation. Tap ☆ to save a sentence, or save everything at once. Saved sentences come back in Today > Review. Sentences you looked up are already saved.", "Das sind die Sätze aus deinem Gespräch. Tippe auf ☆, um einen Satz zu speichern, oder speichere alles auf einmal. Gespeicherte Sätze kommen unter Heute > Wiederholen zurück. Sätze, die du nachgeschlagen hast, sind schon gespeichert.", "Voici les phrases de ta conversation. Touche ☆ pour garder une phrase, ou garde tout d'un coup. Les phrases gardées reviennent dans Aujourd'hui > Réviser. Les phrases que tu as cherchées y sont déjà."))));
+    w.appendChild(el("div", "note", L(m("Dit zijn de zinnen uit je gesprek. Tik op ☆ om een zin te bewaren, of bewaar alles in één keer. Je vindt ze bij Mijn woorden en zinnen. Zinnen die je hebt opgezocht, staan er al in.", "These are the sentences from your conversation. Tap ☆ to save a sentence, or save everything at once. You'll find them in My words and sentences. Sentences you looked up are already there.", "Das sind die Sätze aus deinem Gespräch. Tippe auf ☆, um einen Satz zu speichern, oder speichere alles auf einmal. Du findest sie unter Meine Wörter und Sätze. Sätze, die du nachgeschlagen hast, stehen schon dort.", "Voici les phrases de ta conversation. Touche ☆ pour garder une phrase, ou garde tout d'un coup. Tu les trouves dans Mes mots et phrases. Les phrases que tu as cherchées y sont déjà."))));
     var nieuw = items.filter(function (x) { return !isBewaard(x.es); });
-    var alles = btn("☆ " + L(m("Alles naar Herhalen", "Everything to Review", "Alles zum Wiederholen", "Tout vers Réviser")) + " (" + nieuw.length + ")", "primary small g-leer-alles", function () {
+    var alles = btn("☆ " + L(m("Alles bewaren", "Save everything", "Alles speichern", "Tout garder")) + " (" + nieuw.length + ")", "primary small g-leer-alles", function () {
       var l = mijnZinnen();
       nieuw.forEach(function (x) { l.push({ es: x.es, eigen: x.tr || "", d: vandaagDag(), box: 0, due: vandaagDag() }); });
       store.set("mijnZinnen", l.slice(-500)); mascotte(true);
-      S.note = L(m("Bewaard. Je vindt de zinnen bij Vandaag > Herhalen en bij Mijn woorden en zinnen.", "Saved. You'll find the sentences in Today > Review and in My words and sentences.", "Gespeichert. Du findest die Sätze unter Heute > Wiederholen und unter Meine Wörter und Sätze.", "Gardé. Tu trouves les phrases dans Aujourd'hui > Réviser et dans Mes mots et phrases."));
+      S.note = L(m("Bewaard. Je vindt de zinnen bij Mijn woorden en zinnen.", "Saved. You'll find the sentences in My words and sentences.", "Gespeichert. Du findest die Sätze unter Meine Wörter und Sätze.", "Gardé. Tu trouves les phrases dans Mes mots et phrases."));
       render();
     });
     if (!nieuw.length) alles.disabled = true;
@@ -3470,7 +3470,7 @@
       tx.appendChild(el("div", "nl", nlParts));
       line.appendChild(tx);
       line.appendChild(speakBtn(es));
-      line.appendChild(sterKnop(es, nlParts.replace(/ · /g, " ")));
+      line.appendChild(sterKnop(es, nlParts.replace(/ · /g, " "), "bouw"));
       card.appendChild(line);
       w.appendChild(card);
     });
@@ -5091,7 +5091,7 @@
   function mijnZinnen() { var l = store.get("mijnZinnen", []); return Array.isArray(l) ? l : []; }
   function isBewaard(doelTekst) { return mijnZinnen().some(function (z) { return z.es === doelTekst; }); }
   // es: de zin in de taal die je leert; eigen: de betekenis in je eigen taal
-  function sterKnop(es, eigen) {
+  function sterKnop(es, eigen, bron) {
     var b = el("button", "speak ster");
     b.type = "button";
     function zet() {
@@ -5105,7 +5105,7 @@
       e.stopPropagation();
       var l = mijnZinnen();
       if (isBewaard(es)) l = l.filter(function (z) { return z.es !== es; });
-      else { l.push({ es: es, eigen: eigen || "", d: vandaagDag(), box: 0, due: vandaagDag() }); mascotte(true); }
+      else { var nz = { es: es, eigen: eigen || "", d: vandaagDag(), box: 0, due: vandaagDag() }; if (bron) nz.bron = bron; l.push(nz); mascotte(true); }
       store.set("mijnZinnen", l.slice(-500));
       zet();
     };
@@ -5129,14 +5129,13 @@
     if (!l.length) {
       var c = el("div", "card");
       c.appendChild(el("div", "sec-title", "☆ " + L(m("Mijn woorden en zinnen", "My words and sentences", "Meine Wörter und Sätze", "Mes mots et phrases"))));
-      c.appendChild(el("div", "", L(m("Tik op het sterretje ☆ naast een zin om hem hier te bewaren: bij Zinnen, bij Zin bouwen, bij een vertaling of in een gesprek. Je vindt je zinnen hier altijd terug, ook zonder internet, en je kunt ze herhalen bij Vandaag > Herhalen.", "Tap the star ☆ next to a sentence to keep it here: in Sentences, in Build a sentence, at a translation or in a conversation. You can always find your sentences here, even offline, and practise them in Today > Review.", "Tippe auf das Sternchen ☆ neben einem Satz, um ihn hier zu speichern: bei Sätze, bei Satz bauen, bei einer Übersetzung oder im Gespräch. Du findest deine Sätze hier immer wieder, auch ohne Internet, und kannst sie bei Heute > Wiederholen üben.", "Touche l'étoile ☆ à côté d'une phrase pour la garder ici : dans Phrases, dans Construire une phrase, à côté d'une traduction ou dans une conversation. Tu retrouves toujours tes phrases ici, même hors ligne, et tu peux les réviser dans Aujourd'hui > Réviser."))));
+      c.appendChild(el("div", "", L(m("Tik op het sterretje ☆ naast een zin om hem hier te bewaren: bij Zinnen, bij Zin bouwen, bij een vertaling of in een gesprek. Je vindt je zinnen hier altijd terug, ook zonder internet. Zinnen uit de app zelf komen ook terug bij Vandaag > Herhalen.", "Tap the star ☆ next to a sentence to keep it here: in Sentences, in Build a sentence, at a translation or in a conversation. You can always find your sentences here, even offline. Sentences from the app itself also come back in Today > Review.", "Tippe auf das Sternchen ☆ neben einem Satz, um ihn hier zu speichern: bei Sätze, bei Satz bauen, bei einer Übersetzung oder im Gespräch. Du findest deine Sätze hier immer wieder, auch ohne Internet. Sätze aus der App selbst kommen auch unter Heute > Wiederholen zurück.", "Touche l'étoile ☆ à côté d'une phrase pour la garder ici : dans Phrases, dans Construire une phrase, à côté d'une traduction ou dans une conversation. Tu retrouves toujours tes phrases ici, même sans internet. Les phrases de l'application reviennent aussi dans Aujourd'hui > Réviser."))));
       w.appendChild(c);
       return w;
     }
-    var n = herhaalTeDoen().length;
     var kop = el("div", "card");
     kop.appendChild(el("div", "sec-title", "★ " + L(m("Bewaarde zinnen", "Saved sentences", "Gespeicherte Sätze", "Phrases gardées")) + " (" + l.length + ")"));
-    if (n) kop.appendChild(btn(L(m("Herhaal nu ({n})", "Practise now ({n})", "Jetzt wiederholen ({n})", "Réviser maintenant ({n})")).replace("{n}", n), "primary small", function () { S.herhaal = { i: 0, toon: false }; go("vandaag"); }));
+    if (l.some(function (z) { return !hhGoedgekeurd(z); })) kop.appendChild(el("div", "nl mz-noot", L(m("Zinnen die je zelf typte of die automatisch vertaald zijn, blijven hier staan. Ze komen niet terug bij Herhalen, want een automatische vertaling kan fout zijn.", "Sentences you typed yourself or that were translated automatically stay here. They don't come back in Review, because an automatic translation can be wrong.", "Sätze, die du selbst getippt hast oder die automatisch übersetzt wurden, bleiben hier stehen. Sie kommen nicht unter Wiederholen zurück, weil eine automatische Übersetzung falsch sein kann.", "Les phrases que tu as tapées ou qui ont été traduites automatiquement restent ici. Elles ne reviennent pas dans Réviser, car une traduction automatique peut être fausse."))));
     w.appendChild(kop);
     l.slice().reverse().forEach(function (z) {
       var c = el("div", "card mz-kaart");
@@ -5144,7 +5143,7 @@
       tx.appendChild(el("div", "es", z.es));
       if (z.eigen) tx.appendChild(el("div", "nl", z.eigen));
       if (z.notitie && S.mzNot !== z.es) tx.appendChild(el("div", "mz-notitie", "📝 " + z.notitie));
-      line.appendChild(tx); line.appendChild(speakBtn(z.es)); line.appendChild(sterKnop(z.es, z.eigen));
+      line.appendChild(tx); line.appendChild(speakBtn(z.es)); line.appendChild(sterKnop(z.es, z.eigen, z.bron));
       c.appendChild(line);
       if (S.mzNot === z.es) {
         var ta = notInvoer("mz-not-in", z.notitie || "", L(m("Jouw notitie bij deze zin", "Your note on this sentence", "Deine Notiz zu diesem Satz", "Ta note sur cette phrase")), true);
@@ -5159,45 +5158,139 @@
     return w;
   }
 
-  // ---- Herhalen op het juiste moment (Leitner): na 1, 2, 4, 8 en 16 dagen opnieuw ----
-  var HERHAAL_DAGEN = [0, 1, 2, 4, 8, 16];
-  function herhaalTeDoen() { var v = vandaagDag(); return mijnZinnen().filter(function (z) { return (z.due || v) <= v; }); }
-  function herhaalAntwoord(es, wist) {
-    var l = mijnZinnen();
-    l.forEach(function (z) {
-      if (z.es !== es) return;
-      z.box = wist ? Math.min(HERHAAL_DAGEN.length - 1, (z.box || 0) + 1) : 0;
-      z.due = wist ? vandaagDag(new Date(Date.now() + HERHAAL_DAGEN[z.box] * 864e5)) : vandaagDag();
+  // ---- Herhalen (ronde 16): woorden en zinnen uit je eigen voortgang, na 1, 2, 4, 8 en 16 dagen opnieuw ----
+  // Alleen nagekeken inhoud van de app: wat je bij Leren gehad hebt, plus zinnen uit de app die je met ☆ bewaarde.
+  // Automatisch vertaalde of zelf getypte zinnen blijven bij Mijn woorden en zinnen staan, maar komen hier niet.
+  // Opslag "herhaal": { i: { tekst: { b: vakje, d: dag } }, dag, n: gedaan vandaag, nw: nieuw vandaag }
+  var HERHAAL_DAGEN = [0, 1, 2, 4, 8, 16], HH_DAG = 10, HH_NIEUW = 5, HH_LANG = 12, hhBank = null;
+  function hhKaal(t) { return String(t).toLowerCase().replace(/[¿¡?!.,;:…"“”«»]/g, " ").replace(/\s+/g, " ").trim(); }
+  // Alle nagekeken zinnen en woorden van de app: tekst -> functie die de betekenis in je eigen taal geeft
+  function hhNagekeken(tekst) {
+    if (!hhBank) {
+      hhBank = {};
+      var d = opdDoel(), T5 = ["es", "nl", "en", "de", "fr"], zet = function (t, f) { var k = t && hhKaal(t); if (k && !Object.prototype.hasOwnProperty.call(hhBank, k)) hhBank[k] = f; };
+      var taal = function (o) { return o && typeof o === "object" && typeof o.nl === "string" && typeof o.en === "string"; };
+      var loop = function (o, diep) {
+        if (!o || typeof o !== "object" || diep > 8) return;
+        if (typeof o.es === "string" && taal(o.m)) zet(o.es, function () { return L(o.m); });
+        if (Array.isArray(o) && typeof o[0] === "string" && taal(o[1])) zet(o[0], function () { return L(o[1]); });
+        Object.keys(o).forEach(function (k) { loop(o[k], diep + 1); });
+      };
+      [typeof PHRASES !== "undefined" && PHRASES, typeof OPENERS !== "undefined" && OPENERS, typeof OPENER_REPLY !== "undefined" && OPENER_REPLY, typeof HELP_OPTIONS !== "undefined" && HELP_OPTIONS, typeof STUCK !== "undefined" && STUCK, typeof PATTERNS !== "undefined" && PATTERNS,
+        typeof TALK !== "undefined" && TALK, typeof RULES !== "undefined" && RULES, typeof LP_BASIS !== "undefined" && LP_BASIS].forEach(function (x) { loop(x, 0); });
+      var rij = function (r) { zet(sitDoelTx(r), function () { return sitEigenTx(r); }); };
+      if (typeof SITUATIES !== "undefined") SITUATIES.forEach(function (s) { (s.r || []).forEach(rij); Object.keys(s.v || {}).forEach(function (i) { s.v[i].forEach(function (v) { rij([""].concat(v)); }); }); });
+      if (typeof WERKWOORDEN !== "undefined") WERKWOORDEN.forEach(function (w) { w.z.forEach(rij); });
+      if (typeof GESPREKHULP !== "undefined" && GESPREKHULP.data) GESPREKHULP.data.forEach(function (x) { x.z.forEach(function (r) { if (typeof r[T5.indexOf(d)] === "string") zet(r[T5.indexOf(d)], function () { return r[T5.indexOf(lang)] || r[2]; }); }); });
+      OEFEN.SCENES.forEach(function (sc) { Object.keys(sc.versies).forEach(function (v) { sc.versies[v].forEach(function (b) {
+        if (b.p) zet(b.p, function () { return L(OEFEN.vertaling(b.p) || {}); });
+        if (b.opts) { var g = opdGoed(b); if (g) zet(g.es, function () { return L(g.gl); }); }
+      }); }); });
+      if (typeof WOORDEN_VOORAF !== "undefined") Object.keys(WOORDEN_VOORAF).forEach(function (id) { Object.keys(WOORDEN_VOORAF[id]).forEach(function (v) { WOORDEN_VOORAF[id][v].forEach(function (w) { zet(w[d], function () { return L(w); }); }); }); });
+      if (SB) for (var les = 0; les < SB.aantal; les++) SB.zinnen(les).forEach(function (z) { zet(z[d], function () { return L(z); }); });
+    }
+    var k = hhKaal(tekst);
+    return Object.prototype.hasOwnProperty.call(hhBank, k) ? hhBank[k] : null;
+  }
+  // Mag een bewaarde zin bij Herhalen? Zinnen uit Zin bouwen krijgen bij het bewaren een merkje (bron "bouw")
+  function hhGoedgekeurd(z) { return z.bron === "bouw" || !!hhNagekeken(z.es); }
+  function hhStand() { var s = store.get("herhaal", null); s = s && typeof s === "object" ? s : {}; if (!s.i) s.i = {}; if (s.dag !== vandaagDag()) { s.dag = vandaagDag(); s.n = 0; s.nw = 0; } return s; }
+  function hhNaam(t) { var G = OEFEN.GEBRUIKER; return [G.voor, G.achter].some(function (n) { return n && String(t).indexOf(n) >= 0; }); }   // zinnen met een voorbeeldnaam overslaan
+  // Woorden en zinnen van één onderwerp op één niveau
+  function hhWoorden(sc, v, wat) { return (wvLijst(sc.id, v) || []).map(function (w) { return { es: w[opdDoel()], eigen: L(w), wat: wat, id: sc.id, v: v }; }).filter(function (x) { return x.es && x.eigen; }); }
+  function hhZinnen(sc, v) {
+    return opdBeurten(sc, v).map(function (b) { var g = opdGoed(b); return { es: g.es, eigen: L(g.gl), p: b.p, wat: "zin", id: sc.id, v: v }; })
+      .filter(function (x) { return x.eigen && x.es.split(/\s+/).length <= HH_LANG && !hhNaam(x.es) && !hhNaam(x.p); });
+  }
+  function hhBasis(sc) { return lpHeeftBasis(sc.id) ? LP_BASIS[sc.id].z.filter(function (z) { return !hhNaam(z[0]); }).map(function (z) { return { es: z[0], eigen: L(z[1]), wat: "basis", id: sc.id, v: 1 }; }) : []; }
+  // Wat je al gehad hebt: het onderwerp waar je het laatst mee bezig was eerst, het hoogste niveau eerst, woorden en zinnen om en om
+  function hhGehad() {
+    var uit = [], laatst = store.get("lpLaatst", null), gezien = store.get("woordenGezien", {}) || {};
+    OEFEN.SCENES.slice().sort(function (a, b) { return (b.id === laatst) - (a.id === laatst); }).forEach(function (sc) {
+      for (var v = OEFEN.aantal(sc); v >= 1; v--) {
+        var st = LP_STAPPEN.map(function (x) { return lpStand(sc.id, x, v).st; }), w = st[0] || (gezien[sc.id] && gezien[sc.id][v]) ? hhWoorden(sc, v, "woord") : [], z = st.slice(1).some(Boolean) ? hhZinnen(sc, v) : [];
+        for (var i = 0; i < Math.max(w.length, z.length); i++) { if (w[i]) uit.push(w[i]); if (z[i]) uit.push(z[i]); }
+      }
+      if (lpBasisKlaar(sc.id)) uit = uit.concat(hhBasis(sc));
     });
-    store.set("mijnZinnen", l);
+    return uit;
+  }
+  // Nog weinig gehad: de woorden van de onderwerpen waar je nu aan toe bent, op je eigen niveau
+  function hhVolgende(n, heb) {
+    var uit = [], vlg = lpVolgende(), v = vlg ? vlg.v : nivStart(), ids = OEFEN.SCENES.map(function (x) { return x.id; });
+    if (vlg) ids = [vlg.id].concat(ids.filter(function (x) { return x !== vlg.id; }));
+    for (var i = 0; i < ids.length && uit.length < n; i++) {
+      var sc = OEFEN.scene(ids[i]); if (v > OEFEN.aantal(sc)) continue;
+      (nivKeuze() === 0 ? hhBasis(sc) : []).concat(hhWoorden(sc, v, "nieuw")).forEach(function (x) { if (uit.length < n && !heb[x.es]) { heb[x.es] = 1; x.nieuw = true; uit.push(x); } });
+    }
+    return uit;
+  }
+  // De lijst van vandaag: eerst wat terugkomt, dan je bewaarde zinnen uit de app, dan nieuw uit je voortgang
+  function herhaalTeDoen() {
+    var s = hhStand(), dag = vandaagDag(), rest = HH_DAG - (s.n || 0), heb = {}, terug = [], ster = [], nieuw = [], zelf = {};
+    if (rest <= 0) return [];
+    zinnenLijst().forEach(function (y) { zelf[y.id] = 1; });   // die komen al terug bij Lukt het nog?
+    mijnZinnen().forEach(function (z) {
+      var f = z.bron === "bouw" ? null : hhNagekeken(z.es); if (!f && z.bron !== "bouw") return;
+      heb[z.es] = 1; if ((z.due || dag) > dag) return;
+      var x = { es: z.es, eigen: (f && f()) || z.eigen, wat: "ster", ster: true, due: z.due || dag };
+      if (z.box || z.keer) terug.push(x); else ster.push(x);
+    });
+    var gehad = hhGehad();
+    gehad.forEach(function (x) {
+      if (heb[x.es] || zelf[x.es]) return; heb[x.es] = 1;
+      var r = s.i[x.es]; if (!r) nieuw.push(x); else if (r.d <= dag) { x.due = r.d; terug.push(x); }
+    });
+    // eerder als nieuw woord gezien, maar het onderwerp is nog niet begonnen
+    var los = Object.keys(s.i).filter(function (es) { return !heb[es] && !zelf[es]; });
+    los.forEach(function (es) { heb[es] = 1; var f = s.i[es].d <= dag && hhNagekeken(es); if (f) terug.push({ es: es, eigen: f(), wat: "", due: s.i[es].d }); });
+    terug.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
+    var ruimte = Math.max(0, HH_NIEUW - (s.nw || 0)); nieuw = nieuw.slice(0, ruimte);
+    if (nieuw.length < ruimte) nieuw = nieuw.concat(hhVolgende(ruimte - nieuw.length, heb));
+    return terug.concat(ster, nieuw).filter(function (x) { return x.eigen && x.eigen !== x.es; }).slice(0, rest);
+  }
+  // Wist je het: een stap verder. Nog niet: morgen weer.
+  function herhaalAntwoord(x, wist) {
+    var s = hhStand();
+    if (x.ster) {
+      var l = mijnZinnen();
+      l.forEach(function (z) { if (z.es !== x.es) return; z.box = wist ? Math.min(HERHAAL_DAGEN.length - 1, (z.box || 0) + 1) : 0; z.keer = 1; z.due = dagOver(HERHAAL_DAGEN[z.box] || 1); });
+      store.set("mijnZinnen", l);
+    } else {
+      var r = s.i[x.es]; if (!r) { r = s.i[x.es] = { b: 0 }; s.nw = (s.nw || 0) + 1; }
+      r.b = wist ? Math.min(HERHAAL_DAGEN.length - 1, r.b + 1) : 0; r.d = dagOver(HERHAAL_DAGEN[r.b] || 1);
+    }
+    s.n = (s.n || 0) + 1; store.set("herhaal", s);
     dagPunt();
   }
+  function hhHerkomst(x) {
+    var sc = x.id && OEFEN.scene(x.id), naam = sc ? L(sc.naam) : "";
+    if (x.ster) return "★ " + L(m("Bewaard door jou", "Saved by you", "Von dir gespeichert", "Gardé par toi"));
+    if (!naam) return L(m("Eerder geoefend", "Practised before", "Schon geübt", "Déjà pratiqué"));
+    return (x.nieuw ? "✨ " + L(m("Nieuw", "New", "Neu", "Nouveau")) + ": " : "🎓 ") + naam + " · " + L(m("niveau", "level", "Niveau", "niveau")) + " " + x.v;
+  }
   function herhaalKaart() {
-    var c = el("div", "card herhaal");
-    var lijst = herhaalTeDoen();
+    var c = el("div", "card herhaal"), h = S.herhaal || (S.herhaal = { toon: false }), lijst = herhaalTeDoen(), z = h.z || lijst[0];
     c.appendChild(el("div", "sec-title", "🔁 " + L(m("Herhalen", "Review", "Wiederholen", "Réviser")) + (lijst.length ? " (" + lijst.length + ")" : "")));
-    if (!mijnZinnen().length) {
-      c.appendChild(el("div", "note", L(m("Nog niets om te herhalen. Bewaar zinnen met het sterretje ☆, dan komen ze hier op het juiste moment terug.", "Nothing to review yet. Save sentences with the star ☆ and they come back here at the right moment.", "Noch nichts zu wiederholen. Speichere Sätze mit dem Sternchen ☆, dann kommen sie hier zur richtigen Zeit wieder.", "Rien à réviser pour l'instant. Garde des phrases avec l'étoile ☆ : elles reviennent ici au bon moment."))));
-      c.appendChild(btn(L(m("Naar Zinnen", "Go to Sentences", "Zu Sätze", "Aller aux Phrases")), "small", function () { go("zinnen"); }));
-      return c;
-    }
-    if (!lijst.length) { c.appendChild(el("div", "note", L(m("Klaar voor vandaag. Morgen komen er weer zinnen terug.", "Done for today. More sentences come back tomorrow.", "Fertig für heute. Morgen kommen wieder Sätze.", "Terminé pour aujourd'hui. D'autres phrases reviennent demain.")))); return c; }
-    var h = S.herhaal || (S.herhaal = { toon: false });
-    var z = lijst[0];
+    if (!z) { c.appendChild(el("div", "note", L(m("Klaar voor vandaag. Morgen komen er weer woorden en zinnen.", "Done for today. More words and sentences come tomorrow.", "Fertig für heute. Morgen kommen wieder Wörter und Sätze.", "Terminé pour aujourd'hui. D'autres mots et phrases arrivent demain.")))); return c; }
+    c.appendChild(el("div", "oef-niv hh-uit", hhHerkomst(z)));
     c.appendChild(el("div", "nl", L(m("Hoe zeg je dit? Zeg het eerst hardop.", "How do you say this? Say it out loud first.", "Wie sagt man das? Sag es zuerst laut.", "Comment dit-on ? Dis-le d'abord à voix haute."))));
-    c.appendChild(el("div", "big-nl", z.eigen || "…"));
+    if (z.p) c.appendChild(el("div", "hh-vraag", "👤 " + z.p));
+    c.appendChild(el("div", "big-nl", z.eigen));
     if (h.toon) {
       c.appendChild(el("div", "big-es", z.es));
-      var r = el("div", "row");
+      var r = el("div", "row"), klaar = function (wist) { herhaalAntwoord(z, wist); if (wist) mascotte(true); S.herhaal = { toon: false }; render(); };
       r.appendChild(speakBtn(z.es));
-      r.appendChild(btn(L(m("Nog niet", "Not yet", "Noch nicht", "Pas encore")), "", function () { herhaalAntwoord(z.es, false); S.herhaal = { toon: false }; render(); }));
-      r.appendChild(btn(L(m("Wist ik ✓", "Knew it ✓", "Wusste ich ✓", "Je savais ✓")), "primary", function () { herhaalAntwoord(z.es, true); mascotte(true); S.herhaal = { toon: false }; render(); }));
+      r.appendChild(btn(L(m("Nog niet", "Not yet", "Noch nicht", "Pas encore")), "hh-niet", function () { klaar(false); }));
+      r.appendChild(btn(L(m("Wist ik ✓", "Knew it ✓", "Wusste ich ✓", "Je savais ✓")), "primary hh-wist", function () { klaar(true); }));
       c.appendChild(r);
     } else {
-      c.appendChild(btn(L(m("Toon het antwoord", "Show the answer", "Antwort zeigen", "Voir la réponse")), "primary", function () { h.toon = true; render(); }));
+      c.appendChild(btn(L(m("Toon het antwoord", "Show the answer", "Antwort zeigen", "Voir la réponse")), "primary hh-toon", function () { h.toon = true; h.z = z; render(); }));
     }
     return c;
   }
+
+  window.SP_HH = { S: function () { return S; }, render: function () { render(); }, gids: function () { return TAB_GUIDE; }, L: function (x) { return L(x); }, lijst: herhaalTeDoen, goed: function (z) { return !!hhNagekeken(z); }, aantal: function () { hhNagekeken(""); return Object.keys(hhBank).length; } };   // voor de tests
 
   // ---- Reisplan: "ik ga over N dagen", dan elke dag een paar situaties uit het situatieboek, de belangrijkste eerst ----
   var REIS_VOLGORDE = ["Begroeten en afscheid nemen", "Kennismaken", "De weg vragen", "Café: iets bestellen", "Restaurant: eten bestellen en rekening vragen",
@@ -5378,7 +5471,7 @@
   ];
   // Vanuit de hoofdpagina (alle talen) zijn taal en doel al gekozen: de introductie gaat dan verder bij "Probeer het meteen",
   // en Terug op die eerste stap gaat terug naar de hoofdpagina.
-  var HUB_URL = "/Spanish/hub/";
+  var HUB_URL = "/Spanish/hubtest/";
   function introStart(opts) {
     if (document.getElementById("intro")) return;
     opts = opts || {};
@@ -7056,7 +7149,7 @@
           m("Met 🔊 Voorlezen leest de app ook voor wat de ander zei, in jouw taal. Met 🔄 Omdraaien staat bovenaan de laatste zin op zijn kop, met een eigen microfoon: handig als de telefoon tussen jullie in ligt.", "With 🔊 Read aloud the app also reads what the other person said, in your language. With 🔄 Turn the last sentence appears upside down at the top, with its own microphone: handy when the phone lies between you.", "Mit 🔊 Vorlesen liest die App auch vor, was die andere Person gesagt hat, in deiner Sprache. Mit 🔄 Drehen steht oben der letzte Satz auf dem Kopf, mit eigenem Mikrofon: praktisch, wenn das Handy zwischen euch liegt.", "Avec 🔊 Lire, l'application lit aussi ce que l'autre a dit, dans ta langue. Avec 🔄 Retourner, la dernière phrase s'affiche à l'envers en haut, avec son propre micro : pratique quand le téléphone est posé entre vous."),
           m("Heeft de app zelf geen vertaling, dan kan een vertaalmodel op je telefoon er een maken. Je downloadt het met de knop onder het gesprek of bij Instellingen. Staat er 'automatisch', dan heeft de app de zin zelf gemaakt en is hij niet nagekeken. Staat er Let op, controleer dan of de vertaling past.", "If the app has no translation of its own, a translation model on your phone can make one. You download it with the button under the conversation or in Settings. If it says 'automatic', the app made the sentence itself and nobody has checked it. If it says Note, check whether the translation fits.", "Hat die App selbst keine Übersetzung, kann ein Übersetzungsmodell auf deinem Telefon eine erstellen. Du lädst es mit dem Knopf unter dem Gespräch oder in den Einstellungen herunter. Steht dort 'automatisch', hat die App den Satz selbst gebildet und niemand hat ihn geprüft. Steht dort Achtung, prüfe, ob die Übersetzung passt.", "Si l'application n'a pas de traduction, un modèle de traduction sur ton téléphone peut en faire une. Tu le télécharges avec le bouton sous la conversation ou dans les Réglages. S'il est écrit « automatique », l'application a fait la phrase elle-même et personne ne l'a vérifiée. S'il est écrit Attention, vérifie que la traduction convient."),
           m("Oefengesprek (de zesde stap bij Leren): antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vlot. Je niveau en je voortgang zie je bij Leren > Voortgang; daar kun je een gesprek ook resetten.", "Practice conversation (the sixth step in Learn): answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Confident. Your level and progress are under Learn > Progress; you can also reset a conversation there.", "Übungsgespräch (der sechste Schritt unter Lernen): Antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Sicher. Deine Stufe und deinen Fortschritt findest du unter Lernen > Fortschritt; dort kannst du ein Gespräch auch zurücksetzen.", "Conversation d'entraînement (la sixième étape dans Apprendre) : réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à À l'aise. Ton niveau et ta progression sont dans Apprendre > Progression ; tu peux aussi y réinitialiser une conversation."),
-          m("Onderaan staat na een gesprek Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door erop te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, Practise this conversation is at the bottom: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping them are already in My words and sentences.", "Nach einem Gespräch steht unten Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Antippen nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, S'entraîner sur cette conversation se trouve en bas : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en les touchant sont déjà dans Mes mots et phrases."),
+          m("Onderaan staat na een gesprek Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer bij Mijn woorden en zinnen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door erop te tikken, staan daar al.", "After a conversation, Practise this conversation is at the bottom: you see all the sentences, save them with ☆ or all at once to My words and sentences, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping them are already there.", "Nach einem Gespräch steht unten Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal unter Meine Wörter und Sätze und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Antippen nachgeschlagen hast, stehen schon dort.", "Après une conversation, S'entraîner sur cette conversation est en bas : tu vois toutes les phrases, tu les gardes avec ☆ ou toutes d'un coup dans Mes mots et phrases, et tu vas d'un geste au thème correspondant dans Apprendre. Les phrases que tu as cherchées en les touchant y sont déjà."),
           m("Weet je niet wat je moet zeggen? Tik op Onderwerp kiezen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Bedanken, Afscheid). Je krijgt drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "Don't know what to say? Tap Choose a topic (You, Home, Work, Family, Hobbies, Travel, Food, Here, Thanks, Goodbye). You get three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Weißt du nicht, was du sagen sollst? Tippe auf Thema wählen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Danken, Abschied). Du bekommst drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "Tu ne sais pas quoi dire ? Touche Choisir un sujet (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Merci, Au revoir). Tu reçois trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'application propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
           m("Leestekens bij wat de microfoon hoort: de app leidt ze af uit de zin (een vraagwoord of werkwoord vooraan maakt een vraag), uit bekende zinnen en uit het gesprek. Op de iPhone en Android luistert de app ook naar de toon: stijgt je stem aan het eind, dan wordt het een vraag (ook in het Spaans: ¿Tienes un perro?).", "Punctuation for what the microphone hears: the app works it out from the sentence (a question word or verb at the start makes a question), from known sentences and from the conversation. On iPhone and Android the app also listens to your tone: if your voice goes up at the end, it becomes a question (also in Spanish: ¿Tienes un perro?).", "Satzzeichen bei dem, was das Mikrofon hört: Die App leitet sie aus dem Satz ab (ein Fragewort oder Verb am Anfang macht eine Frage), aus bekannten Sätzen und aus dem Gespräch. Auf dem iPhone und Android hört die App auch auf den Ton: Steigt deine Stimme am Ende, wird es eine Frage (auch im Spanischen: ¿Tienes un perro?).", "La ponctuation de ce que le micro entend : l'app la déduit de la phrase (un mot interrogatif ou un verbe au début fait une question), des phrases connues et de la conversation. Sur iPhone et Android, l'app écoute aussi le ton : si ta voix monte à la fin, ça devient une question (aussi en espagnol : ¿Tienes un perro?)."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord."),
@@ -7074,11 +7167,11 @@
       k: [m("Tik op ☆ naast een zin om hem te bewaren; nog eens tikken haalt hem weg.", "Tap ☆ next to a sentence to keep it; tap again to remove it.", "Tippe auf ☆ neben einem Satz, um ihn zu speichern; noch einmal tippen entfernt ihn.", "Touche ☆ à côté d'une phrase pour la garder ; touche encore pour la retirer."),
           m("Tik op 📝 Notitie om iets bij een zin te schrijven.", "Tap 📝 Note to write something with a sentence.", "Tippe auf 📝 Notiz, um etwas zu einem Satz zu schreiben.", "Touche 📝 Note pour écrire quelque chose sur une phrase."),
           m("Onderaan zet je eigen woorden met je eigen vertaling.", "At the bottom you add your own words with your own translation.", "Unten trägst du eigene Wörter mit eigener Übersetzung ein.", "En bas, tu ajoutes tes propres mots avec ta traduction."),
-          m("Je bewaarde zinnen komen terug bij Vandaag > Herhalen.", "Your saved sentences come back in Today > Review.", "Deine gespeicherten Sätze kommen bei Heute > Wiederholen zurück.", "Tes phrases gardées reviennent dans Aujourd'hui > Réviser.")] },
+          m("Bewaarde zinnen uit de app zelf komen terug bij Vandaag > Herhalen. Automatisch vertaalde zinnen niet, want die kunnen fout zijn.", "Saved sentences from the app itself come back in Today > Review. Automatically translated ones don't, because they can be wrong.", "Gespeicherte Sätze aus der App selbst kommen unter Heute > Wiederholen zurück. Automatisch übersetzte nicht, denn die können falsch sein.", "Les phrases gardées qui viennent de l'application reviennent dans Aujourd'hui > Réviser. Pas celles traduites automatiquement, car elles peuvent être fausses.")] },
     { n: m("Vandaag", "Today", "Heute", "Aujourd'hui"),
       w: m("Je dagdoel, je reeks, herhalen en je reisplan.", "Your daily goal, your streak, reviewing and your travel plan.", "Dein Tagesziel, deine Serie, Wiederholen und dein Reiseplan.", "Ton objectif du jour, ta série, les révisions et ton plan de voyage."),
       k: [m("Dagdoel: 10 oefeningen per dag. Haal je het doel, dan groeit je reeks met een dag.", "Daily goal: 10 exercises a day. Reach it and your streak grows by a day.", "Tagesziel: 10 Übungen pro Tag. Erreichst du es, wächst deine Serie um einen Tag.", "Objectif du jour : 10 exercices par jour. Atteins-le et ta série augmente d'un jour."),
-          m("Herhalen: je bewaarde zinnen komen terug na 1, 2, 4, 8 en 16 dagen. Weet je het niet, dan begint die zin opnieuw.", "Review: your saved sentences come back after 1, 2, 4, 8 and 16 days. If you don't know one, it starts again.", "Wiederholen: deine gespeicherten Sätze kommen nach 1, 2, 4, 8 und 16 Tagen wieder. Weißt du einen nicht, fängt er von vorn an.", "Réviser : tes phrases gardées reviennent après 1, 2, 4, 8 et 16 jours. Si tu ne la sais pas, la phrase recommence."),
+          m("Herhalen: woorden en zinnen uit de onderwerpen die je bij Leren gehad hebt, op jouw niveau. Ze komen terug na 1, 2, 4, 8 en 16 dagen. Weet je het niet, dan komt het morgen weer.", "Review: words and sentences from the topics you have done in Learn, at your level. They come back after 1, 2, 4, 8 and 16 days. If you don't know one, it comes back tomorrow.", "Wiederholen: Wörter und Sätze aus den Themen, die du unter Lernen gemacht hast, auf deinem Niveau. Sie kommen nach 1, 2, 4, 8 und 16 Tagen wieder. Weißt du etwas nicht, kommt es morgen wieder.", "Réviser : des mots et des phrases des thèmes que tu as faits dans Apprendre, à ton niveau. Ils reviennent après 1, 2, 4, 8 et 16 jours. Si tu ne sais pas, ils reviennent demain."),
           m("Op reis: vul je vertrekdatum in; je krijgt elke dag een paar situaties, de belangrijkste eerst. Kies ook je bestemming: dan toont Nood de noodnummers van dat land.", "Travelling: enter your departure date; you get a few situations each day, the most important first. Also choose your destination: Emergency then shows that country's numbers.", "Auf Reisen: Gib dein Abreisedatum ein; du bekommst jeden Tag ein paar Situationen, die wichtigsten zuerst. Wähle auch dein Reiseziel: Notfall zeigt dann die Nummern dieses Landes.", "En voyage : indique ta date de départ ; tu reçois chaque jour quelques situations, les plus importantes d'abord. Choisis aussi ta destination : Urgence affiche alors les numéros de ce pays.")] },
     { n: m("Info", "Info", "Info", "Info"),
       w: m("Deze pagina: uitleg over de app en de tabbladen.", "This page: an explanation of the app and the tabs.", "Diese Seite: Erklärung der App und der Reiter.", "Cette page : explication de l'application et des onglets."),
@@ -8279,19 +8372,22 @@
     var x = o.item, zin = opdNaam(x.fout.es), woorden = zin.split(/\s+/), plek = opdFoutPlek(opdNaam(x.goed.es), zin);
     w.appendChild(el("div", "note", L(m("In dit antwoord zit één fout. Tik op het woord dat fout is.", "This answer has one mistake. Tap the word that is wrong.", "In dieser Antwort steckt ein Fehler. Tippe auf das falsche Wort.", "Cette réponse contient une erreur. Touche le mot qui est faux."))));
     w.appendChild(opdPartner(sc, { p: x.p }, false));
-    var kaart = el("div", "card big opd-zin");
-    kaart.appendChild(el("div", "nl", T("Betekenis:") + " " + opdNaamL(x.goed.gl)));
-    var chips = el("div", "chips opd-verbeter");
+    var kaart = el("div", "chat-b me opd-lees");
+    kaart.appendChild(el("div", "opd-wie", L(m("Jouw antwoord", "Your answer", "Deine Antwort", "Ta réponse"))));
+    var regel = el("div", "chat-es opd-verbeter");
     woorden.forEach(function (wd, i) {
       var fout = i >= plek[0] && i <= plek[1];
-      var cls = "small" + (o.keuze === null ? "" : (fout ? " opd-woord-fout" : (i === o.keuze ? " opd-woord-mis" : "")));
-      var b = btn(wd, cls, function () {
+      var b = el("button", "opd-w" + (o.keuze === null ? "" : (fout ? " opd-woord-fout" : (i === o.keuze ? " opd-woord-mis" : ""))), wd);
+      b.type = "button";
+      b.onclick = function () {
         if (o.keuze !== null) return; o.keuze = i; mascotte(fout); opdUitslag(fout); render();
-      });
+      };
       b.disabled = o.keuze !== null;
-      chips.appendChild(b);
+      if (i) regel.appendChild(document.createTextNode(" "));
+      regel.appendChild(b);
     });
-    kaart.appendChild(chips);
+    kaart.appendChild(regel);
+    kaart.appendChild(el("div", "chat-tr opd-bedoelt", L(m("Je bedoelt:", "You mean:", "Du meinst:", "Tu veux dire :")) + " " + opdNaamL(x.goed.gl)));
     w.appendChild(kaart);
     if (o.keuze !== null) {
       var ok = o.keuze >= plek[0] && o.keuze <= plek[1], fb = el("div", "card");

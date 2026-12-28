@@ -418,10 +418,6 @@ body.speels:not(.cafe)[data-lang] nav.bottomnav .btn.deel-btn.active, body.speel
 .opd-focus-kop { font-weight: 700; color: #c0392b; font-size: .86em; margin-bottom: 2px; }
 .opd-betekenis { margin: 6px 0; }
 .opd-naar-oef { margin-top: 6px; }
-.opd-verbeter .btn { margin: 3px; }
-.opd-verbeter .btn.opd-woord-fout { background: #c0392b; color: #fff; border-color: #c0392b; }
-.opd-verbeter .btn.opd-woord-mis { text-decoration: line-through; opacity: .7; }
-.opd-verbeter .btn.opd-woord-fout:disabled { opacity: 1; }
 /* 5.4: woorden vooraf (Leren > Opdrachten en vóór een oefengesprek) */
 .wv-rij { border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0; }
 .wv-rij:first-of-type { border-top: 0; }
@@ -729,3 +725,15 @@ body .gsp.gsp .chat-comp .btn.wie-knop.active { background: var(--s, #b22234); c
 body .gsp.gsp .g-boven .btn.g-mic { width: 100%; }
 body.op-gesprek #mbtn:not(.rec) { display: none; }
 .wh-kop { font-weight: 700; margin: 0 0 6px; }
+
+/* Ronde 16: Fouten zoeken in een gewone, lopende zin */
+.opd .chat-b.me.opd-lees { width: fit-content; max-width: 94%; }
+.opd-lees .opd-verbeter { line-height: 1.2; }
+body .opd-lees button.opd-w, body .opd-lees button.opd-w:disabled { display: inline-block; min-width: 0; min-height: 44px; margin: 0; padding: 9px 1px 7px; border: 0; border-radius: 6px; background: none; box-shadow: none; color: inherit; font: inherit; font-weight: 800; text-transform: none; letter-spacing: normal; text-decoration: underline dotted 2px; text-decoration-color: currentColor; text-underline-offset: 6px; opacity: 1; transform: none; cursor: pointer; }
+body .opd-lees button.opd-w:disabled { text-decoration: none; cursor: default; }
+body .opd-lees button.opd-w.opd-woord-fout:disabled { background: #fff; color: #a51d12; padding-left: 6px; padding-right: 6px; text-decoration: line-through 2px; }
+body .opd-lees button.opd-w.opd-woord-mis:disabled { outline: 2px dashed currentColor; outline-offset: -4px; padding-left: 6px; padding-right: 6px; }
+.opd-lees .opd-bedoelt { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .45); }
+.hh-uit { margin-bottom: 4px; }
+.hh-vraag { margin: 6px 0 2px; font-weight: 600; opacity: .85; }
+.mz-noot { margin-top: 6px; }
