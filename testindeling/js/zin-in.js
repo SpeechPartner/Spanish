@@ -2691,6 +2691,12 @@ var ZIN = (function () {
     }
     var c;
     try { c = ZINI[from](text); } catch (e) { c = null; }
+    // Nederlands "u": het Spaanse "puede" of "le" zegt niet of het u of hij is
+    if (fromNl && c && c.s && /\bu\b/i.test(text0)) {
+      var uDer = /\b(hij|zij|ze|hem|haar|die|dat|dit|het|iemand|wie|men)\b/i.test(text0);
+      if (c.s.p === 2 && !c.s.np && !c.s.formal && !uDer) { c.s.formal = true; c.s.g = null; }
+      else if (c.s.p !== 2 && !uDer) [c.io, c.o].forEach(function (x) { if (x && x.p === 2 && !x.np && (x === c.io || x.k === "pron")) { x.formal = true; x.g = null; } });
+    }
     // Nederlands "vertrekken" is niet "uitgaan": via het Spaans werd het "salir" (go out / sortir / ausgehen)
     if (fromNl && c && c.v === "salir" && /\bvertrek/i.test(text0)) c.v = "partir";
     var imp = false;

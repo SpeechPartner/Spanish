@@ -4304,13 +4304,72 @@
     if (van === "en") t = t.replace(/\b(I|you|he|she|we|they|I've|I have|we've|we have)\s+left\s+(my|your|his|her|our|their|the|a)\s+/i, function (m, w, d) { return w + " forgot " + d + " "; });
     return t;
   }
-  function translateOne(text) { return nazorg(translateOneRuw(vooraf(text, lang)), sitDoel(), text, lang); }
+  // "Ze komt" is zij (enkelvoud), "ze komen" is meervoud; de vertaler las "ze" altijd als meervoud
+  var ZE_WH = /^(waar|wanneer|waarom|hoe|wat|wie|hoe laat|hoe lang|hoe oud)$/i, ZE_MV = /(en|aan|oen|ien|zijn)$/i;
+  function zeEnkel(t) {
+    var m = /^(\s*(?:(?:ja|nee|sorry|oké),?\s+)?)ze\s+([a-zë]+)/i.exec(t);
+    if (m) return ZE_MV.test(m[2]) ? t : t.replace(/\b(z)e\b/i, "$1ij");
+    m = /^\s*(?:(\S+(?: laat| lang| oud)?)\s+)?([a-zë]+)\s+ze\b/i.exec(t);
+    if (m && /\?\s*$/.test(t) && (!m[1] || ZE_WH.test(m[1])) && !ZE_MV.test(m[2]) && (/t$/i.test(m[2]) || /^(is|kan|wil|mag|zal|zou|was|had|kwam|ging)$/i.test(m[2]))) return t.replace(/\bze\b/i, "zij");
+    return t;
+  }
+  var NZ_TEL = "(dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|[2-9]|[1-9][0-9]+)";
+  // Fouten die in elke zin kunnen zitten; geeft null als de zin niet te redden is (liever geen vertaling dan een foute)
+  function nazorgSoort(r, naar, bron, van) {
+    if (!r || !r.text || r.whole || r.bouw) return r;
+    var t = r.text;
+    if (van === "nl") {
+      if (/\b(mijn|je|jouw|haar|uw) man\b/i.test(bron)) t = naar === "es" ? t.replace(/\b(mi|tu|su) hombre\b/gi, "$1 marido") : naar === "fr" ? t.replace(/\b(mon|ton|son|votre) homme\b/gi, "$1 mari") : naar === "en" ? t.replace(/\b(my|your|her) man\b/gi, "$1 husband") : t;
+      if (/\b(mijn|je|jouw|zijn|uw) vrouw\b/i.test(bron) && naar === "en") t = t.replace(/\b(my|your|his) woman\b/gi, "$1 wife");
+    }
+    if (naar === "es") t = t.replace(new RegExp("\\b" + NZ_TEL + " (año|mes|hora|día|semana|minuto)(?![\\wáéíóúñ])", "gi"), function (h, n, w) { return n + " " + (w === "mes" ? "meses" : w + "s"); });
+    if (naar === "de") t = t.replace(/\bauf ((?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|\d+) (?:Minuten|Stunden|Tage|Wochen|Monate|Jahre)) gewartet/, "$1 gewartet");
+    if (van === "nl" && naar === "es" && !r.bank) {
+      var b = " " + String(bron).toLowerCase().replace(/[^a-zëéï ]/g, " ").replace(/\s+/g, " ").trim() + " ", uit = " " + t.toLowerCase().replace(/[¿¡?!.,;]/g, " ").replace(/\s+/g, " ").trim() + " ", kapot = false;
+      // "Pago mañana usted": u is hier voorwerp, geen onderwerp
+      if (/ (ik|we|wij|hij|jullie) (\S+ )*u /.test(b) && / usted /.test(uit) && !/ (a|con|de|para|por|en|sin|que|como|y) usted /.test(uit)) kapot = true;
+      // het losse deel van een scheidbaar werkwoord letterlijk vertaald
+      if (/ terug /.test(b) && / espalda /.test(uit) || / toe /.test(b) && / cerrad[oa] /.test(uit) || / mee /.test(b) && / usad[oa] /.test(uit) || / af /.test(b) && / apagad[oa] /.test(uit) || / weg /.test(b) && / camino /.test(uit) || / laten /.test(b) && / reglas /.test(uit)) kapot = true;
+      // twee voornaamwoorden als losse woorden: "el me", "me digos"
+      if (/ (el|la) (me|te|le|nos) (?!(han|ha|he) )/.test(uit) && !/ (en|a|de|por) (el|la) /.test(uit) || / (el|luego|mañana) tú $/.test(uit) || / me \S+[aeo]gos /.test(uit)) kapot = true;
+      if (kapot) return { text: null, parts: r.parts || [], missing: r.missing || [], unsupported: true };
+    }
+    if (t !== r.text) { r = Object.assign({}, r); r.text = t; }
+    return r;
+  }
+  function translateOne(text) {
+    var tz = lang === "nl" ? zeEnkel(text) : text;
+    if (tz !== text) {   // een vaste zin met "ze" is al goed vertaald
+      var r0 = vertaalEen(text), enk = { es: /^¿?ella /i, de: /^sie (?!sind )\S+[^n](?: |$)/i, fr: /^elle /i, en: /^she /i }[sitDoel()];
+      if (r0 && r0.text && (r0.whole || r0.bank && !r0.bouw || enk && enk.test(r0.text))) return r0;
+    }
+    // "Waar woont ze?": de vraag met "zij" lukt vaak niet, met "hij" wel; daarna wordt hij weer zij
+    if (tz !== text && /\?\s*$/.test(text) && /\bzij\b/i.test(tz)) {
+      var rh = vertaalEen(tz.replace(/\bzij\b/i, "hij"));
+      if (rh && rh.text) {
+        var d = sitDoel(), t = rh.text, zo = { de: [/\ber\b/, "sie", /\bEr\b/, "Sie"], fr: [/\bil\b/, "elle", /\bIl\b/, "Elle"], en: [/\bhe\b/, "she", /\bHe\b/, "She"] }[d];
+        if (zo) t = t.replace(zo[0], zo[1]).replace(zo[2], zo[3]); else if (d === "es") t = t.replace(/\bél\b/, "ella").replace(/(está \S+)o(\s*\??)$/i, "$1a$2");
+        if (t !== rh.text || d === "es") { rh = Object.assign({}, rh); rh.text = t; return rh; }
+      }
+    }
+    return vertaalEen(tz);
+  }
+  function vertaalEen(tz) { return nazorgSoort(nazorg(translateOneRuw(vooraf(tz, lang)), sitDoel(), tz, lang), sitDoel(), tz, lang); }
+  // Zinnen die de app zelf kan ontleden en opbouwen (zinbouw.js): "Ik stuur ze u nu toe", "Ik heb haast"
+  function bouwVertaal(text, van, naar) {
+    if (typeof ZINBOUW === "undefined") return null;
+    // een vaste zin van de zinsmodule gaat voor ("Hij belt zijn moeder op zondag" = los domingos)
+    try { if (van === "nl" && typeof ZINC !== "undefined" && ZINC.NLIDX && ZINC.NLIDX[ZINC.normKey(text)]) return null; } catch (e) {}
+    var t = ZINBOUW.vertaal(text, van, naar, { formeel: van !== "en" });
+    return t ? { text: t, bank: true, bouw: true, grammar: true, parts: [], missing: [] } : null;
+  }
   function translateOneRuw(text) {
     var r = translateOneSit(text);
     if (r && r.whole) return r;
     // Betekenisbank alleen voor hele zinnen, niet voor delen van een samengestelde zin
     var bk = bankVertaal(text, lang, sitDoel());
     if (bk) return bk;
+    var zb = bouwVertaal(text, lang, sitDoel()); if (zb) return zb;
     var from = lang, to = "es";
     if (ZIN_FIRST(from, to)) { var d0 = viaDelen(text, from, to, translateOneSit); if (d0) return d0; }
     if (r && r.text) return r;
@@ -4577,7 +4636,7 @@
   }
   // ---- Samen vertalen: eigen vertaler en vertaalmodel vergelijken (js/samen.js) ----
   function samenKan() { return typeof SAMEN !== "undefined" && bergAan() && BERG.staat().status === "klaar"; }
-  function samenNodig(r) { return !!(r && r.text && !r.whole && !r.bank && !r.learned && !r.sit && !r.sentences); }
+  function samenNodig(r) { return !!(r && r.text && !r.whole && !r.bank && !r.learned && !r.sit && !(r.sentences && gVast(r))); }
   // Woorden in het Spaans die in geen enkele woordenlijst van de app staan: het model verzint soms een woord (js/spaans-woorden.js)
   function samenVreemd(es, bron) {
     if (typeof ES_WOORDEN === "undefined" || !es) return [];
@@ -4606,7 +4665,24 @@
     });
   }
   // Geeft { staat, eerst, tekst, terug, andere: { tekst, terug } }; eigen mag leeg zijn (dan alleen het model, met terugvertaling)
+  function samenDelen(t) { return String(t || "").trim().replace(/([.!?…]+)\s+/g, "$1\u0001").split("\u0001").map(function (x) { return x.trim(); }).filter(function (x) { return clean(x); }); }
   function samenVraag(bron, eigen, warn) {
+    var dl = samenDelen(bron); if (dl.length < 2 || dl.length > 6) return samenVraag1(bron, eigen, warn);
+    return dl.reduce(function (p, z) {
+      return p.then(function (l) {
+        var r = translateText(z), e = r && r.text ? r.text : "";
+        if (e && gVast(r)) { l.push({ staat: "vast", eerst: "eigen", tekst: e, terug: z, onzeker: false, vreemd: [], mist: [], andere: null }); return l; }
+        return samenVraag1(z, e, !!(e && samenWarn(z, r))).then(function (k) { l.push(k); return l; });
+      });
+    }, Promise.resolve([])).then(function (l) {
+      var een = function (f) { return l.map(f).join(" "); }, heeft = function (s) { return l.some(function (k) { return k.staat === s; }); }, plat = function (n) { return [].concat.apply([], l.map(function (k) { return k[n] || []; })); };
+      var ander = l.some(function (k) { return k.andere; });
+      return { staat: heeft("verschil") ? "verschil" : heeft("zelfde") ? "zelfde" : heeft("alleen") ? "alleen" : "eens", eerst: l.some(function (k) { return k.eerst === "model"; }) ? "model" : "eigen",
+        tekst: een(function (k) { return k.tekst; }), terug: een(function (k) { return k.terug; }), onzeker: l.some(function (k) { return k.onzeker; }), vreemd: plat("vreemd"), mist: plat("mist"), res: (l.filter(function (k) { return k.res; })[0] || {}).res,
+        andere: ander ? { tekst: een(function (k) { return (k.andere || k).tekst; }), terug: een(function (k) { return (k.andere || k).terug; }), vreemd: [], mist: [] } : null };
+    });
+  }
+  function samenVraag1(bron, eigen, warn) {
     var wt = function (s) { if (typeof KERNWOORD !== "undefined") s = KERNWOORD.gelijk(s, lang); return typeof BETEKENIS !== "undefined" ? BETEKENIS.woorden(s, lang) : norm(s).split(" "); };
     return BERG.vertaal(bron, lang, BERG_DOEL).then(function (mod) {
       return Promise.all([BERG.vertaal(mod.text, BERG_DOEL, lang), eigen ? BERG.vertaal(eigen, BERG_DOEL, lang) : null]).then(function (tt) {
@@ -5871,6 +5947,7 @@
     if (r && r.text && (r.learned || r.hulp || (r.whole && !r.about))) return r;
     var bk = bankVertaal(text, sitDoel(), lang);
     if (bk) return bk;
+    var zb = bouwVertaal(text, sitDoel(), lang); if (zb) return zb;
     var from = "es", to = lang;
     if (ZIN_FIRST(from, to)) { var d0 = viaDelen(text, from, to, esToLangSit); if (d0) return d0; }
     if (r && r.text && !r.about) return r;
@@ -7518,7 +7595,7 @@
   // Je eigen zin vertalen; een halve vertaling (met woorden uit je eigen taal erin) telt niet als vertaling
   function gVertaalIk(raw) {
     var r = translateText(raw), d = gDoelCode(), ez = r && r.learned ? null : GESPREKHULP.vertaalEigen(raw, lang, d) || WKREACT.eigen(raw, lang, d);
-    if (ez && !(r && r.text && gVast(r))) return { text: ez, whole: true, hulp: true, missing: [] };
+    if (ez && !(r && r.text && gVast(r) && !r.bouw)) return { text: ez, whole: true, hulp: true, missing: [] };
     if (r && r.text) {
       r = Object.assign({}, r, { maak: !gVast(r), text: gVast(r) ? r.text : GESPREKHULP.herstel(r.text, d, raw) });
       if (!gLek(raw, r.text).length && !GESPREKHULP.brij(r.text, d) && !GESPREKHULP.persoon(raw, r.text, lang, d)) return r;
@@ -7548,7 +7625,7 @@
   function gTwijfelIk(b) { return !!(b.onzeker || (b.mist && b.mist.length) || (b.vreemd && b.vreemd.length)); }
   // Vertaling van wat de ander zegt: { text, soort: "vast" | "eigen" | "geen", lijkt }
   function gVertAnder(es) {
-    var r = esToLang(es), wv = r && r.text && !r.about && !r.unsupported && gVast(r) ? null : WKREACT.vertaal(es, sitDoel(), lang);
+    var r = esToLang(es), wv = r && r.text && !r.about && !r.unsupported && gVast(r) && !r.bouw ? null : WKREACT.vertaal(es, sitDoel(), lang);
     if (wv) return { text: wv, soort: "vast" };
     if (r && r.text && r.about) return { text: "", soort: "geen", lijkt: r.es && r.tk !== true ? { es: r.es, m: r.text } : null };
     if (!r || !r.text || r.unsupported) return { text: "", soort: "geen" };

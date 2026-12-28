@@ -138,7 +138,7 @@ var GESPREKHULP = (function () {
     return t.replace(/,? por favor,? (y [^.?!]+?)([.?!]|$)/i, function (h, r, e) { return " " + r + ", por favor" + e; });
   }
   // Woordenbrij die in het Spaans nooit kan ("los quizás seguros"), en die de terugvertaling niet verraadt
-  function brij(t, l) { return l === "es" && /^ hi | (el|la|los|las|un|una|unos|unas) (quizas|tal vez|muy|ya|no|si|aqui|ahi|nunca|siempre|tambien|todavia|hoy|ayer|asi|y|o|pero|de|en|con) | (asi|muy) (espanol|ingles|holandes|mucho) | (me|te|se|lo|le) (el|la|los|las|un|una) | (puedo|puedes|puede|podemos) (tu|mi|su|el|la|los|las|un|una|tus|mis|sus) |s necesario $| el completamente /.test(" " + sleutel(t) + " "); }
+  function brij(t, l) { if (l === "es") t = String(t).replace(/\bse (lo|la|los|las) (?=\S)/gi, "$1 "); return l === "es" && /^ hi | (el|la|los|las|un|una|unos|unas) (quizas|tal vez|muy|ya|no|si|aqui|ahi|nunca|siempre|tambien|todavia|hoy|ayer|asi|y|o|pero|de|en|con) | (asi|muy) (espanol|ingles|holandes|mucho) | (me|te|se|lo|le) (el|la|los|las|un|una) | (puedo|puedes|puede|podemos) (tu|mi|su|el|la|los|las|un|una|tus|mis|sus) |s necesario $| el completamente /.test(" " + sleutel(t) + " "); }
   if (typeof SITUATIES !== "undefined") SITUATIES.forEach(function (s) { if (NAAM[s.n]) s.sub = m([NAAM[s.n][4]].concat(NAAM[s.n].slice(0, 4))); });
   return { vertaalEigen: vertaalEigen, beleefd: beleefd, persoon: persoon, ontkent: ontkent, keuzeKaal: keuzeKaal, netjes: netjes, data: D, sleutel: sleutel, soort: function (t, l) { var s = soort(t, l); return s && s.id; }, vertaal: vertaal, prijs: prijs, zeker: zeker, algemeen: algemeen, persoonlijk: persoonlijk, brij: brij, lek: lek, herstel: herstel };
 })();

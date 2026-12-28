@@ -1,0 +1,113 @@
+# sleutel ; vlaggen ; nl ; de ; en ; fr ; es
+# vlaggen: D voorwerp mag, X voorwerp moet, I meewerkend mag, N geen voorwerp, S toestand (Engels gewone tegenwoordige tijd), L plaats mag
+toesturen;XI;stuur stuurt sturen toegestuurd toe;schicke schickst schickt schicken zugeschickt zu;send sent sent;envoyer envoyé envoie,envoies,envoie,envoyons,envoyez,envoient;enviar enviado envío,envías,envía,enviamos,envían =
+opsturen;XI;stuur stuurt sturen opgestuurd op;schicke schickst schickt schicken geschickt -;send sent sent;envoyer envoyé envoie,envoies,envoie,envoyons,envoyez,envoient;enviar enviado envío,envías,envía,enviamos,envían =
+sturen;XI;stuur stuurt sturen gestuurd -;schicke schickst schickt schicken geschickt -;send sent sent;envoyer envoyé envoie,envoies,envoie,envoyons,envoyez,envoient;enviar enviado envío,envías,envía,enviamos,envían =
+bellen;X;bel belt bellen gebeld -;rufe rufst ruft rufen angerufen an;call called called;appeler appelé appelle,appelles,appelle,appelons,appelez,appellent;llamar llamado llamo,llamas,llama,llamamos,llaman =
+opbellen;X;bel belt bellen opgebeld op;rufe rufst ruft rufen angerufen an;call called called;appeler appelé appelle,appelles,appelle,appelons,appelez,appellent;llamar llamado llamo,llamas,llama,llamamos,llaman =
+terugbellen;X;bel belt bellen teruggebeld terug;rufe rufst ruft rufen zurückgerufen zurück;call called called x:back;rappeler rappelé rappelle,rappelles,rappelle,rappelons,rappelez,rappellent;devolver devuelto devuelvo,devuelves,devuelve,devolvemos,devuelven = I t:la_llamada
+meenemen;XL;neem neemt nemen meegenomen mee;nehme nimmst nimmt nehmen mitgenommen mit;take took taken t:with_{mij};emporter emporté = P:meenemen_mens;llevar llevado = = r
+meenemen_mens;-;- - - - -;- - - - - -;take took taken;emmener emmené emmène,emmènes,emmène,emmenons,emmenez,emmènent;llevar llevado = =
+meebrengen;XI;breng brengt brengen meegebracht mee;bringe bringst bringt bringen mitgebracht mit;bring brought brought;apporter apporté =;traer traído traigo,traes,trae,traemos,traen traje,trajiste,trajo,trajimos,trajeron
+ophalen;XL;haal haalt halen opgehaald op;hole holst holt holen abgeholt ab;pick picked picked x:up;chercher cherché = h;recoger recogido recojo,recoges,recoge,recogemos,recogen =
+afhalen;XL;haal haalt halen afgehaald af;hole holst holt holen abgeholt ab;pick picked picked x:up;récupérer récupéré récupère,récupères,récupère,récupérons,récupérez,récupèrent;recoger recogido recojo,recoges,recoge,recogemos,recogen =
+teruggeven;XI;geef geeft geven teruggegeven terug;gebe gibst gibt geben zurückgegeben zurück;give gave given x:back;rendre rendu rends,rends,rend,rendons,rendez,rendent;devolver devuelto devuelvo,devuelves,devuelve,devolvemos,devuelven =
+terugbrengen;X;breng brengt brengen teruggebracht terug;bringe bringst bringt bringen zurückgebracht zurück;return returned returned;rapporter rapporté =;devolver devuelto devuelvo,devuelves,devuelve,devolvemos,devuelven =
+terugkomen;NL;kom komt komen teruggekomen terug z;komme kommst kommt kommen zurückgekommen zurück s;come came come t:back;revenir revenu reviens,reviens,revient,revenons,revenez,reviennent e;volver vuelto vuelvo,vuelves,vuelve,volvemos,vuelven =
+teruggaan;NL;ga gaat gaan teruggegaan terug z;gehe gehst geht gehen zurückgegangen zurück s;go went gone t:back;retourner retourné = e;volver vuelto vuelvo,vuelves,vuelve,volvemos,vuelven =
+aankomen;NL;kom komt komen aangekomen aan z;komme kommst kommt kommen angekommen an s;arrive arrived arrived;arriver arrivé = e;llegar llegado = llegué,llegaste,llegó,llegamos,llegaron
+vertrekken;NL;vertrek vertrekt vertrekken vertrokken - z;fahre fährst fährt fahren abgefahren ab s;leave left left;partir parti pars,pars,part,partons,partez,partent e;salir salido salgo,sales,sale,salimos,salen =
+invullen;X;vul vult vullen ingevuld in;fülle füllst füllt füllen ausgefüllt aus;fill filled filled x:in;remplir rempli remplis,remplis,remplit,remplissons,remplissez,remplissent;rellenar rellenado = =
+afzeggen;X;zeg zegt zeggen afgezegd af;sage sagst sagt sagen abgesagt ab;cancel cancelled cancelled;annuler annulé =;cancelar cancelado = =
+verzetten;X;verzet verzet verzetten verzet -;verschiebe verschiebst verschiebt verschieben verschoben -;move moved moved;déplacer déplacé déplace,déplaces,déplace,déplaçons,déplacez,déplacent;cambiar cambiado = =
+uitdoen;X;doe doet doen uitgedaan uit;mache machst macht machen ausgemacht aus;turn turned turned x:off;éteindre éteint éteins,éteins,éteint,éteignons,éteignez,éteignent;apagar apagado = apagué,apagaste,apagó,apagamos,apagaron
+uitzetten;X;zet zet zetten uitgezet uit;schalte schaltest schaltet schalten ausgeschaltet aus;turn turned turned x:off;éteindre éteint éteins,éteins,éteint,éteignons,éteignez,éteignent;apagar apagado = apagué,apagaste,apagó,apagamos,apagaron
+aandoen;X;doe doet doen aangedaan aan;mache machst macht machen angemacht an;turn turned turned x:on;allumer allumé =;encender encendido enciendo,enciendes,enciende,encendemos,encienden =
+aanzetten;X;zet zet zetten aangezet aan;schalte schaltest schaltet schalten eingeschaltet ein;turn turned turned x:on;allumer allumé =;encender encendido enciendo,enciendes,enciende,encendemos,encienden =
+opendoen;X;doe doet doen opengedaan open;mache machst macht machen aufgemacht auf;open opened opened;ouvrir ouvert ouvre,ouvres,ouvre,ouvrons,ouvrez,ouvrent;abrir abierto = =
+openmaken;X;maak maakt maken opengemaakt open;mache machst macht machen aufgemacht auf;open opened opened;ouvrir ouvert ouvre,ouvres,ouvre,ouvrons,ouvrez,ouvrent;abrir abierto = =
+dichtdoen;X;doe doet doen dichtgedaan dicht;mache machst macht machen zugemacht zu;close closed closed;fermer fermé =;cerrar cerrado cierro,cierras,cierra,cerramos,cierran =
+dichtmaken;X;maak maakt maken dichtgemaakt dicht;mache machst macht machen zugemacht zu;close closed closed;fermer fermé =;cerrar cerrado cierro,cierras,cierra,cerramos,cierran =
+dichtgaan;NZ;ga gaat gaan dichtgegaan dicht z;schließe schließt schließt schließen geschlossen -;close closed closed;fermer fermé =;cerrar cerrado cierro,cierras,cierra,cerramos,cierran =
+opengaan;NZ;ga gaat gaan opengegaan open z;öffne öffnest öffnet öffnen geöffnet -;open opened opened;ouvrir ouvert ouvre,ouvres,ouvre,ouvrons,ouvrez,ouvrent;abrir abierto = =
+opstaan;N;sta staat staan opgestaan op z;stehe stehst steht stehen aufgestanden auf s;get got got t:up;lever levé lève,lèves,lève,levons,levez,lèvent r;levantar levantado = = r
+uitstappen;NL;stap stapt stappen uitgestapt uit z;steige steigst steigt steigen ausgestiegen aus s;get got got t:off;descendre descendu descends,descends,descend,descendons,descendez,descendent e;bajar bajado = = r
+instappen;NL;stap stapt stappen ingestapt in z;steige steigst steigt steigen eingestiegen ein s;get got got t:on;monter monté = e;subir subido = =
+overstappen;NL;stap stapt stappen overgestapt over z;steige steigst steigt steigen umgestiegen um s;change changed changed;changer changé change,changes,change,changeons,changez,changent;hacer hecho hago,haces,hace,hacemos,hacen hice,hiciste,hizo,hicimos,hicieron t:transbordo
+uitgaan;NP;ga gaat gaan uitgegaan uit z;gehe gehst geht gehen ausgegangen aus s;go went gone t:out;sortir sorti sors,sors,sort,sortons,sortez,sortent e;salir salido salgo,sales,sale,salimos,salen =
+meekomen;N2;kom komt komen meegekomen mee z;komme kommst kommt kommen mitgekommen mit s;come came come t:with_me g;venir venu viens,viens,vient,venons,venez,viennent e t:avec_moi;venir venido vengo,vienes,viene,venimos,vienen vine,viniste,vino,vinimos,vinieron t:conmigo
+meegaan;N2;ga gaat gaan meegegaan mee z;komme kommst kommt kommen mitgekommen mit s;come came come t:with_me g;venir venu viens,viens,vient,venons,venez,viennent e t:avec_moi;venir venido vengo,vienes,viene,venimos,vienen vine,viniste,vino,vinimos,vinieron t:conmigo
+afmaken;X;maak maakt maken afgemaakt af;mache machst macht machen fertiggemacht fertig;finish finished finished;finir fini finis,finis,finit,finissons,finissez,finissent;terminar terminado = =
+zoeken;XS;zoek zoekt zoeken gezocht -;suche suchst sucht suchen gesucht -;look looked looked p:for g;chercher cherché =;buscar buscado = busqué,buscaste,buscó,buscamos,buscaron
+opzoeken;X;zoek zoekt zoeken opgezocht op;schlage schlägst schlägt schlagen nachgeschlagen nach;look looked looked x:up;chercher cherché =;buscar buscado = busqué,buscaste,buscó,buscamos,buscaron
+uitnodigen;XF;nodig nodigt nodigen uitgenodigd uit;lade lädst lädt laden eingeladen ein;invite invited invited;inviter invité =;invitar invitado = =
+weggaan;N;ga gaat gaan weggegaan weg z;gehe gehst geht gehen weggegangen weg s;leave left left;partir parti pars,pars,part,partons,partez,partent e;ir ido voy,vas,va,vamos,van fui,fuiste,fue,fuimos,fueron r
+aantrekken;XK;trek trekt trekken aangetrokken aan;ziehe ziehst zieht ziehen angezogen an;put put put x:on;mettre mis mets,mets,met,mettons,mettez,mettent;poner puesto pongo,pones,pone,ponemos,ponen puse,pusiste,puso,pusimos,pusieron r
+uittrekken;XK;trek trekt trekken uitgetrokken uit;ziehe ziehst zieht ziehen ausgezogen aus;take took taken x:off;enlever enlevé enlève,enlèves,enlève,enlevons,enlevez,enlèvent;quitar quitado = = r
+passen;XK;pas past passen gepast -;probiere probierst probiert probieren anprobiert an;try tried tried x:on;essayer essayé essaie,essaies,essaie,essayons,essayez,essaient;probar probado pruebo,pruebas,prueba,probamos,prueban = r
+uitleggen;XI;leg legt leggen uitgelegd uit;erkläre erklärst erklärt erklären erklärt -;explain explained explained;expliquer expliqué =;explicar explicado = expliqué,explicaste,explicó,explicamos,explicaron
+oppassen;P;pas past passen opgepast - p:op;passe passt passt passen aufgepasst auf p:auf;look looked looked p:after;garder gardé =;cuidar cuidado = =
+opruimen;D;ruim ruimt ruimen opgeruimd op;räume räumst räumt räumen aufgeräumt auf;tidy tidied tidied x:up;ranger rangé range,ranges,range,rangeons,rangez,rangent;ordenar ordenado = =
+schoonmaken;D;maak maakt maken schoongemaakt schoon;putze putzt putzt putzen geputzt -;clean cleaned cleaned;nettoyer nettoyé nettoie,nettoies,nettoie,nettoyons,nettoyez,nettoient;limpiar limpiado = =
+opschrijven;XI;schrijf schrijft schrijven opgeschreven op;schreibe schreibst schreibt schreiben aufgeschrieben auf;write wrote written x:down vr:for;noter noté =;apuntar apuntado = =
+voorstellen;XI;stel stelt stellen voorgesteld voor;stelle stellst stellt stellen vorgestellt vor;introduce introduced introduced;présenter présenté =;presentar presentado = =
+aannemen;X;neem neemt nemen aangenomen aan;nehme nimmst nimmt nehmen angenommen an;accept accepted accepted;accepter accepté =;aceptar aceptado = =
+aansluiten;X;sluit sluit sluiten aangesloten aan;schließe schließt schließt schließen angeschlossen an;connect connected connected;brancher branché =;conectar conectado = =
+opladen;X;laad laadt laden opgeladen op;lade lädst lädt laden aufgeladen auf;charge charged charged;charger chargé charge,charges,charge,chargeons,chargez,chargent;cargar cargado = cargué,cargaste,cargó,cargamos,cargaron
+inpakken;D;pak pakt pakken ingepakt in;packe packst packt packen eingepackt ein;pack packed packed;emballer emballé =;empaquetar empaquetado = =
+neerzetten;XL;zet zet zetten neergezet neer;stelle stellst stellt stellen hingestellt hin;put put put x:down;poser posé =;dejar dejado = =
+afgeven;XIL;geef geeft geven afgegeven af;gebe gibst gibt geben abgegeben ab;hand handed handed x:in;remettre remis remets,remets,remet,remettons,remettez,remettent;entregar entregado = entregué,entregaste,entregó,entregamos,entregaron
+doorgeven;XI;geef geeft geven doorgegeven door;gebe gibst gibt geben weitergegeben weiter;pass passed passed x:on;transmettre transmis transmets,transmets,transmet,transmettons,transmettez,transmettent;comunicar comunicado = comuniqué,comunicaste,comunicó,comunicamos,comunicaron
+uitzoeken;X;zoek zoekt zoeken uitgezocht uit;suche suchst sucht suchen ausgesucht aus;choose chose chosen;choisir choisi choisis,choisis,choisit,choisissons,choisissez,choisissent;elegir elegido elijo,eliges,elige,elegimos,eligen elegí,elegiste,eligió,elegimos,eligieron
+uitprinten;XI;print print printen uitgeprint uit;drucke druckst druckt drucken ausgedruckt aus;print printed printed vr:for;imprimer imprimé =;imprimir impreso = =
+aanraden;XI;raad raadt raden aangeraden aan;empfehle empfiehlst empfiehlt empfehlen empfohlen -;recommend recommended recommended;recommander recommandé =;recomendar recomendado recomiendo,recomiendas,recomienda,recomendamos,recomiendan =
+innemen;X;neem neemt nemen ingenomen in;nehme nimmst nimmt nehmen eingenommen ein;take took taken;prendre pris prends,prends,prend,prenons,prenez,prennent;tomar tomado = =
+uitchecken;N;check checkt checken uitgecheckt uit;checke checkst checkt checken ausgecheckt aus;check checked checked t:out;libérer libéré libère,libères,libère,libérons,libérez,libèrent t:la_chambre;dejar dejado = = t:la_habitación
+inchecken;N;check checkt checken ingecheckt in;checke checkst checkt checken eingecheckt ein;check checked checked t:in;enregistrer enregistré = r;registrar registrado = = r
+langskomen;NL;kom komt komen langsgekomen langs z;komme kommst kommt kommen vorbeigekommen vorbei s;come came come t:by;passer passé = e;pasar pasado = =
+geven;XI;geef geeft geven gegeven -;gebe gibst gibt geben gegeben -;give gave given;donner donné =;dar dado doy,das,da,damos,dan di,diste,dio,dimos,dieron
+brengen;XIL;breng brengt brengen gebracht -;bringe bringst bringt bringen gebracht -;bring brought brought;apporter apporté =;traer traído traigo,traes,trae,traemos,traen traje,trajiste,trajo,trajimos,trajeron
+laten_zien;XI;laat laat laten laten - v:zien;zeige zeigst zeigt zeigen gezeigt -;show showed shown;montrer montré =;enseñar enseñado = =
+zeggen;XI;zeg zegt zeggen gezegd -;sage sagst sagt sagen gesagt -;tell told told o;dire dit dis,dis,dit,disons,dites,disent;decir dicho digo,dices,dice,decimos,dicen dije,dijiste,dijo,dijimos,dijeron
+vertellen;XI;vertel vertelt vertellen verteld -;erzähle erzählst erzählt erzählen erzählt -;tell told told o;dire dit dis,dis,dit,disons,dites,disent;contar contado cuento,cuentas,cuenta,contamos,cuentan =
+vragen;XI;vraag vraagt vragen gevraagd -;frage fragst fragt fragen gefragt - A;ask asked asked o;demander demandé =;preguntar preguntado = =
+lenen;XI;leen leent lenen geleend -;leihe leihst leiht leihen geliehen -;lend lent lent;prêter prêté =;prestar prestado = =
+zien;XS;zie ziet zien gezien -;sehe siehst sieht sehen gesehen -;see saw seen;voir vu vois,vois,voit,voyons,voyez,voient;ver visto veo,ves,ve,vemos,ven vi,viste,vio,vimos,vieron
+vinden;XSL;vind vindt vinden gevonden -;finde findest findet finden gefunden -;find found found;trouver trouvé =;encontrar encontrado encuentro,encuentras,encuentra,encontramos,encuentran =
+kennen;XS;ken kent kennen gekend -;kenne kennst kennt kennen gekannt -;know knew known;connaître connu connais,connais,connaît,connaissons,connaissez,connaissent;conocer conocido conozco,conoces,conoce,conocemos,conocen =
+begrijpen;XS;begrijp begrijpt begrijpen begrepen -;verstehe verstehst versteht verstehen verstanden -;understand understood understood;comprendre compris comprends,comprends,comprend,comprenons,comprenez,comprennent;entender entendido entiendo,entiendes,entiende,entendemos,entienden =
+vertrouwen;XSH;vertrouw vertrouwt vertrouwen vertrouwd -;vertraue vertraust vertraut vertrauen vertraut - D;trust trusted trusted;faire fait fais,fais,fait,faisons,faites,font I t:confiance;confiar confiado confío,confías,confía,confiamos,confían = p:en
+helpen;XH;help helpt helpen geholpen -;helfe hilfst hilft helfen geholfen - D;help helped helped;aider aidé =;ayudar ayudado = =
+missen;XSH;mis mist missen gemist -;vermisse vermisst vermisst vermissen vermisst -;miss missed missed;manquer manqué = M;echar echado = = t:de_menos
+missen_trein;XT;mis mist missen gemist -;verpasse verpasst verpasst verpassen verpasst -;miss missed missed;rater raté =;perder perdido pierdo,pierdes,pierde,perdemos,pierden =
+wachten_op;PL;wacht wacht wachten gewacht - p:op;warte wartest wartet warten gewartet - p:auf;wait waited waited p:for g;attendre attendu attends,attends,attend,attendons,attendez,attendent;esperar esperado = =
+vergeten;XL;vergeet vergeet vergeten vergeten - b;vergesse vergisst vergisst vergessen vergessen -;forget forgot forgotten;oublier oublié =;olvidar olvidado = =
+verliezen;XL;verlies verliest verliezen verloren - k;verliere verlierst verliert verlieren verloren -;lose lost lost;perdre perdu perds,perds,perd,perdons,perdez,perdent;perder perdido pierdo,pierdes,pierde,perdemos,pierden =
+nodig;XS;heb hebt hebben - - t:nodig d:heeft;brauche brauchst braucht brauchen gebraucht -;need needed needed;avoir - ai,as,a,avons,avez,ont b:besoin;necesitar necesitado = =
+huren;X;huur huurt huren gehuurd -;miete mietest mietet mieten gemietet -;rent rented rented;louer loué =;alquilar alquilado = =
+verhuizen;N;verhuis verhuist verhuizen verhuisd - z;ziehe ziehst zieht ziehen umgezogen um s;move moved moved;déménager déménagé déménage,déménages,déménage,déménageons,déménagez,déménagent;mudar mudado = = r
+wassen;X;was wast wassen gewassen -;wasche wäschst wäscht waschen gewaschen -;wash washed washed;laver lavé =;lavar lavado = =
+haast;NS;heb hebt hebben gehad - t:haast d:heeft;habe hast hat haben gehabt - b:es t:eilig;be been been t:in_a_hurry;être été suis,es,est,sommes,êtes,sont t:pressé*;tener tenido tengo,tienes,tiene,tenemos,tienen tuve,tuviste,tuvo,tuvimos,tuvieron t:prisa
+in_de_rij;NS;sta staat staan gestaan - t:in_de_rij;stehe stehst steht stehen gestanden - t:in_der_Schlange;be been been t:in_the_queue;faire fait fais,fais,fait,faisons,faites,font t:la_queue;estar estado estoy,estás,está,estamos,están estuve,estuviste,estuvo,estuvimos,estuvieron t:en_la_cola
+vrij;NS;ben bent zijn geweest - z t:vrij d:is;habe hast hat haben gehabt - t:frei;be been been t:off;être été suis,es,est,sommes,êtes,sont t:en_congé;tener tenido tengo,tienes,tiene,tenemos,tienen tuve,tuviste,tuvo,tuvimos,tuvieron t:libre
+openzetten;X;zet zet zetten opengezet open;mache machst macht machen aufgemacht auf;open opened opened;ouvrir ouvert ouvre,ouvres,ouvre,ouvrons,ouvrez,ouvrent;abrir abierto = =
+naar_huis;XL;breng brengt brengen gebracht - t:naar_huis;bringe bringst bringt bringen gebracht - t:nach_Hause;take took taken t:home;ramener ramené ramène,ramènes,ramène,ramenons,ramenez,ramènent t:à_la_maison;llevar llevado = = t:a_casa
+laten_weten;I;laat laat laten laten - v:weten;gebe gibst gibt geben gegeben - o t:Bescheid;let let let o t:know;prévenir prévenu préviens,préviens,prévient,prévenons,prévenez,préviennent o A;avisar avisado = = o I
+aandoen_k;XK;doe doet doen aangedaan aan;ziehe ziehst zieht ziehen angezogen an;put put put x:on;mettre mis mets,mets,met,mettons,mettez,mettent;poner puesto pongo,pones,pone,ponemos,ponen puse,pusiste,puso,pusimos,pusieron r
+uitdoen_k;XK;doe doet doen uitgedaan uit;ziehe ziehst zieht ziehen ausgezogen aus;take took taken x:off;enlever enlevé enlève,enlèves,enlève,enlevons,enlevez,enlèvent;quitar quitado = = r
+leggen;XV;leg legt leggen gelegd -;lege legst legt legen gelegt -;put put put;mettre mis mets,mets,met,mettons,mettez,mettent;poner puesto pongo,pones,pone,ponemos,ponen puse,pusiste,puso,pusimos,pusieron
+zetten;XV;zet zet zetten gezet -;stelle stellst stellt stellen gestellt -;put put put;mettre mis mets,mets,met,mettons,mettez,mettent;poner puesto pongo,pones,pone,ponemos,ponen puse,pusiste,puso,pusimos,pusieron
+letten_op;PQ;let let letten gelet - p:op;passe passt passt passen aufgepasst auf p:auf;watch watched watched;surveiller surveillé =;vigilar vigilado = =
+wegbrengen;X;breng brengt brengen weggebracht weg;bringe bringst bringt bringen weggebracht weg;take took taken x:away;emporter emporté =;llevar llevado = = r
+weggooien;X;gooi gooit gooien weggegooid weg;werfe wirfst wirft werfen weggeworfen weg;throw threw thrown x:away;jeter jeté jette,jettes,jette,jetons,jetez,jettent;tirar tirado = =
+ontvangen;X;ontvang ontvangt ontvangen ontvangen -;erhalte erhältst erhält erhalten erhalten -;receive received received;recevoir reçu reçois,reçois,reçoit,recevons,recevez,reçoivent;recibir recibido = =
+reserveren;XL;reserveer reserveert reserveren gereserveerd -;reserviere reservierst reserviert reservieren reserviert -;book booked booked;réserver réservé réserve,réserves,réserve,réservons,réservez,réservent;reservar reservado = =
+bewaren;XL;bewaar bewaart bewaren bewaard -;bewahre bewahrst bewahrt bewahren aufbewahrt auf;keep kept kept;garder gardé =;guardar guardado = =
+halen;XV;haal haalt halen gehaald -;hole holst holt holen abgeholt ab;pick picked picked x:up;chercher cherché = h;recoger recogido recojo,recoges,recoge,recogemos,recogen =
+krijgen;X;krijg krijgt krijgen gekregen -;bekomme bekommst bekommt bekommen bekommen -;get got got;recevoir reçu reçois,reçois,reçoit,recevons,recevez,reçoivent;recibir recibido = =
+stelen;X;steel steelt stelen gestolen -;stehle stiehlst stiehlt stehlen gestohlen -;steal stole stolen;voler volé =;robar robado = =
+wekken;X;maak maakt maken gemaakt - t:wakker;wecke weckst weckt wecken geweckt -;wake woke woken x:up;réveiller réveillé =;despertar despertado despierto,despiertas,despierta,despertamos,despiertan =
+lezen;X;lees leest lezen gelezen -;lese liest liest lesen gelesen -;read read read;lire lu lis,lis,lit,lisons,lisez,lisent;leer leído = leí,leíste,leyó,leímos,leyeron
+versturen;XI;verstuur verstuurt versturen verstuurd -;verschicke verschickst verschickt verschicken verschickt -;send sent sent;envoyer envoyé envoie,envoies,envoie,envoyons,envoyez,envoient;enviar enviado envío,envías,envía,enviamos,envían =
+betalen;D;betaal betaalt betalen betaald -;bezahle bezahlst bezahlt bezahlen bezahlt -;pay paid paid;payer payé paie,paies,paie,payons,payez,paient;pagar pagado = pagué,pagaste,pagó,pagamos,pagaron
+zeggen_zonder;-;- - - - -;- - - - - -;say said said;- - -;- - - -
