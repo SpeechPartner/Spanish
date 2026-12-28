@@ -221,6 +221,11 @@
     losWens = false; var oud = vertaler; vertaler = null;
     if (oud) try { var p = oud.delete(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   }
+  // Klaar zodra er geen vertaling meer loopt (hooguit 15 s wachten)
+  function rustig() {
+    var t0 = Date.now();
+    return new Promise(function (ok) { (function kijk() { if (!Object.keys(bezig).length || Date.now() - t0 > 15000) ok(); else setTimeout(kijk, 80); })(); });
+  }
   function vertaal(tekst, van, naar) {
     tekst = String(tekst || "").trim();
     var k = sleutel(tekst, van, naar);
@@ -245,7 +250,7 @@
 
   root.BERG = {
     aan: aan, zet: zet, staat: function () { return st; }, controleer: controleer, download: download,
-    vertaal: vertaal, loslaten: loslaten, geladen: function () { return !!vertaler; }, bekend: bekend, herstel: herstel, aanspreek: aanspreek, paren: paren,
+    vertaal: vertaal, loslaten: loslaten, rustig: rustig, geladen: function () { return !!vertaler; }, bekend: bekend, herstel: herstel, aanspreek: aanspreek, paren: paren,
     opWijziging: function (f) { luisteraars.push(f); },
     mb: function (n) { return Math.round((n || 0) / 1048576); }
   };

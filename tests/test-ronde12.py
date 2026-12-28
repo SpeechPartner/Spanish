@@ -40,7 +40,11 @@ with sync_playwright() as p:
     pg.evaluate("()=>{window.prompt=(a,b)=>{window.RAP=b};Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true});document.querySelectorAll('.geheugen-kaart .btn')[1].click()}"); r=pg.evaluate("()=>window.RAP||''"); check("opnieuw gestart" in r and "opname" in r and "zuinig: true" in r,"het foutrapport zegt bij welke stap",r[-300:])
     # zuinige stand: laden bij de tik, opnemen, en geen crash-lus
     pg.evaluate(NEP); naar(pg); pg.wait_for_timeout(1200); check(pg.evaluate("()=>!/laden|Loading/i.test(document.querySelector('#whStatus')?.innerText||'')"),"zuinig: het spraakmodel laadt niet vanzelf bij openen")
-    mic(pg); pg.wait_for_timeout(500); klaar(pg); mic(pg); pg.wait_for_timeout(1500); check(teken(pg) and teken(pg)["z"],"zuinig: opnemen werkt na het laden",teken(pg)); mic(pg); pg.wait_for_timeout(800); klaar(pg); pg.wait_for_timeout(500); check(teken(pg) is None,"na het verwerken is het merkteken weg",teken(pg))
+    mic(pg); pg.wait_for_timeout(1500); check(teken(pg) and teken(pg)["z"] and "opname" in teken(pg)["wat"],"zuinig: opnemen begint bij de eerste tik",teken(pg)); mic(pg)
+    for q in range(60):
+        pg.wait_for_timeout(1000)
+        if teken(pg) is None: break
+    check(teken(pg) is None,"na het verwerken is het merkteken weg",teken(pg))
     pg=open_(pg); check(pg.evaluate("()=>!document.querySelector('.geheugen-kaart')"),"gewoon opnieuw openen geeft geen kaart")
     s=pg.evaluate("()=>{const r=document.getElementById('zuinigRij'),c=document.getElementById('zuinigOk');const a=[r.hidden,c.checked,r.innerText];c.click();return a.concat(c.checked)}"); check(s[0] is False and s[1] and not s[3] and len(s[2])>60 and zuin(pg)=="false","de instelling staat er en kan weer uit",s); c.close()
     # oud merkteken (langer dan een kwartier) telt niet

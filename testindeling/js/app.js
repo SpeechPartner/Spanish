@@ -6311,20 +6311,34 @@
   (function () {
     var b = isIOS() ? store.get("whBezig", null) : null;
     if (b) store.set("whBezig", null);
-    if (b && Date.now() - b.t < 15 * 60000) { MERK_OUD = b; ZUINIG = true; store.set("zuinig", true); }
+    if (b && Date.now() - b.t < 15 * 60000) { MERK_OUD = b; ZUINIG = true; store.set("zuinig", true); if (/laden/.test(b.wat) && /opname/.test(b.wat)) store.set("whEerst", true); }
     window.SP_ZUINIG = ZUINIG;
   })();
   // De vertaler (berg.js) meldt wanneer hij begint en klaar is. In de zuinige stand staat er maar één zwaar onderdeel tegelijk klaar.
   window.SP_GEHEUGEN = {
     iphone: isIOS,
-    voor: function () { merk("vertalen", true); if (ZUINIG && !S.listening && !S.whLoading && !MERK.opname) whReset(); },
-    na: function () { merk("vertalen", false); }
+    voor: function () { clearTimeout(WH.straks); merk("vertalen", true); if (ZUINIG && !S.listening && !MERK.opname && (!S.whLoading || WH.voorlaad)) whReset(); },
+    na: function () { merk("vertalen", false); whVoorladen(); }
   };
+  // Zuinige stand, midden in een gesprek met de microfoon: na de vertaling het spraakmodel alvast weer klaarzetten,
+  // zodat je bij de volgende zin niet hoeft te wachten. Pas nadat de vertaler uit het geheugen is.
+  function whVoorladen() {
+    clearTimeout(WH.straks); if (!ZUINIG || !WH.gebruikt || !whGehad()) return;
+    WH.straks = setTimeout(function () {
+      if (WH.ready || WH.pending || S.tab !== "gesprek" || document.hidden || Object.keys(MERK).length) return;
+      WH.voorlaad = true; whLoad().catch(function () {}).then(function () { WH.voorlaad = false; });
+    }, 1200);
+  }
+  // Is dit spraakmodel al eens helemaal geladen op dit toestel? Zo niet, dan eerst downloaden en dan pas opnemen.
+  function whGehad() { var k = store.get("whModel", null); return !!k && store.get("whGehad", "") === k; }
   // Is het spraakmodel echt op de telefoon bewaard? Bij een volle opslag lukt dat niet en zou het telkens opnieuw downloaden.
   function whBewaard() {
-    if (typeof caches === "undefined") return;
+    var mod14 = store.get("whModel", "tiny"); if (typeof caches === "undefined") { store.set("whGehad", mod14); return; }
     caches.open("transformers-cache").then(function (c) { return c.keys(); }).then(function (l) {
-      if (l.some(function (r) { return /whisper/.test(r.url); })) return;
+      if (l.some(function (r) { return r.url.indexOf("whisper-" + mod14) >= 0; })) { store.set("whGehad", mod14); return; }
+      store.set("whGehad", ""); if (WH.volGezegd) return;
+      if (MERK.opname || S.listening) { setTimeout(whBewaard, 3000); return; }
+      WH.volGezegd = true;
       whLog("spraakmodel niet bewaard (opslag vol?)");
       S.note = L(m("Het spraakmodel is niet op je telefoon bewaard. Waarschijnlijk is de opslag vol. Maak ruimte vrij, anders downloadt de app het elke keer opnieuw.", "The speech model was not saved on your phone. The storage is probably full. Free up some space, otherwise the app downloads it again every time.", "Das Sprachmodell wurde nicht auf deinem Handy gespeichert. Wahrscheinlich ist der Speicher voll. Mach Platz frei, sonst lädt die App es jedes Mal neu herunter.", "Le modèle vocal n'a pas été enregistré sur ton téléphone. Le stockage est sans doute plein. Libère de la place, sinon l'application le retélécharge à chaque fois."));
       if (S.tab === "gesprek") render();
@@ -6433,22 +6447,25 @@
   }
   window.SP_KIES = { herstel: herstelZin, oordeel: gkOordeel, lijst: gkLijst, kies: gesprekKies, tolk: function () { S.gMode = "tolk"; go("gesprek"); }, offline: function () { return offlineBlok(function () {}); }, rapport: whReport };   // alleen voor de tests
   function whSetStatus(text) {
+    if (text && (WH.voorlaad || S.listening || MERK.opname)) text = "";   // stil op de achtergrond
     S.whStatus = text;
     var n = document.getElementById("whStatus");
     if (n) { n.textContent = text; n.style.display = text ? "" : "none"; }
   }
-  // Het model draait in een aparte werker; laden gebeurt altijd VOOR het opnemen, nooit tijdens.
+  // Het model draait in een aparte werker. Is het al eens geladen, dan mag het laden naast het opnemen lopen (zie whStart).
   function whLoad() {
     if (WH.ready) return Promise.resolve(true);
     if (WH.pending) return WH.pending;
     var model = WH_MODELS[store.get("whModel", "tiny")] || WH_MODELS.tiny;
     S.whLoading = true;
     if (window.BERG && BERG.loslaten) BERG.loslaten();
+    var beurt = WH.beurt = (WH.beurt || 0) + 1, nooit = new Promise(function () {});
     merk("laden", true);
     try { if (isIOS() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
     whLog("model laden: " + model);
     whSetStatus(T("Spraakmodel laden…"));
-    WH.pending = new Promise(function (resolve, reject) {
+    // eerst een lopende vertaling laten eindigen: samen vragen ze te veel geheugen
+    WH.pending = (isIOS() && window.BERG && BERG.rustig ? BERG.rustig() : Promise.resolve()).then(function () { return beurt !== WH.beurt ? nooit : new Promise(function (resolve, reject) {
       var w;
       try { w = new Worker("js/whisper-worker.js", { type: "module" }); } catch (e) { reject(e); return; }
       WH.worker = w; WH.jobs = {}; WH.jobId = 0;
@@ -6469,7 +6486,7 @@
       };
       w.onerror = function (e) { reject(new Error((e && e.message) || "worker")); };
       w.postMessage({ type: "load", model: model });
-    }).then(function () {
+    }); }).then(function () {
       WH.ready = true; S.whLoading = false; whSetStatus("");
       merk("laden", false); setTimeout(whBewaard, 400);
       whLog("model klaar");
@@ -6485,6 +6502,7 @@
   }
   function whReset() {
     if (WH.worker) { try { WH.worker.terminate(); } catch (x) {} }
+    WH.beurt = (WH.beurt || 0) + 1; WH.voorlaad = false; if (S.whLoading) { merk("laden", false); whSetStatus(""); }
     WH.worker = null; WH.pending = null; WH.ready = false; S.whLoading = false;
   }
   function whRun(audio) {
@@ -6580,8 +6598,9 @@
   }
   function whStart() {
     if (!store.get("whModel", null)) { S.whAsk = true; S.note = ""; naarMic(); return; }
-    if (!WH.ready) {
-      // Eerst het model laden (uit de opslag van het toestel), pas daarna opnemen.
+    WH.gebruikt = true; clearTimeout(WH.straks);
+    if (!WH.ready && (!whGehad() || store.get("whEerst", false))) {
+      // De eerste keer: eerst het model laden (downloaden), pas daarna opnemen.
       S.note = T("Het spraakmodel wordt nog geladen. Wacht even.");
       naarMic();
       whLoadWithNote();
@@ -6591,7 +6610,9 @@
     WH.opnieuw = false; WH.pcm = [];
     if (window.BERG && BERG.loslaten) BERG.loslaten();
     merk("opname", true);
-    whLog("opname gevraagd" + whSessie());
+    whLog("opname gevraagd" + (WH.ready ? "" : " (spraakmodel laadt ernaast)") + whSessie());
+    WH.voorlaad = false; whSetStatus("");
+    if (!WH.ready) whLoad().catch(function () {});   // een fout komt terug bij het verwerken
     whVang();
   }
   function whVang() {
@@ -6743,7 +6764,7 @@
       var kies6 = micDoel && micDoel.kies, t13 = Date.now();   // Zeg het zelf; in Gesprek: wat de ander zegt
       if (!kies6 && (!micDoel || micDoel.zin === "doel")) kies6 = function (a, t) { return gesprekKies(a, t, Date.now() - t13); };
       var kopie6 = kies6 ? out.slice() : null; S.bedoel = null; WH.vast = null;
-      return whRun(out).then(function (res) {
+      return whLoad().catch(function () { return whLoad(); }).then(function () { t13 = Date.now(); return whRun(out); }).then(function (res) {
         if (!kies6) return res;
         return kies6(kopie6, String(res || "").trim()).then(function (t) { if (t) WH.vast = t; return t || res; }, function (e) { whLog("kiezen overgeslagen: " + (e && e.message)); return res; });
       }).then(function (res) {
@@ -7065,6 +7086,7 @@
           m("Leestekens bij wat de microfoon hoort: de app leidt ze af uit de zin (een vraagwoord of werkwoord vooraan maakt een vraag), uit bekende zinnen en uit het gesprek. Op de iPhone en Android luistert de app ook naar de toon: stijgt je stem aan het eind, dan wordt het een vraag (ook in het Spaans: ¿Tienes un perro?).", "Punctuation for what the microphone hears: the app works it out from the sentence (a question word or verb at the start makes a question), from known sentences and from the conversation. On iPhone and Android the app also listens to your tone: if your voice goes up at the end, it becomes a question (also in Spanish: ¿Tienes un perro?).", "Satzzeichen bei dem, was das Mikrofon hört: Die App leitet sie aus dem Satz ab (ein Fragewort oder Verb am Anfang macht eine Frage), aus bekannten Sätzen und aus dem Gespräch. Auf dem iPhone und Android hört die App auch auf den Ton: Steigt deine Stimme am Ende, wird es eine Frage (auch im Spanischen: ¿Tienes un perro?).", "La ponctuation de ce que le micro entend : l'app la déduit de la phrase (un mot interrogatif ou un verbe au début fait une question), des phrases connues et de la conversation. Sur iPhone et Android, l'app écoute aussi le ton : si ta voix monte à la fin, ça devient une question (aussi en espagnol : ¿Tienes un perro?)."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord."),
           m("Verstaan op de iPhone: spreekt de ander in Gesprek, dan vergelijkt de app de opname met zinnen die hij kent. Weet hij het zeker, dan staat die zin er meteen. Twijfelt hij, dan vraagt hij Bedoelde de ander…? en tik je de juiste zin aan. Dat gebeurt op je toestel en duurt een paar seconden langer. De app kan zich vergissen. Verstaat hij te weinig, kies dan onder het gesprek bij Spraakmodel wijzigen het nauwkeurigere model.", "Understanding on iPhone: when the other person speaks in Talk, the app compares the recording with sentences it knows. If it is sure, that sentence appears straight away. If in doubt, it asks Did the other person mean…? and you tap the right sentence. This happens on your device and takes a few seconds longer. The app can be wrong. If it understands too little, choose the more accurate model at Change speech model below the conversation.", "Verstehen auf dem iPhone: Spricht die andere Person im Gespräch, vergleicht die App die Aufnahme mit Sätzen, die sie kennt. Ist sie sicher, steht der Satz sofort da. Im Zweifel fragt sie Meinte die andere Person…? und du tippst den richtigen Satz an. Das passiert auf deinem Gerät und dauert ein paar Sekunden länger. Die App kann sich irren. Versteht sie zu wenig, wähle unter dem Gespräch bei Sprachmodell ändern das genauere Modell.", "Compréhension sur iPhone : quand l'autre personne parle dans Conversation, l'application compare l'enregistrement aux phrases qu'elle connaît. Si elle est sûre, la phrase s'affiche tout de suite. En cas de doute, elle demande L'autre personne voulait dire… ? et tu touches la bonne phrase. Cela se passe sur ton appareil et prend quelques secondes de plus. L'application peut se tromper. Si elle comprend trop peu, choisis le modèle plus précis avec Changer de modèle vocal sous la conversation."),
+          m("Inspreken op de iPhone: je kunt meteen praten zodra de opname loopt, ook als het spraakmodel nog laadt. De app bewaart je opname en verwerkt hem daarna. In een gesprek zet de app het spraakmodel na elke vertaling alvast klaar. Alleen de eerste keer moet het model eerst helemaal geladen zijn.", "Speaking on iPhone: you can talk as soon as recording starts, even while the speech model is still loading. The app keeps your recording and processes it afterwards. During a conversation the app gets the speech model ready again after each translation. Only the first time does the model have to load completely first.", "Sprechen auf dem iPhone: Du kannst reden, sobald die Aufnahme läuft, auch wenn das Sprachmodell noch lädt. Die App behält deine Aufnahme und verarbeitet sie danach. In einem Gespräch stellt die App das Sprachmodell nach jeder Übersetzung schon wieder bereit. Nur beim ersten Mal muss das Modell zuerst ganz geladen sein.", "Parler sur iPhone : tu peux parler dès que l'enregistrement commence, même si le modèle vocal se charge encore. L'application garde ton enregistrement et le traite ensuite. Pendant une conversation, l'application prépare de nouveau le modèle vocal après chaque traduction. La première fois seulement, le modèle doit d'abord être entièrement chargé."),
           m("Start de app op de iPhone opnieuw tijdens het inspreken, dan is meestal het werkgeheugen vol. De app gaat dan vanzelf over op Minder geheugen gebruiken. Je vindt dit bij Instellingen > Geluid en stem.", "If the app restarts on your iPhone while you are speaking, the memory is usually full. The app then switches to Use less memory by itself. You can find this in Settings > Sound and voice.", "Startet die App auf dem iPhone beim Sprechen neu, ist meist der Arbeitsspeicher voll. Die App wechselt dann von selbst zu Weniger Speicher verwenden. Du findest das unter Einstellungen > Ton und Stimme.", "Si l'application redémarre sur ton iPhone pendant que tu parles, la mémoire est en général pleine. L'application passe alors d'elle-même à Utiliser moins de mémoire. Tu trouves cela dans Réglages > Son et voix.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
       w: m("Oefen je uitspraak met opnemen en vergelijken, met woorden die bijna gelijk klinken en met nazeggen.", "Practise your pronunciation by recording and comparing, with words that sound alike and by repeating along.", "Übe deine Aussprache mit Aufnehmen und Vergleichen, mit ähnlich klingenden Wörtern und mit Nachsprechen.", "Entraîne ta prononciation en enregistrant et en comparant, avec des mots aux sons proches et en répétant."),
