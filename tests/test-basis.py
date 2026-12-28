@@ -100,8 +100,7 @@ with sync_playwright() as p:
     pg.wait_for_selector("#gIn")
     check(not pg.evaluate("() => !!document.querySelector('.g-leer-knop')"), "zonder gesprek geen knop Oefen dit gesprek")
     def zeg(wie, zin):
-        pg.evaluate("w => { const b = [...document.querySelectorAll('.who-opt')].find(x => new RegExp(w).test(x.textContent)); b && b.click(); }", wie)
-        pg.fill("#gIn", zin); pg.press("#gIn", "Enter"); pg.wait_for_timeout(600)
+        pg.fill("#gIn", zin); pg.evaluate("() => document.querySelector('.wie-knop.partner').click()"); pg.wait_for_timeout(600)
     zeg("zei", "Hola, ¿qué te pongo?")
     check(klik(pg, ".chat-snel .snel"), "snel antwoord kiezen"); pg.wait_for_timeout(400)
     zeg("zei", "¿Lo quieres para llevar?")
@@ -137,13 +136,6 @@ with sync_playwright() as p:
     pg.evaluate("() => { SP_TI.S().gLeer = true; SP_TI.render(); }")
     klik(pg, ".terug-gesprek")
     check(pg.evaluate("() => !!document.querySelector('#gIn')"), "Terug naar het gesprek werkt")
-    # tolkmodus
-    pg.evaluate("() => { const S = SP_TI.S(); S.gMode = 'tolk'; S.tolk = [{ who: 'partner', src: 'Buenos días. ¿Qué le pasa?', tr: 'Goedendag. Wat is er met u?' }, { who: 'ik', src: 'Ik heb hoofdpijn.', tr: 'Me duele la cabeza.' }]; SP_TI.render(); }")
-    check(klik(pg, ".g-leer-knop"), "tolkmodus heeft de knop Oefen dit gesprek")
-    t = tekst(pg)
-    check("Me duele la cabeza." in t and "Buenos días" in t, "tolkmodus: zinnen in de doeltaal", t[:300])
-    lp2 = pg.evaluate("() => document.querySelector('.g-leer-onderwerp').dataset.lp || null")
-    check(lp2 == "dokter", "tolkmodus: passend onderwerp gevonden (Dokter)", lp2)
     # hulpteksten
     h = pg.evaluate("() => [SP_TI.L(SP_TI.gids().filter(x => x.n.nl === 'Leerpad')[0].k.slice(-1)[0]), HELP_GUIDE.map(g => g.s.map(s => s.nl).join(' ')).join(' ')]")
     check("Eerst de basis" in h[0] and "Eerst de basis" in h[1] and "Oefen dit gesprek" in h[1], "hulpteksten noemen stap 0 en Oefen dit gesprek", h[0][:120])

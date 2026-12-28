@@ -20,7 +20,7 @@ with sync_playwright() as p:
     M=lambda:pg.evaluate("()=>(document.querySelector('main')||document.querySelector('#view')).innerText")
     ik,ander=("🙋 Ik","👤 De ander") if TAAL=="nl" else ("🙋 Me","👤 The other person")
     k("#nav [data-deel=praten]"); k("[data-tab=gesprek]")
-    def zeg(wie,z): knop(wie); pg.fill("#gIn",z); pg.press("#gIn","Enter"); pg.wait_for_timeout(500); return M()
+    def zeg(wie,z): pg.fill("#gIn",z); k(".wie-knop."+("ik" if wie==ik else "partner")); pg.wait_for_timeout(300); return M()
     def opties(): return pg.evaluate("()=>[...document.querySelectorAll('.snel')].map(e=>e.innerText.replace(/\\n/g,' = '))")
     t=zeg(ander,DICHT[D]); check(DICHT[E] in t,"gesloten: niets valt weg",t[-500:])
     t=zeg(ander,VERJ[D]); check(("15,80" if TAAL=="nl" else "15.80") in t,"prijs wordt een bedrag",t[-500:])
@@ -51,9 +51,6 @@ with sync_playwright() as p:
     if DOEL=="es":
         for z,goed,niet in (("¿Tiene cambio?","Heeft u","hij"),("¿Viene solo o acompañado?","","Viene solo, por"),("No me gusta el pescado.","","Qué bien"),("¿Quieres que te ayude?","","No lo sé"),("¿Prefiere carne o pescado?","Carne, por favor","Sí.")):
             zeg(ander,z); t=M(); i=t.rfind(z); s=t[i:i+260]; check(goed in s and niet not in s.split("🙂")[0],z,s)
-    # tolkmodus
-    knop("Tolkmodus" if TAAL=="nl" else "Interpreter"); pg.fill("#tIn",DICHT[D]); knop("Dit zegt de ander" if TAAL=="nl" else "The other person says this"); pg.wait_for_timeout(400); check(DICHT[E] in M(),"tolkmodus: zelfde vertaling",M()[-400:])
-    pg.fill("#tIn",ONB[TAAL]); knop("Dit zeg ik" if TAAL=="nl" else "I'm saying this"); pg.wait_for_timeout(500); check(pg.input_value("#tIn")==ONB[TAAL],"tolkmodus: je zin blijft staan",pg.input_value("#tIn"))
     # woorden en situatienamen
     k("[data-tab=zinnen]"); n=pg.evaluate("()=>{const o=[...document.querySelectorAll('select option')].map(x=>x.textContent.replace(/^[\\d.]+\\s*/,''));return [o.length,new Set(o).size]}"); check(n[0]==n[1] and n[0]>=96,"alle situaties hebben een eigen naam",n)
     oud=pg.evaluate("()=>document.body.innerText"); check(("Per doel" if TAAL=="nl" else "By goal") in oud,"Per doel")

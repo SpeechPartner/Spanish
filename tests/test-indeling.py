@@ -61,8 +61,8 @@ with sync_playwright() as p:
     # 4. microfoon
     check(pg.evaluate("() => document.getElementById('mbtn').innerText.indexOf('ES') >= 0 && /Spaans/.test(document.getElementById('mbtn').title)"), "microfoon: ES en uitleg")
     klik(pg, ".deel-tabs [data-tab=gesprek]")
-    g = pg.evaluate("() => [...document.querySelectorAll('.gsp-tab')].map(b => b.innerText)")
-    check(len(g) == 2 and not any("Oefenen" in x for x in g), "Gesprek: alleen Chat en Tolkmodus", g)
+    g = pg.evaluate("() => [...document.querySelectorAll('.g-mic')].map(b => b.innerText)")
+    check(len(g) == 2 and "De ander" in g[0] and "Ik" in g[1] and not pg.evaluate("() => document.querySelectorAll('.gsp-tab').length"), "Gesprek: één scherm met twee microfoons", g)
     shot(pg, "1-praten.png")
     klik(pg, ".deel-tabs [data-tab=zinnen]"); deel(pg, "leren"); deel(pg, "praten")
     check(pg.evaluate("() => document.querySelector('.deel-tabs .active').dataset.tab") == "zinnen", "Praten onthoudt de laatste pagina")
@@ -99,7 +99,7 @@ with sync_playwright() as p:
     klik(pg, ".lp-stap[data-stap=gesprek] .lp-start")
     check(pg.evaluate("() => !!document.querySelector('.oef-chat') || !!document.querySelector('.gsp')"), "Oefengesprek opent")
     check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren", "oefengesprek: deel Leren actief")
-    check(pg.evaluate("() => document.querySelectorAll('.gsp-tab').length") == 0, "oefengesprek: geen chat/tolk-keuze")
+    check(pg.evaluate("() => document.querySelectorAll('.g-mic').length") == 0, "oefengesprek: niet de microfoons van Gesprek")
     shot(pg, "5-oefengesprek.png")
     klik(pg, ".terug-hub")
     check(pg.evaluate("() => document.querySelectorAll('.lp-stap:not(.lp-basis)').length") == 6, "terug uit oefengesprek: naar het onderwerp")
@@ -109,7 +109,7 @@ with sync_playwright() as p:
 
     # Praten > Gesprek na een oefengesprek: weer chat
     deel(pg, "praten"); klik(pg, ".deel-tabs [data-tab=gesprek]")
-    check(pg.evaluate("() => document.querySelectorAll('.gsp-tab').length") == 2, "Praten > Gesprek: weer Chat en Tolk")
+    check(pg.evaluate("() => document.querySelectorAll('.g-mic').length") == 2, "Praten > Gesprek: weer het echte gesprek")
 
     # Vandaag
     deel(pg, "vandaag")

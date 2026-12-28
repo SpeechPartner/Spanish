@@ -312,7 +312,13 @@
   }
 
   // Na een nieuwe beurt: naar de onderkant, waar de opneemkaart staat.
-  function scrollGesprekEnd() { setTimeout(function () { window.scrollTo(0, document.body.scrollHeight); }, 0); }
+  function scrollGesprekEnd() {
+    setTimeout(function () {
+      var l = S.tab === "gesprek" ? document.querySelectorAll(".chat .chat-list > .chat-b") : [], b = document.querySelector(".g-boven") || l[l.length - 1], kop = document.querySelector("header.top");
+      if (!b) { window.scrollTo(0, document.body.scrollHeight); return; }
+      window.scrollTo(0, Math.max(0, b.getBoundingClientRect().top + window.scrollY - (kop ? kop.offsetHeight : 140) - 48));
+    }, 0);
+  }
 
   // Een gekozen zin wordt jouw eerste beurt in het Gesprek-tabblad; het gesprek gaat daar verder.
   // Tik op een kaart-zin: die wordt je eigen beurt, de gesprekspartner antwoordt positief,
@@ -2414,7 +2420,7 @@
 
   // ---- Gesprek -> Leren: oefen de zinnen van een echt gesprek ----
   var G_SIT_SCENE = { 1: "kennismaken", 2: "kennismaken", 3: "station", 4: "station", 5: "weg", 6: "taxi", 7: "cafe", 8: "restaurant", 9: "betalen", 10: "betalen", 11: "betalen", 12: "hotel", 13: "hotel", 14: "dokter", 15: "dokter", 16: "afspraak", 17: "openingstijden", 23: "wonen", 24: "uitnodiging", 25: "praatjes", 26: "restaurant", 27: "dokter", 28: "toerist", 29: "weg", 30: "betalen", 31: "praatjes", 33: "sollicitatie", 34: "afspraak" };
-  // Alle zinnen van het gesprek (chat of tolkmodus): { es: zin in de doeltaal, tr: betekenis, wie: "partner"/"ik", zocht: opgezocht }
+  // Alle zinnen van het gesprek: { es: zin in de doeltaal, tr: betekenis, wie: "partner"/"ik", zocht: opgezocht }
   function gLeerItems() {
     var l = [], gezien = {};
     function voeg(es, tr, wie, zocht) {
@@ -2422,10 +2428,7 @@
       l.push({ es: es, tr: tr || "", wie: wie, zocht: !!zocht });
     }
     var op = S.gOpgezocht || {};
-    if (gMode() === "tolk") (S.tolk || []).forEach(function (e) {
-      if (e.who === "partner") voeg(e.src, e.tr, "partner"); else if (e.tr) voeg(e.tr, e.src, "ik");
-    });
-    else S.convo.forEach(function (t) { voeg(t.es, gVertaling(t), t.me ? "ik" : "partner", op[t.es]); });
+    S.convo.forEach(function (t) { voeg(t.es, gVertaling(t), t.me ? "ik" : "partner", op[t.es]); });
     return l;
   }
   function gNorm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]+/g, " "); }
@@ -2507,7 +2510,7 @@
     return w;
   }
 
-  // ---- Gespreksonderwerpen (chat en tolkmodus): rechts een strook; een tik geeft drie zinnen om door te praten ----
+  // ---- Gespreksonderwerpen (knop Onderwerp kiezen): een tik geeft drie zinnen om door te praten ----
   var GOND_T = {
     kies: { nl: "kies een zin", en: "choose a sentence", de: "wähl einen Satz", fr: "choisis une phrase", es: "elige una frase" },
     vraag: { nl: "Vraag", en: "Question", de: "Frage", fr: "Question", es: "Pregunta" },
@@ -2519,14 +2522,14 @@
   };
   function gondDoel() { return typeof DOELTAAL !== "undefined" && DOELTAAL.code ? DOELTAAL.code : "es"; }
   function gondO(id) { var r = null; GESPREK_ONDERWERPEN.O.forEach(function (o) { if (o.id === id) r = o; }); return r; }
-  function gondBeurten() { return gMode() === "tolk" ? (S.tolk || []).length : S.convo.length; }
+  function gondBeurten() { return S.convo.length; }
   function gondState() {
     var st = S.gOnd;
     // nieuw gesprek (gewist): opnieuw beginnen
     if (!st || gondBeurten() < st.n) st = S.gOnd = { id: null, open: null, gedaan: {}, wacht: null, n: 0 };
     return st;
   }
-  function gondPartner() { return gMode() === "tolk" ? (S.tolk || []).filter(function (e) { return e.who === "partner"; }).map(function (e) { return e.src; }) : S.convo.filter(function (t) { return !t.me; }).map(function (t) { return t.es; }); }
+  function gondPartner() { return S.convo.filter(function (t) { return !t.me; }).map(function (t) { return t.es; }); }
   // u-vorm als de ander die gebruikt (usted, Sie, vous, u); anders de informele vorm
   function gondVorm() {
     var d = gondDoel(), F = GESPREK_ONDERWERPEN.FORMEEL[d], I = GESPREK_ONDERWERPEN.INFORMEEL[d], z = gondPartner();
@@ -2601,23 +2604,11 @@
   }
   function gondKies(o) {
     if (gOpen(o)) { if (o.gond) gondGezegd(o.gond); return; }
-    if (gMode() === "tolk") {
-      S.tolk = S.tolk || [];
-      S.tolk.push({ who: "ik", src: L(o.m), tr: o.es });
-      S.note = ""; speak(o.es);
-      if (o.gond) gondGezegd(o.gond); else { var st = gondState(); st.wacht = null; st.n = gondBeurten(); }
-      render(); scrollGesprekEnd();
-    } else gZeg(null, o);
+    gZeg(null, o); S.gOndOpen = false; render();
   }
   function gondStrook() {
     var st = gondState(), s = el("div", "gond-strook");
     s.setAttribute("role", "group"); s.setAttribute("aria-label", L(GOND_T.strook));
-    // blijft in beeld tussen de kop bovenaan en het invoervak onderaan
-    try {
-      var kop = document.querySelector("header.top"), boven = (kop && getComputedStyle(kop).position === "sticky" ? kop.offsetHeight : 0) + 6;
-      var nav = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 66;
-      s.style.top = boven + "px"; s.style.maxHeight = Math.max(180, window.innerHeight - boven - nav - 190) + "px";
-    } catch (e) {}
     GESPREK_ONDERWERPEN.O.forEach(function (o) {
       var b = el("button", "gond-knop" + (st.open === o.id ? " open" : (st.id === o.id ? " actief" : "")));
       b.type = "button"; b.setAttribute("data-gond", o.id);
@@ -2631,13 +2622,6 @@
   function gondPaneel() {
     var st = gondState(), opts = null, kop = "";
     if (st.open) { var o = gondO(st.open); opts = gondOpties(o.id); kop = o.ico + " " + L(o.naam) + " · " + L(GOND_T.kies); }
-    else if (gMode() === "tolk") {
-      var log = S.tolk || [], last = log[log.length - 1];
-      if (last && last.who === "partner") {
-        if (!st.vervolg || st.vervolg.n !== log.length) { var vo = st.wacht ? gondNaBeurtTolk(last.src) : []; st.vervolg = { n: log.length, opts: vo.length ? vo : gondSitTolk(last.src) }; }
-        opts = st.vervolg.opts; kop = "💬 " + L(GOND_T.verder);
-      }
-    }
     if (!opts || !opts.length) return null;
     var p = el("div", "chat-snel gond-paneel");
     var k = el("div", "gond-kop"); k.appendChild(el("div", "sec-title", kop));
@@ -2654,13 +2638,6 @@
     });
     p.appendChild(rij);
     return p;
-  }
-  function gondNaBeurtTolk(text) { return gondVervolg(text); }
-  // Antwoorden uit het situatieboek op wat de ander zei (tolkmodus), hoogstens vier
-  function gondSitTolk(text) {
-    // dezelfde voorstellen als in de chat
-    var lb = { nl: "Antwoord", en: "Answer", de: "Antwort", fr: "Réponse", es: "Respuesta" };
-    return makeTurn(text).options.filter(function (x) { return x.m; }).slice(0, 4).map(function (x) { return { label: L(lb), es: x.es, m: x.m }; });
   }
   // Vandaag: wat je vandaag doet, op één pagina
   function vandaagTegels() {
@@ -5396,7 +5373,7 @@
   };
   var INTRO_DOELEN = [
     ["reis", "✈️", m("Op reis en in nood", "Travel and emergencies", "Reisen und Notfälle", "Voyage et urgences"), m("Snel de juiste zin, ook zonder internet", "The right sentence fast, even offline", "Schnell den richtigen Satz, auch offline", "La bonne phrase vite, même hors ligne"), "zinnen"],
-    ["gesprek", "💬", m("Gesprekken voeren", "Having conversations", "Gespräche führen", "Avoir des conversations"), m("Chat, tolkmodus en oefengesprekken", "Chat, interpreter mode and practice conversations", "Chat, Dolmetschmodus und Übungsgespräche", "Chat, mode interprète et conversations d'entraînement"), "gesprek"],
+    ["gesprek", "💬", m("Gesprekken voeren", "Having conversations", "Gespräche führen", "Avoir des conversations"), m("Een echt gesprek vertalen, en oefengesprekken", "Translate a real conversation, and practice conversations", "Ein echtes Gespräch übersetzen, und Übungsgespräche", "Traduire une vraie conversation, et des conversations d'entraînement"), "gesprek"],
     ["leren", "🎓", m("De taal leren", "Learning the language", "Die Sprache lernen", "Apprendre la langue"), m("Elke dag een beetje: herhalen, kaarten en opdrachten", "A little every day: review, cards and tasks", "Jeden Tag ein bisschen: Wiederholen, Karten und Aufgaben", "Un peu chaque jour : révisions, cartes et exercices"), "leerpad"]
   ];
   // Vanuit de hoofdpagina (alle talen) zijn taal en doel al gekozen: de introductie gaat dan verder bij "Probeer het meteen",
@@ -6303,7 +6280,7 @@
     var k = Object.keys(MERK);
     if (!k.length || document.visibilityState === "hidden") { if (store.get("whBezig", null)) store.set("whBezig", null); return; }
     var b = { t: Date.now(), wat: k.join("+"), z: ZUINIG, tab: S.tab, mode: S.gMode || "", log: WH_LOG.slice(-25) };
-    try { store.set("whBezig", Object.assign({ c: S.convo.slice(-20), tk: (S.tolk || []).slice(-20) }, b)); } catch (e) { try { store.set("whBezig", b); } catch (x) {} }
+    try { store.set("whBezig", Object.assign({ c: S.convo.slice(-20) }, b)); } catch (e) { try { store.set("whBezig", b); } catch (x) {} }
   }
   function merk(k, aan) { if (!isIOS() || !!MERK[k] === !!aan) return; if (aan) MERK[k] = 1; else delete MERK[k]; merkSchrijf(); }
   window.addEventListener("pagehide", function () { if (isIOS() && store.get("whBezig", null)) store.set("whBezig", null); });
@@ -6348,7 +6325,7 @@
     var b = MERK_OUD; if (!b) return; MERK_OUD = null;
     WH_LOG = (b.log || []).concat(["--- app opnieuw gestart door het toestel, tijdens: " + b.wat + (b.z ? " (zuinige stand)" : "")]);
     var gsp = b.tab === "gesprek" && b.mode !== "oefen";
-    if (gsp) { S.convo = b.c || []; S.tolk = b.tk || []; S.gMode = b.mode; }
+    if (gsp) { S.convo = b.c || []; S.gMode = "chat"; }
     try { go(gsp ? "gesprek" : (b.mode === "oefen" || b.tab === "leerpad" ? "leerpad" : b.tab)); } catch (e) {}
     var box = el("div", "card reinstall-note geheugen-kaart");
     box.setAttribute("role", "status");
@@ -6363,6 +6340,7 @@
   }
   // Instellingen > Geluid en stem (alleen op de iPhone)
   function zuinigInstelling() {
+    whInstelling();
     var rij = document.getElementById("zuinigRij"), c = document.getElementById("zuinigOk"); if (!rij || !c) return;
     rij.hidden = !isIOS(); c.checked = ZUINIG;
     c.onchange = function () {
@@ -6445,7 +6423,7 @@
     });
     return w;
   }
-  window.SP_KIES = { herstel: herstelZin, oordeel: gkOordeel, lijst: gkLijst, kies: gesprekKies, tolk: function () { S.gMode = "tolk"; go("gesprek"); }, offline: function () { return offlineBlok(function () {}); }, rapport: whReport };   // alleen voor de tests
+  window.SP_KIES = { herstel: herstelZin, oordeel: gkOordeel, lijst: gkLijst, kies: gesprekKies, offline: function () { return offlineBlok(function () {}); }, rapport: whReport };   // alleen voor de tests
   function whSetStatus(text) {
     if (text && (WH.voorlaad || S.listening || MERK.opname)) text = "";   // stil op de achtergrond
     S.whStatus = text;
@@ -6801,21 +6779,20 @@
   }
 
   // Bestemming van de huidige opname: standaard een beurt van de gesprekspartner (doeltaal); de chat (Ik zeg)
-  // en de tolkmodus geven een andere taal en een eigen verwerking mee.
+  // en Gesprek geven een andere taal en een eigen verwerking mee.
   var micDoel = null;
   function naarMic() { if (micDoel && micDoel.blijf) { micDoel.blijf(); return; } go("gesprek"); scrollGesprekEnd(); }
   function micResult(t) {
     if (WH.vast !== t) t = zinLeestekens(t);
     if (micDoel && micDoel.onText) micDoel.onText(t);
-    else S.convo.push(makeTurn(herstelZin(t)));
+    else gAnderZegt(herstelZin(t));
   }
-  // Leestekens afleiden (zinsoort.js): bekende zin, de woorden, de toon en het gesprek. Alleen in chat en tolkmodus.
+  // Leestekens afleiden (zinsoort.js): bekende zin, de woorden, de toon en het gesprek. Alleen in Gesprek.
   function zinLeestekens(t) {
     var zt = micDoel ? micDoel.zin : "doel";
     if (!zt || typeof ZINSOORT === "undefined") return t;
     var doel = zt === "doel", l = doel ? gDoelCode() : lang, vorige = null, i;
-    if (gMode() === "tolk") { var lg = S.tolk || []; for (i = lg.length - 1; i >= 0; i--) if ((lg[i].who === "partner") !== doel) { vorige = lg[i].who === "partner" ? lg[i].src : lg[i].tr; break; } }
-    else for (i = S.convo.length - 1; i >= 0; i--) if (!!S.convo[i].me === doel) { vorige = S.convo[i].es; break; }
+    for (i = S.convo.length - 1; i >= 0; i--) if (!!S.convo[i].me === doel) { vorige = S.convo[i].es; break; }
     var toon = WH.toon || null; WH.toon = null;
     try { return ZINSOORT.zet(doel ? herstelZin(t) : t, l, { toon: toon, vorigeVraag: !!(vorige && /[?¿]/.test(vorige)) }); } catch (e) { return t; }
   }
@@ -6952,10 +6929,10 @@
            "Ein kostenloses Hilfsmittel, um Spanisch zu sprechen, auch wenn du die Sprache noch nicht gut kennst. Es gibt fertige Sätze, Grammatikerklärungen und einen Gesprächstrainer. Die App läuft auf deinem Telefon, ohne Konto und ohne Server.",
            "Un outil gratuit pour parler espagnol, même si tu ne le maîtrises pas encore. Il contient des phrases toutes prêtes, des explications de grammaire et un entraîneur de conversation. L'application fonctionne sur ton téléphone, sans compte et sans serveur.") },
     { t: m("Spreken op de iPhone", "Speaking on iPhone", "Sprechen auf dem iPhone", "Parler sur iPhone"),
-      b: m("Op de iPhone herkent de app spraak met een spraakmodel dat op je telefoon draait. Het model wordt één keer gedownload (ongeveer 40 of 80 MB; bij voorkeur via wifi). Daarna werkt het ook zonder internet. Tik op de microfoon, spreek de Spaanse zin en tik op Stop. Werkt de spraakherkenning niet goed, typ de zin dan in het typvak. In de tolkmodus en bij Ik zeg herkent hetzelfde model ook je eigen taal.",
-           "On iPhone the app recognises speech with a speech model that runs on your phone. The model is downloaded once (about 40 or 80 MB; preferably over Wi-Fi). After that it also works without internet. Tap the microphone, say the Spanish sentence and tap Stop. If speech recognition doesn't work well, type the sentence in the text box. In interpreter mode and with I say, the same model also recognises your own language.",
-           "Auf dem iPhone erkennt die App Sprache mit einem Sprachmodell, das auf deinem Telefon läuft. Das Modell wird einmal heruntergeladen (etwa 40 oder 80 MB; am besten über WLAN). Danach funktioniert es auch ohne Internet. Tippe auf das Mikrofon, sprich den spanischen Satz und tippe auf Stopp. Funktioniert die Spracherkennung nicht gut, tippe den Satz in das Eingabefeld. Im Dolmetschmodus und bei Ich sage erkennt dasselbe Modell auch deine eigene Sprache.",
-           "Sur iPhone, l'application reconnaît la voix grâce à un modèle vocal qui tourne sur ton téléphone. Le modèle se télécharge une fois (environ 40 ou 80 Mo ; de préférence en Wi-Fi). Ensuite il fonctionne aussi hors ligne. Appuie sur le micro, dis la phrase espagnole puis appuie sur « Arrêter ». Si la reconnaissance vocale ne marche pas bien, tape la phrase dans la zone de saisie. Dans le mode interprète et avec Je dis, le même modèle reconnaît aussi ta propre langue.") },
+      b: m("Op de iPhone herkent de app spraak met een spraakmodel dat op je telefoon draait. Het model wordt één keer gedownload (ongeveer 40 of 80 MB; bij voorkeur via wifi). Daarna werkt het ook zonder internet. Tik op de microfoon, spreek de Spaanse zin en tik op Stop. Werkt de spraakherkenning niet goed, typ de zin dan in het typvak. Bij Ik herkent hetzelfde model ook je eigen taal.",
+           "On iPhone the app recognises speech with a speech model that runs on your phone. The model is downloaded once (about 40 or 80 MB; preferably over Wi-Fi). After that it also works without internet. Tap the microphone, say the Spanish sentence and tap Stop. If speech recognition doesn't work well, type the sentence in the text box. With Me, the same model also recognises your own language.",
+           "Auf dem iPhone erkennt die App Sprache mit einem Sprachmodell, das auf deinem Telefon läuft. Das Modell wird einmal heruntergeladen (etwa 40 oder 80 MB; am besten über WLAN). Danach funktioniert es auch ohne Internet. Tippe auf das Mikrofon, sprich den spanischen Satz und tippe auf Stopp. Funktioniert die Spracherkennung nicht gut, tippe den Satz in das Eingabefeld. Bei Ich erkennt dasselbe Modell auch deine eigene Sprache.",
+           "Sur iPhone, l'application reconnaît la voix grâce à un modèle vocal qui tourne sur ton téléphone. Le modèle se télécharge une fois (environ 40 ou 80 Mo ; de préférence en Wi-Fi). Ensuite il fonctionne aussi hors ligne. Appuie sur le micro, dis la phrase espagnole puis appuie sur « Arrêter ». Si la reconnaissance vocale ne marche pas bien, tape la phrase dans la zone de saisie. Avec Moi, le même modèle reconnaît aussi ta propre langue.") },
     { t: m("Aanleren", "Teaching the app", "Der App etwas beibringen", "Enseigner à l'application"),
       b: m("Herkent de app een zin of woord niet? Dan kun je het zelf aanleren. Doe dat alleen als je de betekenis zeker weet; de app geeft je daarvoor een controleknop (vraag het na of controleer online). Wat je aanleert, blijft op je eigen toestel.",
            "If the app doesn't recognise a sentence or word, you can teach it yourself. Only do this if you are sure of the meaning; the app gives you a check button for that (ask or check online). What you teach stays on your own device.",
@@ -7070,22 +7047,20 @@
       k: [m("Tik op het luidsprekertje om een voorbeeld te horen.", "Tap the speaker icon to hear an example.", "Tippe auf das Lautsprechersymbol, um ein Beispiel zu hören.", "Touche le haut-parleur pour entendre un exemple."),
           m("Doe de test om te zien wat je onthoudt.", "Take the test to see what you remember.", "Mach den Test, um zu sehen, was du behältst.", "Fais le test pour voir ce que tu retiens.")] },
     { n: m("Gesprek", "Conversation", "Gespräch", "Conversation"),
-      w: m("Vertaal wat de ander zegt en kies een antwoord, of gebruik de tolkmodus. Bovenaan de pagina kies je Vertaal en antwoord of Tolkmodus. De oefengesprekken staan bij Leren.", "Translate what the other person says and choose an answer, or use interpreter mode. At the top of the page you choose Translate and reply or Interpreter mode. The practice conversations are in Learn.", "Übersetze, was die andere Person sagt, und wähle eine Antwort, oder nutze den Dolmetschmodus. Oben auf der Seite wählst du Übersetzen und antworten oder Dolmetschmodus. Die Übungsgespräche stehen bei Lernen.", "Traduis ce que dit l'autre personne et choisis une réponse, ou utilise le mode interprète. En haut de la page, tu choisis Traduire et répondre ou Mode interprète. Les conversations d'entraînement sont dans Apprendre."),
-      k: [m("Vertaal en antwoord: kies De ander, tik op de microfoon en laat de ander spreken, of typ de zin.", "Translate and reply: choose The other person, tap the microphone and let them speak, or type the sentence.", "Übersetzen und antworten: Wähle Die andere Person, tippe auf das Mikrofon und lass sie sprechen, oder tippe den Satz.", "Traduire et répondre : choisis L'autre personne, touche le micro et laisse-la parler, ou écris la phrase."),
-          m("Kies Ik om zelf iets te zeggen of te typen in je eigen taal. De app vertaalt het en leest het voor. Twijfelt de app, dan zie je een waarschuwing en leest hij de zin niet vanzelf voor. Lukt het niet, dan blijft je zin staan, zodat je hem korter kunt maken.", "Choose Me to say or type something in your own language. The app translates it and reads it aloud. If the app isn't sure, you see a warning and it doesn't read the sentence aloud by itself. If it doesn't work, your sentence stays so you can shorten it.", "Wähle Ich, um selbst etwas in deiner Sprache zu sagen oder zu tippen. Die App übersetzt es und liest es vor. Ist die App nicht sicher, siehst du eine Warnung und sie liest den Satz nicht von selbst vor. Klappt es nicht, bleibt dein Satz stehen, damit du ihn kürzen kannst.", "Choisis Moi pour dire ou écrire quelque chose dans ta langue. L'application le traduit et le lit. Si elle n'est pas sûre, tu vois un avertissement et elle ne lit pas la phrase d'elle-même. Si ça ne marche pas, ta phrase reste pour que tu puisses la raccourcir."),
+      w: m("Vertaal wat de ander zegt, kies een antwoord en laat de app het uitspreken. De oefengesprekken staan bij Leren.", "Translate what the other person says, choose an answer and let the app say it. The practice conversations are in Learn.", "Übersetze, was die andere Person sagt, wähle eine Antwort und lass die App sie sprechen. Die Übungsgespräche stehen bei Lernen.", "Traduis ce que dit l'autre personne, choisis une réponse et laisse l'application la dire. Les conversations d'entraînement sont dans Apprendre."),
+      k: [m("Onderaan staan twee microfoons: De ander en Ik. Tik op wie er praat en tik op Stop als die klaar is. Ieder spreekt in de eigen taal.", "At the bottom are two microphones: The other person and Me. Tap who is speaking and tap Stop when they are done. Each speaks in their own language.", "Unten stehen zwei Mikrofone: Die andere Person und Ich. Tippe auf die Person, die spricht, und auf Stopp, wenn sie fertig ist. Jeder spricht in seiner eigenen Sprache.", "En bas, il y a deux micros : L'autre personne et Moi. Touche la personne qui parle, puis Stop quand elle a fini. Chacun parle dans sa langue."), m("Typen kan ook. Kies daarna Dit zegt de ander of Dit zeg ik; de app kleurt alvast de knop die waarschijnlijk klopt.", "You can also type. Then choose The other person says this or I'm saying this; the app already highlights the button that is probably right.", "Tippen geht auch. Wähle danach Das sagt die andere Person oder Das sage ich; die App hebt schon den Knopf hervor, der wahrscheinlich stimmt.", "Tu peux aussi écrire. Choisis ensuite C'est l'autre qui le dit ou C'est moi qui le dis ; l'application met déjà en couleur le bouton probablement juste."),
+          m("Wat jij zegt, vertaalt de app en leest hij voor. Twijfelt de app, dan zie je een waarschuwing en leest hij de zin niet vanzelf voor. Lukt het niet, dan blijft je zin staan, zodat je hem korter kunt maken.", "The app translates what you say and reads it aloud. If the app isn't sure, you see a warning and it doesn't read the sentence aloud by itself. If it doesn't work, your sentence stays so you can shorten it.", "Was du sagst, übersetzt die App und liest es vor. Ist die App nicht sicher, siehst du eine Warnung und sie liest den Satz nicht von selbst vor. Klappt es nicht, bleibt dein Satz stehen, damit du ihn kürzen kannst.", "L'application traduit ce que tu dis et le lit. Si elle n'est pas sûre, tu vois un avertissement et elle ne lit pas la phrase d'elle-même. Si ça ne marche pas, ta phrase reste pour que tu puisses la raccourcir."),
           m("De ander staat links, jij rechts. Elk bericht toont de zin en de vertaling.", "The other person is on the left, you are on the right. Each message shows the sentence and the translation.", "Die andere Person steht links, du rechts. Jede Nachricht zeigt den Satz und die Übersetzung.", "L'autre personne est à gauche, toi à droite. Chaque message montre la phrase et la traduction."),
           m("Onder Jij kunt zeggen staan antwoorden die passen bij wat de ander zei. Tik erop: het antwoord wordt jouw bericht en wordt voorgelezen. Staat er een open plek (…), dan komt de zin eerst in het tekstvak en vul je hem aan.", "Under You can say are answers that fit what the other person said. Tap one: it becomes your message and is read aloud. If there is a gap (…), the sentence first goes into the text box and you complete it.", "Unter Du kannst sagen stehen Antworten, die zu dem passen, was die andere Person gesagt hat. Tippe darauf: Die Antwort wird deine Nachricht und wird vorgelesen. Gibt es eine Lücke (…), kommt der Satz zuerst ins Textfeld und du ergänzt ihn.", "Sous Tu peux dire, il y a des réponses qui vont avec ce que l'autre personne a dit. Touche-en une : elle devient ton message et est lue. S'il y a un trou (…), la phrase va d'abord dans la zone de texte et tu la complètes."),
-          m("Tik op een bericht voor de uitleg per woord, andere manieren om het te zeggen, Verbeter vertaling en Eigen antwoord toevoegen.", "Tap a message for the word-by-word explanation, other ways to say it, Improve translation and Add your own answer.", "Tippe auf eine Nachricht für die Erklärung Wort für Wort, andere Möglichkeiten, es zu sagen, Übersetzung verbessern und Eigene Antwort hinzufügen.", "Touche un message pour l'explication mot à mot, d'autres façons de le dire, Améliorer la traduction et Ajouter ta propre réponse."),
-          m("Tolkmodus: jij en de ander hebben elk een eigen microfoonknop. Ieder spreekt in de eigen taal; de app vertaalt en leest de vertaling voor.", "Interpreter mode: you and the other person each have your own microphone button. Each speaks in their own language; the app translates and reads the translation aloud.", "Dolmetschmodus: Du und die andere Person habt jeweils einen eigenen Mikrofonknopf. Jeder spricht in seiner eigenen Sprache; die App übersetzt und liest die Übersetzung vor.", "Mode interprète : toi et l'autre personne avez chacun votre bouton micro. Chacun parle dans sa langue ; l'application traduit et lit la traduction."),
-          m("Ligt de telefoon tussen jullie in? Draai in de tolkmodus de bovenkant om, dan kan de ander zijn deel van de andere kant lezen. De tolkmodus vind je alleen op de pagina Gesprek.", "Is the phone lying between you? In interpreter mode, turn the top upside down so the other person can read their part from the other side. Interpreter mode is only on the Conversation page.", "Liegt das Telefon zwischen euch? Dreh im Dolmetschmodus den oberen Teil um, dann kann die andere Person ihren Teil von der anderen Seite lesen. Den Dolmetschmodus gibt es nur auf der Seite Gespräch.", "Le téléphone est posé entre vous ? En mode interprète, retourne le haut pour que l'autre personne lise sa partie de l'autre côté. Le mode interprète se trouve uniquement sur la page Conversation."),
+          m("Verkeerd verstaan? Tik op de zin. Bovenaan kun je hem verbeteren, opnieuw inspreken of verwijderen. Daaronder staan de uitleg per woord, andere manieren om het te zeggen, Verbeter vertaling en Meld fout.", "Heard it wrong? Tap the sentence. At the top you can correct it, record it again or delete it. Below are the word-by-word explanation, other ways to say it, Correct translation and Report mistake.", "Falsch verstanden? Tippe auf den Satz. Oben kannst du ihn verbessern, neu aufnehmen oder löschen. Darunter stehen die Erklärung Wort für Wort, andere Möglichkeiten, es zu sagen, Übersetzung verbessern und Fehler melden.", "Mal compris ? Touche la phrase. En haut, tu peux la corriger, la réenregistrer ou la supprimer. En dessous, il y a l'explication mot à mot, d'autres façons de le dire, Corriger la traduction et Signaler une erreur."),
+          m("Met 🔊 Voorlezen leest de app ook voor wat de ander zei, in jouw taal. Met 🔄 Omdraaien staat bovenaan de laatste zin op zijn kop, met een eigen microfoon: handig als de telefoon tussen jullie in ligt.", "With 🔊 Read aloud the app also reads what the other person said, in your language. With 🔄 Turn the last sentence appears upside down at the top, with its own microphone: handy when the phone lies between you.", "Mit 🔊 Vorlesen liest die App auch vor, was die andere Person gesagt hat, in deiner Sprache. Mit 🔄 Drehen steht oben der letzte Satz auf dem Kopf, mit eigenem Mikrofon: praktisch, wenn das Handy zwischen euch liegt.", "Avec 🔊 Lire, l'application lit aussi ce que l'autre a dit, dans ta langue. Avec 🔄 Retourner, la dernière phrase s'affiche à l'envers en haut, avec son propre micro : pratique quand le téléphone est posé entre vous."),
           m("Heeft de app zelf geen vertaling, dan kan een vertaalmodel op je telefoon er een maken. Je downloadt het met de knop onder het gesprek of bij Instellingen. Staat er 'automatisch', dan heeft de app de zin zelf gemaakt en is hij niet nagekeken. Staat er Let op, controleer dan of de vertaling past.", "If the app has no translation of its own, a translation model on your phone can make one. You download it with the button under the conversation or in Settings. If it says 'automatic', the app made the sentence itself and nobody has checked it. If it says Note, check whether the translation fits.", "Hat die App selbst keine Übersetzung, kann ein Übersetzungsmodell auf deinem Telefon eine erstellen. Du lädst es mit dem Knopf unter dem Gespräch oder in den Einstellungen herunter. Steht dort 'automatisch', hat die App den Satz selbst gebildet und niemand hat ihn geprüft. Steht dort Achtung, prüfe, ob die Übersetzung passt.", "Si l'application n'a pas de traduction, un modèle de traduction sur ton téléphone peut en faire une. Tu le télécharges avec le bouton sous la conversation ou dans les Réglages. S'il est écrit « automatique », l'application a fait la phrase elle-même et personne ne l'a vérifiée. S'il est écrit Attention, vérifie que la traduction convient."),
           m("Oefengesprek (de zesde stap bij Leren): antwoord telkens met een van drie Spaanse zinnen. Elk gesprek heeft 3 of 4 niveaus, van Basis (met vertaling) tot Vlot. Je niveau en je voortgang zie je bij Leren > Voortgang; daar kun je een gesprek ook resetten.", "Practice conversation (the sixth step in Learn): answer each time with one of three Spanish sentences. Each conversation has 3 or 4 levels, from Basic (with translation) to Confident. Your level and progress are under Learn > Progress; you can also reset a conversation there.", "Übungsgespräch (der sechste Schritt unter Lernen): Antworte jedes Mal mit einem von drei spanischen Sätzen. Jedes Gespräch hat 3 oder 4 Stufen, von der Grundstufe (mit Übersetzung) bis Sicher. Deine Stufe und deinen Fortschritt findest du unter Lernen > Fortschritt; dort kannst du ein Gespräch auch zurücksetzen.", "Conversation d'entraînement (la sixième étape dans Apprendre) : réponds à chaque fois avec l'une des trois phrases en espagnol. Chaque conversation a 3 ou 4 niveaux, de Base (avec traduction) à À l'aise. Ton niveau et ta progression sont dans Apprendre > Progression ; tu peux aussi y réinitialiser une conversation."),
-          m("Na een gesprek tik je bovenaan op Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door op een bericht te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, tap Practise this conversation at the top: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping a message are already in My words and sentences.", "Nach einem Gespräch tippst du oben auf Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Tippen auf eine Nachricht nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, touche S'entraîner sur cette conversation en haut : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en touchant un message sont déjà dans Mes mots et phrases."),
-          m("Boven het gesprek (op een breed scherm ernaast) staan onderwerpen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Bedanken, Afscheid). Tik erop voor drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "Above the conversation (beside it on a wide screen) are topics (You, Home, Work, Family, Hobbies, Travel, Food, Here, Thanks, Goodbye). Tap one for three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Über dem Gespräch (auf einem breiten Bildschirm daneben) stehen Themen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Danken, Abschied). Tippe darauf für drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "Au-dessus de la conversation (à côté sur un grand écran), il y a des sujets (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Merci, Au revoir). Touche-en un pour trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'app propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
-          m("In de tolkmodus stelt de app na een zin van de ander ook antwoorden voor (onder Praat verder), net als in de chat. Tik erop: de app zegt het antwoord in de taal van de ander.", "In interpreter mode, the app also suggests answers after the other person speaks (under Keep talking), just like in the chat. Tap one: the app says the answer in the other person's language.", "Im Dolmetschmodus schlägt die App nach einem Satz des anderen auch Antworten vor (unter Sprich weiter), wie im Chat. Tippe darauf: Die App sagt die Antwort in der Sprache des anderen.", "En mode interprète, l'app propose aussi des réponses après une phrase de l'autre (sous Continue), comme dans le chat. Touche-en une : l'app dit la réponse dans la langue de l'autre."),
+          m("Onderaan staat na een gesprek Oefen dit gesprek: je ziet alle zinnen, bewaart ze met ☆ of in één keer voor Vandaag > Herhalen, en gaat met één tik naar het passende onderwerp bij Leren. Zinnen die je opzocht door erop te tikken, staan al bij Mijn woorden en zinnen.", "After a conversation, Practise this conversation is at the bottom: you see all the sentences, save them with ☆ or all at once for Today > Review, and go to the matching topic in Learn with one tap. Sentences you looked up by tapping them are already in My words and sentences.", "Nach einem Gespräch steht unten Dieses Gespräch üben: Du siehst alle Sätze, speicherst sie mit ☆ oder alle auf einmal für Heute > Wiederholen und gehst mit einem Tipp zum passenden Thema unter Lernen. Sätze, die du durch Antippen nachgeschlagen hast, stehen schon unter Meine Wörter und Sätze.", "Après une conversation, S'entraîner sur cette conversation se trouve en bas : tu vois toutes les phrases, tu les gardes avec ☆ ou d'un coup pour Aujourd'hui > Réviser, et tu vas d'une touche au thème correspondant dans Apprendre. Les phrases que tu as cherchées en les touchant sont déjà dans Mes mots et phrases."),
+          m("Weet je niet wat je moet zeggen? Tik op Onderwerp kiezen (Jij, Wonen, Werk, Familie, Hobby, Reizen, Eten, Hier, Bedanken, Afscheid). Je krijgt drie zinnen om door te praten: een vraag, iets over jezelf en een doorvraag. Na het antwoord van de ander stelt de app een reactie met de volgende vraag voor. Zinnen passen zich aan: u of je, net als de ander.", "Don't know what to say? Tap Choose a topic (You, Home, Work, Family, Hobbies, Travel, Food, Here, Thanks, Goodbye). You get three sentences to keep talking: a question, something about yourself and a follow-up. After the other person answers, the app suggests a reaction with the next question. Sentences adapt to formal or informal, like the other person.", "Weißt du nicht, was du sagen sollst? Tippe auf Thema wählen (Du, Wohnen, Arbeit, Familie, Hobbys, Reisen, Essen, Hier, Danken, Abschied). Du bekommst drei Sätze zum Weiterreden: eine Frage, etwas über dich und eine Nachfrage. Nach der Antwort des anderen schlägt die App eine Reaktion mit der nächsten Frage vor. Die Sätze passen sich an: Sie oder du, wie der andere.", "Tu ne sais pas quoi dire ? Touche Choisir un sujet (Toi, Logement, Travail, Famille, Loisirs, Voyages, Cuisine, Ici, Merci, Au revoir). Tu reçois trois phrases pour continuer : une question, quelque chose sur toi et une relance. Après la réponse de l'autre, l'application propose une réaction avec la question suivante. Les phrases s'adaptent : vous ou tu, comme l'autre."),
           m("Leestekens bij wat de microfoon hoort: de app leidt ze af uit de zin (een vraagwoord of werkwoord vooraan maakt een vraag), uit bekende zinnen en uit het gesprek. Op de iPhone en Android luistert de app ook naar de toon: stijgt je stem aan het eind, dan wordt het een vraag (ook in het Spaans: ¿Tienes un perro?).", "Punctuation for what the microphone hears: the app works it out from the sentence (a question word or verb at the start makes a question), from known sentences and from the conversation. On iPhone and Android the app also listens to your tone: if your voice goes up at the end, it becomes a question (also in Spanish: ¿Tienes un perro?).", "Satzzeichen bei dem, was das Mikrofon hört: Die App leitet sie aus dem Satz ab (ein Fragewort oder Verb am Anfang macht eine Frage), aus bekannten Sätzen und aus dem Gespräch. Auf dem iPhone und Android hört die App auch auf den Ton: Steigt deine Stimme am Ende, wird es eine Frage (auch im Spanischen: ¿Tienes un perro?).", "La ponctuation de ce que le micro entend : l'app la déduit de la phrase (un mot interrogatif ou un verbe au début fait une question), des phrases connues et de la conversation. Sur iPhone et Android, l'app écoute aussi le ton : si ta voix monte à la fin, ça devient une question (aussi en espagnol : ¿Tienes un perro?)."),
           m("Met 'Wis gesprek' begin je opnieuw. Op de iPhone wordt spraak herkend met een model dat je eenmalig downloadt, met jouw toestemming.", "With 'Clear conversation' you start again. On iPhone, speech is recognised with a model you download once, with your permission.", "Mit 'Gespräch leeren' fängst du neu an. Auf dem iPhone wird Sprache mit einem Modell erkannt, das du einmalig mit deiner Zustimmung herunterlädst.", "Avec « Effacer la conversation », tu recommences. Sur iPhone, la parole est reconnue par un modèle que tu télécharges une fois, avec ton accord."),
-          m("Verstaan op de iPhone: spreekt de ander in Gesprek, dan vergelijkt de app de opname met zinnen die hij kent. Weet hij het zeker, dan staat die zin er meteen. Twijfelt hij, dan vraagt hij Bedoelde de ander…? en tik je de juiste zin aan. Dat gebeurt op je toestel en duurt een paar seconden langer. De app kan zich vergissen. Verstaat hij te weinig, kies dan onder het gesprek bij Spraakmodel wijzigen het nauwkeurigere model.", "Understanding on iPhone: when the other person speaks in Talk, the app compares the recording with sentences it knows. If it is sure, that sentence appears straight away. If in doubt, it asks Did the other person mean…? and you tap the right sentence. This happens on your device and takes a few seconds longer. The app can be wrong. If it understands too little, choose the more accurate model at Change speech model below the conversation.", "Verstehen auf dem iPhone: Spricht die andere Person im Gespräch, vergleicht die App die Aufnahme mit Sätzen, die sie kennt. Ist sie sicher, steht der Satz sofort da. Im Zweifel fragt sie Meinte die andere Person…? und du tippst den richtigen Satz an. Das passiert auf deinem Gerät und dauert ein paar Sekunden länger. Die App kann sich irren. Versteht sie zu wenig, wähle unter dem Gespräch bei Sprachmodell ändern das genauere Modell.", "Compréhension sur iPhone : quand l'autre personne parle dans Conversation, l'application compare l'enregistrement aux phrases qu'elle connaît. Si elle est sûre, la phrase s'affiche tout de suite. En cas de doute, elle demande L'autre personne voulait dire… ? et tu touches la bonne phrase. Cela se passe sur ton appareil et prend quelques secondes de plus. L'application peut se tromper. Si elle comprend trop peu, choisis le modèle plus précis avec Changer de modèle vocal sous la conversation."),
+          m("Verstaan op de iPhone: spreekt de ander in Gesprek, dan vergelijkt de app de opname met zinnen die hij kent. Weet hij het zeker, dan staat die zin er meteen. Twijfelt hij, dan vraagt hij Bedoelde de ander…? en tik je de juiste zin aan. Dat gebeurt op je toestel en duurt een paar seconden langer. De app kan zich vergissen. Verstaat hij te weinig, kies dan bij Instellingen > Geluid en stem het nauwkeurigere spraakmodel.", "Understanding on iPhone: when the other person speaks in Talk, the app compares the recording with sentences it knows. If it is sure, that sentence appears straight away. If in doubt, it asks Did the other person mean…? and you tap the right sentence. This happens on your device and takes a few seconds longer. The app can be wrong. If it understands too little, choose the more accurate speech model in Settings > Sound and voice.", "Verstehen auf dem iPhone: Spricht die andere Person im Gespräch, vergleicht die App die Aufnahme mit Sätzen, die sie kennt. Ist sie sicher, steht der Satz sofort da. Im Zweifel fragt sie Meinte die andere Person…? und du tippst den richtigen Satz an. Das passiert auf deinem Gerät und dauert ein paar Sekunden länger. Die App kann sich irren. Versteht sie zu wenig, wähle unter Einstellungen > Ton und Stimme das genauere Sprachmodell.", "Compréhension sur iPhone : quand l'autre personne parle dans Conversation, l'application compare l'enregistrement aux phrases qu'elle connaît. Si elle est sûre, la phrase s'affiche tout de suite. En cas de doute, elle demande L'autre personne voulait dire… ? et tu touches la bonne phrase. Cela se passe sur ton appareil et prend quelques secondes de plus. L'application peut se tromper. Si elle comprend trop peu, choisis le modèle vocal plus précis dans Réglages > Son et voix."),
           m("Inspreken op de iPhone: je kunt meteen praten zodra de opname loopt, ook als het spraakmodel nog laadt. De app bewaart je opname en verwerkt hem daarna. In een gesprek zet de app het spraakmodel na elke vertaling alvast klaar. Alleen de eerste keer moet het model eerst helemaal geladen zijn.", "Speaking on iPhone: you can talk as soon as recording starts, even while the speech model is still loading. The app keeps your recording and processes it afterwards. During a conversation the app gets the speech model ready again after each translation. Only the first time does the model have to load completely first.", "Sprechen auf dem iPhone: Du kannst reden, sobald die Aufnahme läuft, auch wenn das Sprachmodell noch lädt. Die App behält deine Aufnahme und verarbeitet sie danach. In einem Gespräch stellt die App das Sprachmodell nach jeder Übersetzung schon wieder bereit. Nur beim ersten Mal muss das Modell zuerst ganz geladen sein.", "Parler sur iPhone : tu peux parler dès que l'enregistrement commence, même si le modèle vocal se charge encore. L'application garde ton enregistrement et le traite ensuite. Pendant une conversation, l'application prépare de nouveau le modèle vocal après chaque traduction. La première fois seulement, le modèle doit d'abord être entièrement chargé."),
           m("Start de app op de iPhone opnieuw tijdens het inspreken, dan is meestal het werkgeheugen vol. De app gaat dan vanzelf over op Minder geheugen gebruiken. Je vindt dit bij Instellingen > Geluid en stem.", "If the app restarts on your iPhone while you are speaking, the memory is usually full. The app then switches to Use less memory by itself. You can find this in Settings > Sound and voice.", "Startet die App auf dem iPhone beim Sprechen neu, ist meist der Arbeitsspeicher voll. Die App wechselt dann von selbst zu Weniger Speicher verwenden. Du findest das unter Einstellungen > Ton und Stimme.", "Si l'application redémarre sur ton iPhone pendant que tu parles, la mémoire est en général pleine. L'application passe alors d'elle-même à Utiliser moins de mémoire. Tu trouves cela dans Réglages > Son et voix.")] },
     { n: m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"),
@@ -7313,16 +7288,14 @@
     return w;
   }
 
-  // ---------- Gesprek: chat (links je gesprekspartner, rechts jij) en tolkmodus ----------
-  // De tolkmodus is alleen bereikbaar via het tabblad Gesprek (knop bovenaan deze pagina).
+  // ---------- Gesprek: links de ander, rechts jij ----------
   var G_BCP = { nl: "nl-NL", en: "en-GB", de: "de-DE", fr: "fr-FR", es: "es-ES" };
   var G_WH = { nl: "dutch", en: "english", de: "german", fr: "french", es: "spanish" };
   // Korte aanwijzing voor de gesprekspartner, in de taal die die spreekt (de doeltaal van de app)
   var G_PARTNER_TIK = { es: "Toca y habla", de: "Tippen und sprechen", fr: "Touche et parle", en: "Tap and speak", nl: "Tik en spreek" };
   var G_PARTNER_WIE = { es: "Tú", de: "Du", fr: "Toi", en: "You", nl: "Jij" };
   function gDoelCode() { return (typeof DOELC !== "undefined" && DOELC) ? DOELC : "es"; }
-  function gMode() { return S.gMode === "tolk" ? "tolk" : (S.gMode === "oefen" ? "oefen" : "chat"); }
-  function gWho() { return S.gWho === "ik" ? "ik" : "partner"; }
+  function gMode() { return S.gMode === "oefen" ? "oefen" : "chat"; }
   // Voorlezen in je eigen taal (ingebouwde stem van het toestel)
   function speakEigen(text) {
     if (!text || !("speechSynthesis" in window)) return;
@@ -7348,7 +7321,7 @@
   }
   // Wat jij zegt (in je eigen taal) wordt naar de doeltaal vertaald en is jouw beurt rechts
   function samenWarn(bron, r) { var z = zekerheid(bron, r.nzOrig || r.text); return !!z && z.score < ZEKER_GRENS; }
-  // Regel onder een vertaling in chat en tolkmodus: vergelijken, terugvertaling en de andere mogelijkheid
+  // Regel onder een vertaling in Gesprek: vergelijken, terugvertaling en de andere mogelijkheid
   function samenRegel(x, bron) {
     var d = el("div", "samen-regel");
     if (x.wacht) d.appendChild(el("div", "nl", L(m("Vertalingen vergelijken…", "Comparing translations…", "Übersetzungen werden verglichen…", "Comparaison des traductions…"))));
@@ -7540,7 +7513,7 @@
     var b = btn(bergKnopTekst(), "small berg-dl", bergDownload); b.disabled = BERG.staat().status === "bezig"; d.appendChild(b); return d;
   }
   // Je zin lukte niet: hij blijft in het tekstvak staan, met zinnen die erop lijken en de download
-  function gMislukt(raw) { S.gMis = raw; S.note = T("Deze zin kan ik nog niet grammaticaal vertalen. Probeer een eenvoudiger zin."); if (gMode() === "tolk") S.tTekst = raw; else S.gTekst = raw;
+  function gMislukt(raw) { S.gMis = raw; S.note = T("Deze zin kan ik nog niet grammaticaal vertalen. Probeer een eenvoudiger zin."); S.gTekst = raw;
     setTimeout(function () { var e = document.querySelector("#view .bad, main .bad"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "center" }); }, 60); }
   function gMisBlok() {
     if (!S.gMis || !S.note) { S.gMis = null; return null; }
@@ -7555,9 +7528,9 @@
   // Antwoord met een open plek ("Ik kom uit …"): eerst aanvullen in het tekstvak
   function gOpen(o) {
     if (!o || !o.m || !/…/.test(o.es) || !/…/.test(L(o.m) || "")) return false;
-    var tekst = L(o.m), tolk = gMode() === "tolk"; S.gVul = { es: o.es, m: tekst }; S.note = ""; S.gMis = null;
-    if (tolk) S.tTekst = tekst; else { S.gWho = "ik"; S.gTekst = tekst; }
-    render(); var i = document.getElementById(tolk ? "tIn" : "gIn"); if (i) { i.focus(); var p = tekst.indexOf("…"); try { i.setSelectionRange(p, p + 1); } catch (e) {} if (i.scrollIntoView) i.scrollIntoView({ block: "nearest" }); }
+    var tekst = L(o.m); S.gVul = { es: o.es, m: tekst }; S.note = ""; S.gMis = null;
+    S.gTekst = tekst; S.gOndOpen = false;
+    render(); var i = document.getElementById("gIn"); if (i) { i.focus(); var p = tekst.indexOf("…"); try { i.setSelectionRange(p, p + 1); } catch (e) {} if (i.scrollIntoView) i.scrollIntoView({ block: "nearest" }); }
     return true;
   }
   // Aangevuld met een naam, getal of plaats: de zin uit de lijst met jouw woord erin
@@ -7591,26 +7564,10 @@
   function viewGesprek() {
     if (S.gLeer && gMode() !== "oefen") return gLeerView();
     var out = el("div", "gsp");
-    // Keuze tussen chat en tolkmodus: alleen hier, op de pagina Gesprek
-    var seg = el("div", "gsp-seg");
-    seg.setAttribute("role", "tablist");
-    [["chat", "💬 " + T("Chat")], ["tolk", "🗣️ " + T("Tolkmodus")]].filter(function () { return gMode() !== "oefen"; }).forEach(function (x) {
-      var on = gMode() === x[0];
-      var b = btn(x[1], "gsp-tab" + (on ? " active" : ""), function () {
-        if (S.listening) stopMic();
-        S.gMode = x[0]; S.gDetail = null; S.teach = null; S.note = ""; S.gMis = null; S.gVul = null; render();
-      });
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", on ? "true" : "false");
-      seg.appendChild(b);
-    });
-    out.appendChild(seg);
     // De volledige uitleg staat achter het ?-knopje; hier één regel, alleen zolang het gesprek nog leeg is
     if (gMode() === "oefen") out.appendChild(el("div", "gsp-uitleg", T("Oefenen: je kiest een gesprek en reageert zoals je dat in het echt zou doen. Kies de reactie die het gesprek vooruit helpt.")));
-    else if (gMode() === "tolk" ? !(S.tolk || []).length : !S.convo.length) out.appendChild(el("div", "gsp-uitleg", gMode() === "tolk"
-      ? L(m("Spreek om de beurt, ieder in de eigen taal. De app leest de vertaling voor.", "Take turns, each in your own language. The app reads the translation aloud.", "Sprecht abwechselnd, jeder in seiner Sprache. Die App liest die Übersetzung vor.", "Parlez à tour de rôle, chacun dans sa langue. L'application lit la traduction."))
-      : L(m("Zet in wat de ander zegt. De app vertaalt en stelt antwoorden voor.", "Enter what the other person says. The app translates and suggests answers.", "Gib ein, was die andere Person sagt. Die App übersetzt und schlägt Antworten vor.", "Entre ce que dit l'autre. L'application traduit et propose des réponses."))));
-    out.appendChild(gMode() === "tolk" ? viewTolk() : (gMode() === "oefen" ? viewOefen() : viewChat()));
+    else if (!S.convo.length) out.appendChild(el("div", "gsp-uitleg", L(m("Tik op wie er praat. De app vertaalt en stelt antwoorden voor.", "Tap who is speaking. The app translates and suggests answers.", "Tippe auf die Person, die spricht. Die App übersetzt und schlägt Antworten vor.", "Touche la personne qui parle. L'application traduit et propose des réponses."))));
+    out.appendChild(gMode() === "oefen" ? viewOefen() : viewChat());
     return out;
   }
 
@@ -8708,139 +8665,188 @@
     return w;
   }
 
+  // ---------- Ronde 15: één gespreksscherm ----------
+  // Twee microfoons (De ander, Ik), één typvak, en elke zin is te verbeteren, opnieuw in te spreken of te verwijderen.
+  // De vertaling van wat de ander zegt voorlezen, als dat aanstaat: wacht op het vertaalmodel en leest niets voor bij twijfel
+  function gLeesAnder(zin) {
+    if (!store.get("gVoorlees", false)) return;
+    var v = gVertAnder(zin), sl = lang + "|" + zin, t0 = Date.now(), goed = function (t, mist, onz) { if (t && !onz && !(mist && mist.length) && !S.listening) speakEigen(t); };
+    if (v.soort === "vast" || !samenKan()) { var mi = []; if (v.soort === "eigen") try { mi = KERNWOORD.mist(zin, sitDoel(), v.text, lang); } catch (e) {} goed(v.text, mi); return; }
+    (function kijk() {
+      var k = G_ANDER[sl]; if (k) { goed(k.tekst, k.mist, k.onzeker); return; }
+      if (Date.now() - t0 < 20000 && S.convo.some(function (t) { return !t.me && t.es === zin; })) setTimeout(kijk, 250);
+    })();
+  }
+  // Een zin van de ander: nieuw, of in de plaats van een beurt die verkeerd verstaan was
+  function gAnderZegt(t, oud) {
+    var i = oud ? S.convo.indexOf(oud) : -1, nb = makeTurn(t); S.note = "";
+    if (i >= 0) S.convo[i] = nb; else S.convo.push(nb);
+    gLeesAnder(nb.es);
+  }
+  // Jouw zin opnieuw, op dezelfde plek. Lukt het vertalen niet, dan blijft de oude staan.
+  function gIkOpnieuw(raw, oud) {
+    var i = S.convo.indexOf(oud); if (i < 0) return gIkZegt(raw);
+    S.convo.splice(i, 1); var n = S.convo.length, ok = gIkZegt(raw);
+    S.convo.splice(i, 0, S.convo.length > n ? S.convo.pop() : oud);
+    return ok;
+  }
+  function gMicStart(wie, oud) {
+    S.gMicWie = wie; S.gDetail = null; S.gWijzig = null; S.teach = null;
+    if (wie === "ik") startMic({ zin: "eigen", bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { if (oud) gIkOpnieuw(t, oud); else gIkZegt(t); } });
+    else startMic({ zin: "doel", bcp: typeof DOELTAAL !== "undefined" ? DOELTAAL.cfg.bcp : "es-ES", wh: G_WH[gDoelCode()], onText: function (t) { gAnderZegt(herstelZin(t), oud); } });
+  }
+  function gMicKnop(wie, tekst) {
+    var bezig = S.listening && (S.gMicWie || "partner") === wie, code = (wie === "ik" ? lang : gDoelCode()).toUpperCase();
+    var b = btn(bezig ? "⏹ " + T("Stop") : "🎤 " + (tekst || (wie === "ik" ? T("Ik") : T("Gesprekspartner")) + " · " + code), "g-mic " + wie + (bezig ? " rec" : ""), function () {
+      if (S.listening) { stopMic(); return; }
+      gMicStart(wie);
+    });
+    b.disabled = !!S.listening && !bezig;
+    return b;
+  }
+  // Wie heeft dit getypt? Woorden die alleen in één van de twee talen bestaan, geven de doorslag; anders wie er aan de beurt is.
+  function gRaadWie(v) {
+    if (S.gVul) return "ik";
+    var p = 0; GESPREKHULP.sleutel(v).split(" ").forEach(function (w) { if (!w) return; var d = gBekend(w), e = gEigenWoord(w); if (e && !d) p++; else if (d && !e) p--; });
+    if (/[¿¡]/.test(v)) p -= 3;
+    if (p) return p > 0 ? "ik" : "partner";
+    var l = S.convo[S.convo.length - 1]; return l && !l.me ? "ik" : "partner";
+  }
+  function gVerstuur(wie, v) {
+    v = String(v || "").trim(); if (!v) return;
+    if (/…/.test(v)) { S.note = L(m("Vul eerst de open plek (…) in.", "Fill in the gap (…) first.", "Fülle zuerst die Lücke (…) aus.", "Complète d'abord le trou (…).")); S.gTekst = v; render(); return; }
+    S.note = ""; S.gTekst = "";
+    if (wie === "ik") { if (!gIkZegt(v)) { render(); return; } } else { S.gVul = null; S.gMis = null; gAnderZegt(v); }
+    render(); scrollGesprekEnd();
+  }
   function viewChat() {
-    var w = el("div", "chat");
-    var top = el("div", "chips chat-top");
-    if (S.convo.length) top.appendChild(btn(T("Wis gesprek"), "small", function () { S.convo = []; if (typeof SIT !== "undefined") SIT.wis(); S.chatStartTurn = null; S.note = ""; S.gDetail = null; render(); }));
-    if (S.convo.length >= 2) top.appendChild(gLeerKnop());
-    if (top.childNodes.length) w.appendChild(top);
+    var w = el("div", "chat"), leeg = !S.convo.length, laatste = leeg ? null : S.convo[S.convo.length - 1];
+    var balk = el("div", "chips g-balk"), vl = !!store.get("gVoorlees", false);
+    var b1 = btn((vl ? "✓ " : "") + "🔊 " + L(m("Voorlezen", "Read aloud", "Vorlesen", "Lire")), "small g-voorlees" + (vl ? " active" : ""), function () { store.set("gVoorlees", !vl); render(); });
+    b1.setAttribute("aria-label", L(m("Vertaling van de ander voorlezen", "Read the other person's translation aloud", "Übersetzung der anderen Person vorlesen", "Lire la traduction de l'autre"))); b1.setAttribute("aria-pressed", vl ? "true" : "false"); balk.appendChild(b1);
+    var b2 = btn((S.gFlip ? "✓ " : "") + "🔄 " + L(m("Omdraaien", "Turn", "Drehen", "Retourner")), "small g-flip" + (S.gFlip ? " active" : ""), function () { S.gFlip = !S.gFlip; render(); });
+    b2.setAttribute("aria-label", L(m("Omdraaien voor de ander", "Turn for the other person", "Für die andere Person drehen", "Retourner pour l'autre"))); b2.setAttribute("aria-pressed", S.gFlip ? "true" : "false"); balk.appendChild(b2);
+    w.appendChild(balk);
+    // Ligt de telefoon tussen jullie in: de laatste zin en een eigen knop, op zijn kop
+    if (S.gFlip) {
+      var boven = el("div", "g-boven"), dc = gDoelCode(); boven.appendChild(el("div", "g-boven-wie", G_PARTNER_WIE[dc] || ""));
+      boven.appendChild(el("div", "g-boven-zin", laatste ? laatste.es : "…")); boven.appendChild(gMicKnop("partner", G_PARTNER_TIK[dc])); w.appendChild(boven);
+    }
 
     var list = el("div", "chat-list");
-    if (!S.convo.length) list.appendChild(el("div", "note", T("Nog geen gesprek. Tik op de microfoon en zeg bijvoorbeeld ¿Qué tal?")));
     S.convo.forEach(function (t, ti) {
-      var mine = !!t.me;
-      var b = el("div", "chat-b " + (mine ? "me" : "partner"));
-      b.setAttribute("role", "button");
-      b.tabIndex = 0;
+      var mine = !!t.me, b = el("div", "chat-b " + (mine ? "me" : "partner"));
+      b.setAttribute("role", "button"); b.tabIndex = 0;
       b.setAttribute("aria-label", (mine ? T("Jij zei") : T("Gesprekspartner zei")) + ": " + t.es);
       var head = el("div", "chat-line");
-      head.appendChild(el("div", "chat-es", t.es));
-      head.appendChild(speakBtn(t.es));
+      head.appendChild(el("div", "chat-es", t.es)); head.appendChild(speakBtn(t.es));
       if (mine) head.appendChild(toonKnop(t.es, gVertaling(t) || "", !!(t.andere || t.auto)));
       b.appendChild(head);
       if (mine && t.maak && !t.wacht) { var au = gAuto(); au.textContent = T("automatisch"); au.className = "g-auto"; b.appendChild(au); }
       if (mine && (t.wacht || t.terug || gTwijfelIk(t))) b.appendChild(samenRegel(t, t.src));
       var tr = gVertaling(t);
-      if (!mine && !t.fixedM) { var bt = el("div", "chat-tr"); b.appendChild(bt); gVulAnder(bt, t.es, "chat-tr"); if (tr) vlagOp(b, [[t.es, tr]], "gesprek"); }
-      else if (tr) { b.appendChild(el("div", "chat-tr", tr)); vlagOp(b, [[t.es, tr]], "gesprek"); }
-      b.appendChild(el("div", "chat-meer", T("Tik voor uitleg")));
-      var open = function () { gOpgezocht(t); S.gDetail = ti; S.teach = null; render(); };
+      if (!mine && !t.fixedM) { var bt = el("div", "chat-tr"); b.appendChild(bt); gVulAnder(bt, t.es, "chat-tr"); }
+      else if (tr) b.appendChild(el("div", "chat-tr", tr));
+      var open = function () { gOpgezocht(t); store.set("gTipGezien", true); S.gDetail = ti; S.gWijzig = null; S.teach = null; render(); };
       b.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".speak")) return; open(); });
-      b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      b.addEventListener("keydown", function (e) { if (e.target === b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(); } });
       list.appendChild(b);
     });
-    var gKol = el("div", "chat-kol"), gRij = el("div", "chat-met-ond");
-    gKol.appendChild(list); gRij.appendChild(gKol); gRij.appendChild(gondStrook());
-    w.appendChild(gRij);
+    w.appendChild(list);
+    if (!leeg && !store.get("gTipGezien", false)) w.appendChild(el("div", "gsp-uitleg g-tip", L(m("Verkeerd verstaan? Tik op de zin om hem te verbeteren of te verwijderen.", "Heard it wrong? Tap the sentence to correct or delete it.", "Falsch verstanden? Tippe auf den Satz, um ihn zu verbessern oder zu löschen.", "Mal compris ? Touche la phrase pour la corriger ou la supprimer."))));
 
-    // Snelle antwoorden bij de laatste beurt van je gesprekspartner
-    var last = S.convo.length ? S.convo[S.convo.length - 1] : null;
-    if (last && !last.me && last.options && last.options.length) {
+    // Antwoorden op de laatste zin van de ander
+    if (laatste && !laatste.me && laatste.options && laatste.options.length) {
       var qa = el("div", "chat-snel");
-      qa.appendChild(el("div", "sec-title", last.help ? T("Kies wat je wilt vragen:") : T("Jij kunt zeggen")));
+      qa.appendChild(el("div", "sec-title", laatste.help ? T("Kies wat je wilt vragen:") : T("Jij kunt zeggen")));
       var rij = el("div", "snel-rij");
-      last.options.forEach(function (o) {
-        var c = el("button", "snel");
-        c.type = "button";
+      laatste.options.forEach(function (o) {
+        var c = el("button", "snel"); c.type = "button";
         c.appendChild(el("span", "snel-es", o.es));
-        var otr = o.m ? L(o.m) : ((esToLang(o.es) || {}).text || "");
-        if (otr) c.appendChild(el("span", "snel-tr", otr));
-        c.onclick = function () { gZeg(last, o); };
+        var otr = o.m ? L(o.m) : ((esToLang(o.es) || {}).text || ""); if (otr) c.appendChild(el("span", "snel-tr", otr));
+        c.onclick = function () { gZeg(laatste, o); };
         rij.appendChild(c);
       });
-      qa.appendChild(rij);
-      gKol.appendChild(qa);
-    } else if (last && last.me) {
-      gKol.appendChild(el("div", "chat-wacht", T("Laat je gesprekspartner antwoorden: kies Hij/zij zei en tik op de microfoon.")));
+      qa.appendChild(rij); w.appendChild(qa);
     }
-    if (last && !last.me && !last.fixedM && !gVertaling(last)) { var gdl = gDownload(); if (gdl) gKol.appendChild(gdl); }
-    var gPan = gondPaneel(); if (gPan) gKol.appendChild(gPan);
+    if (laatste && !laatste.me && !laatste.fixedM && !gVertaling(laatste)) { var gdl = gDownload(); if (gdl) w.appendChild(gdl); }
+    // Weet je niet wat je moet zeggen: onderwerpen om over door te praten
+    var ond = el("div", "g-ond"), ok = btn("💡 " + L(m("Onderwerp kiezen", "Choose a topic", "Thema wählen", "Choisir un sujet")), "small g-ond-knop" + (S.gOndOpen ? " active" : ""), function () { S.gOndOpen = !S.gOndOpen; if (!S.gOndOpen) gondState().open = null; render(); var p = document.querySelector(".g-ond"); if (p && p.scrollIntoView) p.scrollIntoView({ block: "center" }); });
+    ok.setAttribute("aria-expanded", S.gOndOpen ? "true" : "false"); ond.appendChild(ok);
+    if (S.gOndOpen) { ond.appendChild(gondStrook()); var gPan = gondPaneel(); if (gPan) ond.appendChild(gPan); }
+    w.appendChild(ond);
 
-    // Spraakmodel op de iPhone
     if (isIOS()) {
       if (S.whAsk) w.appendChild(whConsentCard());
       else if (store.get("whModel", null) && !WH.ready && !WH.pending && !ZUINIG) whLoadWithNote();
-      var ws = el("div", "note", S.whStatus || "");
-      ws.id = "whStatus";
-      if (!S.whStatus) ws.style.display = "none";
+      var ws = el("div", "note", S.whStatus || ""); ws.id = "whStatus"; if (!S.whStatus) ws.style.display = "none";
       w.appendChild(ws);
     }
     if (S.note) w.appendChild(el("div", "bad", S.note));
     if (S.note && S.whRapport) w.appendChild(whRapportKnop());
     var gkk = gkKaart(); if (gkk) w.appendChild(gkk);
     var gmb = gMisBlok(); if (gmb) w.appendChild(gmb);
-    var heeftSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-    if (!heeftSR && !isIOS()) w.appendChild(el("div", "note", T("Spraak hangt af van je browser. Het typvak werkt altijd.")));
+    if (!(window.SpeechRecognition || window.webkitSpeechRecognition) && !isIOS()) w.appendChild(el("div", "note", T("Spraak hangt af van je browser. Het typvak werkt altijd.")));
 
     // Invoer: altijd onderaan in beeld
-    var comp = el("div", "chat-comp");
-    var who = gWho();
-    var wrij = el("div", "who-rij");
-    wrij.setAttribute("role", "radiogroup");
-    wrij.setAttribute("aria-label", T("Wissel wie er spreekt"));
-    [["partner", "👤 " + T("Hij/zij zei")], ["ik", "🙋 " + T("Ik zeg")]].forEach(function (x) {
-      var on = who === x[0];
-      var wb = btn(x[1], "who-opt" + (on ? " active" : ""), function () {
-        if (S.listening) return;
-        S.gWho = x[0]; render();
-        var ni = document.getElementById("gIn"); if (ni) ni.focus();
-      });
-      wb.setAttribute("role", "radio");
-      wb.setAttribute("aria-checked", on ? "true" : "false");
-      wrij.appendChild(wb);
-    });
-    comp.appendChild(wrij);
-    var irij = el("div", "in-rij");
-    comp.appendChild(irij);
+    var comp = el("div", "chat-comp"), mics = el("div", "g-mics");
+    if (!S.gFlip) mics.appendChild(gMicKnop("partner"));
+    mics.appendChild(gMicKnop("ik")); comp.appendChild(mics);
     var inp = document.createElement("textarea");
-    inp.id = "gIn";
-    inp.rows = 1;
-    inp.className = "chat-in";
-    inp.placeholder = who === "ik" ? T("Wat wil je zeggen?") : T("Wat zei je gesprekspartner?");
-    inp.setAttribute("aria-label", inp.placeholder);
-    irij.appendChild(inp);
-    if (S.gTekst) { inp.value = S.gTekst; setTimeout(function () { if (inp.isConnected) { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight, 120) + "px"; } }, 0); }
-    inp.addEventListener("input", function () { S.gTekst = inp.value; });
-    var verstuur = function () {
-      var v = inp.value.trim();
-      if (!v) { if (who === "ik") S.note = T("Typ eerst iets."); render(); return; }
-      if (/…/.test(v)) { S.note = L(m("Vul eerst de open plek (…) in.", "Fill in the gap (…) first.", "Fülle zuerst die Lücke (…) aus.", "Complète d'abord le trou (…).")); S.gTekst = v; render(); return; }
-      S.note = ""; S.gTekst = "";
-      if (who === "ik") { if (!gIkZegt(v)) { render(); return; } }
-      else S.convo.push(makeTurn(v));
-      render();
-      scrollGesprekEnd();
-    };
-    inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); verstuur(); } });
-    inp.addEventListener("input", function () { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight, 120) + "px"; });
-    var sb = btn("➤", "send-btn", verstuur);
-    sb.title = T("Verwerk"); sb.setAttribute("aria-label", T("Verwerk"));
-    irij.appendChild(sb);
-    var mb = btn(S.listening ? "⏹" : "🎤", "mic-btn" + (S.listening ? " rec" : ""), function () {
-      if (S.listening) { stopMic(); return; }
-      if (who === "ik") startMic({ zin: "eigen", bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gIkZegt(t); } });
-      else startMic();
+    inp.id = "gIn"; inp.rows = 1; inp.className = "chat-in"; inp.placeholder = T("Of typ een zin"); inp.setAttribute("aria-label", inp.placeholder);
+    var irij = el("div", "in-rij"); irij.appendChild(inp); comp.appendChild(irij);
+    var wr = el("div", "g-stuur"), kn = {};
+    [["partner", "👤 " + T("Verstuur als gesprekspartner")], ["ik", "🙋 " + T("Verstuur als ik")]].forEach(function (x) {
+      kn[x[0]] = btn(x[1], "wie-knop " + x[0], function () { gVerstuur(x[0], inp.value); }); wr.appendChild(kn[x[0]]);
     });
-    mb.title = S.listening ? T("Stop") : T("Opnemen");
-    mb.setAttribute("aria-label", mb.title);
-    irij.appendChild(mb);
+    comp.appendChild(wr);
+    var maat = function () {
+      S.gTekst = inp.value; inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight, 120) + "px";
+      var v = inp.value.trim(); wr.hidden = !v; if (!v) return;
+      var g = gRaadWie(v); kn.ik.classList.toggle("active", g === "ik"); kn.partner.classList.toggle("active", g !== "ik");
+    };
+    inp.value = S.gTekst || ""; wr.hidden = !inp.value.trim(); setTimeout(function () { if (inp.isConnected && inp.value) maat(); }, 0);
+    inp.addEventListener("input", maat);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); gVerstuur(gRaadWie(inp.value), inp.value); } });
     w.appendChild(comp);
-    if (isIOS() && store.get("whModel", null) && !S.whAsk && !S.listening) {
-      w.appendChild(btn(T("Spraakmodel wijzigen"), "small", function () { S.whAsk = true; render(); }));
+    if (!leeg) {
+      var einde = el("div", "chips g-einde");
+      if (S.convo.length >= 2) einde.appendChild(gLeerKnop());
+      einde.appendChild(btn(T("Wis gesprek"), "small g-wis", function () { S.convo = []; if (typeof SIT !== "undefined") SIT.wis(); S.chatStartTurn = null; S.note = ""; S.gDetail = null; S.gVul = null; S.gMis = null; S.gOndOpen = false; render(); }));
+      w.appendChild(einde);
     }
 
     if (S.gDetail !== null && S.gDetail !== undefined && S.convo[S.gDetail]) w.appendChild(gDetailSheet(S.convo[S.gDetail], S.gDetail));
     return w;
+  }
+  // Bovenaan de uitleg van een zin: verbeteren, opnieuw inspreken of verwijderen
+  function gActies(sh, t, ti) {
+    var dicht = function () { S.gDetail = null; S.gWijzig = null; S.teach = null; };
+    if (S.gWijzig === ti) {
+      var f = el("div", "g-wijzig"), i = document.createElement("textarea"); i.className = "chat-in"; i.rows = 2; i.value = t.me ? gVertaling(t) || t.es : t.es;
+      i.setAttribute("aria-label", L(m("Verbeter de zin", "Correct the sentence", "Satz verbessern", "Corriger la phrase"))); f.appendChild(i);
+      var r = el("div", "chips");
+      r.appendChild(btn(T("Opslaan"), "primary small g-opslaan", function () { var v = i.value.trim(); if (!v) return; dicht(); if (t.me) gIkOpnieuw(v, t); else gAnderZegt(v, t); render(); }));
+      r.appendChild(btn(T("Annuleer"), "small", function () { S.gWijzig = null; render(); })); f.appendChild(r); sh.appendChild(f);
+      setTimeout(function () { if (i.isConnected) { i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} } }, 50);
+      return;
+    }
+    var a = el("div", "chips g-acties");
+    a.appendChild(btn("✏️ " + L(m("Verbeteren", "Correct", "Verbessern", "Corriger")), "small g-verbeter", function () { S.gWijzig = ti; render(); }));
+    a.appendChild(btn("🎤 " + L(m("Opnieuw inspreken", "Record again", "Neu aufnehmen", "Réenregistrer")), "small g-opnieuw", function () { gMicStart(t.me ? "ik" : "partner", t); if (!S.listening) render(); }));
+    a.appendChild(btn("🗑️ " + L(m("Verwijderen", "Delete", "Löschen", "Supprimer")), "small g-weg", function () { S.convo.splice(ti, 1); dicht(); S.note = ""; if (!S.convo.length && typeof SIT !== "undefined") SIT.wis(); render(); }));
+    sh.appendChild(a);
+  }
+  // Instellingen > Geluid en stem (alleen op de iPhone): welk spraakmodel
+  function whInstelling() {
+    var r = document.getElementById("whKeusRij"); if (!r) return; r.hidden = !isIOS(); if (r.hidden) return;
+    r.innerHTML = ""; r.appendChild(el("div", "wh-kop", L(m("Spraakmodel: wat de app verstaat in Gesprek", "Speech model: what the app understands in Conversation", "Sprachmodell: was die App im Gespräch versteht", "Modèle vocal : ce que l'application comprend dans Conversation"))));
+    var n = el("p", "note"); n.hidden = true; n.setAttribute("role", "status");
+    var g = whKeuzeRij({ model: store.get("whModel", null) || "geen" }, function () {
+      store.set("whModel", g.querySelector("input:checked").value); if (!S.listening) whReset(); n.hidden = false;
+      n.textContent = L(m("Staat dit model nog niet op je telefoon, dan downloadt de app het bij de volgende opname. Gebruik bij voorkeur wifi.", "If this model isn't on your phone yet, the app downloads it at the next recording. Preferably use Wi-Fi.", "Ist dieses Modell noch nicht auf deinem Handy, lädt die App es bei der nächsten Aufnahme herunter. Am besten über WLAN.", "Si ce modèle n'est pas encore sur ton téléphone, l'application le télécharge au prochain enregistrement. De préférence en Wi-Fi."));
+    });
+    r.appendChild(g); r.appendChild(n);
   }
 
   // Paneel met alles over één bericht: vertaling, woord voor woord, andere manieren, aanleren
@@ -8862,6 +8868,7 @@
     line.appendChild(tx);
     line.appendChild(speakBtn(t.es));
     sh.appendChild(line);
+    gActies(sh, t, ti);
     sh.appendChild(el("div", "nl", T("Vertaling")));
     var trr = t.me ? { text: gVertaling(t) } : { text: gVertaling(t) };
     if (trr.text) sh.appendChild(el("div", "sentence-tr", trr.text));
@@ -8940,162 +8947,6 @@
     return bg;
   }
 
-  // ---------- Tolkmodus ----------
-  function gTolkZeg(who, text) {
-    text = String(text || "").trim();
-    if (!text) return;
-    var tr = null;
-    if (who === "partner") {
-      var r = gVertAnder(text);
-      tr = r.text || null;
-    } else {
-      var iv = gIngevuld(text), r2 = iv ? { text: iv, whole: true } : gVertaalIk(text); S.gVul = null; S.gMis = null;
-      tr = r2 && r2.text ? r2.text : null;
-    }
-    S.tolk = S.tolk || [];
-    var e = { who: who, src: text, tr: tr };
-    S.tolk.push(e);
-    var lukteNiet = function () { S.tolk.splice(S.tolk.indexOf(e), 1); gMislukt(text); render(); };
-    if (who === "ik" && samenKan() && (!tr || !gVast(r2))) {
-      var eigenTr = tr; e.wacht = true; e.bezig = !tr; S.note = "";
-      metTijd(samenVraag(text, eigenTr || "", !!eigenTr && samenWarn(text, r2)), eigenTr ? 5000 : 15000).then(function (k) {
-        e.wacht = false; e.bezig = false; e.tr = k.tekst; e.terug = k.terug; e.auto = k.eerst === "model"; e.onzeker = k.onzeker; e.vreemd = k.vreemd; e.mist = k.mist; if (k.staat === "verschil") e.andere = k.andere;
-        if (e.auto) e.berg = k.res;
-        if (!gTwijfelIk(e)) speak(e.tr); bergTolkVul(e);
-      }, function () { e.wacht = false; e.bezig = false; if (!eigenTr) { lukteNiet(); return; } Object.assign(e, gKeurIk(text, r2)); if (!gTwijfelIk(e)) speak(eigenTr); bergTolkVul(e); });
-      return;
-    }
-    if (who === "partner" && r.soort !== "vast" && samenKan()) {
-      // Het vertaalmodel op het toestel vult in of vergelijkt, en daarna leest de app voor
-      e.bezig = !tr; e.wacht = !!tr; S.note = "";
-      metTijd(gSamenAnder(text, tr || ""), tr ? 5000 : 15000).then(function (k) {
-        G_ANDER[lang + "|" + text] = k; e.bezig = e.wacht = false; e.tr = k.tekst; e.onzeker = k.onzeker; e.mist = k.mist; e.of = k.andere; e.maak = true; if (k.auto) e.berg = { text: k.tekst };
-        if (!gTwijfelIk(e)) speakEigen(e.tr); bergTolkVul(e);
-      }, function () { e.bezig = e.wacht = false; if (tr) speakEigen(tr); bergTolkVul(e); });
-      return;
-    }
-    if (who === "ik" && !tr) { S.tolk.splice(S.tolk.indexOf(e), 1); gMislukt(text); return; }
-    if (who === "ik") { Object.assign(e, gKeurIk(text, r2)); S.note = ""; if (!gTwijfelIk(e)) speak(tr); return; }
-    if (tr && r.soort === "eigen") { e.maak = true; try { e.mist = KERNWOORD.mist(text, sitDoel(), tr, lang); } catch (x) {} if (gTwijfelIk(e)) { S.note = ""; return; } }
-    S.note = "";
-    if (tr) { if (who === "partner") speakEigen(tr); else speak(tr); }
-  }
-  // Vult de vertaling in de lijst van de tolkmodus in, zonder de hele pagina opnieuw te tekenen
-  function bergTolkVul(e) {
-    var i = (S.tolk || []).indexOf(e);
-    var d = document.querySelector('[data-tolk-i="' + i + '"]');
-    if (!d) return;
-    var bb = d.parentNode.parentNode;
-    bb.parentNode.replaceChild(tolkVertaalRij(e, i), bb);
-  }
-  function tolkVertaalRij(e, i) {
-    var bb = el("div", "line-row");
-    var bt2 = el("div", "txt");
-    var tt = el("div", "tolk-tr " + (e.who === "partner" ? "tolk-eigen" : "es"), e.tr || (e.bezig ? T("Automatische vertaling wordt gemaakt…") : L(m("Dit kan ik nog niet vertalen.", "I can't translate this yet.", "Das kann ich noch nicht übersetzen.", "Je ne sais pas encore traduire ceci."))));
-    tt.setAttribute("data-tolk-i", String(i));
-    bt2.appendChild(tt);
-    if (e.berg) {
-      bt2.appendChild(bergLabel(e.berg));
-      var n = bergNoot(e.berg); if (n) bt2.appendChild(el("div", "note onzeker", n));
-    }
-    bb.appendChild(bt2);
-    if (e.tr) bb.appendChild(e.who === "partner" ? speakEigenBtn(e.tr) : speakBtn(e.tr));
-    if (e.tr && e.who !== "partner") bb.appendChild(toonKnop(e.tr, e.src, !!(e.andere || e.auto)));
-    if (e.tr && !e.bezig && !e.wacht && (e.maak || e.onzeker || e.berg)) { var ta = gAuto(); ta.textContent = T("automatisch"); ta.className = "g-auto"; bt2.appendChild(ta); }
-    if (e.who === "partner") {
-      if (e.of) bt2.appendChild(el("div", "g-of", L(m("Of:", "Or:", "Oder:", "Ou :")) + " " + e.of));
-      if (gTwijfelIk(e)) bt2.appendChild(el("div", "note onzeker", gLetAnder(e.mist)));
-    } else if (e.wacht || e.terug || gTwijfelIk(e)) bt2.appendChild(samenRegel(e, e.src));
-    return bb;
-  }
-  function viewTolk() {
-    var w = el("div", "tolk" + (S.tolkFlip ? " flip" : ""));
-    var doel = gDoelCode();
-    var log = S.tolk || [];
-    var laatste = log.length ? log[log.length - 1] : null;
-    var luistert = S.listening ? S.tolkWie : null;
-    function micKnop(who) {
-      var bezig = luistert === who;
-      var lbl = who === "partner"
-        ? (bezig ? "⏹ " + T("Stop") : "🎤 " + T("Gesprekspartner") + " · " + doel.toUpperCase())
-        : (bezig ? "⏹ " + T("Stop") : "🎤 " + T("Ik") + " · " + lang.toUpperCase());
-      var b = btn(lbl, "tolk-mic " + who + (bezig ? " rec" : ""), function () {
-        if (S.listening) { stopMic(); return; }
-        S.tolkWie = who;
-        if (who === "partner") startMic({ zin: "doel", bcp: (typeof DOELTAAL !== "undefined" ? DOELTAAL.cfg.bcp : "es-ES"), wh: G_WH[doel], onText: function (t) { gTolkZeg("partner", herstelZin(t)); } });
-        else startMic({ zin: "eigen", bcp: G_BCP[lang], wh: G_WH[lang], onText: function (t) { gTolkZeg("ik", t); } });
-      });
-      b.setAttribute("aria-label", lbl);
-      return b;
-    }
-    // Bovenkant voor de gesprekspartner, omgedraaid als de telefoon tussen jullie in ligt
-    if (S.tolkFlip) {
-      var boven = el("div", "tolk-boven");
-      boven.appendChild(el("div", "tolk-wie", G_PARTNER_WIE[doel] || ""));
-      var bt = laatste ? (laatste.who === "partner" ? laatste.src : (laatste.tr || "")) : "";
-      boven.appendChild(el("div", "tolk-groot", bt || "…"));
-      var pm = micKnop("partner");
-      if (!(luistert === "partner")) pm.textContent = "🎤 " + (G_PARTNER_TIK[doel] || "");
-      boven.appendChild(pm);
-      w.appendChild(boven);
-    }
-    var lijst = el("div", "tolk-lijst");
-    if (!log.length) lijst.appendChild(el("div", "note", T("Tik op jouw knop en spreek, of laat je gesprekspartner op de andere knop tikken.")));
-    log.forEach(function (e, li) {
-      var r = el("div", "tolk-r " + e.who);
-      r.appendChild(el("div", "nl", e.who === "partner" ? T("Gesprekspartner") : T("Ik")));
-      var a = el("div", "line-row");
-      var at = el("div", "txt");
-      at.appendChild(el("div", e.who === "partner" ? "es" : "tolk-eigen", e.src));
-      a.appendChild(at);
-      a.appendChild(e.who === "partner" ? speakBtn(e.src) : speakEigenBtn(e.src));
-      r.appendChild(a);
-      r.appendChild(tolkVertaalRij(e, li));
-      lijst.appendChild(r);
-    });
-    var tKol = el("div", "chat-kol"), tRij = el("div", "chat-met-ond");
-    tKol.appendChild(lijst);
-    if (laatste && laatste.who === "partner" && !laatste.tr && !laatste.bezig) { var tdl = gDownload(); if (tdl) tKol.appendChild(tdl); }
-    var tPan = gondPaneel(); if (tPan) tKol.appendChild(tPan);
-    tRij.appendChild(tKol); tRij.appendChild(gondStrook());
-    w.appendChild(tRij);
-    if (S.note) w.appendChild(el("div", "bad", S.note));
-    if (S.note && S.whRapport) w.appendChild(whRapportKnop());
-    var gkk = gkKaart(); if (gkk) w.appendChild(gkk);
-    var gmb = gMisBlok(); if (gmb) w.appendChild(gmb);
-    if (isIOS()) {
-      if (S.whAsk) w.appendChild(whConsentCard());
-      else if (store.get("whModel", null) && !WH.ready && !WH.pending && !ZUINIG) whLoadWithNote();
-      var ws = el("div", "note", S.whStatus || "");
-      ws.id = "whStatus";
-      if (!S.whStatus) ws.style.display = "none";
-      w.appendChild(ws);
-    }
-    var knoppen = el("div", "tolk-knoppen");
-    if (!S.tolkFlip) knoppen.appendChild(micKnop("partner"));
-    knoppen.appendChild(micKnop("ik"));
-    w.appendChild(knoppen);
-    // Typen kan altijd
-    var typ = el("div", "tolk-typ");
-    var ti = document.createElement("textarea");
-    ti.rows = 1; ti.className = "chat-in"; ti.id = "tIn";
-    ti.placeholder = T("Of typ een zin");
-    ti.setAttribute("aria-label", ti.placeholder);
-    if (S.tTekst) ti.value = S.tTekst;
-    ti.addEventListener("input", function () { S.tTekst = ti.value; });
-    typ.appendChild(ti);
-    var rij = el("div", "chips");
-    rij.appendChild(btn(T("Verstuur als ik"), "small", function () { var v = ti.value.trim(); if (!v) return; if (/…/.test(v)) { S.note = L(m("Vul eerst de open plek (…) in.", "Fill in the gap (…) first.", "Fülle zuerst die Lücke (…) aus.", "Complète d'abord le trou (…).")); render(); return; } S.tTekst = ""; gTolkZeg("ik", v); render(); scrollGesprekEnd(); }));
-    rij.appendChild(btn(T("Verstuur als gesprekspartner"), "small", function () { var v = ti.value.trim(); if (!v) return; if (/…/.test(v)) { S.note = L(m("Vul eerst de open plek (…) in.", "Fill in the gap (…) first.", "Fülle zuerst die Lücke (…) aus.", "Complète d'abord le trou (…).")); render(); return; } S.tTekst = ""; gTolkZeg("partner", v); render(); scrollGesprekEnd(); }));
-    typ.appendChild(rij);
-    w.appendChild(typ);
-    var opt = el("div", "chips tolk-opties");
-    opt.appendChild(btn((S.tolkFlip ? "✓ " : "") + T("Bovenkant omdraaien voor je gesprekspartner"), "small", function () { S.tolkFlip = !S.tolkFlip; render(); }));
-    if (log.length) opt.appendChild(btn(T("Wis gesprek"), "small", function () { S.tolk = []; S.note = ""; render(); }));
-    if (log.length >= 2) opt.appendChild(gLeerKnop());
-    w.appendChild(opt);
-    return w;
-  }
   // Aanleren: eerst uitleg en twee manieren om het na te gaan (vraag het na in de doeltaal, of controleer online)
   var G_VRAAG = { es: function (x) { return "¿Qué significa " + x + "?"; }, de: function (x) { return "Was bedeutet " + x + "?"; },
     fr: function (x) { return "Que veut dire " + x + " ?"; }, en: function (x) { return "What does " + x + " mean?"; }, nl: function (x) { return "Wat betekent " + x + "?"; } };
@@ -9648,7 +9499,7 @@
     b.title = label;
     b.setAttribute("aria-label", label);
     var out = document.getElementById("transOut");
-    if (S.listening) {
+    if (S.listening && S.tab !== "gesprek") {
       out.hidden = false;
       out.innerHTML = "";
       var lm = el("div", "bad listen-msg", "● " + L(m("Luistert naar Spaans… Daarna zie je het in Gesprek, met de vertaling.", "Listening for Spanish… Then you'll see it in Conversation, with the translation.", "Hört auf Spanisch… Danach siehst du es im Gespräch, mit Übersetzung.", "Écoute l'espagnol… Ensuite tu le vois dans Conversation, avec la traduction.")));
@@ -9660,6 +9511,7 @@
   }
 
   function render() {
+    document.body.classList.toggle("op-gesprek", S.tab === "gesprek" && gMode() !== "oefen");
     applyStatic();
     renderNav();
     var view = document.getElementById("view");
@@ -9749,7 +9601,7 @@
       punten.forEach(function (st) { ol.appendChild(el("li", "", L(st))); });
       k.appendChild(ol);
     }
-    var deelNaam = tab === "gesprek" ? { chat: "Gesprek: chat", tolk: "Gesprek: tolkmodus", oefen: "Gesprek: oefenen" }[gMode()] : null;
+    var deelNaam = tab === "gesprek" ? { chat: "Gesprek: een gesprek voeren", oefen: "Gesprek: oefenen" }[gMode()] : null;
     var deel = deelNaam ? pg.stappen.filter(function (sec) { return sec.t.nl === deelNaam; })[0] : null;
     if (deel) {
       var eigen = gidsUniek(punten.concat(deel.s.filter(mag))).slice(punten.length);
@@ -10048,7 +9900,7 @@
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); showTranslation(); }
     });
     document.getElementById("mbtn").onclick = function () {
-      if (S.listening) stopMic(); else startMic();
+      if (S.listening) stopMic(); else { S.gMicWie = "partner"; startMic(); }
     };
     var cb = document.getElementById("cbtn");
     if (cb) cb.onclick = function () { if (S.listening) stopMic(); if (S.tab === "camera" && camKlaar()) camKies(); else go("camera"); };
@@ -10109,7 +9961,7 @@
         sessionStorage.setItem("sp-reloaded", APP_VERSION);
       } catch (e) {}
       (function ververs() {
-        if (S.listening || S.whLoading || Object.keys(MERK).length || S.convo.length || (S.tolk && S.tolk.length) || S.ex || S.tab === "gesprek") { setTimeout(ververs, 5000); return; }
+        if (S.listening || S.whLoading || Object.keys(MERK).length || S.convo.length || S.ex || S.tab === "gesprek") { setTimeout(ververs, 5000); return; }
         window.location.reload();
       })();
     });

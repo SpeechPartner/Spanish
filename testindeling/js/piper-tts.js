@@ -119,7 +119,7 @@
   }
   // Knoppen die de microfoon aanzetten: daar géén stil geluid of stille stem starten. Op de iPhone kan dat
   // tegelijk met het aanzetten van de microfoon de opname verstoren (stilte of een afgebroken opname).
-  var MIC_KNOP = "#mbtn, .mic-btn, .tolk-mic, .opname-knop";
+  var MIC_KNOP = "#mbtn, .mic-btn, .g-mic, .g-opnieuw, .opname-knop";
   function ontgrendel(e) {
     var doel = e && e.target;
     if (doel && doel.closest && doel.closest(MIC_KNOP)) return;

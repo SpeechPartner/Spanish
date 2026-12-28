@@ -43,13 +43,13 @@ with sync_playwright() as p:
         pg.locator("#transOut .toon-knop").click(); check("niet gecontroleerd" in pg.inner_text("#toonGroot"), "onzekere vertaling: waarschuwing ook op het grote scherm"); pg.keyboard.press("Escape")
     pg.evaluate("() => { document.getElementById('transOut').hidden = true; }")
     # Gesprek
-    pg.evaluate(ZET, "S.tab='gesprek';S.gMode='chat';S.convo=[]")
+    pg.evaluate(ZET, "S.tab='gesprek';S.gMode='chat';S.convo=[];S.gOndOpen=true")
     g = pg.evaluate("() => { const k = [...document.querySelectorAll('.gond-knop')].map(b => b.getBoundingClientRect()), c = document.querySelector('.chat-comp').getBoundingClientRect(), t = [...document.querySelectorAll('.deel-tabs .sub-tab')].map(b => Math.round(b.getBoundingClientRect().top)); return { rij: new Set(k.map(r => Math.round(r.top))).size, n: k.length, onder: Math.max(...k.map(r => r.bottom)), comp: c.top, hoog: Math.min(...k.map(r => r.height)), tabs: new Set(t).size, uitleg: document.querySelectorAll('.gsp-uitleg').length }; }")
-    check(g["rij"] == 1 and g["n"] == 10 and g["onder"] < g["comp"] and g["hoog"] >= 44, "Gesprek: tien onderwerpen op één rij, niet achter de invoerbalk", g)
+    check(g["rij"] == 2 and g["n"] == 10 and g["onder"] < g["comp"] and g["hoog"] >= 44, "Gesprek: tien onderwerpen op twee rijen, niet achter de invoerbalk", g)
     check(g["tabs"] == 1, "Praten: Gesprek, Zinnen en Ik loop vast op één rij", g)
     pg.locator(".gond-knop").nth(9).click(); pg.wait_for_timeout(300); check(pg.locator(".gond-paneel .gond-zin").count() > 0, "ook het laatste onderwerp werkt")
     pg.fill("#gIn", "¿Cómo estás?"); pg.press("#gIn", "Enter"); pg.wait_for_timeout(500)
-    check(pg.locator(".gsp-uitleg").count() == 0 and pg.locator(".chat-b.partner").count() == 1, "uitlegregel weg zodra het gesprek loopt")
+    check(pg.locator(".gsp-uitleg:not(.g-tip)").count() == 0 and pg.locator(".chat-b.partner").count() == 1, "uitlegregel weg zodra het gesprek loopt")
     # Zinnen
     pg.evaluate(ZET, "S.tab='zinnen';S.zFilter=null;S.zinVast=false")
     s = pg.evaluate("() => { const e = document.querySelector('.sit-select'); return { groepen: [...e.querySelectorAll('optgroup')].map(o => [o.label, o.children.length]), n: e.options.length, eerst: document.querySelector('.z-filter .sub-tab').innerText }; }")

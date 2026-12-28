@@ -10,7 +10,7 @@ NEP_W="""()=>{const W0=window.Worker;window.LOG=[];window.Worker=function(u,o){i
 zin=lambda pg:pg.evaluate("()=>[...document.querySelectorAll('.chat-es')].map(e=>e.innerText.trim())")
 def spreek(pg,tekst,score):
     pg.evaluate("([t,s])=>{TEKST=t;SCORE=eval(s);LOG.length=0}",[tekst,score]); mic(pg); pg.wait_for_timeout(500)
-    if pg.evaluate("()=>document.querySelector('.chat-comp .mic-btn').innerText.trim()==='🎤'"): pg.wait_for_timeout(600); mic(pg)
+    if pg.evaluate("()=>document.querySelector('.chat-comp .g-mic.partner').innerText.startsWith('🎤')"): pg.wait_for_timeout(600); mic(pg)
     pg.wait_for_timeout(1500); mic(pg); pg.wait_for_timeout(1500)
 kaart=lambda pg:pg.evaluate("()=>{const k=document.querySelector('.bedoel-kaart');return k?{z:[...k.querySelectorAll('.bedoel-zin')].map(e=>e.innerText),t:k.innerText}:null}")
 J=json.dumps
@@ -32,13 +32,8 @@ with sync_playwright() as p:
     n=len(zin(pg)); r=pg.evaluate("([t,z])=>SP_KIES.oordeel([{z:z,g:-1.08},{z:'x',g:-2}],-0.8,t,-1.65).s",nee); check(r!="zeker","een ontkenning erbij wordt nooit vanzelf gekozen",r)
     h=pg.evaluate("()=>{const l=SP_KIES.lijst().map(x=>x.z);return [l.length,l.filter(z=>SP_KIES.herstel(z)!==z).slice(0,5)]}"); check(h[0]>600 and not h[1],"een bekende zin wordt nooit in een andere veranderd",h)
     # eigen beurt: geen keuze uit zinnen van de ander
-    pg.evaluate("()=>{document.querySelectorAll('.who-opt')[1].click()}"); spreek(pg,"hallo","(z,i)=>-1"); check(pg.evaluate("()=>LOG.length")==0,"bij je eigen beurt verandert er niets"); c.close()
+    pg.evaluate("([t,s])=>{TEKST=t;SCORE=eval(s);LOG.length=0}",["hallo","(z,i)=>-1"]); IK="()=>document.querySelector('.g-mic.ik').click()"; pg.evaluate(IK); pg.wait_for_timeout(1500); pg.evaluate(IK); pg.wait_for_timeout(1200); check(pg.evaluate("()=>LOG.length")==0,"bij je eigen beurt verandert er niets"); c.close()
     check(not er,"geen fouten in de app",er[:3])
-    # tolkmodus
-    c,pg=maak(b); pg.evaluate(NEP); pg.evaluate(NEP_W); naar(pg); pg.evaluate("()=>{SP_KIES.tolk()}"); pg.wait_for_timeout(600)
-    pg.evaluate("([t,s])=>{TEKST=t;SCORE=eval(s)}",[RUW,"(z,i)=>i===0?-1.3:z===%s?-1.1:-3"%J(Q)]); T_="()=>document.querySelector('.tolk-mic.partner').click()"; pg.evaluate(T_); pg.wait_for_timeout(500)
-    if pg.evaluate("()=>!document.querySelector('.tolk-mic.partner.rec')"): pg.wait_for_timeout(600); pg.evaluate(T_)
-    pg.wait_for_timeout(1500); pg.evaluate(T_); pg.wait_for_timeout(1500); r=pg.evaluate("()=>[...document.querySelectorAll('.tolk-r.partner .es')].map(e=>e.innerText)"); check(r==[Q],"ook in de tolkmodus kiest de app de bekende zin",r); c.close()
     # keuze van het spraakmodel
     c,pg=maak(b,whModel=None); r=pg.evaluate("()=>{const w=SP_KIES.offline();document.body.appendChild(w);const k=[...w.querySelectorAll('.wh-keuze input')],a=w.innerText;const v=[k.length,k[0].checked,/40 MB/.test(a)];k[1].click();return v.concat([/80 MB/.test(w.querySelector('.offline-rij').innerText),w.innerText])}"); check(r[0]==2 and r[1] and r[2] and r[3],"bij Klaar voor offline kies je zelf het spraakmodel",r)
     pg.evaluate(NEP_W); pg.evaluate("()=>{[...document.querySelectorAll('.offline-blok')].pop().querySelectorAll('[data-deel]').forEach(e=>{if(e.dataset.deel!=='spraak'&&e.checked)e.click()});[...document.querySelectorAll('.offline-blok')].pop().querySelector('.btn.primary').click()}"); pg.wait_for_timeout(800); check(pg.evaluate("k=>localStorage.getItem(k)",P+"whModel")=='"base"',"en die keuze wordt gebruikt",pg.evaluate("k=>localStorage.getItem(k)",P+"whModel")); c.close()

@@ -16,7 +16,7 @@ with sync_playwright() as p:
         k=lambda s:(pg.evaluate("s=>{[...document.querySelectorAll('.reinstall-note button')].forEach(b=>b.click());document.querySelector(s).click()}",s),pg.wait_for_timeout(200))
         k("#nav [data-deel=praten]"); k("[data-tab=gesprek]")
         wie=lambda e:pg.evaluate("e=>[...document.querySelectorAll('button')].find(b=>b.offsetParent&&b.innerText.startsWith(e)).click()",e)
-        def zeg(z): wie("👤"); pg.fill("#gIn",z); pg.press("#gIn","Enter"); pg.wait_for_timeout(60); return pg.evaluate("()=>({tr:[...document.querySelectorAll('.chat-tr')].filter(e=>!e.closest('.me')).pop()?.innerText||'',o:[...document.querySelectorAll('.snel')].map(e=>e.innerText.split('\\n'))})")
+        def zeg(z): pg.fill("#gIn",z); pg.evaluate("()=>document.querySelector('.wie-knop.partner').click()"); pg.wait_for_timeout(60); return pg.evaluate("()=>({tr:[...document.querySelectorAll('.chat-tr')].filter(e=>!e.closest('.me')).pop()?.innerText||'',o:[...document.querySelectorAll('.snel')].map(e=>e.innerText.split('\\n'))})")
         D=pg.evaluate("([d,t])=>{const T=['de','nl','en','fr','es'],i=T.indexOf(d)+1,j=T.indexOf(t)+1;return WKREACT.data().map(x=>[x[0][i],x[0][j],x[1].map(r=>r[i]),x[1].map(r=>r[2])])}",[DOEL,t])
         geen=[]; vert=[]; weinig=[]; dubbel=[]; prive=[]
         for z,v,a,nl in (D if t in("nl","en") else D[::6]):

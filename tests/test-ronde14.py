@@ -8,7 +8,7 @@ if(d.type==='load'){if(LAADFOUT>0){LAADFOUT--;f(300,{type:'error',phase:'load',m
 BEW="()=>caches.open('transformers-cache').then(c=>c.put('https://huggingface.co/onnx-community/whisper-tiny/resolve/main/x',new Response('x')))"; NIETBEW="()=>caches.delete('transformers-cache')"
 gb=lambda pg:pg.evaluate("()=>GB"); aantal=lambda pg:sum(x[0]=="nieuw" for x in gb(pg))
 zin=lambda pg:pg.evaluate("()=>[...document.querySelectorAll('.chat-es')].map(e=>e.innerText.trim())")
-neemt=lambda pg:pg.evaluate("()=>document.querySelector('.chat-comp .mic-btn').innerText.trim()!=='🎤'")
+neemt=lambda pg:pg.evaluate("()=>!document.querySelector('.chat-comp .g-mic.partner').innerText.startsWith('🎤')")
 stat=lambda pg:pg.evaluate("()=>{const e=document.getElementById('whStatus');return e&&e.offsetParent?e.innerText:''}")
 gehad=lambda pg:pg.evaluate("k=>localStorage.getItem(k)",P+"whGehad")
 with sync_playwright() as p:

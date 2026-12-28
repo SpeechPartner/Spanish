@@ -23,13 +23,13 @@ window.AudioContext=window.webkitAudioContext=C;window.MediaRecorder=undefined;O
 def naar(pg): pg.evaluate("()=>{[...document.querySelectorAll('.reinstall-note button')].forEach(b=>b.click());document.querySelector('#nav [data-deel=praten]').click();document.querySelector('[data-tab=gesprek]').click()}"); pg.wait_for_timeout(300)
 teken=lambda pg:json.loads(pg.evaluate("k=>localStorage.getItem(k)||'null'",P+"whBezig"))
 zuin=lambda pg:pg.evaluate("k=>localStorage.getItem(k)",P+"zuinig")
-mic=lambda pg:pg.evaluate("()=>document.querySelector('.chat-comp .mic-btn').click()")
+mic=lambda pg:pg.evaluate("()=>document.querySelector('.chat-comp .g-mic.partner').click()")
 klaar=lambda pg:pg.wait_for_function("()=>!/wordt nog geladen|Spraakmodel laden|still loading|Loading speech|verwerken|Processing/i.test([...document.querySelectorAll('.note,.bad,#whStatus')].filter(e=>e.offsetParent).map(e=>e.innerText).join(' '))",timeout=60000)
 with sync_playwright() as p:
     b=p.webkit.launch(headless=True); c,pg=maak(b); pg.evaluate(NEP); naar(pg); pg.wait_for_timeout(1500); klaar(pg); pg.wait_for_timeout(500)
     check(teken(pg) is None,"na het laden van het spraakmodel is er geen merkteken",teken(pg))
     pg.fill("#gIn",ZIN); pg.press("#gIn","Enter"); pg.wait_for_timeout(500); mic(pg); pg.wait_for_timeout(1200); t=teken(pg)
-    check(t and t["wat"]=="opname" and len(t["c"])==1 and pg.evaluate("()=>document.querySelector('.chat-comp .mic-btn').innerText.trim()")!="🎤","tijdens het opnemen staat er een merkteken met het gesprek",t)
+    check(t and t["wat"]=="opname" and len(t["c"])==1 and pg.evaluate("()=>document.querySelector('.chat-comp .g-mic.partner').innerText")[0]!="🎤","tijdens het opnemen staat er een merkteken met het gesprek",t)
     # de telefoon breekt de pagina af: het merkteken blijft staan (pagehide komt dan niet)
     bew=pg.evaluate("k=>localStorage.getItem(k)",P+"whBezig"); st=c.storage_state(); 
     pg.evaluate("()=>window.dispatchEvent(new Event('pagehide'))"); check(teken(pg) is None,"zelf sluiten tijdens een opname laat niets achter",teken(pg))
