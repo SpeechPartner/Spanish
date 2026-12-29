@@ -2972,27 +2972,31 @@
     return w;
   }
 
-  // ---------- Vastlopen ----------
+  // ---------- Vastlopen (ronde 19): eerst kiezen wat er aan de hand is, dan passende zinnen (js/vast.js) ----------
+  var VAST_NAAM = { begrijp: m("Ik begrijp het niet", "I don't understand", "Ich verstehe es nicht", "Je ne comprends pas"), woord: m("Ik weet het woord niet", "I can't find the word", "Mir fehlt das Wort", "Il me manque un mot"), tijd: m("Ik heb even tijd nodig", "I need a moment", "Ich brauche kurz Zeit", "J'ai besoin d'un instant"), fout: m("Zo bedoel ik het niet", "That's not what I mean", "So meine ich das nicht", "Ce n'est pas ça"), gevoel: m("Het wordt me te veel", "It's too much for me", "Es wird mir zu viel", "C'est trop pour moi"), stop: m("Pauze, hulp of stoppen", "Break, help or stop", "Pause, Hilfe oder Schluss", "Pause, aide ou arrêt") };
   function viewVastlopen() {
-    var w = el("div");
-    var idxs = STUCK.map(function (x, i) { return i; }).filter(function (i) { return !isUnderstood(STUCK[i].es); });
-    if (!idxs.length) idxs = STUCK.map(function (x, i) { return i; });
-    if (idxs.indexOf(S.stuck) < 0) S.stuck = idxs[0];
-    var cur = STUCK[S.stuck];
-    var big = el("div", "card big");
-    big.appendChild(el("div", "big-es", cur.es));
-    big.appendChild(el("div", "nl", L(cur.m)));
-    w.appendChild(big);
-    var row = el("div", "row");
-    row.appendChild(btn("🔊 " + T("Luister"), "primary", function () { speak(cur.es); }));
-    row.appendChild(btn(T("Andere zin"), "", function () {
-      var cand = idxs.filter(function (i) { return i !== S.stuck; });
-      if (cand.length) S.stuck = cand[Math.floor(Math.random() * cand.length)];
-      render();
-    }));
-    w.appendChild(row);
-    w.appendChild(el("h2", "", T("Zinnen")));
-    STUCK.forEach(function (it) { var c = phraseCard(it, null); if (c) w.appendChild(c); });
+    var w = el("div", "vast"), d = opdDoel(), g = VAST.filter(function (x) { return x.id === S.vastGroep; })[0] || VAST[0], u = store.get("vastU", true) !== false;
+    w.appendChild(el("div", "note", L(m("Wat is er aan de hand?", "What's going on?", "Was ist los?", "Que se passe-t-il ?"))));
+    var r = el("div", "vast-keus"); r.setAttribute("role", "group");
+    VAST.forEach(function (x) {
+      var b = btn("", "vast-tegel" + (x === g ? " active" : ""), function () { S.vastGroep = x.id; render(); });
+      b.appendChild(el("span", "vast-i", x.i)); b.appendChild(el("span", "", L(VAST_NAAM[x.id]))); b.setAttribute("data-vast", x.id); b.setAttribute("aria-pressed", x === g ? "true" : "false"); r.appendChild(b);
+    });
+    w.appendChild(r);
+    if (g.id === "gevoel") w.appendChild(el("div", "card vast-adem", L(m("Adem rustig in en uit. Je hoeft niet meteen te antwoorden.", "Breathe in and out calmly. You don't have to answer right away.", "Atme ruhig ein und aus. Du musst nicht sofort antworten.", "Respire calmement. Tu n'as pas besoin de répondre tout de suite."))));
+    if (VASTLOPEN.heeftU(g, d)) {
+      var s = subSeg([["je", L(m("Bekende", "Someone you know", "Bekannte Person", "Quelqu'un que tu connais"))], ["u", L(m("Onbekende (beleefd)", "Stranger (polite)", "Fremde Person (höflich)", "Inconnu (poli)"))]], u ? "u" : "je", function (k) { store.set("vastU", k === "u"); });
+      s.classList.add("vast-wie"); s.setAttribute("aria-label", L(m("Met wie praat je?", "Who are you talking to?", "Mit wem sprichst du?", "À qui parles-tu ?"))); w.appendChild(s);
+    }
+    var c = el("div", "wk-kaart me vast-kaart"), l = VASTLOPEN.zinnen(g, d, lang, u, L); c.appendChild(el("div", "sit-wie", g.i + " " + L(VAST_NAAM[g.id])));
+    l.forEach(function (z) {
+      var q = el("div", "wk-rij me"), t = el("button", "txt vast-zin"); t.type = "button";
+      t.appendChild(el("span", "es", z[0])); t.appendChild(el("span", "nl", z[1])); t.onclick = function () { toonGroot(z[0], z[1]); };
+      q.appendChild(t); q.appendChild(speakBtn(z[0])); q.appendChild(sterKnop(z[0], z[1])); c.appendChild(q);
+    });
+    vlagOp(c, l, "zinnen"); w.appendChild(c);
+    w.appendChild(el("div", "note", L(m("Tik op een zin om hem groot te laten zien aan de ander.", "Tap a sentence to show it large to the other person.", "Tippe auf einen Satz, um ihn der anderen Person groß zu zeigen.", "Touche une phrase pour la montrer en grand à l'autre."))));
+    if (g.id === "gevoel") w.appendChild(btn("🚨 " + L(m("Gevaar of medische hulp nodig? Ga naar Nood", "In danger or need medical help? Go to Emergency", "Gefahr oder medizinische Hilfe nötig? Zu Notfall", "Danger ou besoin d'un médecin ? Va à Urgence")), "small vast-nood", function () { go("nood"); window.scrollTo(0, 0); }));
     return w;
   }
 
@@ -5260,6 +5264,7 @@
       if (typeof SITUATIES !== "undefined") SITUATIES.forEach(function (s) { (s.r || []).forEach(rij); Object.keys(s.v || {}).forEach(function (i) { s.v[i].forEach(function (v) { rij([""].concat(v)); }); }); });
       if (typeof WERKWOORDEN !== "undefined") WERKWOORDEN.forEach(function (w) { w.z.forEach(rij); });
       if (typeof GESPREKHULP !== "undefined" && GESPREKHULP.data) GESPREKHULP.data.forEach(function (x) { x.z.forEach(function (r) { if (typeof r[T5.indexOf(d)] === "string") zet(r[T5.indexOf(d)], function () { return r[T5.indexOf(lang)] || r[2]; }); }); });
+      VAST.forEach(function (g) { g.z.forEach(function (z) { if (typeof z !== "string") [false, true].forEach(function (u) { zet(VASTLOPEN.tekst(z, d, d, lang, u), function () { return VASTLOPEN.tekst(z, lang, d, lang, u); }); }); }); });
       OEFEN.SCENES.forEach(function (sc) { Object.keys(sc.versies).forEach(function (v) { sc.versies[v].forEach(function (b) {
         if (b.p) zet(b.p, function () { return L(OEFEN.vertaling(b.p) || {}); });
         if (b.opts) { var g = opdGoed(b); if (g) zet(g.es, function () { return L(g.gl); }); }
@@ -7182,11 +7187,11 @@
           m("Per situatie (bij Praten > Zinnen): lees en beluister een heel gesprek uit 96 situaties, per thema, zoals station, restaurant en dokter.", "By situation (in Talk > Sentences): read and listen to a whole conversation from 96 situations, by theme, such as the station, a restaurant and the doctor.", "Nach Situation (unter Sprechen > Sätze): Lies und hör ein ganzes Gespräch aus 96 Situationen, nach Thema, zum Beispiel Bahnhof, Restaurant und Arzt.", "Par situation (dans Parler > Phrases) : lis et écoute une conversation entière parmi 96 situations, par thème, comme la gare, le restaurant et le médecin."),
           m("Situaties oefenen (bij Leren): de ander zegt iets en jij kiest wat je terugzegt.", "Practise situations (in Learn): the other person says something and you choose what to say back.", "Situationen üben (unter Lernen): Die andere Person sagt etwas und du wählst, was du antwortest.", "S'entraîner aux situations (dans Apprendre) : l'autre personne dit quelque chose et tu choisis ce que tu réponds.")] },
     { n: m("Vastlopen", "Stuck", "Hänger", "Bloqué"),
-      w: m("Wat je zegt als je even niets weet.", "What to say when you don't know what to say.", "Was du sagst, wenn dir nichts einfällt.", "Que dire quand tu ne sais plus quoi dire."),
-      k: [m("Een grote zin met luisterknop.", "A large sentence with a listen button.", "Ein großer Satz mit Hörknopf.", "Une grande phrase avec bouton d'écoute."),
+      w: m("Wat je zegt als je de ander niet begrijpt, een woord mist of het je even te veel wordt.", "What to say when you don't understand, can't find a word or it all gets too much.", "Was du sagst, wenn du die andere Person nicht verstehst, dir ein Wort fehlt oder es dir zu viel wird.", "Que dire quand tu ne comprends pas, qu'un mot te manque ou que c'est trop pour toi."),
+      k: [m("Kies wat er aan de hand is, bijvoorbeeld Ik begrijp het niet of Het wordt me te veel. Eronder staan zinnen die dan passen.", "Choose what's going on, for example I don't understand or It's too much for me. Suitable sentences appear below.", "Wähle, was los ist, zum Beispiel Ich verstehe es nicht oder Es wird mir zu viel. Darunter stehen passende Sätze.", "Choisis ce qui se passe, par exemple Je ne comprends pas ou C'est trop pour moi. Des phrases adaptées s'affichent en dessous."),
           m("Je vindt 🤔 Ik loop vast als vaste knop bij Praten, naast de tabjes.", "You'll find 🤔 I'm stuck as a fixed button in Talk, next to the tabs.", "Du findest 🤔 Ich hänge fest als festen Knopf bei Sprechen, neben den Reitern.", "Tu trouves 🤔 Je bloque comme bouton fixe dans Parler, à côté des onglets."),
-          m("'Andere zin' laat een nieuwe zin zien.", "'Another phrase' shows a new one.", "'Anderer Satz' zeigt einen neuen.", "« Autre phrase » en affiche une nouvelle."),
-          m("Onderaan staat de volledige lijst.", "The full list is at the bottom.", "Unten steht die vollständige Liste.", "La liste complète est en bas.")] },
+          m("Tik op een zin om hem groot te laten zien, of op 🔊 om hem te laten horen.", "Tap a sentence to show it large, or 🔊 to play it.", "Tippe auf einen Satz, um ihn groß zu zeigen, oder auf 🔊, um ihn abzuspielen.", "Touche une phrase pour l'afficher en grand, ou 🔊 pour l'écouter."),
+          m("Kies of je met een bekende of een onbekende praat. Bij een onbekende zijn de zinnen beleefd.", "Choose whether you're talking to someone you know or a stranger. With a stranger, the sentences are polite.", "Wähle, ob du mit einer bekannten oder fremden Person sprichst. Bei Fremden sind die Sätze höflich.", "Choisis si tu parles à quelqu'un que tu connais ou à un inconnu. Avec un inconnu, les phrases sont polies.")] },
     { n: m("Nood", "Emergency", "Notfall", "Urgence"),
       w: m("Zinnen en nummers voor een noodgeval, met een toonstand en de volgorde van een gesprek met de meldkamer.", "Sentences and numbers for an emergency, with a show mode and the order of a call with the emergency services.", "Sätze und Nummern für einen Notfall, mit einem Zeigemodus und dem Ablauf eines Notrufs.", "Des phrases et des numéros pour une urgence, avec un mode affichage et le déroulement d'un appel aux secours."),
       k: [m("De knop Nood staat altijd bovenaan. Op de pagina staan de spoednummers als eerste.", "The Emergency button is always at the top. The emergency numbers come first on the page.", "Der Knopf Notfall steht immer oben. Auf der Seite stehen die Notrufnummern zuerst.", "Le bouton Urgence est toujours en haut. Sur la page, les numéros d'urgence sont en premier."),

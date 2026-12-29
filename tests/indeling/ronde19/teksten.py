@@ -1,0 +1,20 @@
+# nl, en, de, fr, es
+G=dict(begrijp=["Ik begrijp het niet","I don't understand","Ich verstehe es nicht","Je ne comprends pas","No lo entiendo"],
+woord=["Ik weet het woord niet","I can't find the word","Mir fehlt das Wort","Il me manque un mot","Me falta la palabra"],
+tijd=["Ik heb even tijd nodig","I need a moment","Ich brauche kurz Zeit","J'ai besoin d'un instant","Necesito un momento"],
+fout=["Zo bedoel ik het niet","That's not what I mean","So meine ich das nicht","Ce n'est pas ça","No quiero decir eso"],
+gevoel=["Het wordt me te veel","It's too much for me","Es wird mir zu viel","C'est trop pour moi","Es demasiado para mí"],
+stop=["Pauze, hulp of stoppen","Break, help or stop","Pause, Hilfe oder Schluss","Pause, aide ou arrêt","Pausa, ayuda o parar"])
+VRAAG=["Wat is er aan de hand?","What's going on?","Was ist los?","Que se passe-t-il ?","¿Qué te pasa?"]
+TIK=["Tik op een zin om hem groot te laten zien aan de ander.","Tap a sentence to show it large to the other person.","Tippe auf einen Satz, um ihn der anderen Person groß zu zeigen.","Touche une phrase pour la montrer en grand à l'autre.","Toca una frase para enseñársela en grande a la otra persona."]
+ADEM=["Adem rustig in en uit. Je hoeft niet meteen te antwoorden.","Breathe in and out calmly. You don't have to answer right away.","Atme ruhig ein und aus. Du musst nicht sofort antworten.","Respire calmement. Tu n'as pas besoin de répondre tout de suite.","Respira con calma. No tienes que contestar enseguida."]
+NOOD=["Gevaar of medische hulp nodig? Ga naar Nood","In danger or need medical help? Go to Emergency","Gefahr oder medizinische Hilfe nötig? Zu Notfall","Danger ou besoin d'un médecin ? Va à Urgence","¿Peligro o necesitas un médico? Ve a Emergencia"]
+JE=["Bekende","Someone you know","Bekannte Person","Quelqu'un que tu connais","Conocido"]
+U=["Onbekende (beleefd)","Stranger (polite)","Fremde Person (höflich)","Inconnu (poli)","Desconocido (formal)"]
+WIE=["Met wie praat je?","Who are you talking to?","Mit wem sprichst du?","À qui parles-tu ?","¿Con quién hablas?"]
+# uitleg: (begin van oude Nederlandse tekst, nieuw)
+W=["Wat je zegt als je de ander niet begrijpt, een woord mist of het je even te veel wordt.","What to say when you don't understand, can't find a word or it all gets too much.","Was du sagst, wenn du die andere Person nicht verstehst, dir ein Wort fehlt oder es dir zu viel wird.","Que dire quand tu ne comprends pas, qu'un mot te manque ou que c'est trop pour toi.","Qué decir cuando no entiendes a la otra persona, te falta una palabra o es demasiado para ti."]
+H1=["Kies wat er aan de hand is, bijvoorbeeld Ik begrijp het niet of Het wordt me te veel. Eronder staan zinnen die dan passen.","Choose what's going on, for example I don't understand or It's too much for me. Suitable sentences appear below.","Wähle, was los ist, zum Beispiel Ich verstehe es nicht oder Es wird mir zu viel. Darunter stehen passende Sätze.","Choisis ce qui se passe, par exemple Je ne comprends pas ou C'est trop pour moi. Des phrases adaptées s'affichent en dessous.","Elige qué te pasa, por ejemplo No lo entiendo o Es demasiado para mí. Debajo aparecen frases adecuadas."]
+H2=["Tik op een zin om hem groot te laten zien, of op 🔊 om hem te laten horen.","Tap a sentence to show it large, or 🔊 to play it.","Tippe auf einen Satz, um ihn groß zu zeigen, oder auf 🔊, um ihn abzuspielen.","Touche une phrase pour l'afficher en grand, ou 🔊 pour l'écouter.","Toca una frase para mostrarla en grande o 🔊 para que suene."]
+H3=["Kies of je met een bekende of een onbekende praat. Bij een onbekende zijn de zinnen beleefd.","Choose whether you're talking to someone you know or a stranger. With a stranger, the sentences are polite.","Wähle, ob du mit einer bekannten oder fremden Person sprichst. Bei Fremden sind die Sätze höflich.","Choisis si tu parles à quelqu'un que tu connais ou à un inconnu. Avec un inconnu, les phrases sont polies.","Elige si hablas con un conocido o con un desconocido. Con un desconocido, las frases son formales."]
+ALLE=list(G.values())+[VRAAG,TIK,ADEM,NOOD,JE,U,WIE,W,H1,H2,H3]

@@ -737,3 +737,13 @@ body .opd-lees button.opd-w.opd-woord-mis:disabled { outline: 2px dashed current
 .hh-uit { margin-bottom: 4px; }
 .hh-vraag { margin: 6px 0 2px; font-weight: 600; opacity: .85; }
 .mz-noot { margin-top: 6px; }
+
+/* Ronde 19: Ik loop vast in groepen */
+.vast-keus { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
+body .vast-keus .btn.vast-tegel { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 52px; padding: 8px 10px; text-align: left; font-size: .9em; line-height: 1.2; white-space: normal; }
+.vast-tegel span:last-child { min-width: 0; overflow-wrap: anywhere; }
+body .vast-keus .btn.vast-tegel.active { background: var(--s, #b22234); color: var(--sInk, #fff); }
+.vast-i { font-size: 1.3em; flex: 0 0 auto; }
+body button.vast-zin { display: block; min-height: 44px; padding: 4px 0; margin: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.vast-zin span { display: block; }
+.vast-adem { font-weight: 700; }
