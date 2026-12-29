@@ -23,7 +23,7 @@ with sync_playwright() as p:
                 if is_(".terug-hub"): k(".terug-hub")
                 k(".lp-onderwerp[data-lp=%s]"%i)
             open_(); naar("cafe"); check(is_("[data-ex=nieuw] .ex-slot") and not is_("[data-ex=nieuw] .ex-start"),w+": op slot tot het oefengesprek gehaald is")
-            naar("hotel"); check(not is_("[data-ex=nieuw]") and is_("[data-ex=wending]"),w+": alleen bij de drie onderwerpen")
+            ids=pg.evaluate("()=>OEFEN.SCENES.map(s=>s.id)"); check(len(ids)==16 and sorted(ids)==sorted(pg.evaluate("()=>Object.keys(NIEUW.sit)")),w+": bij alle 16 onderwerpen",ids)
             pg.evaluate("P=>{const s={};OEFEN.SCENES.forEach(x=>{s[x.id]={n1:{keer:1,beste:100,gehaald:true}}});localStorage.setItem(P+'oefen',JSON.stringify(s))}",P); open_()
             def speel(i,modus):   # goed: alles goed; ander: andere goede zinnen; fout: alles fout
                 naar(i); k("[data-ex=nieuw] .ex-start"); let(i); N=pg.evaluate("i=>NIEUW.sit[i]",i); alt=pg.evaluate("d=>NIEUW.alt[d]",DOEL)
@@ -52,11 +52,14 @@ with sync_playwright() as p:
                 if naam=="iPhone" and modus=="goed" and taal=="nl": pg.screenshot(path="/tmp/r20_%s_%s_eind.png"%(DOEL,i),full_page=True)
                 k(".ex-klaar"); return "✓" in pg.inner_text("[data-ex=nieuw]")
             check(not speel("cafe","fout"),w+": alles fout is niet gehaald")
-            for i in ("cafe","station","betalen"): check(speel(i,"goed"),w+": %s goed gespeeld"%i); speel(i,"ander")
+            eerste=taal==("nl" if DOEL!="nl" else "en"); lijst=ids if naam=="computer" else ["cafe","hotel","praatjes"]
+            for i in lijst:
+                if not speel(i,"goed"): mis.append((i,"geen vinkje"))
+                if eerste: speel(i,"ander")
             check(not mis,w+": gesprekken compleet, andere goede zinnen tellen",mis[:3])
-            z=st("zelfZinnen") or []; check(len(z)==6,w+": zes eigen zinnen komen terug bij Vandaag",len(z))
+            z=st("zelfZinnen") or []; check(len(z)==2*len(lijst),w+": %d eigen zinnen komen terug bij Vandaag"%(2*len(lijst)),len(z))
             k("#nav [data-deel=leren]"); is_(".terug-hub") and k(".terug-hub"); pg.evaluate("()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📄')).click()"); pg.wait_for_timeout(80)
-            ov={"nl":"in een nieuwe situatie","en":"in a new situation","de":"neuen Situation","fr":"nouvelle situation","es":"situación nueva"}[taal]; check(pg.inner_text("#view").count(ov)==3,w+": in Mijn taaloverzicht",pg.inner_text("#view")[-300:])
+            ov={"nl":"in een nieuwe situatie","en":"in a new situation","de":"neuen Situation","fr":"nouvelle situation","es":"situación nueva"}[taal]; check(pg.inner_text("#view").count(ov)==len(lijst),w+": in Mijn taaloverzicht",pg.inner_text("#view")[-300:])
             c.close()
         b.close()
     check(not er,"geen fouten in de app",er[:3])

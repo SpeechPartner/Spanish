@@ -829,3 +829,52 @@ body.th-donker .btn.vlag.vlag.gemeld, body.th-nacht .btn.vlag.vlag.gemeld, body.
 body.th-ijs.th-ijs main h2, body.th-ijs.th-ijs #view h2 { color: #1f5f96; }
 body.th-ruimte.th-ruimte main h2, body.th-ruimte.th-ruimte #view h2 { color: #f4f1ff; }
 body.th-donker .gond-knop .gond-naam, body.th-nacht .gond-knop .gond-naam, body.th-ruimte .gond-knop .gond-naam, body.th-donker .gond-knop, body.th-nacht .gond-knop, body.th-ruimte .gond-knop { color: #f4f1ff; }
+
+/* Ronde 21: elk gesprek als chat, met tekstballonnen (Gesprek, oefengesprek, opdrachten, Nieuwe situatie, Per situatie, Per werkwoord) */
+body .chat-b, body .sit-b, body .wk-kaart:not(.vast-kaart) .wk-rij { --bal: var(--card, #fff); --rand: var(--ink-k, #161616); position: relative; box-sizing: border-box; width: fit-content; max-width: calc(100% - 52px); padding: 7px 12px; border: 2px solid var(--rand); border-radius: 18px; background: var(--bal); box-shadow: none; }
+body .chat-b.me { --bal: var(--s, #b22234); }
+body .sit-b.me, body .wk-kaart:not(.vast-kaart) .wk-rij.me { --bal: var(--acc-soft, #e4ebfa); }
+body .chat-b.partner, body .sit-b.partner, body .wk-kaart:not(.vast-kaart) .wk-rij.partner { margin-left: 7px; margin-right: auto; border-bottom-left-radius: 0; }
+body .chat-b.me, body .sit-b.me, body .wk-kaart:not(.vast-kaart) .wk-rij.me { margin-left: auto; margin-right: 7px; border-bottom-right-radius: 0; }
+/* staartje van de ballon: eerst de rand, dan de vulling erover */
+body .chat-b::before, body .chat-b::after, body .sit-b::before, body .sit-b::after, body .wk-kaart:not(.vast-kaart) .wk-rij::before, body .wk-kaart:not(.vast-kaart) .wk-rij::after { content: ""; position: absolute; bottom: -2px; width: 0; height: 0; border: 0 solid transparent; pointer-events: none; }
+body .chat-b.partner::before, body .sit-b.partner::before, body .wk-kaart:not(.vast-kaart) .wk-rij.partner::before { left: -9px; border-width: 0 0 13px 9px; border-bottom-color: var(--rand); }
+body .chat-b.partner::after, body .sit-b.partner::after, body .wk-kaart:not(.vast-kaart) .wk-rij.partner::after { left: -4px; bottom: 0; border-width: 0 0 8px 6px; border-bottom-color: var(--bal); }
+body .chat-b.me::before, body .sit-b.me::before, body .wk-kaart:not(.vast-kaart) .wk-rij.me::before { right: -9px; border-width: 0 9px 13px 0; border-bottom-color: var(--rand); }
+body .chat-b.me::after, body .sit-b.me::after, body .wk-kaart:not(.vast-kaart) .wk-rij.me::after { right: -4px; bottom: 0; border-width: 0 6px 8px 0; border-bottom-color: var(--bal); }
+/* compact: knoppen houden hun tikvlak van 44 px maar maken de ballon niet hoger */
+body .chat-b .chat-line { gap: 2px; align-items: center; }
+body .chat-b .chat-es { font-size: 17px; line-height: 1.3; }
+body .chat-b .speak.speak.speak.speak, body .sit-b .speak.speak.speak.speak, body .wk-kaart:not(.vast-kaart) .wk-rij .speak.speak.speak.speak { margin: -8px -8px -8px 0; }
+body .chat-b .speak + .speak.speak.speak.speak, body .sit-b .speak + .speak.speak.speak.speak, body .wk-kaart:not(.vast-kaart) .wk-rij .speak + .speak.speak.speak.speak { margin-left: 4px; }
+body .chat-b .chat-tr { margin-top: 1px; font-size: 14px; line-height: 1.3; opacity: .92; }
+body .sit-b .line-row { margin: 0; gap: 2px; }
+body .sit-b .sit-of { margin-top: 5px; padding-top: 5px; }
+body .chat-b .opd-wie { margin-bottom: 0; }
+/* afstand zoals in een chat */
+body .chat-list, body .sit-gesprek { gap: 9px; }
+body .sit-gesprek .sit-b { margin-top: 0; margin-bottom: 0; }
+body .chat-list > .partner + .partner, body .chat-list > .me + .me { margin-top: -4px; }
+body .opd .chat-b, body .ex .chat-b { margin-top: 0; margin-bottom: 9px; }
+/* het vlaggetje staat naast de ballon in plaats van op een eigen regel erin */
+body .chat-b > .vlag-rij, body .sit-b > .sit-wie .btn.vlag.vlag, body .wk-kaart:not(.vast-kaart) > .sit-wie .btn.vlag.vlag { position: absolute; top: 50%; margin: 0; width: 44px; height: 44px; min-width: 44px; padding: 0; transform: translateY(-50%); }
+body .chat-b > .vlag-rij .btn.vlag.vlag { width: 44px; height: 44px; min-width: 44px; margin: 0; padding: 0; }
+body .chat-b.partner > .vlag-rij, body .sit-b.partner > .sit-wie .btn.vlag.vlag { left: 100%; }
+body .chat-b.me > .vlag-rij, body .sit-b.me > .sit-wie .btn.vlag.vlag { right: 100%; }
+body .chat-b > .vlag-rij .btn.vlag.vlag.vlag, body .sit-b > .sit-wie .btn.vlag.vlag.vlag, body .wk-kaart:not(.vast-kaart) > .sit-wie .btn.vlag.vlag.vlag { color: var(--ink-k, #161616); opacity: 1; text-shadow: 0 0 3px var(--paper, #fff), 0 0 3px var(--paper, #fff), 0 0 5px var(--paper, #fff), 0 0 8px var(--paper, #fff); }
+/* wie er praat zie je aan de kant van de ballon; schermlezers lezen het nog voor */
+body .sit-b > .sit-wie, body .wk-kaart:not(.vast-kaart) > .sit-wie, body .wk-kaart:not(.vast-kaart) .wk-rij .sit-wie { height: 0; margin: 0; padding: 0; opacity: 1; font-size: 0; line-height: 0; overflow: visible; }
+body .sit-b > .sit-wie .btn.vlag, body .wk-kaart:not(.vast-kaart) > .sit-wie .btn.vlag { font-size: 14px; line-height: 1; }
+/* Per werkwoord: de zinnen staan los in ballonnen, zonder kaart eromheen */
+body .wk-kaart:not(.vast-kaart) { position: relative; display: flex; flex-direction: column; gap: 7px; margin: 0 0 18px; border: 0; border-radius: 0; background: none; overflow: visible; }
+body .wk-kaart:not(.vast-kaart) .wk-rij { gap: 2px; }
+body .wk-kaart:not(.vast-kaart) .wk-rij + .wk-rij { padding-top: 7px; border-top: 2px solid var(--rand); }
+body .wk-kaart:not(.vast-kaart) > .sit-wie .btn.vlag.vlag { top: 0; transform: none; }
+body .wk-kaart.partner:not(.vast-kaart) > .sit-wie .btn.vlag.vlag { right: 0; }
+body .wk-kaart.me:not(.vast-kaart) > .sit-wie .btn.vlag.vlag { left: 0; }
+/* Toon vertaling, Toon tekst en Vertaling: een rustige tekstknop */
+body #view .chat-b .btn.oef-vt, body #view .chat-b .btn.oef-lees, body #view .btn.ex-vertaal { min-height: 44px; margin: -9px 0 -13px; padding: 0; border: 0 !important; border-radius: 0; box-shadow: none !important; background: none !important; color: inherit !important; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+body #view .btn.ex-vertaal { margin: -10px 0 2px 20px; color: var(--ink-k, #161616) !important; }
+body #view .ex-vert { margin: -4px 0 10px 20px; }
+/* voorgestelde antwoorden in Gesprek: ook ballonnen */
+body .snel { padding: 7px 12px; border-width: 2px; border-radius: 18px 18px 0 18px; box-shadow: none; }

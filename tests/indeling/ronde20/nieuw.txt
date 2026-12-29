@@ -73,3 +73,315 @@ o.en|No, I don't need the bag. Thank you!|No, I don't want a bag. Thank you!
 o.de|Nein, ich brauche die Tüte nicht. Danke!|Nein, ich möchte keine Tüte. Danke!
 o.fr|Non, je n'ai pas besoin du sac. Merci !|Non, je ne veux pas de sac. Merci !
 o.es|No, no necesito la bolsa. ¡Gracias!|No, no quiero bolsa. ¡Gracias!
+[kennismaken] 1 2 4 0 3
+s|Je bent op een kookcursus. Een andere cursist praat met je.|You're at a cooking class. Another student talks to you.|Du bist in einem Kochkurs. Ein anderer Teilnehmer spricht mit dir.|Tu es à un cours de cuisine. Un autre élève te parle.|Estás en un curso de cocina. Otro alumno habla contigo.
+p|Hoi, is deze plek vrij?|Hi, is this place free?|Hallo, ist dieser Platz frei?|Salut, cette place est libre ?|Hola, ¿está libre este sitio?
+g|Ja, die is vrij.|Yes, it's free.|Ja, der ist frei.|Oui, elle est libre.|Sí, está libre.
+a|Ik fiets graag.|I like cycling.|Ich fahre gern Rad.|J'aime faire du vélo.|Me gusta andar en bici.
+b|Het is tien euro.|It's ten euros.|Das macht zehn Euro.|Ça fait dix euros.|Son diez euros.
+p|Dank je! Kook je vaak?|Thanks! Do you cook often?|Danke! Kochst du oft?|Merci ! Tu cuisines souvent ?|¡Gracias! ¿Cocinas a menudo?
+z|Ja, ik kook graag.|Yes, I like cooking.|Ja, ich koche gern.|Oui, j'aime cuisiner.|Sí, me gusta cocinar.
+o.nl|Ja, ik vind koken leuk.|Ja, ik hou van koken.
+o.en|Yes, I love cooking.|Yes, I like to cook.
+o.de|Ja, ich koche sehr gern.|Ja, Kochen macht mir Spaß.
+o.fr|Oui, j'adore cuisiner.|Oui, j'aime faire la cuisine.
+o.es|Sí, me encanta cocinar.|Sí, me gusta mucho cocinar.
+p|Leuk! Hoe heet je?|Great! What's your name?|Schön! Wie heißt du?|Super ! Tu t'appelles comment ?|¡Qué bien! ¿Cómo te llamas?
+g|Ik heet Robin. En jij?|My name is Robin. And you?|Ich heiße Robin. Und du?|Je m'appelle Robin. Et toi ?|Me llamo Robin. ¿Y tú?
+a|In mijn vrije tijd.|In my free time.|In meiner Freizeit.|Pendant mon temps libre.|En mi tiempo libre.
+b|Om negen uur.|At nine o'clock.|Um neun Uhr.|À neuf heures.|A las nueve.
+p|Ik heet Alex. Kom je altijd met de bus?|I'm Alex. Do you always come by bus?|Ich heiße Alex. Kommst du immer mit dem Bus?|Je m'appelle Alex. Tu viens toujours en bus ?|Me llamo Alex. ¿Vienes siempre en autobús?
+z|Nee, ik kom met de fiets.|No, I come by bike.|Nein, ich komme mit dem Rad.|Non, je viens à vélo.|No, vengo en bici.
+o.nl|Nee, ik kom op de fiets.|Nee, ik fiets altijd.
+o.en|No, I cycle here.|No, I always cycle.
+o.de|Nein, ich komme mit dem Fahrrad.|Nein, ich fahre immer mit dem Rad.
+o.fr|Non, je viens en vélo.|Non, je prends mon vélo.
+o.es|No, vengo en bicicleta.|No, siempre vengo en bici.
+[weg] 1 2 0 3 4
+s|Een toerist vraagt jou de weg naar het station.|A tourist asks you the way to the station.|Ein Tourist fragt dich nach dem Weg zum Bahnhof.|Un touriste te demande le chemin de la gare.|Un turista te pregunta cómo llegar a la estación.
+p|Pardon, weet u waar het station is?|Excuse me, do you know where the station is?|Entschuldigung, wissen Sie, wo der Bahnhof ist?|Pardon, vous savez où est la gare ?|Perdone, ¿sabe dónde está la estación?
+g|Ja, hier rechtdoor.|Yes, straight on from here.|Ja, hier geradeaus.|Oui, c'est tout droit.|Sí, todo recto.
+a|Waar is het museum?|Where is the museum?|Wo ist das Museum?|Où est le musée ?|¿Dónde está el museo?
+b|Nee, ik heb geen honger.|No, I'm not hungry.|Nein, ich habe keinen Hunger.|Non, je n'ai pas faim.|No, no tengo hambre.
+p|En daarna?|And after that?|Und danach?|Et après ?|¿Y después?
+z|Bij het stoplicht links.|Left at the traffic lights.|An der Ampel links.|Au feu, à gauche.|En el semáforo, a la izquierda.
+o.nl|Bij het stoplicht gaat u links.|Daarna links bij het stoplicht.
+o.en|At the traffic lights, go left.|Turn left at the traffic lights.
+o.de|An der Ampel gehen Sie links.|An der Ampel nach links.
+o.fr|À gauche au feu.|Au feu, tournez à gauche.
+o.es|A la izquierda en el semáforo.|En el semáforo, gire a la izquierda.
+p|Is het ver lopen?|Is it a long walk?|Ist es zu Fuß weit?|C'est loin à pied ?|¿Está lejos a pie?
+g|Nee, lopend is het tien minuten.|No, it's ten minutes on foot.|Nein, zu Fuß sind es zehn Minuten.|Non, c'est à dix minutes à pied.|No, a pie son diez minutos.
+a|Het is mooi weer.|The weather is nice.|Das Wetter ist schön.|Il fait beau.|Hace buen tiempo.
+b|Ja, met melk.|Yes, with milk.|Ja, mit Milch.|Oui, avec du lait.|Sí, con leche.
+p|Mijn koffer is zwaar. Gaat er ook een bus?|My suitcase is heavy. Is there a bus too?|Mein Koffer ist schwer. Fährt auch ein Bus?|Ma valise est lourde. Il y a aussi un bus ?|Mi maleta pesa mucho. ¿También hay un autobús?
+z|Ja, de bus stopt hier.|Yes, the bus stops here.|Ja, der Bus hält hier.|Oui, le bus s'arrête ici.|Sí, el autobús para aquí.
+o.nl|Ja, hier stopt de bus.|Ja, de bus komt hier.
+o.en|Yes, there's a bus from here.|Yes, the bus comes here.
+o.de|Ja, hier hält der Bus.|Ja, der Bus kommt hier.
+o.fr|Oui, il y a un bus ici.|Oui, le bus passe ici.
+o.es|Sí, aquí para el autobús.|Sí, el autobús pasa por aquí.
+[taxi] 1 2 3 0
+s|Je zit in de bus. Een vriend wacht op je en belt.|You're on the bus. A friend is waiting for you and calls.|Du sitzt im Bus. Ein Freund wartet auf dich und ruft an.|Tu es dans le bus. Un ami t'attend et t'appelle.|Estás en el autobús. Un amigo te espera y te llama.
+p|Hoi! Waar ben je?|Hi! Where are you?|Hallo! Wo bist du?|Salut ! Tu es où ?|¡Hola! ¿Dónde estás?
+g|In de bus. Er is veel verkeer.|On the bus. There's a lot of traffic.|Im Bus. Es ist viel Verkehr.|Dans le bus. Il y a beaucoup de circulation.|En el autobús. Hay mucho tráfico.
+a|Naar het hotel, alsjeblieft.|To the hotel, please.|Zum Hotel, bitte.|À l'hôtel, s'il te plaît.|Al hotel, por favor.
+b|Ik heb twee broers.|I have two brothers.|Ich habe zwei Brüder.|J'ai deux frères.|Tengo dos hermanos.
+p|Hoe lang duurt het nog?|How much longer will it take?|Wie lange dauert es noch?|Tu vas mettre encore combien de temps ?|¿Cuánto vas a tardar?
+z|Het duurt nog tien minuten.|It'll take ten more minutes.|Es dauert noch zehn Minuten.|Je vais mettre encore dix minutes.|Voy a tardar diez minutos.
+o.nl|Nog tien minuten.|Het duurt ongeveer tien minuten.
+o.en|Ten more minutes.|It will take about ten minutes.
+o.de|Noch zehn Minuten.|Es dauert ungefähr zehn Minuten.
+o.fr|Encore dix minutes.|Je mets encore dix minutes.
+o.es|Tardo diez minutos.|Unos diez minutos.
+p|De film begint om acht uur.|The film starts at eight.|Der Film fängt um acht Uhr an.|Le film commence à huit heures.|La película empieza a las ocho.
+g|Goed, ik kom op tijd aan.|Good, I'll arrive on time.|Gut, ich komme pünktlich an.|Bien, j'arrive à l'heure.|Bien, llego a tiempo.
+a|Hier is twintig euro.|Here's twenty euros.|Hier sind zwanzig Euro.|Voilà vingt euros.|Aquí tienes veinte euros.
+b|Met de kaart.|By card.|Mit Karte.|Par carte.|Con tarjeta.
+p|Ik moet nog kaartjes kopen. Moet ik opschieten?|I still have to buy tickets. Should I hurry?|Ich muss noch Karten kaufen. Muss ich mich beeilen?|Je dois encore acheter les billets. Je dois me dépêcher ?|Todavía tengo que comprar las entradas. ¿Tengo que correr?
+z|Nee, er is geen haast.|No, there's no hurry.|Nein, es hat keine Eile.|Non, ce n'est pas pressé.|No, no hay prisa.
+o.nl|Nee, we hebben geen haast.|Nee, je hebt geen haast.
+o.en|No, we're not in a hurry.|No, there's no rush.
+o.de|Nein, wir haben keine Eile.|Nein, du hast keine Eile.
+o.fr|Non, on n'est pas pressés.|Non, rien ne presse.
+o.es|No, no tenemos prisa.|No, no tengas prisa.
+[restaurant] 0 1 2 4 3
+s|Je helpt een avond mee in een restaurant. Er komt een gast binnen.|You're helping out in a restaurant for an evening. A guest comes in.|Du hilfst einen Abend in einem Restaurant aus. Ein Gast kommt herein.|Tu donnes un coup de main dans un restaurant. Un client entre.|Ayudas una noche en un restaurante. Entra un cliente.
+p|Goedenavond. Heeft u een tafel vrij?|Good evening. Do you have a table free?|Guten Abend. Haben Sie einen Tisch frei?|Bonsoir. Vous avez une table libre ?|Buenas noches. ¿Tiene una mesa libre?
+g|Ja. Voor hoeveel personen?|Yes. For how many people?|Ja. Für wie viele Personen?|Oui. Pour combien de personnes ?|Sí. ¿Para cuántas personas?
+a|Een fles water, alstublieft.|A bottle of water, please.|Eine Flasche Wasser, bitte.|Une bouteille d'eau, s'il vous plaît.|Una botella de agua, por favor.
+b|Nee, het regent niet.|No, it isn't raining.|Nein, es regnet nicht.|Non, il ne pleut pas.|No, no llueve.
+p|Voor vier. Mogen we de kaart zien?|For four. Can we see the menu?|Für vier. Können wir die Karte sehen?|Pour quatre. On peut voir la carte ?|Para cuatro. ¿Podemos ver la carta?
+z|Natuurlijk, hier is de kaart.|Of course, here's the menu.|Natürlich, hier ist die Karte.|Bien sûr, voici la carte.|Claro, aquí tienen la carta.
+o.nl|Ja, hier is de kaart.|Natuurlijk, hier heeft u de kaart.
+o.en|Sure, here's the menu.|Yes, here is the menu.
+o.de|Ja, hier ist die Karte.|Gern, hier ist die Karte.
+o.fr|Oui, voici la carte.|Bien sûr, voilà la carte.
+o.es|Sí, aquí está la carta.|Claro, aquí tiene la carta.
+p|Wat is de dagschotel?|What's the dish of the day?|Was ist das Tagesgericht?|Quel est le plat du jour ?|¿Cuál es el plato del día?
+g|Vandaag is het vis met rijst.|Today it's fish with rice.|Heute ist es Fisch mit Reis.|Aujourd'hui, c'est du poisson avec du riz.|Hoy es pescado con arroz.
+a|Voor twee personen.|For two people.|Für zwei Personen.|Pour deux personnes.|Para dos personas.
+b|Om kwart over acht.|At a quarter past eight.|Um Viertel nach acht.|À huit heures et quart.|A las ocho y cuarto.
+p|Klinkt goed. Dat nemen we.|Sounds good. We'll have that.|Klingt gut. Das nehmen wir.|Ça a l'air bon. On prend ça.|Suena bien. Pedimos eso.
+z|Prima. Wat wilt u drinken?|Great. What would you like to drink?|Prima. Was möchten Sie trinken?|Parfait. Qu'est-ce que vous prenez à boire ?|Muy bien. ¿Qué van a tomar?
+o.nl|Goed. Wat wilt u drinken?|En wat wilt u drinken?
+o.en|And what would you like to drink?|Great. What do you want to drink?
+o.de|Gut. Was möchten Sie trinken?|Und was möchten Sie trinken?
+o.fr|Parfait. Et comme boisson ?|Très bien. Qu'est-ce que vous voulez boire ?
+o.es|Muy bien. ¿Qué quieren tomar?|¿Y qué van a beber?
+[hotel] 3 2 0 1
+s|Je staat in de lobby van je hotel. Een reiziger vraagt je iets.|You're in the lobby of your hotel. A traveller asks you something.|Du stehst in der Lobby deines Hotels. Ein Reisender fragt dich etwas.|Tu es dans le hall de ton hôtel. Un voyageur te demande quelque chose.|Estás en el vestíbulo de tu hotel. Un viajero te pregunta algo.
+p|Pardon, hoe laat is het ontbijt?|Excuse me, what time is breakfast?|Entschuldigung, wann gibt es Frühstück?|Pardon, le petit-déjeuner est à quelle heure ?|Perdone, ¿a qué hora es el desayuno?
+g|Van zeven tot tien.|From seven to ten.|Von sieben bis zehn.|De sept heures à dix heures.|De siete a diez.
+a|Ik heb een reservering.|I have a reservation.|Ich habe eine Reservierung.|J'ai une réservation.|Tengo una reserva.
+b|Ja, met de trein.|Yes, by train.|Ja, mit dem Zug.|Oui, en train.|Sí, en tren.
+p|Dank u. Is uw kamer rustig?|Thank you. Is your room quiet?|Danke. Ist Ihr Zimmer ruhig?|Merci. Votre chambre est calme ?|Gracias. ¿Su habitación es tranquila?
+z|Ja, mijn kamer is heel rustig.|Yes, my room is very quiet.|Ja, mein Zimmer ist sehr ruhig.|Oui, ma chambre est très calme.|Sí, mi habitación es muy tranquila.
+o.nl|Ja, de kamer is heel rustig.|Ja, ik heb een rustige kamer.
+o.en|Yes, the room is very quiet.|Yes, I have a quiet room.
+o.de|Ja, das Zimmer ist sehr ruhig.|Ja, ich habe ein ruhiges Zimmer.
+o.fr|Oui, la chambre est très calme.|Oui, j'ai une chambre calme.
+o.es|Sí, la habitación es muy tranquila.|Sí, tengo una habitación tranquila.
+p|Ik wil hier ook een kamer. Moet ik reserveren?|I'd like a room here too. Do I need to book?|Ich möchte hier auch ein Zimmer. Muss ich reservieren?|Je voudrais aussi une chambre ici. Il faut réserver ?|Yo también quiero una habitación aquí. ¿Hay que reservar?
+g|Ja, een reservering is beter.|Yes, a reservation is better.|Ja, eine Reservierung ist besser.|Oui, une réservation, c'est mieux.|Sí, es mejor con reserva.
+a|Is er wifi op de kamer?|Is there wifi in the room?|Gibt es WLAN im Zimmer?|Il y a le wifi dans la chambre ?|¿Hay wifi en la habitación?
+b|Dat is mijn zus.|That's my sister.|Das ist meine Schwester.|C'est ma sœur.|Es mi hermana.
+p|Wat heb ik nodig bij het inchecken?|What do I need when I check in?|Was brauche ich beim Einchecken?|De quoi est-ce que j'ai besoin à l'arrivée ?|¿Qué necesito para registrarme?
+z|U heeft uw paspoort nodig.|You need your passport.|Sie brauchen Ihren Pass.|Vous avez besoin de votre passeport.|Necesita su pasaporte.
+o.nl|Uw paspoort.|U moet uw paspoort laten zien.
+o.en|Your passport.|You have to show your passport.
+o.de|Ihren Pass.|Sie müssen Ihren Pass zeigen.
+o.fr|Votre passeport.|Il faut votre passeport.
+o.es|Su pasaporte.|Tiene que enseñar su pasaporte.
+[dokter] 3 2 1 0 4
+s|Je zoon is ziek. Je bent bij de apotheek.|Your son is ill. You're at the pharmacy.|Dein Sohn ist krank. Du bist in der Apotheke.|Ton fils est malade. Tu es à la pharmacie.|Tu hijo está enfermo. Estás en la farmacia.
+p|Goedemiddag. Wat heeft u nodig?|Good afternoon. What do you need?|Guten Tag. Was brauchen Sie?|Bonjour. De quoi avez-vous besoin ?|Buenas tardes. ¿Qué necesita?
+g|Een medicijn voor mijn zoon.|Medication for my son.|Ein Medikament für meinen Sohn.|Un médicament pour mon fils.|Un medicamento para mi hijo.
+a|Drie keer per dag.|Three times a day.|Dreimal am Tag.|Trois fois par jour.|Tres veces al día.
+b|Nee, ik kom lopend.|No, I came on foot.|Nein, ich komme zu Fuß.|Non, je viens à pied.|No, vengo a pie.
+p|Wat heeft hij?|What's wrong with him?|Was hat er?|Qu'est-ce qu'il a ?|¿Qué le pasa?
+z|Zijn keel doet pijn.|His throat hurts.|Sein Hals tut weh.|Il a mal à la gorge.|Le duele la garganta.
+o.nl|Hij heeft keelpijn.|Hij heeft pijn in zijn keel.
+o.en|He has a sore throat.|He's got a sore throat.
+o.de|Er hat Halsschmerzen.|Ihm tut der Hals weh.
+o.fr|Sa gorge lui fait mal.|Il a très mal à la gorge.
+o.es|Tiene dolor de garganta.|Le duele mucho la garganta.
+p|Heeft hij ook koorts?|Does he have a fever too?|Hat er auch Fieber?|Il a aussi de la fièvre ?|¿También tiene fiebre?
+g|Nee, hij heeft geen koorts.|No, he doesn't have a fever.|Nein, er hat kein Fieber.|Non, il n'a pas de fièvre.|No, no tiene fiebre.
+a|Dank u, dokter.|Thank you, doctor.|Danke, Frau Doktor.|Merci, docteur.|Gracias, doctora.
+b|Ja, met de bus.|Yes, by bus.|Ja, mit dem Bus.|Oui, en bus.|Sí, en autobús.
+p|Dit drankje is voor kinderen. Heeft u nog een vraag?|This medicine is for children. Do you have any questions?|Dieser Saft ist für Kinder. Haben Sie noch eine Frage?|Ce sirop est pour les enfants. Vous avez une question ?|Este jarabe es para niños. ¿Tiene alguna pregunta?
+z|Ja. Hoe vaak per dag?|Yes. How many times a day?|Ja. Wie oft am Tag?|Oui. Combien de fois par jour ?|Sí. ¿Cuántas veces al día?
+o.nl|Ja. Hoeveel keer per dag?|Hoe vaak moet hij het nemen?
+o.en|Yes. How often a day?|How often should he take it?
+o.de|Ja. Wie oft pro Tag?|Wie oft soll er ihn nehmen?
+o.fr|Oui. C'est combien de fois par jour ?|Il faut le prendre combien de fois ?
+o.es|Sí. ¿Cuántas veces por día?|¿Cuántas veces lo tiene que tomar?
+[afspraak] 2 0 1 4
+s|Een vriendin wil donderdag iets leuks doen.|A friend wants to do something fun on Thursday.|Eine Freundin möchte am Donnerstag etwas unternehmen.|Une amie veut faire une sortie jeudi.|Una amiga quiere hacer algo el jueves.
+p|Heb je donderdag tijd?|Do you have time on Thursday?|Hast du am Donnerstag Zeit?|Tu as le temps jeudi ?|¿Tienes tiempo el jueves?
+g|Nee, donderdag kan ik niet.|No, I can't on Thursday.|Nein, am Donnerstag kann ich nicht.|Non, jeudi, je ne peux pas.|No, el jueves no puedo.
+a|Mijn naam is Jansen.|My name is Jansen.|Mein Name ist Jansen.|Je m'appelle Jansen.|Me llamo Jansen.
+b|Twee kilo, alsjeblieft.|Two kilos, please.|Zwei Kilo, bitte.|Deux kilos, s'il te plaît.|Dos kilos, por favor.
+p|Jammer! Waarom niet?|What a pity! Why not?|Schade! Warum nicht?|Dommage ! Pourquoi ?|¡Qué pena! ¿Por qué no?
+z|Ik heb een afspraak bij de tandarts.|I have an appointment at the dentist.|Ich habe einen Termin beim Zahnarzt.|J'ai rendez-vous chez le dentiste.|Tengo una cita con el dentista.
+o.nl|Ik moet naar de tandarts.|Dan heb ik een afspraak bij de tandarts.
+o.en|I have a dentist appointment.|I have to go to the dentist.
+o.de|Ich muss zum Zahnarzt.|Da habe ich einen Termin beim Zahnarzt.
+o.fr|J'ai un rendez-vous chez le dentiste.|Je dois aller chez le dentiste.
+o.es|Tengo cita con el dentista.|Tengo que ir al dentista.
+p|O ja. Ik moet ook nog naar de tandarts.|Oh, I need to go to the dentist too.|Ach so. Ich muss auch mal zum Zahnarzt.|Ah oui. Moi aussi, je dois aller chez le dentiste.|Ah, claro. Yo también tengo que ir al dentista.
+g|Je kunt online een afspraak maken.|You can book an appointment online.|Du kannst online einen Termin machen.|Tu peux prendre rendez-vous en ligne.|Puedes pedir cita por internet.
+a|Goedemorgen, u spreekt met Sophie.|Good morning, this is Sophie speaking.|Guten Morgen, hier ist Sophie.|Bonjour, ici Sophie.|Buenos días, le atiende Sofía.
+b|Het is te klein.|It's too small.|Das ist zu klein.|C'est trop petit.|Es demasiado pequeño.
+p|Goed idee! En kun je vrijdag wel?|Good idea! And can you make it on Friday?|Gute Idee! Und kannst du am Freitag?|Bonne idée ! Et vendredi, tu peux ?|¡Buena idea! ¿Y el viernes puedes?
+z|Ja, vrijdag kan ik.|Yes, I can on Friday.|Ja, am Freitag kann ich.|Oui, vendredi, je peux.|Sí, el viernes puedo.
+o.nl|Ja, vrijdag is goed.|Ja, op vrijdag heb ik tijd.
+o.en|Yes, Friday is fine.|Yes, I have time on Friday.
+o.de|Ja, Freitag passt mir.|Ja, am Freitag habe ich Zeit.
+o.fr|Oui, vendredi, c'est bon.|Oui, j'ai le temps vendredi.
+o.es|Sí, el viernes me va bien.|Sí, el viernes tengo tiempo.
+[openingstijden] 4 0 1 2 3
+s|Je wilt met een vriend naar het zwembad. Hij heeft een paar vragen.|You want to go to the swimming pool with a friend. He has a few questions.|Du willst mit einem Freund ins Schwimmbad. Er hat ein paar Fragen.|Tu veux aller à la piscine avec un ami. Il a quelques questions.|Quieres ir a la piscina con un amigo. Tiene algunas preguntas.
+p|Is het zwembad zondag open?|Is the pool open on Sunday?|Hat das Schwimmbad am Sonntag geöffnet?|La piscine est ouverte dimanche ?|¿La piscina abre el domingo?
+g|Ja, zondag gaat het om tien uur open.|Yes, it opens at ten on Sunday.|Ja, am Sonntag öffnet es um zehn Uhr.|Oui, dimanche, elle ouvre à dix heures.|Sí, el domingo abre a las diez.
+a|Ik ben in het museum.|I'm at the museum.|Ich bin im Museum.|Je suis au musée.|Estoy en el museo.
+b|Ja, heel lekker.|Yes, very tasty.|Ja, sehr lecker.|Oui, c'est très bon.|Sí, está muy rico.
+p|En hoe laat gaat het dicht?|And what time does it close?|Und wann schließt es?|Et elle ferme à quelle heure ?|¿Y a qué hora cierra?
+z|Het gaat om zes uur dicht.|It closes at six.|Es schließt um sechs Uhr.|Elle ferme à six heures.|Cierra a las seis.
+o.nl|Om zes uur.|Het sluit om zes uur.
+o.en|At six o'clock.|It closes at six o'clock.
+o.de|Um sechs Uhr.|Es macht um sechs Uhr zu.
+o.fr|À six heures.|Elle ferme à dix-huit heures.
+o.es|A las seis.|Cierra a las seis de la tarde.
+p|Is de toegang gratis?|Is admission free?|Ist der Eintritt kostenlos?|L'entrée est gratuite ?|¿La entrada es gratis?
+g|Nee, de toegang kost vijf euro.|No, admission costs five euros.|Nein, der Eintritt kostet fünf Euro.|Non, l'entrée coûte cinq euros.|No, la entrada cuesta cinco euros.
+a|Ik wil nog iets weten.|I'd like to know something else.|Ich möchte noch etwas wissen.|Je voudrais savoir autre chose.|Quiero saber otra cosa.
+b|Nee, hij heet Tom.|No, his name is Tom.|Nein, er heißt Tom.|Non, il s'appelle Tom.|No, se llama Tom.
+p|En voor kinderen?|And for children?|Und für Kinder?|Et pour les enfants ?|¿Y para los niños?
+z|Voor kinderen is het gratis.|It's free for children.|Für Kinder ist es kostenlos.|C'est gratuit pour les enfants.|Para los niños es gratis.
+o.nl|Het is gratis voor kinderen.|Kinderen mogen gratis naar binnen.
+o.en|For children it's free.|Children get in for free.
+o.de|Es ist kostenlos für Kinder.|Kinder haben freien Eintritt.
+o.fr|Pour les enfants, c'est gratuit.|Les enfants ne paient pas.
+o.es|Es gratis para los niños.|Los niños entran gratis.
+[wonen] 0 1 3 2 4
+s|Je hebt een kamer te huur. Iemand komt kijken.|You have a room to rent. Someone comes to see it.|Du vermietest ein Zimmer. Jemand kommt, um es zu sehen.|Tu loues une chambre. Quelqu'un vient la visiter.|Alquilas una habitación. Alguien viene a verla.
+p|Hoi! Ik kom voor de kamer.|Hi! I'm here about the room.|Hallo! Ich komme wegen des Zimmers.|Salut ! Je viens pour la chambre.|¡Hola! Vengo por la habitación.
+g|Kom binnen. Dit is de kamer.|Come in. This is the room.|Komm rein. Das ist das Zimmer.|Entre. Voici la chambre.|Pasa. Esta es la habitación.
+a|Is internet ook inbegrepen?|Is internet included too?|Ist Internet auch inklusive?|Internet est compris aussi ?|¿Internet también está incluido?
+b|Nee, ik eet geen vlees.|No, I don't eat meat.|Nein, ich esse kein Fleisch.|Non, je ne mange pas de viande.|No, no como carne.
+p|Mooi! Hoeveel kost hij?|Nice! How much is it?|Schön! Wie viel kostet es?|Elle est bien ! Elle coûte combien ?|¡Qué bonita! ¿Cuánto cuesta?
+z|Driehonderd euro per maand.|Three hundred euros a month.|Dreihundert Euro im Monat.|Trois cents euros par mois.|Trescientos euros al mes.
+o.nl|Het is driehonderd euro per maand.|De kamer kost driehonderd euro per maand.
+o.en|It's three hundred euros a month.|It costs three hundred euros a month.
+o.de|Es kostet dreihundert Euro im Monat.|Das Zimmer kostet dreihundert Euro im Monat.
+o.fr|C'est trois cents euros par mois.|Elle coûte trois cents euros par mois.
+o.es|Son trescientos euros al mes.|Cuesta trescientos euros al mes.
+p|Is stroom inbegrepen?|Is electricity included?|Ist Strom inklusive?|L'électricité est comprise ?|¿La luz está incluida?
+g|Ja, stroom en water zijn inbegrepen.|Yes, electricity and water are included.|Ja, Strom und Wasser sind inklusive.|Oui, l'électricité et l'eau sont comprises.|Sí, la luz y el agua están incluidas.
+a|Mag ik de kamer zien?|Can I see the room?|Kann ich das Zimmer sehen?|Je peux voir la chambre ?|¿Puedo ver la habitación?
+b|Ja, met de trein.|Yes, by train.|Ja, mit dem Zug.|Oui, en train.|Sí, en tren.
+p|Ik wil hem graag. Wanneer kan ik erin?|I'd like to take it. When can I move in?|Ich nehme es gern. Wann kann ich einziehen?|Je la prends. Je peux emménager quand ?|Me la quedo. ¿Cuándo puedo entrar a vivir?
+z|Je kunt er op één mei in.|You can move in on the first of May.|Du kannst am ersten Mai einziehen.|Tu peux emménager le premier mai.|Puedes entrar el uno de mayo.
+o.nl|Op één mei.|Vanaf één mei kun je erin.
+o.en|On the first of May.|You can move in from the first of May.
+o.de|Am ersten Mai.|Ab dem ersten Mai.
+o.fr|Le premier mai.|À partir du premier mai.
+o.es|El uno de mayo.|A partir del uno de mayo.
+[uitnodiging] 1 3 2 4 0
+s|Jij geeft een etentje en nodigt een collega uit.|You're having a dinner and inviting a colleague.|Du machst ein Abendessen und lädst einen Kollegen ein.|Tu fais un dîner et tu invites un collègue.|Haces una cena e invitas a un compañero de trabajo.
+p|Hoi! Wat doe je dit weekend?|Hi! What are you doing this weekend?|Hallo! Was machst du am Wochenende?|Salut ! Tu fais quoi ce week-end ?|¡Hola! ¿Qué haces este fin de semana?
+g|Zaterdag geef ik een etentje. Kom je ook?|I'm having a dinner on Saturday. Will you come?|Am Samstag mache ich ein Abendessen. Kommst du auch?|Samedi, je fais un dîner. Tu viens ?|El sábado hago una cena. ¿Vienes?
+a|Bedankt voor de uitnodiging!|Thanks for the invitation!|Danke für die Einladung!|Merci pour l'invitation !|¡Gracias por la invitación!
+b|Nee, het is niet ver.|No, it isn't far.|Nein, es ist nicht weit.|Non, ce n'est pas loin.|No, no está lejos.
+p|Ja, leuk! Moet ik iets meenemen?|Yes, great! Should I bring something?|Ja, gern! Soll ich etwas mitbringen?|Oui, super ! J'apporte quelque chose ?|¡Sí, qué bien! ¿Llevo algo?
+z|Ja, kun je een toetje meenemen?|Yes, can you bring a dessert?|Ja, kannst du einen Nachtisch mitbringen?|Oui, tu peux apporter un dessert ?|Sí, ¿puedes traer un postre?
+o.nl|Ja, een toetje, graag.|Ja, wil je een toetje meenemen?
+o.en|Yes, a dessert, please.|Yes, could you bring a dessert?
+o.de|Ja, einen Nachtisch, bitte.|Ja, bring bitte einen Nachtisch mit.
+o.fr|Oui, un dessert, s'il te plaît.|Oui, apporte un dessert, s'il te plaît.
+o.es|Sí, un postre, por favor.|Sí, trae un postre, por favor.
+p|Goed. En iets te drinken?|OK. And something to drink?|Gut. Und etwas zu trinken?|D'accord. Et une boisson ?|Vale. ¿Y alguna bebida?
+g|Nee, drankjes heb ik al.|No, I already have drinks.|Nein, Getränke habe ich schon.|Non, j'ai déjà des boissons.|No, ya tengo bebidas.
+a|Op de derde verdieping.|On the third floor.|Im dritten Stock.|Au troisième étage.|En el tercer piso.
+b|Ik heb hoofdpijn.|I have a headache.|Ich habe Kopfschmerzen.|J'ai mal à la tête.|Me duele la cabeza.
+p|Mag mijn vriendin ook komen?|Can my girlfriend come too?|Darf meine Freundin auch kommen?|Ma copine peut venir aussi ?|¿Puede venir también mi novia?
+z|Natuurlijk, ik nodig haar ook uit.|Of course, I'm inviting her too.|Natürlich, ich lade sie auch ein.|Bien sûr, je l'invite aussi.|Claro, también la invito.
+o.nl|Ja, zij is ook uitgenodigd.|Natuurlijk, ze mag ook komen.
+o.en|Of course, she's invited too.|Sure, she can come too.
+o.de|Klar, sie ist auch eingeladen.|Natürlich, sie kann auch kommen.
+o.fr|Bien sûr, elle est invitée aussi.|Oui, elle peut venir aussi.
+o.es|Claro, ella también está invitada.|Claro, puede venir también.
+[toerist] 3 4 1 2 0
+s|Je bent terug van vakantie. Een collega vraagt hoe het was.|You're back from holiday. A colleague asks how it was.|Du bist aus dem Urlaub zurück. Eine Kollegin fragt, wie es war.|Tu reviens de vacances. Une collègue te demande comment c'était.|Has vuelto de vacaciones. Una compañera te pregunta qué tal.
+p|Hoi! Hoe was je vakantie?|Hi! How was your holiday?|Hallo! Wie war dein Urlaub?|Salut ! C'était comment, tes vacances ?|¡Hola! ¿Qué tal las vacaciones?
+g|Heel leuk! De stad was prachtig.|Great! The city was beautiful.|Sehr schön! Die Stadt war wunderschön.|Super ! La ville était magnifique.|¡Muy bien! La ciudad era preciosa.
+a|Kun je een foto van me maken?|Can you take a photo of me?|Kannst du ein Foto von mir machen?|Tu peux me prendre en photo ?|¿Me puedes hacer una foto?
+b|Ja, ik heb een pen.|Yes, I have a pen.|Ja, ich habe einen Stift.|Oui, j'ai un stylo.|Sí, tengo un bolígrafo.
+p|Wat was het mooiste?|What was the best part?|Was war am schönsten?|Qu'est-ce qui était le plus beau ?|¿Qué fue lo más bonito?
+z|De kathedraal was het mooiste.|The cathedral was the best part.|Die Kathedrale war am schönsten.|Le plus beau, c'était la cathédrale.|Lo más bonito fue la catedral.
+o.nl|Het mooiste was de kathedraal.|Ik vond de kathedraal het mooist.
+o.en|The best part was the cathedral.|I liked the cathedral best.
+o.de|Am schönsten war die Kathedrale.|Die Kathedrale hat mir am besten gefallen.
+o.fr|C'était la cathédrale.|J'ai préféré la cathédrale.
+o.es|La catedral fue lo más bonito.|Lo mejor fue la catedral.
+p|Heb je foto's gemaakt?|Did you take any photos?|Hast du Fotos gemacht?|Tu as pris des photos ?|¿Has hecho fotos?
+g|Ja, kijk, hier zijn de foto's.|Yes, look, here are the photos.|Ja, schau, hier sind die Fotos.|Oui, regarde, voilà les photos.|Sí, mira, aquí están las fotos.
+a|Waar kom je vandaan?|Where are you from?|Woher kommst du?|Tu viens d'où ?|¿De dónde eres?
+b|Nee, dank je, ik heb geen dorst.|No thanks, I'm not thirsty.|Nein danke, ich habe keinen Durst.|Non merci, je n'ai pas soif.|No, gracias, no tengo sed.
+p|Wat mooi! Moet ik er ook heen?|How beautiful! Should I go there too?|Wie schön! Soll ich auch mal hinfahren?|C'est beau ! Je devrais y aller aussi ?|¡Qué bonito! ¿Debería ir yo también?
+z|Ja, ik raad het je aan.|Yes, I recommend it.|Ja, ich kann es dir empfehlen.|Oui, je te le conseille.|Sí, te lo recomiendo.
+o.nl|Ja, het is een aanrader.|Ja, ik kan het je aanraden.
+o.en|Yes, I can recommend it.|Yes, I'd recommend it.
+o.de|Ja, ich empfehle es dir.|Ja, das kann ich dir empfehlen.
+o.fr|Oui, je te conseille d'y aller.|Oui, je te le recommande.
+o.es|Sí, lo recomiendo mucho.|Sí, te recomiendo ir.
+[praatjes] 2 4 1 0 3
+s|Je komt een collega tegen in de supermarkt.|You bump into a colleague at the supermarket.|Du triffst einen Kollegen im Supermarkt.|Tu croises un collègue au supermarché.|Te encuentras con un compañero de trabajo en el supermercado.
+p|Hé, hoi! Moet jij vandaag niet werken?|Hey, hi! Aren't you working today?|He, hallo! Musst du heute nicht arbeiten?|Tiens, salut ! Tu ne travailles pas aujourd'hui ?|¡Anda, hola! ¿No trabajas hoy?
+g|Nee, vandaag heb ik vrij.|No, I'm off today.|Nein, heute habe ich frei.|Non, aujourd'hui, je ne travaille pas.|No, hoy tengo el día libre.
+a|Dit is mijn verdieping.|This is my floor.|Das ist mein Stockwerk.|C'est mon étage.|Este es mi piso.
+b|Een retour, alsjeblieft.|A return, please.|Hin und zurück, bitte.|Un aller-retour, s'il te plaît.|Ida y vuelta, por favor.
+p|Lekker! Wat ga je doen?|Lucky you! What are you going to do?|Schön! Was machst du heute?|Super ! Tu vas faire quoi ?|¡Qué suerte! ¿Qué vas a hacer?
+z|Ik ga wandelen in het park.|I'm going for a walk in the park.|Ich gehe im Park spazieren.|Je vais me promener au parc.|Voy a dar un paseo por el parque.
+o.nl|Ik ga in het park wandelen.|Ik ga een wandeling maken in het park.
+o.en|I'm going to walk in the park.|I'm going to go for a walk in the park.
+o.de|Ich mache einen Spaziergang im Park.|Ich will im Park spazieren gehen.
+o.fr|Je vais me promener dans le parc.|Je vais faire une promenade au parc.
+o.es|Voy a pasear por el parque.|Voy a caminar por el parque.
+p|Is het buiten niet koud?|Isn't it cold outside?|Ist es draußen nicht kalt?|Il ne fait pas froid dehors ?|¿No hace frío fuera?
+g|Nee, het is juist warm.|No, it's quite hot.|Nein, es ist heiß.|Non, il fait chaud.|No, hace calor.
+a|Goedemorgen, buurvrouw!|Good morning, neighbour!|Guten Morgen, Frau Nachbarin!|Bonjour, voisine !|¡Buenos días, vecina!
+b|Het kost twaalf euro.|It costs twelve euros.|Das kostet zwölf Euro.|Ça coûte douze euros.|Cuesta doce euros.
+p|Geniet ervan! Fijne dag nog!|Enjoy! Have a nice day!|Viel Spaß! Einen schönen Tag noch!|Profites-en ! Bonne journée !|¡Que lo disfrutes! ¡Que tengas un buen día!
+z|Dank je, jij ook!|Thanks, you too!|Danke, gleichfalls!|Merci, toi aussi !|¡Gracias, igualmente!
+o.nl|Dank je wel, jij ook!|Jij ook, tot morgen!
+o.en|Thank you, you too!|You too, see you tomorrow!
+o.de|Danke, dir auch!|Gleichfalls, bis morgen!
+o.fr|Merci, à toi aussi !|Toi aussi, à demain !
+o.es|¡Igualmente, gracias!|¡Igualmente, hasta mañana!
+[sollicitatie] 3 1 0 2
+s|Het is je eerste werkdag. Een nieuwe collega praat met je.|It's your first day at work. A new colleague talks to you.|Es ist dein erster Arbeitstag. Eine neue Kollegin spricht mit dir.|C'est ton premier jour de travail. Une nouvelle collègue te parle.|Es tu primer día de trabajo. Una compañera nueva habla contigo.
+p|Hoi! Waar ga je werken?|Hi! Where will you be working?|Hallo! Wo arbeitest du?|Salut ! Tu vas travailler où ?|¡Hola! ¿Dónde vas a trabajar?
+g|Ik werk bij de receptie.|I work at reception.|Ich arbeite an der Rezeption.|Je travaille à la réception.|Trabajo en la recepción.
+a|Bedankt voor de uitnodiging.|Thank you for inviting me.|Danke für die Einladung.|Merci pour l'invitation.|Gracias por invitarme.
+b|Met tomaat en kaas.|With tomato and cheese.|Mit Tomate und Käse.|Avec de la tomate et du fromage.|Con tomate y queso.
+p|Leuk! Heb je ervaring?|Great! Do you have experience?|Schön! Hast du Erfahrung?|Super ! Tu as de l'expérience ?|¡Qué bien! ¿Tienes experiencia?
+z|Ja, ik heb twee jaar ervaring.|Yes, I have two years of experience.|Ja, ich habe zwei Jahre Erfahrung.|Oui, j'ai deux ans d'expérience.|Sí, tengo dos años de experiencia.
+o.nl|Ja, twee jaar.|Ja, ik heb al twee jaar ervaring.
+o.en|Yes, two years.|Yes, I have two years' experience.
+o.de|Ja, zwei Jahre.|Ja, ich habe schon zwei Jahre Erfahrung.
+o.fr|Oui, deux ans.|Oui, j'ai déjà deux ans d'expérience.
+o.es|Sí, dos años.|Sí, ya tengo dos años de experiencia.
+p|Waarom wilde je hier werken?|Why did you want to work here?|Warum wolltest du hier arbeiten?|Pourquoi tu voulais travailler ici ?|¿Por qué querías trabajar aquí?
+g|Ik wil veel leren.|I want to learn a lot.|Ich möchte viel lernen.|Je veux apprendre beaucoup de choses.|Quiero aprender mucho.
+a|Drie jaar in een hotel.|Three years in a hotel.|Drei Jahre in einem Hotel.|Trois ans dans un hôtel.|Tres años en un hotel.
+b|Ja, een grote koffie.|Yes, a large coffee.|Ja, einen großen Kaffee.|Oui, un grand café.|Sí, un café grande.
+p|Heb je nog vragen?|Do you have any questions?|Hast du noch Fragen?|Tu as des questions ?|¿Tienes alguna pregunta?
+z|Ja, hoe laat beginnen we?|Yes, what time do we start?|Ja, um wie viel Uhr fangen wir an?|Oui, on commence à quelle heure ?|Sí, ¿a qué hora empezamos?
+o.nl|Ja. Wanneer beginnen we?|Ja, hoe laat begint het werk?
+o.en|Yes. When do we start?|Yes, what time does work start?
+o.de|Ja. Wann fangen wir an?|Ja, wann beginnt die Arbeit?
+o.fr|Oui. À quelle heure est-ce qu'on commence ?|Oui, le travail commence à quelle heure ?
+o.es|Sí. ¿Cuándo empezamos?|Sí, ¿a qué hora empieza el trabajo?

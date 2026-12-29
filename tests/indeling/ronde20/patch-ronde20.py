@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Ronde 20 (29-12-2026): na het oefengesprek een nieuwe situatie met dezelfde woorden (Station, Café, Betalen).
+# Ronde 20 (29-12-2026): na het oefengesprek een nieuwe situatie met dezelfde woorden (alle 16 onderwerpen).
 import sys,os,json,re,shutil
 D=sys.argv[1]; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import teksten as t
 F=dict(A="js/app.js",N="js/content.js",C="css/app.css",X="index.html",S="sw.js"); T={k:open(os.path.join(D,p),encoding="utf8").read() for k,p in F.items()}

@@ -17,6 +17,7 @@ for x in open(H+"/nieuw.txt",encoding="utf8").read().split("\n"):
     else: assert k in "gabz" and k not in nu["b"][-1]; nu["b"][-1][k]=r
 for i,s in U.items():
     assert [sorted(b) for b in s["b"]]==[list("abgp"),["p","z"]]*2,i
-assert all(len(a)==6 for a in ALT.values())
+assert len(U)==16
+assert all(len(a)==32 and len({x[0] for x in a})==32 for a in ALT.values())
 open(H+"/nieuw.js","w",encoding="utf8").write("// Nieuwe situatie met dezelfde woorden (gemaakt door werk/ronde20/maak.py; pas nieuw.txt aan)\nvar NIEUW = "+json.dumps(dict(sit=U,alt=ALT),ensure_ascii=False,separators=(",",":"))+";\n")
 print("nieuw.js:",len(U),"gesprekken",os.path.getsize(H+"/nieuw.js"),"bytes")
