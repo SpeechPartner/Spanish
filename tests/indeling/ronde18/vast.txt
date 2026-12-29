@@ -1,0 +1,191 @@
+# hele zinnen: nl ; de ; en ; fr ; es   ( | = andere schrijfwijze die ook herkend wordt; de eerste wordt getoond )
+Dank u.|Dank u wel.|Dank u zeer.;Danke.|Danke schön.|Ich danke Ihnen.;Thank you.;Merci.|Je vous remercie.;Gracias.
+Laat maar.|Laat maar zitten.;Schon gut.|Lass gut sein.;Never mind.;Laisse tomber.|Ce n'est pas grave.;Déjalo.
+Dat valt mee.|Het valt mee.;Es ist halb so schlimm.;It's not that bad.;Ça va, ce n'est pas si terrible.;No es para tanto.
+Dat valt tegen.|Het valt tegen.;Das ist enttäuschend.;That's disappointing.;C'est décevant.;Es decepcionante.
+Ik kijk ernaar uit.|Ik kijk er naar uit.|Ik kijk er erg naar uit.;Ich freue mich darauf.;I'm looking forward to it.;Je m'en réjouis.;Tengo muchas ganas.
+Pas op!|Let op!|Kijk uit!;Vorsicht!|Pass auf!;Watch out!|Look out!|Be careful!;Attention !|Fais attention !;¡Cuidado!
+Doe maar rustig aan.|Rustig aan.|Doe rustig aan.;Immer mit der Ruhe.;Take it easy.;Doucement.|Vas-y doucement.;Tranquilo, sin prisa.|Con calma.
+Ik ben jarig.|Ik ben vandaag jarig.|Vandaag ben ik jarig.;Ich habe heute Geburtstag.|Ich habe Geburtstag.;It's my birthday today.|It's my birthday.|Today is my birthday.;C'est mon anniversaire aujourd'hui.|C'est mon anniversaire.;Hoy es mi cumpleaños.|Es mi cumpleaños.
+Ik ben morgen jarig.|Morgen ben ik jarig.;Ich habe morgen Geburtstag.;It's my birthday tomorrow.|Tomorrow is my birthday.;C'est mon anniversaire demain.;Mañana es mi cumpleaños.
+Ik kijk even rond.|Ik kijk alleen even rond.|Ik kijk alleen even.|Ik kijk alleen maar even.|Ik kijk gewoon even rond.;Ich schaue mich nur um.|Ich schaue nur.;I'm just looking.|I'm just looking around.|I'm just browsing.;Je regarde seulement.|Je regarde juste.|Je jette juste un œil.;Solo estoy mirando.
+Er is niemand thuis.|Niemand is thuis.;Es ist niemand zu Hause.|Niemand ist zu Hause.;There's nobody home.|Nobody is home.|There is nobody at home.;Il n'y a personne à la maison.;No hay nadie en casa.
+Ik denk er nog over na.|Ik denk erover na.|Ik denk er over na.;Ich denke noch darüber nach.|Ich denke darüber nach.;I'm still thinking about it.;J'y réfléchis encore.;Todavía lo estoy pensando.
+Ik hou je op de hoogte.|Ik houd je op de hoogte.;Ich halte dich auf dem Laufenden.;I'll keep you posted.|I'll keep you informed.;Je te tiens au courant.;Te mantengo al tanto.
+Ik hou u op de hoogte.|Ik houd u op de hoogte.;Ich halte Sie auf dem Laufenden.;I'll keep you informed.;Je vous tiens au courant.;Le mantengo al tanto.
+Beterschap!|Van harte beterschap.;Gute Besserung!;Get well soon!;Bon rétablissement !;¡Que te mejores!
+Beterschap met je moeder.;Gute Besserung für deine Mutter.;I hope your mother gets well soon.;Bon rétablissement à ta mère.;Que se mejore tu madre.
+Beterschap met je vader.;Gute Besserung für deinen Vater.;I hope your father gets well soon.;Bon rétablissement à ton père.;Que se mejore tu padre.
+Het weer is slecht.|Het is slecht weer.;Das Wetter ist schlecht.|Es ist schlechtes Wetter.;The weather is bad.;Il fait mauvais.|Le temps est mauvais.;Hace mal tiempo.|El tiempo es malo.
+Het weer is mooi.|Het is mooi weer.|Het is lekker weer.|Wat een mooi weer!;Das Wetter ist schön.|Es ist schönes Wetter.;The weather is nice.;Il fait beau.;Hace buen tiempo.
+Het weer is goed.|Het is goed weer.;Das Wetter ist gut.;The weather is good.;Il fait beau.|Le temps est bon.;Hace buen tiempo.
+Hoe is het weer?|Wat voor weer is het?|Hoe is het weer vandaag?;Wie ist das Wetter?|Wie ist das Wetter heute?;What's the weather like?|How is the weather?;Quel temps fait-il ?;¿Qué tiempo hace?
+Wat voor weer wordt het morgen?|Hoe wordt het weer morgen?;Wie wird das Wetter morgen?;What will the weather be like tomorrow?;Quel temps fera-t-il demain ?;¿Qué tiempo hará mañana?
+Er klopt iemand op de deur.|Er wordt op de deur geklopt.;Jemand klopt an die Tür.|Es klopft an der Tür.;Someone is knocking at the door.|Somebody is knocking on the door.;Quelqu'un frappe à la porte.;Alguien llama a la puerta.
+Mijn telefoon staat uit.;Mein Handy ist aus.|Mein Handy ist ausgeschaltet.;My phone is off.|My phone is switched off.;Mon téléphone est éteint.;Mi teléfono está apagado.
+De kamer is vrij.|Is vrij, de kamer.;Das Zimmer ist frei.;The room is free.|The room is available.;La chambre est libre.;La habitación está libre.
+Is de kamer vrij?|Is de kamer nog vrij?;Ist das Zimmer frei?|Ist das Zimmer noch frei?;Is the room free?|Is the room available?;Est-ce que la chambre est libre ?;¿Está libre la habitación?
+Is deze stoel vrij?|Is deze plaats vrij?|Is deze plek vrij?;Ist dieser Platz frei?|Ist dieser Stuhl frei?|Ist hier frei?;Is this seat free?|Is this seat taken?;Est-ce que cette place est libre ?;¿Está libre este sitio?
+Ik zit op de bank.;Ich sitze auf dem Sofa.;I'm sitting on the sofa.|I'm on the couch.;Je suis assis sur le canapé.;Estoy sentado en el sofá.
+Ik moet geld halen bij de bank.|Ik moet geld opnemen.|Ik wil geld opnemen.;Ich muss Geld abheben.;I need to withdraw money.|I need to get money from the bank.;Je dois retirer de l'argent.;Tengo que sacar dinero.
+Deze koffer is te licht.;Dieser Koffer ist zu leicht.;This suitcase is too light.;Cette valise est trop légère.;Esta maleta es demasiado ligera.
+Deze koffer is te zwaar.|Mijn koffer is te zwaar.;Dieser Koffer ist zu schwer.;This suitcase is too heavy.;Cette valise est trop lourde.;Esta maleta pesa demasiado.
+Ik wil niets drinken.|Ik hoef niets te drinken.;Ich möchte nichts trinken.;I don't want anything to drink.;Je ne veux rien boire.;No quiero beber nada.
+Ik wil niets eten.|Ik hoef niets te eten.;Ich möchte nichts essen.;I don't want anything to eat.;Je ne veux rien manger.;No quiero comer nada.
+Ik heb zin om uit eten te gaan.|Ik heb zin om uit eten te gaan vanavond.;Ich habe Lust, essen zu gehen.;I feel like eating out.;J'ai envie d'aller au restaurant.;Tengo ganas de salir a cenar.
+Heb je zin in koffie?|Heb je zin in een kopje koffie?;Hast du Lust auf einen Kaffee?;Would you like a coffee?|Do you feel like a coffee?;Tu as envie d'un café ?;¿Te apetece un café?
+Heeft u zin in koffie?|Hebt u zin in koffie?;Möchten Sie einen Kaffee?|Haben Sie Lust auf einen Kaffee?;Would you like a coffee?;Vous voulez un café ?;¿Le apetece un café?
+Ik heb geen zin.|Ik heb er geen zin in.;Ich habe keine Lust.;I don't feel like it.;Je n'ai pas envie.;No tengo ganas.
+Ik heb er geen tijd voor.|Daar heb ik geen tijd voor.;Dafür habe ich keine Zeit.|Ich habe keine Zeit dafür.;I don't have time for that.|I don't have time for it.;Je n'ai pas le temps pour ça.;No tengo tiempo para eso.
+Ik heb geen tijd.;Ich habe keine Zeit.;I don't have time.|I have no time.;Je n'ai pas le temps.;No tengo tiempo.
+Ik hoop dat het goed met je gaat.|Ik hoop dat alles goed met je gaat.;Ich hoffe, dass es dir gut geht.|Ich hoffe, es geht dir gut.;I hope you're well.|I hope you are doing well.;J'espère que tu vas bien.;Espero que estés bien.
+Ik hoop dat het goed met u gaat.;Ich hoffe, dass es Ihnen gut geht.|Ich hoffe, es geht Ihnen gut.;I hope you're well.;J'espère que vous allez bien.;Espero que esté bien.
+Het spijt me dat ik te laat ben.|Sorry dat ik te laat ben.|Sorry, ik ben te laat.;Es tut mir leid, dass ich zu spät bin.|Entschuldigung, dass ich zu spät komme.;I'm sorry I'm late.|Sorry I'm late.;Je suis désolé d'être en retard.|Désolé pour le retard.;Siento llegar tarde.
+Dan wacht ik hier op u.|Ik wacht hier op u.;Dann warte ich hier auf Sie.|Ich warte hier auf Sie.;I'll wait for you here.|Then I'll wait for you here.;Je vous attends ici.|Alors je vous attends ici.;Le espero aquí.
+Dan wacht ik hier op je.|Ik wacht hier op je.;Dann warte ich hier auf dich.|Ich warte hier auf dich.;I'll wait for you here.;Je t'attends ici.|Alors je t'attends ici.;Te espero aquí.
+Kunt u mij zeggen hoe laat het is?|Kunt u me zeggen hoe laat het is?|Weet u hoe laat het is?|Weet u hoe laat het nu is?;Können Sie mir sagen, wie spät es ist?|Wissen Sie, wie spät es ist?;Can you tell me what time it is?|Do you know what time it is?;Pouvez-vous me dire l'heure qu'il est ?|Vous savez quelle heure il est ?|Savez-vous quelle heure il est ?;¿Me puede decir qué hora es?|¿Sabe qué hora es?
+Weet je hoe laat het is?|Kun je me zeggen hoe laat het is?;Weißt du, wie spät es ist?|Kannst du mir sagen, wie spät es ist?;Do you know what time it is?|Can you tell me what time it is?;Tu sais quelle heure il est ?;¿Sabes qué hora es?
+Ik ben vergeten mijn medicijnen in te nemen.|Ik heb vergeten mijn medicijnen in te nemen.;Ich habe vergessen, meine Medikamente zu nehmen.;I forgot to take my medicine.|I forgot to take my medication.;J'ai oublié de prendre mes médicaments.;Se me ha olvidado tomar las medicinas.|He olvidado tomar mis medicinas.
+Ik ben de weg kwijt.|Ik ben verdwaald.;Ich habe mich verlaufen.;I'm lost.;Je me suis perdu.|Je suis perdu.;Me he perdido.
+Ik ben mijn sleutels vergeten.|Ik heb mijn sleutels vergeten.;Ich habe meine Schlüssel vergessen.;I forgot my keys.;J'ai oublié mes clés.;Se me han olvidado las llaves.
+Dat maakt niet uit.|Maakt niet uit.;Das macht nichts.;It doesn't matter.;Ça ne fait rien.;No importa.
+Het hangt ervan af.|Dat hangt ervan af.|Het ligt eraan.;Es kommt darauf an.|Das kommt darauf an.;It depends.|That depends.;Ça dépend.;Depende.
+Ik ben er al.|Ik ben er.;Ich bin schon da.|Ich bin da.;I'm already here.|I'm here.;Je suis déjà là.|Je suis là.;Ya estoy aquí.
+Het lukt niet.|Het lukt me niet.;Es klappt nicht.;It's not working.|I can't manage it.;Je n'y arrive pas.;No lo consigo.
+Het is gelukt.|Het is me gelukt.;Es hat geklappt.;It worked.;Ça a marché.|J'ai réussi.;Lo he conseguido.
+Ik heb er zin in.;Ich freue mich darauf.;I'm looking forward to it.;J'en ai très envie.;Me apetece mucho.
+Ik heb het druk.|Ik heb het erg druk.;Ich bin beschäftigt.|Ich habe viel zu tun.;I'm busy.;Je suis occupé.;Estoy ocupado.
+Ik voel me niet lekker.|Ik voel me niet goed.;Ich fühle mich nicht wohl.|Mir geht es nicht gut.;I don't feel well.;Je ne me sens pas bien.;No me encuentro bien.
+Doe voorzichtig.|Wees voorzichtig.;Sei vorsichtig.;Be careful.;Sois prudent.;Ten cuidado.
+Veel succes!|Succes!;Viel Erfolg!;Good luck!;Bonne chance !;¡Mucha suerte!
+Ik ben zo terug.|Ik ben zo weer terug.;Ich bin gleich wieder da.|Ich bin gleich zurück.;I'll be right back.;Je reviens tout de suite.;Enseguida vuelvo.
+Ik vraag het even na.|Ik zal het even navragen.;Ich frage kurz nach.;I'll just check.;Je vais me renseigner.;Voy a preguntar.
+Vroeger werkte ik in een ziekenhuis.;Früher habe ich in einem Krankenhaus gearbeitet.;I used to work in a hospital.;Avant, je travaillais dans un hôpital.;Antes trabajaba en un hospital.
+Ik kan vandaag niet komen, maar morgen wel.;Ich kann heute nicht kommen, aber morgen schon.;I can't come today, but I can tomorrow.;Je ne peux pas venir aujourd'hui, mais demain oui.;Hoy no puedo venir, pero mañana sí.
+Ik was mijn handen.;Ich wasche mir die Hände.;I'm washing my hands.|I wash my hands.;Je me lave les mains.;Me lavo las manos.
+Waar kan ik mijn handen wassen?;Wo kann ich mir die Hände waschen?;Where can I wash my hands?;Où est-ce que je peux me laver les mains ?;¿Dónde puedo lavarme las manos?
+Ik kom mee.|Ik ga mee.|Ik ga met je mee.|Ik kom met je mee.;Ich komme mit.;I'm coming with you.|I'll come with you.;Je viens avec toi.;Voy contigo.
+Ik ga met u mee.|Ik kom met u mee.;Ich komme mit Ihnen mit.;I'll come with you.;Je viens avec vous.;Voy con usted.
+Ik nodig je uit voor mijn verjaardag.;Ich lade dich zu meinem Geburtstag ein.;I'd like to invite you to my birthday.|I'm inviting you to my birthday.;Je t'invite à mon anniversaire.;Te invito a mi cumpleaños.
+Ik nodig u uit voor mijn verjaardag.;Ich lade Sie zu meinem Geburtstag ein.;I'd like to invite you to my birthday.;Je vous invite à mon anniversaire.;Le invito a mi cumpleaños.
+Ik heb geen tas nodig.;Ich brauche keine Tüte.;I don't need a bag.;Je n'ai pas besoin de sac.;No necesito bolsa.
+Heeft u een tas nodig?|Hebt u een tas nodig?;Brauchen Sie eine Tüte?;Do you need a bag?;Vous avez besoin d'un sac ?;¿Necesita una bolsa?
+Heb je een tas nodig?;Brauchst du eine Tüte?;Do you need a bag?;Tu as besoin d'un sac ?;¿Necesitas una bolsa?
+Ik zal erover nadenken.|Ik moet erover nadenken.|Ik ga erover nadenken.;Ich werde darüber nachdenken.|Ich denke darüber nach.;I'll think about it.;Je vais y réfléchir.;Me lo voy a pensar.|Lo pensaré.
+Ik maak me zorgen.;Ich mache mir Sorgen.;I'm worried.;Je suis inquiet.|Je m'inquiète.;Estoy preocupado.
+Maak je geen zorgen.;Mach dir keine Sorgen.;Don't worry.;Ne t'inquiète pas.;No te preocupes.
+Maakt u zich geen zorgen.;Machen Sie sich keine Sorgen.;Don't worry.;Ne vous inquiétez pas.;No se preocupe.
+Wat bedoel je?|Wat bedoel je daarmee?;Was meinst du?|Was meinst du damit?;What do you mean?;Qu'est-ce que tu veux dire ?;¿Qué quieres decir?
+Wat bedoelt u?|Wat bedoelt u daarmee?;Was meinen Sie?|Was meinen Sie damit?;What do you mean?;Qu'est-ce que vous voulez dire ?;¿Qué quiere decir?
+Het regent al de hele dag.;Es regnet schon den ganzen Tag.;It's been raining all day.;Il pleut depuis ce matin.|Il pleut toute la journée.;Lleva todo el día lloviendo.
+Ik vind dit te duur.|Ik vind het te duur.|Dat vind ik te duur.|Dit is te duur voor mij.;Das ist mir zu teuer.|Ich finde das zu teuer.;That's too expensive for me.|I think it's too expensive.;C'est trop cher pour moi.|Je trouve ça trop cher.;Me parece demasiado caro.
+Ik heb trek in iets zoets.|Ik heb zin in iets zoets.;Ich habe Lust auf etwas Süßes.;I feel like something sweet.;J'ai envie de quelque chose de sucré.;Me apetece algo dulce.
+Dat had ik niet verwacht.;Das habe ich nicht erwartet.|Das hätte ich nicht erwartet.;I didn't expect that.;Je ne m'y attendais pas.;No me lo esperaba.
+Ik ben op zoek naar werk.|Ik zoek werk.;Ich suche Arbeit.|Ich bin auf der Suche nach Arbeit.;I'm looking for work.|I'm looking for a job.;Je cherche du travail.;Busco trabajo.|Estoy buscando trabajo.
+Kunt u een taxi voor me bellen?|Kunt u een taxi voor mij bellen?;Können Sie mir ein Taxi rufen?;Can you call me a taxi?|Could you call a taxi for me?;Vous pouvez m'appeler un taxi ?|Pouvez-vous m'appeler un taxi ?;¿Me puede llamar un taxi?
+Moeten we lang wachten?|Moet ik lang wachten?;Müssen wir lange warten?;Do we have to wait long?;On doit attendre longtemps ?;¿Hay que esperar mucho?
+Kunt u dit voor mij inpakken?|Kunt u het inpakken?|Kunt u dit inpakken?;Können Sie das einpacken?|Können Sie mir das einpacken?;Can you wrap this for me?;Vous pouvez me l'emballer ?|Pouvez-vous l'emballer ?;¿Me lo puede envolver?
+Mijn zoon is gevallen.;Mein Sohn ist hingefallen.;My son has fallen.|My son fell.;Mon fils est tombé.;Mi hijo se ha caído.
+Mijn dochter is gevallen.;Meine Tochter ist hingefallen.;My daughter has fallen.|My daughter fell.;Ma fille est tombée.;Mi hija se ha caído.
+Ik ben gevallen.;Ich bin hingefallen.;I fell.|I've fallen.;Je suis tombé.;Me he caído.
+Ik zet de muziek zachter.;Ich mache die Musik leiser.;I'll turn the music down.;Je baisse la musique.;Bajo la música.
+Kunt u de muziek zachter zetten?|Kan de muziek wat zachter?;Können Sie die Musik leiser machen?;Can you turn the music down?;Vous pouvez baisser la musique ?;¿Puede bajar la música?
+Kun je de muziek zachter zetten?;Kannst du die Musik leiser machen?;Can you turn the music down?;Tu peux baisser la musique ?;¿Puedes bajar la música?
+Ik wil mijn vlucht omboeken.;Ich möchte meinen Flug umbuchen.;I'd like to change my flight.|I want to change my flight.;Je voudrais changer mon vol.;Quiero cambiar mi vuelo.
+Ik kan er niets aan doen.|Daar kan ik niets aan doen.;Ich kann nichts dafür.;I can't help it.;Je n'y peux rien.;No puedo hacer nada.
+Het is mijn beurt.|Ik ben aan de beurt.;Ich bin dran.|Ich bin an der Reihe.;It's my turn.;C'est mon tour.;Me toca a mí.
+Wie is er aan de beurt?|Wie is aan de beurt?;Wer ist dran?|Wer ist an der Reihe?;Who's next?|Whose turn is it?;C'est à qui le tour ?|C'est à qui ?;¿A quién le toca?
+Ik heb er genoeg van.|Ik ben het zat.;Ich habe genug davon.;I've had enough of it.;J'en ai assez.;Estoy harto.
+Ik heb geen idee.;Ich habe keine Ahnung.;I have no idea.;Je n'en ai aucune idée.;No tengo ni idea.
+Dat klopt niet.|Dit klopt niet.;Das stimmt nicht.;That's not right.;Ce n'est pas correct.;No es correcto.
+Ik ben het ermee eens.|Daar ben ik het mee eens.;Ich bin einverstanden.;I agree.;Je suis d'accord.;Estoy de acuerdo.
+Ik heb last van mijn rug.;Ich habe Rückenschmerzen.;My back is bothering me.|I have back pain.;J'ai mal au dos.;Me duele la espalda.
+Ik heb last van mijn knie.;Ich habe Knieschmerzen.;My knee is bothering me.;J'ai mal au genou.;Me duele la rodilla.
+Heeft u er last van?|Heb je er last van?;Haben Sie Beschwerden?;Does it bother you?;Ça vous gêne ?;¿Le molesta?
+Zal ik je helpen?|Zal ik helpen?;Soll ich dir helfen?;Shall I help you?;Je t'aide ?|Tu veux que je t'aide ?;¿Te ayudo?
+Zal ik u helpen?;Soll ich Ihnen helfen?;Shall I help you?;Je vous aide ?|Voulez-vous que je vous aide ?;¿Le ayudo?
+Zullen we gaan?;Wollen wir gehen?|Gehen wir?;Shall we go?;On y va ?;¿Nos vamos?
+Laten we gaan.;Lass uns gehen.|Gehen wir.;Let's go.;Allons-y.;Vámonos.
+Zullen we iets gaan drinken?|Zullen we iets drinken?;Wollen wir etwas trinken gehen?;Shall we go for a drink?;On va boire un verre ?;¿Vamos a tomar algo?
+Ga zitten.|Ga maar zitten.;Setz dich.;Sit down.|Have a seat.;Assieds-toi.;Siéntate.
+Gaat u zitten.|Neemt u plaats.;Setzen Sie sich.|Nehmen Sie Platz.;Please sit down.|Please have a seat.;Asseyez-vous.;Siéntese.
+Ga je gang.|Ga maar.;Nur zu.|Mach nur.;Go ahead.;Vas-y.;Adelante.
+Gaat uw gang.;Bitte sehr.|Nur zu.;Go ahead.;Allez-y.;Adelante.
+Schiet op!|Schiet eens op!;Beeil dich!;Hurry up!;Dépêche-toi !;¡Date prisa!
+Hou op!|Stop daarmee!;Hör auf!;Stop it!;Arrête !;¡Para ya!
+Rijd voorzichtig.;Fahr vorsichtig.;Drive carefully.;Conduis prudemment.;Conduce con cuidado.
+Ik ben er kapot van.;Ich bin am Boden zerstört.;I'm devastated.;Je suis bouleversé.;Estoy destrozado.
+Het doet pijn.|Dat doet pijn.;Es tut weh.|Das tut weh.;It hurts.|That hurts.;Ça fait mal.;Me duele.
+Het is niet erg.|Dat is niet erg.|Geeft niet.|Het geeft niet.;Das ist nicht schlimm.|Nicht schlimm.;It's okay.|No problem.|It's not a problem.;Ce n'est pas grave.;No pasa nada.
+Ik ben bijna klaar.;Ich bin fast fertig.;I'm almost done.|I'm nearly finished.;J'ai presque fini.;Ya casi he terminado.
+Ik ben klaar.;Ich bin fertig.;I'm done.|I'm finished.;J'ai fini.;Ya he terminado.
+Ben je klaar?;Bist du fertig?;Are you ready?|Are you done?;Tu as fini ?|Tu es prêt ?;¿Estás listo?
+Ik kan niet slapen.;Ich kann nicht schlafen.;I can't sleep.;Je n'arrive pas à dormir.;No puedo dormir.
+Ik heb slecht geslapen.;Ich habe schlecht geschlafen.;I slept badly.|I didn't sleep well.;J'ai mal dormi.;He dormido mal.
+Ik ben verkouden.;Ich bin erkältet.;I have a cold.|I've got a cold.;Je suis enrhumé.;Estoy resfriado.
+Ik krijg geen lucht.;Ich bekomme keine Luft.;I can't breathe.;Je n'arrive pas à respirer.;No puedo respirar.
+Ik word niet goed.;Mir wird schlecht.;I'm not feeling well.|I feel faint.;Je me sens mal.;Me estoy mareando.
+Hij is flauwgevallen.;Er ist ohnmächtig geworden.;He fainted.|He has fainted.;Il s'est évanoui.;Se ha desmayado.
+Ze is flauwgevallen.|Zij is flauwgevallen.;Sie ist ohnmächtig geworden.;She fainted.|She has fainted.;Elle s'est évanouie.;Se ha desmayado.
+Mijn telefoon is leeg.|Mijn batterij is leeg.;Mein Handy ist leer.|Mein Akku ist leer.;My phone is dead.|My battery is dead.;Je n'ai plus de batterie.|Mon téléphone est déchargé.;No tengo batería.
+Ik heb geen bereik.;Ich habe keinen Empfang.;I have no signal.;Je n'ai pas de réseau.;No tengo cobertura.
+Het is op.|Dat is op.;Es ist alle.|Das ist aus.;We've run out.|It's all gone.;Il n'y en a plus.;Se ha acabado.
+Hou het wisselgeld maar.|Laat maar zitten, het wisselgeld.;Stimmt so.|Der Rest ist für Sie.;Keep the change.;Gardez la monnaie.;Quédese con el cambio.
+Mag ik u iets vragen?;Darf ich Sie etwas fragen?;Can I ask you something?;Je peux vous demander quelque chose ?;¿Puedo preguntarle algo?
+Mag ik je iets vragen?;Darf ich dich etwas fragen?;Can I ask you something?;Je peux te demander quelque chose ?;¿Puedo preguntarte algo?
+Ik wil u iets vragen.;Ich möchte Sie etwas fragen.;I want to ask you something.;Je voudrais vous demander quelque chose.;Quiero preguntarle algo.
+Ik kom iets later.|Ik kom wat later.;Ich komme etwas später.;I'll be a bit late.|I'll come a bit later.;J'arrive un peu plus tard.;Llego un poco más tarde.
+Ik ben te moe om te koken.;Ich bin zu müde zum Kochen.;I'm too tired to cook.;Je suis trop fatigué pour cuisiner.;Estoy demasiado cansado para cocinar.
+Ik krijg nog geld terug.;Ich bekomme noch Geld zurück.;I'm still due some change.|I still get money back.;On doit encore me rendre de l'argent.;Me tienen que devolver dinero.
+Ik word morgen geopereerd.;Ich werde morgen operiert.;I'm having surgery tomorrow.;Je me fais opérer demain.;Me operan mañana.
+Laat de deur open.;Lass die Tür offen.;Leave the door open.;Laisse la porte ouverte.;Deja la puerta abierta.
+Ik dank u voor de hulp.|Bedankt voor uw hulp.|Dank u voor uw hulp.;Danke für Ihre Hilfe.;Thank you for your help.;Merci pour votre aide.;Gracias por su ayuda.
+Ik help u graag.;Ich helfe Ihnen gern.;I'm happy to help you.;Je vous aide avec plaisir.;Le ayudo con mucho gusto.
+Ik help je graag.;Ich helfe dir gern.;I'm happy to help you.;Je t'aide avec plaisir.;Te ayudo con mucho gusto.
+Is je man thuis?;Ist dein Mann zu Hause?;Is your husband at home?;Ton mari est à la maison ?;¿Está tu marido en casa?
+Ik betaal u morgen.;Ich bezahle Sie morgen.;I'll pay you tomorrow.;Je vous paie demain.;Le pago mañana.
+Ik betaal je morgen.;Ich bezahle dich morgen.;I'll pay you tomorrow.;Je te paie demain.;Te pago mañana.
+Hoe oud is ze?|Hoe oud is zij?;Wie alt ist sie?;How old is she?;Elle a quel âge ?;¿Cuántos años tiene?
+Hoe oud is hij?;Wie alt ist er?;How old is he?;Il a quel âge ?;¿Cuántos años tiene?
+Kunt u dat nog een keer zeggen?|Kunt u dat herhalen?|Kunt u het herhalen?|Kunt u het nog een keer zeggen?;Können Sie das wiederholen?|Können Sie das noch einmal sagen?;Can you repeat that?|Could you say that again?;Vous pouvez répéter ?|Pouvez-vous répéter ?;¿Puede repetirlo?|¿Puede repetir eso?
+Kun je dat nog een keer zeggen?|Kun je dat herhalen?|Kun je het nog een keer zeggen?;Kannst du das wiederholen?|Kannst du das noch einmal sagen?;Can you repeat that?|Can you say that again?;Tu peux répéter ?;¿Puedes repetirlo?|¿Puedes repetir eso?
+Ik zit vast.|Ik zit vast hier.;Ich stecke fest.;I'm stuck.;Je suis coincé.;Estoy atascado.
+De deur zit op slot.|De deur is op slot.;Die Tür ist abgeschlossen.;The door is locked.;La porte est fermée à clé.;La puerta está cerrada con llave.
+Zit de deur op slot?|Is de deur op slot?;Ist die Tür abgeschlossen?;Is the door locked?;Est-ce que la porte est fermée à clé ?;¿Está cerrada con llave la puerta?
+De deur zit vast.;Die Tür klemmt.;The door is stuck.;La porte est bloquée.;La puerta está atascada.
+Blijf zitten.|Blijf maar zitten.;Bleib sitzen.;Stay seated.|Don't get up.;Reste assis.;Quédate sentado.
+Blijf liggen.|Blijf maar liggen.;Bleib liegen.;Stay lying down.;Reste allongé.;Quédate tumbado.
+Blijf staan!|Blijf staan.;Bleib stehen!;Stop there!;Arrête-toi !;¡No te muevas!
+Er is geen stroom.|Er is hier geen stroom.;Es gibt keinen Strom.;There is no electricity.|There's no power.;Il n'y a pas d'électricité.;No hay luz.
+Ik zit zonder stroom.|We zitten zonder stroom.;Ich habe keinen Strom.;I have no electricity.;Je n'ai pas d'électricité.;No tengo luz.
+Ik sta zonder benzine.|Ik zit zonder benzine.;Ich habe kein Benzin mehr.;I've run out of petrol.;Je suis en panne d'essence.;Me he quedado sin gasolina.
+Ik sta met pech.|Ik heb pech met de auto.|Ik heb autopech.;Ich habe eine Autopanne.;My car has broken down.;Je suis en panne.;Se me ha averiado el coche.
+Het ligt aan mij.|Dat ligt aan mij.;Es liegt an mir.;It's my fault.;C'est ma faute.;Es culpa mía.
+Het ligt niet aan jou.|Dat ligt niet aan jou.;Es liegt nicht an dir.;It's not your fault.;Ce n'est pas ta faute.;No es culpa tuya.
+Hoe staat het ermee?|Hoe staat het met je?;Wie steht's?|Wie läuft's?;How are things?;Comment ça va ?;¿Cómo va todo?
+Wat staat er op het bord?|Wat staat daar?|Wat staat er?;Was steht da?|Was steht auf dem Schild?;What does it say?|What does the sign say?;Qu'est-ce qui est écrit ?;¿Qué pone ahí?
+Wat staat er in de brief?|Wat staat er in deze brief?;Was steht in dem Brief?;What does the letter say?;Qu'est-ce qui est écrit dans la lettre ?;¿Qué pone en la carta?
+Ik kan niet lang staan.;Ich kann nicht lange stehen.;I can't stand for long.;Je ne peux pas rester debout longtemps.;No puedo estar mucho tiempo de pie.
+Ik kan niet lang zitten.;Ich kann nicht lange sitzen.;I can't sit for long.;Je ne peux pas rester assis longtemps.;No puedo estar mucho tiempo sentado.
+Mag ik even liggen?|Kan ik even liggen?|Ik wil even liggen.;Kann ich mich kurz hinlegen?;Can I lie down for a moment?;Je peux m'allonger un moment ?;¿Puedo tumbarme un momento?
+Ik wil graag bij het raam zitten.|Ik wil bij het raam zitten.;Ich möchte am Fenster sitzen.;I'd like to sit by the window.;Je voudrais être près de la fenêtre.;Me gustaría sentarme junto a la ventana.
+Kunnen we buiten zitten?|Kunnen wij buiten zitten?;Können wir draußen sitzen?;Can we sit outside?;On peut s'asseoir dehors ?;¿Podemos sentarnos fuera?
+Kunnen we hier zitten?|Mogen we hier zitten?;Können wir hier sitzen?;Can we sit here?;On peut s'asseoir ici ?;¿Podemos sentarnos aquí?
+Kan ik hier staan?|Mag ik hier staan?;Kann ich hier stehen?;Can I stand here?;Je peux rester ici ?;¿Puedo quedarme aquí?
+Mag ik hier met de auto staan?|Mag de auto hier staan?;Darf das Auto hier stehen?;Can I leave the car here?;Je peux laisser la voiture ici ?;¿Puedo dejar el coche aquí?
+Mijn voet zit klem.|Mijn hand zit klem.;Ich bin eingeklemmt.;I'm trapped.;Je suis coincé.;Me he quedado atrapado.
+Dat zit goed.|Het zit goed.;Das passt schon.;That's fine.;C'est bon.;Está bien.
+Zit je lekker?|Zit u goed?;Sitzt du bequem?;Are you comfortable?;Tu es bien assis ?;¿Estás cómodo?
+Ik heb lang gestaan.;Ich habe lange gestanden.;I've been standing for a long time.;Je suis resté debout longtemps.;He estado mucho tiempo de pie.
+De bus staat al klaar.;Der Bus steht schon bereit.;The bus is ready.;Le bus est déjà prêt.;El autobús ya está listo.
+Alles staat klaar.|Het staat klaar.;Alles ist bereit.;Everything is ready.;Tout est prêt.;Todo está listo.
+Ik lig ziek in bed.|Ik lig ziek op bed.;Ich liege krank im Bett.;I'm ill in bed.;Je suis malade au lit.;Estoy enfermo en la cama.
+Mijn zoon ligt ziek op bed.|Mijn zoon ligt ziek in bed.;Mein Sohn liegt krank im Bett.;My son is ill in bed.;Mon fils est malade au lit.;Mi hijo está enfermo en la cama.
+Mijn dochter ligt ziek op bed.|Mijn dochter ligt ziek in bed.;Meine Tochter liegt krank im Bett.;My daughter is ill in bed.;Ma fille est malade au lit.;Mi hija está enferma en la cama.
+De trein staat stil.;Der Zug steht.;The train has stopped.;Le train est arrêté.;El tren está parado.
+Het licht staat aan.|Het licht is aan.;Das Licht ist an.;The light is on.;La lumière est allumée.;La luz está encendida.
+Het licht staat uit.|Het licht is uit.;Das Licht ist aus.;The light is off.;La lumière est éteinte.;La luz está apagada.
+De verwarming staat uit.|De verwarming is uit.;Die Heizung ist aus.;The heating is off.;Le chauffage est éteint.;La calefacción está apagada.
+De verwarming staat aan.|De verwarming is aan.;Die Heizung ist an.;The heating is on.;Le chauffage est allumé.;La calefacción está encendida.
+De deur staat open.|De deur is open.;Die Tür ist offen.;The door is open.;La porte est ouverte.;La puerta está abierta.
+Het raam staat open.|Het raam is open.;Das Fenster ist offen.;The window is open.;La fenêtre est ouverte.;La ventana está abierta.

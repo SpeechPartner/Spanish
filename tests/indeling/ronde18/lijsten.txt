@@ -1,0 +1,331 @@
+[NAAMW]
+# nl(d/h/m) ; de(m/f/n/p) ; en ; fr(m/f/P/Q) ; es(m/f/M/F) ; P persoon
+afspraak d;Termin m;appointment;rendez-vous m;cita f
+formulier h;Formular n;form;formulaire m;formulario m
+formulieren m;Formulare p;forms;formulaires P;formularios M
+foto d;Foto n;photo;photo f;foto f
+foto's m;Fotos p;photos;photos Q;fotos F
+boek h;Buch n;book;livre m;libro m
+boeken m;Bücher p;books;livres P;libros M
+brief d;Brief m;letter;lettre f;carta f
+rekening d;Rechnung f;bill;facture f;factura f
+bonnetje h;Quittung f;receipt;ticket m;recibo m
+hond d;Hund m;dog;chien m;perro m;P
+kat d;Katze f;cat;chat m;gato m;P
+jas d;Jacke f;coat;veste f;chaqueta f
+trui d;Pullover m;sweater;pull m;jersey m
+broek d;Hose f;trousers+;pantalon m;pantalón m
+paraplu d;Regenschirm m;umbrella;parapluie m;paraguas m
+geld h;Geld n;money-;argent m;dinero m
+bril d;Brille f;glasses+;lunettes Q;gafas F
+e-mail d;E-Mail f;email;e-mail m;correo m
+antwoord h;Antwort f;answer;réponse f;respuesta f
+tafel d;Tisch m;table;table f;mesa f
+bericht h;Nachricht f;message;message m;mensaje m
+muziek d;Musik f;music-;musique f;música f
+fles d;Flasche f;bottle;bouteille f;botella f
+schoenen m;Schuhe p;shoes;chaussures Q;zapatos M
+jurk d;Kleid n;dress;robe f;vestido m
+koffer d;Koffer m;suitcase;valise f;maleta f
+koffers m;Koffer p;suitcases;valises Q;maletas F
+tas d;Tasche f;bag;sac m;bolso m
+sleutel d;Schlüssel m;key;clé f;llave f
+sleutels m;Schlüssel p;keys;clés Q;llaves F
+telefoon d;Handy n;phone;téléphone m;teléfono m
+paspoort h;Pass m;passport;passeport m;pasaporte m
+kaartje h;Ticket n;ticket;billet m;billete m
+pakje h;Paket n;parcel;colis m;paquete m
+pakket h;Paket n;parcel;colis m;paquete m
+licht h;Licht n;light;lumière f;luz f
+deur d;Tür f;door;porte f;puerta f
+raam h;Fenster n;window;fenêtre f;ventana f
+verwarming d;Heizung f;heating;chauffage m;calefacción f
+tv d;Fernseher m;TV;télé f;tele f
+airco d;Klimaanlage f;air conditioning;climatisation f;aire_acondicionado m
+kamer d;Zimmer n;room;chambre f;habitación f
+auto d;Auto n;car;voiture f;coche m
+fiets d;Fahrrad n;bike;vélo m;bicicleta f
+medicijnen m;Medikamente p;medicine-;médicaments P;medicinas F
+medicijn h;Medikament n;medicine;médicament m;medicamento m
+adres h;Adresse f;address;adresse f;dirección f
+nummer h;Nummer f;number;numéro m;número m
+wachtwoord h;Passwort n;password;mot_de_passe m;contraseña f
+zin d;Satz m;sentence;phrase f;frase f
+woord h;Wort n;word;mot m;palabra f
+vraag d;Frage f;question;question f;pregunta f
+document h;Dokument n;document;document m;documento m
+documenten m;Dokumente p;documents;documents P;documentos M
+contract h;Vertrag m;contract;contrat m;contrato m
+kinderen m;Kinder p;children;enfants P;hijos M;P
+kind h;Kind n;child;enfant m;hijo m;P
+moeder d;Mutter f;mother;mère f;madre f;P
+vader d;Vater m;father;père m;padre m;P
+zus d;Schwester f;sister;sœur f;hermana f;P
+broer d;Bruder m;brother;frère m;hermano m;P
+dochter d;Tochter f;daughter;fille f;hija f;P
+zoon d;Sohn m;son;fils m;hijo m;P
+vriend d;Freund m;friend;ami m;amigo m;P
+vriendin d;Freundin f;friend;amie f;amiga f;P
+familie d;Familie f;family;famille f;familia f;P
+handen m;Hände p;hands;mains Q;manos F
+kleren m;Kleider p;clothes;vêtements P;ropa f
+trein d;Zug m;train;train m;tren m
+bus d;Bus m;bus;bus m;autobús m
+vlucht d;Flug m;flight;vol m;vuelo m
+winkel d;Geschäft n;shop;magasin m;tienda f
+apotheek d;Apotheke f;pharmacy;pharmacie f;farmacia f
+supermarkt d;Supermarkt m;supermarket;supermarché m;supermercado m
+museum h;Museum n;museum;musée m;museo m
+bank d;Bank f;bank;banque f;banco m
+wifi d;WLAN n;wifi;wifi m;wifi m
+[TIJD]
+# nl ; de ; en ; fr ; es ; soort (t toekomst, n nu, v verleden, - alles)
+nu;jetzt;now;maintenant;ahora;n
+vandaag;heute;today;aujourd'hui;hoy;t
+morgen;morgen;tomorrow;demain;mañana;t
+overmorgen;übermorgen;the day after tomorrow;après-demain;pasado mañana;t
+vanavond;heute Abend;this evening|tonight;ce soir;esta noche;t
+vanmiddag;heute Nachmittag;this afternoon;cet après-midi;esta tarde;t
+vanochtend;heute Morgen;this morning;ce matin;esta mañana;v
+vanmorgen;heute Morgen;this morning;ce matin;esta mañana;v
+morgenochtend;morgen früh;tomorrow morning;demain matin;mañana por la mañana;t
+morgenmiddag;morgen Nachmittag;tomorrow afternoon;demain après-midi;mañana por la tarde;t
+morgenavond;morgen Abend;tomorrow evening;demain soir;mañana por la noche;t
+straks;gleich;soon;tout à l'heure;luego;t
+later;später;later;plus tard;más tarde;t
+zo;gleich;in a moment;tout de suite;enseguida;t
+volgende week;nächste Woche;next week;la semaine prochaine;la semana que viene;t
+volgende maand;nächsten Monat;next month;le mois prochain;el mes que viene;t
+gisteren;gestern;yesterday;hier;ayer;v
+gisteravond;gestern Abend;last night;hier soir;anoche;v
+eergisteren;vorgestern;the day before yesterday;avant-hier;anteayer;v
+vorige week;letzte Woche;last week;la semaine dernière;la semana pasada;v
+nog een keer|nog eens|opnieuw;noch einmal|nochmal|noch mal;again|one more time;encore une fois|à nouveau;otra vez|de nuevo;-
+elke dag;jeden Tag;every day;tous les jours;todos los días;g
+maandag;am Montag|Montag;on Monday;lundi;el lunes;t
+dinsdag;am Dienstag|Dienstag;on Tuesday;mardi;el martes;t
+woensdag;am Mittwoch|Mittwoch;on Wednesday;mercredi;el miércoles;t
+donderdag;am Donnerstag|Donnerstag;on Thursday;jeudi;el jueves;t
+vrijdag;am Freitag|Freitag;on Friday;vendredi;el viernes;t
+zaterdag;am Samstag|Samstag;on Saturday;samedi;el sábado;t
+zondag;am Sonntag|Sonntag;on Sunday;dimanche;el domingo;t
+[PLAATS]
+bij het station;am Bahnhof;at the station;à la gare;en la estación
+op het station;am Bahnhof;at the station;à la gare;en la estación
+op het vliegveld;am Flughafen;at the airport;à l'aéroport;en el aeropuerto
+bij het hotel;am Hotel;at the hotel;à l'hôtel;en el hotel
+in het hotel;im Hotel;at the hotel;à l'hôtel;en el hotel
+bij de receptie;an der Rezeption;at reception;à la réception;en la recepción
+bij de volgende halte;an der nächsten Haltestelle;at the next stop;au prochain arrêt;en la próxima parada
+hier;hier;here;ici;aquí
+in de trein;im Zug;on the train;dans le train;en el tren
+in de bus;im Bus;on the bus;dans le bus;en el autobús
+in de taxi;im Taxi;in the taxi;dans le taxi;en el taxi
+in de auto;im Auto;in the car;dans la voiture;en el coche
+in de winkel;im Geschäft;in the shop;dans le magasin;en la tienda
+op tafel;auf den Tisch|auf dem Tisch;on the table;sur la table;en la mesa
+op de tafel;auf den Tisch|auf dem Tisch;on the table;sur la table;en la mesa
+in de koelkast;in den Kühlschrank|im Kühlschrank;in the fridge;dans le frigo;en la nevera
+in de tas;in die Tasche|in der Tasche;in the bag;dans le sac;en la bolsa
+in de kamer;ins Zimmer|im Zimmer;in the room;dans la chambre;en la habitación
+van school;von der Schule;from school;à l'école;del colegio
+van het station;vom Bahnhof;from the station;à la gare;de la estación
+van het vliegveld;vom Flughafen;from the airport;à l'aéroport;del aeropuerto
+daar;dort;there;là-bas;allí
+thuis;zu Hause;at home;à la maison;en casa
+op school;in der Schule;at school;à l'école;en la escuela
+bij de ingang;am Eingang;at the entrance;à l'entrée;en la entrada
+bij de apotheek;in der Apotheke;at the pharmacy;à la pharmacie;en la farmacia
+[UREN]
+een;eins;one;une;la una
+twee;zwei;two;deux;las dos
+drie;drei;three;trois;las tres
+vier;vier;four;quatre;las cuatro
+vijf;fünf;five;cinq;las cinco
+zes;sechs;six;six;las seis
+zeven;sieben;seven;sept;las siete
+acht;acht;eight;huit;las ocho
+negen;neun;nine;neuf;las nueve
+tien;zehn;ten;dix;las diez
+elf;elf;eleven;onze;las once
+twaalf;zwölf;twelve;douze;las doce
+[WAAR]
+# plek als onderwerp: "Weet u waar het station is?"
+het station;der Bahnhof;the station;la gare;la estación
+de bushalte;die Bushaltestelle;the bus stop;l'arrêt de bus;la parada de autobús
+de apotheek;die Apotheke;the pharmacy;la pharmacie;la farmacia
+de supermarkt;der Supermarkt;the supermarket;le supermarché;el supermercado
+het ziekenhuis;das Krankenhaus;the hospital;l'hôpital;el hospital
+de bank;die Bank;the bank;la banque;el banco
+de wc;die Toilette;the toilet;les toilettes;el baño
+het toilet;die Toilette;the toilet;les toilettes;el baño
+het hotel;das Hotel;the hotel;l'hôtel;el hotel
+het museum;das Museum;the museum;le musée;el museo
+de markt;der Markt;the market;le marché;el mercado
+het strand;der Strand;the beach;la plage;la playa
+het centrum;das Zentrum;the centre;le centre;el centro
+het postkantoor;die Post;the post office;la poste;la oficina de correos
+het politiebureau;die Polizeiwache;the police station;le commissariat;la comisaría
+de uitgang;der Ausgang;the exit;la sortie;la salida
+de ingang;der Eingang;the entrance;l'entrée;la entrada
+de lift;der Aufzug;the lift;l'ascenseur;el ascensor
+de receptie;die Rezeption;reception;la réception;la recepción
+de metro;die U-Bahn;the metro;le métro;el metro
+het gemeentehuis;das Rathaus;the town hall;la mairie;el ayuntamiento
+de school;die Schule;the school;l'école;la escuela
+de parkeerplaats;der Parkplatz;the car park;le parking;el aparcamiento
+[EXTRA]
+# alleen voor staan, liggen, zitten en hangen
+kast d;Schrank m;cupboard;armoire f;armario m
+bed h;Bett n;bed;lit m;cama f
+stoel d;Stuhl m;chair;chaise f;silla f
+bureau h;Schreibtisch m;desk;bureau m;escritorio m
+keuken d;Küche f;kitchen;cuisine f;cocina f
+badkamer d;Badezimmer n;bathroom;salle_de_bains f;baño m
+slaapkamer d;Schlafzimmer n;bedroom;chambre f;dormitorio m
+woonkamer d;Wohnzimmer n;living room;salon m;salón m
+gang d;Flur m;hallway;couloir m;pasillo m
+tuin d;Garten m;garden;jardin m;jardín m
+garage d;Garage f;garage;garage m;garaje m
+kelder d;Keller m;basement;cave f;sótano m
+balkon h;Balkon m;balcony;balcon m;balcón m
+huis h;Haus n;house;maison f;casa f
+straat d;Straße f;street;rue f;calle f
+parkeerplaats d;Parkplatz m;car park;parking m;aparcamiento m
+koelkast d;Kühlschrank m;fridge;frigo m;nevera f
+vriezer d;Gefrierschrank m;freezer;congélateur m;congelador m
+oven d;Ofen m;oven;four m;horno m
+la d;Schublade f;drawer;tiroir m;cajón m
+doos d;Karton m;box;boîte f;caja f
+zak d;Tüte f;bag;sac m;bolsa f
+jaszak d;Jackentasche f;coat pocket;poche f;bolsillo m
+muur d;Wand f;wall;mur m;pared f
+station h;Bahnhof m;station;gare f;estación f
+hotel h;Hotel n;hotel;hôtel m;hotel m
+ziekenhuis h;Krankenhaus n;hospital;hôpital m;hospital m
+school d;Schule f;school;école f;escuela f
+kerk d;Kirche f;church;église f;iglesia f
+receptie d;Rezeption f;reception desk;réception f;recepción f
+ingang d;Eingang m;entrance;entrée f;entrada f
+uitgang d;Ausgang m;exit;sortie f;salida f
+wc d;Toilette f;toilet;toilettes Q;baño m
+toilet h;Toilette f;toilet;toilettes Q;baño m
+bar d;Bar f;bar;bar m;bar m
+restaurant h;Restaurant n;restaurant;restaurant m;restaurante m
+markt d;Markt m;market;marché m;mercado m
+strand h;Strand m;beach;plage f;playa f
+centrum h;Zentrum n;centre;centre m;centro m
+bushalte d;Bushaltestelle f;bus stop;arrêt_de_bus m;parada_de_autobús f
+park h;Park m;park;parc m;parque m
+camping d;Campingplatz m;campsite;camping m;camping m
+tent d;Zelt n;tent;tente f;tienda_de_campaña f
+boom d;Baum m;tree;arbre m;árbol m
+brug d;Brücke f;bridge;pont m;puente m
+lift d;Aufzug m;lift;ascenseur m;ascensor m
+trap d;Treppe f;stairs+;escalier m;escalera f
+bagage d;Gepäck n;luggage-;bagages P;equipaje m
+portemonnee d;Portemonnaie n;wallet;portefeuille m;cartera f
+handdoek d;Handtuch n;towel;serviette f;toalla f
+handdoeken m;Handtücher p;towels;serviettes Q;toallas F
+glas h;Glas n;glass;verre m;vaso m
+bord h;Teller m;plate;assiette f;plato m
+mes h;Messer n;knife;couteau m;cuchillo m
+fles_water d;Flasche_Wasser f;bottle of water;bouteille_d'eau f;botella_de_agua f
+glas_water h;Glas_Wasser n;glass of water;verre_d'eau m;vaso_de_agua m
+fles_wijn d;Flasche_Wein f;bottle of wine;bouteille_de_vin f;botella_de_vino f
+pak_melk h;Packung_Milch f;carton of milk;brique_de_lait f;cartón_de_leche m
+flessen m;Flaschen p;bottles;bouteilles Q;botellas F
+melk d;Milch f;milk-;lait m;leche f
+brood h;Brot n;bread-;pain m;pan m
+soep d;Suppe f;soup-;soupe f;sopa f
+koffie d;Kaffee m;coffee-;café m;café m
+eten h;Essen n;food-;nourriture f;comida f
+haar h;Haar n;hair;cheveu m;pelo m
+vlieg d;Fliege f;fly;mouche f;mosca f
+vlek d;Fleck m;stain;tache f;mancha f
+gat h;Loch n;hole;trou m;agujero m
+fout d;Fehler m;mistake;erreur f;error m
+naam d;Name m;name;nom m;nombre m
+lijst d;Liste f;list;liste f;lista f
+taxi d;Taxi n;taxi;taxi m;taxi m
+fietsen m;Fahrräder p;bikes;vélos P;bicicletas F
+auto's m;Autos p;cars;voitures Q;coches M
+stoelen m;Stühle p;chairs;chaises Q;sillas F
+tassen m;Taschen p;bags;sacs P;bolsos M
+man d;Mann m;man;homme m;hombre m;P
+vrouw d;Frau f;woman;femme f;mujer f;P
+baby d;Baby n;baby;bébé m;bebé m;P
+ouders m;Eltern p;parents;parents P;padres M;P
+vrienden m;Freunde p;friends;amis P;amigos M;P
+mensen m;Leute p;people;gens P;personas F;P
+[PLEK]
+# vaste plekken: nl ; de ; en ; fr ; es
+op de parkeerplaats;auf dem Parkplatz;in the car park;sur le parking;en el aparcamiento
+in bed;im Bett;in bed;au lit;en la cama
+op bed;auf dem Bett;in bed;au lit;en la cama
+op de grond;auf dem Boden;on the floor;par terre;en el suelo
+op de vloer;auf dem Boden;on the floor;par terre;en el suelo
+aan tafel;am Tisch;at the table;à table;a la mesa
+aan de tafel;am Tisch;at the table;à table;a la mesa
+aan de muur;an der Wand;on the wall;au mur;en la pared
+buiten;draußen;outside;dehors;fuera
+binnen;drinnen;inside;à l'intérieur;dentro
+boven;oben;upstairs;en haut;arriba
+beneden;unten;downstairs;en bas;abajo
+voor de deur;vor der Tür;outside the door;devant la porte;delante de la puerta
+op straat;auf der Straße;in the street;dans la rue;en la calle
+op de lijst;auf der Liste;on the list;sur la liste;en la lista
+in het ziekenhuis;im Krankenhaus;in hospital;à l'hôpital;en el hospital
+in de buurt;in der Nähe;nearby;près d'ici;cerca
+op mijn kamer;auf meinem Zimmer;in my room;dans ma chambre;en mi habitación
+in de zon;in der Sonne;in the sun;au soleil;al sol
+in de file;im Stau;in a traffic jam;dans les embouteillages;en un atasco
+in de rij;in der Schlange;in the queue;dans la file;en la cola
+op het strand;am Strand;on the beach;à la plage;en la playa
+in het centrum;im Zentrum;in the centre;au centre;en el centro
+in de keuken;in der Küche;in the kitchen;dans la cuisine;en la cocina
+op de wc;auf der Toilette;in the toilet;aux toilettes;en el baño
+op het balkon;auf dem Balkon;on the balcony;sur le balcon;en el balcón
+op de bank;auf dem Sofa;on the sofa;sur le canapé;en el sofá
+onder de bank;unter dem Sofa;under the sofa;sous le canapé;debajo del sofá
+bij de deur;an der Tür;by the door;près de la porte;junto a la puerta
+bij het raam;am Fenster;by the window;près de la fenêtre;junto a la ventana
+op de foto;auf dem Foto;in the photo;sur la photo;en la foto
+op de rekening;auf der Rechnung;on the bill;sur la facture;en la cuenta
+in de stad;in der Stadt;in town;en ville;en la ciudad
+[ETEN]
+# "Zit er ... in?": nl ; de ; en ; fr (na "il y a") ; fr (na "pas") ; es ; m = meervoud
+noten;Nüsse;nuts;des fruits à coque;de fruits à coque;frutos secos;m
+pinda's;Erdnüsse;peanuts;des cacahuètes;de cacahuètes;cacahuetes;m
+melk;Milch;milk;du lait;de lait;leche
+gluten;Gluten;gluten;du gluten;de gluten;gluten
+ei;Ei;egg;de l'œuf;d'œuf;huevo
+eieren;Eier;eggs;des œufs;d'œufs;huevos;m
+vlees;Fleisch;meat;de la viande;de viande;carne
+varkensvlees;Schweinefleisch;pork;du porc;de porc;cerdo
+kip;Hähnchen;chicken;du poulet;de poulet;pollo
+vis;Fisch;fish;du poisson;de poisson;pescado
+suiker;Zucker;sugar;du sucre;de sucre;azúcar
+alcohol;Alkohol;alcohol;de l'alcool;d'alcool;alcohol
+lactose;Laktose;lactose;du lactose;de lactose;lactosa
+kaas;Käse;cheese;du fromage;de fromage;queso
+ui;Zwiebel;onion;de l'oignon;d'oignon;cebolla
+uien;Zwiebeln;onions;des oignons;d'oignons;cebolla;m
+knoflook;Knoblauch;garlic;de l'ail;d'ail;ajo
+schaaldieren;Schalentiere;shellfish;des crustacés;de crustacés;marisco;m
+soja;Soja;soy;du soja;de soja;soja
+tarwe;Weizen;wheat;du blé;de blé;trigo
+zout;Salz;salt;du sel;de sel;sal
+boter;Butter;butter;du beurre;de beurre;mantequilla
+[BEZIG]
+# "Ik zit te wachten", "Ik ben aan het koken": nl ; de ich,du,er,wir ; en ; fr ; es
+wachten;warte,wartest,wartet,warten;waiting;attendre;esperando
+lezen;lese,liest,liest,lesen;reading;lire;leyendo
+eten;esse,isst,isst,essen;eating;manger;comiendo
+werken;arbeite,arbeitest,arbeitet,arbeiten;working;travailler;trabajando
+slapen;schlafe,schläfst,schläft,schlafen;sleeping;dormir;durmiendo
+koken;koche,kochst,kocht,kochen;cooking;cuisiner;cocinando
+leren;lerne,lernst,lernt,lernen;studying;étudier;estudiando
+praten;rede,redest,redet,reden;talking;parler;hablando
+schrijven;schreibe,schreibst,schreibt,schreiben;writing;écrire;escribiendo
+bellen;telefoniere,telefonierst,telefoniert,telefonieren;on the phone;téléphoner;hablando por teléfono

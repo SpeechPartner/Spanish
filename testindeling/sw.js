@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "sp-testindeling-v53";
+const CACHE_VERSION = "sp-testindeling-v54";
 const ASSETS = [
   "./",
   "./index.html",

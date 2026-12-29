@@ -4332,6 +4332,8 @@
       if (/ terug /.test(b) && / espalda /.test(uit) || / toe /.test(b) && / cerrad[oa] /.test(uit) || / mee /.test(b) && / usad[oa] /.test(uit) || / af /.test(b) && / apagad[oa] /.test(uit) || / weg /.test(b) && / camino /.test(uit) || / laten /.test(b) && / reglas /.test(uit)) kapot = true;
       // twee voornaamwoorden als losse woorden: "el me", "me digos"
       if (/ (el|la) (me|te|le|nos) (?!(han|ha|he) )/.test(uit) && !/ (en|a|de|por) (el|la) /.test(uit) || / (el|luego|mañana) tú $/.test(uit) || / me \S+[aeo]gos /.test(uit)) kapot = true;
+      // ronde 18: "staat", "ligt" en "zit" zijn in het Spaans gewoon estar of hay, geen lichaamshouding
+      if (/ (sta|staat|staan|lig|ligt|liggen|zit|zitten) /.test(b)) t = t.replace(/^(¿?)(No )?all[íi] est[áa]n? (?:de pie|sentad[oa]s?|tumbad[oa]s?) (?:a (?=nadie|alguien))?/i, function (h, c, no) { return c + (no ? "No hay " : "Hay "); }).replace(/(est(?:oy|ás|á|amos|án)) (?:de pie|sentad[oa]s?|tumbad[oa]s?)(?= )/i, "$1");
       if (kapot) return { text: null, parts: r.parts || [], missing: r.missing || [], unsupported: true };
     }
     if (t !== r.text) { r = Object.assign({}, r); r.text = t; }
