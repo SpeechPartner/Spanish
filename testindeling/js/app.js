@@ -1261,11 +1261,52 @@
   function exOpen(soort, id) { S.ex = { soort: soort, id: id, nr: 0, goed: 0, keuze: null, opts: null }; go("leerpad"); window.scrollTo(0, 0); }
   function wendNaam() { return "🔀 " + L(m("Onverwachte wending", "Unexpected twist", "Unerwartete Wendung", "Imprévu")); }
   function leesNaam() { return "📖 " + L(m("Echt lezen", "Real-life reading", "Echte Texte lesen", "Lire pour de vrai")); }
+  // ---- Ronde 20: nieuwe situatie. Zelfde woorden, ander gesprek (js/nieuw.js): twee keer kiezen en twee keer zelf zeggen ----
+  if (EX && typeof NIEUW !== "undefined") EX.nieuw = NIEUW.sit; else if (EX) EX.nieuw = {};
+  function nieuwNaam() { return "🧭 " + L(m("Nieuwe situatie", "New situation", "Neue Situation", "Nouvelle situation")); }
+  function exNaam(soort) { return soort === "nieuw" ? nieuwNaam() : soort === "wending" ? wendNaam() : leesNaam(); }
+  function nieuwView(sc, x) {
+    var N = EX.nieuw[x.id], d = opdDoel(), w = el("div"), ik = x.ik || (x.ik = oefKiesIk()), n = N.b.length;
+    w.appendChild(el("div", "note nw-sit", "📍 " + L(N.s)));
+    function goedVan(b) { return b.g || b.z; }
+    N.b.slice(0, x.nr).forEach(function (b) { w.appendChild(opdRegel("partner", b.p[d], null, true)); w.appendChild(opdRegel("me", goedVan(b)[d], null, false)); });
+    if (x.nr >= n) {
+      var wl = wvLijst(x.id, 1) || [], k = el("div", "card nw-woorden"); k.appendChild(el("div", "", L(m("Deze woorden kende je al. Nu gebruikte je ze in een nieuwe situatie:", "You already knew these words. Now you've used them in a new situation:", "Diese Wörter kanntest du schon. Jetzt hast du sie in einer neuen Situation benutzt:", "Tu connaissais déjà ces mots. Tu viens de les utiliser dans une nouvelle situation :"))));
+      N.w.forEach(function (i) { var o = wl[i]; if (!o) return; var r = el("div", "line-row"), t = el("div", "txt"); t.appendChild(el("span", "es", o[d])); t.appendChild(el("span", "nl", " = " + L(o))); r.appendChild(t); r.appendChild(speakBtn(o[d])); k.appendChild(r); });
+      w.appendChild(exEinde({ soort: "nieuw", id: x.id, goed: x.goed >= 3 ? 2 : 0 }, x.goed + " " + T("van") + " " + n + ". " + L(m("Het lukt je ook in een nieuwe situatie.", "You can do it in a new situation too.", "Es klappt auch in einer neuen Situation.", "Tu y arrives aussi dans une nouvelle situation.")), x.goed + " " + T("van") + " " + n + ". " + L(m("Nog niet helemaal. Probeer het gerust nog een keer.", "Not quite yet. Feel free to try again.", "Noch nicht ganz. Versuch es ruhig noch einmal.", "Pas encore tout à fait. N'hésite pas à réessayer."))));
+      w.appendChild(k); return w;
+    }
+    var b = N.b[x.nr], naar = function () { x.nr++; x.keuze = null; x.opts = null; x.z = null; x.v = false; if (x.nr >= n) exZet("nieuw", x.id, x.goed >= 3 ? 2 : 1); render(); var e = document.querySelector(x.nr >= n ? ".ex-einde" : ".nw-nu"); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.pageYOffset - 210)); };
+    w.appendChild(opdRegel("partner nw-nu", b.p[d], null, true)); w.appendChild(vertaalTik(x, "v", L(b.p)));
+    if (b.g) {
+      if (!x.opts) x.opts = OEFEN.schud(["g", "a", "b"]);
+      var l = el("div", "quiz-list"), af = x.keuze !== null; w.appendChild(el("div", "note", L(m("Wat zeg je?", "What do you say?", "Was sagst du?", "Que dis-tu ?"))));
+      x.opts.forEach(function (k) {
+        var q = btn(b[k][d], af && k === "g" ? "primary" : "", function () { if (x.keuze !== null) return; x.keuze = k; if (k === "g") x.goed++; mascotte(k === "g"); dagPunt(); render(); });
+        q.disabled = af; q.setAttribute("data-goed", k === "g" ? "1" : "0"); l.appendChild(q);
+      });
+      w.appendChild(l);
+      if (af) {
+        var f = el("div", "card"), ok = x.keuze === "g";
+        f.appendChild(el("div", ok ? "ok" : "bad", ok ? T("Goed!") : x.keuze === "a" ? L(m("Dat ken je uit het eerste gesprek, maar hier past het niet.", "You know that from the first conversation, but it doesn't fit here.", "Das kennst du aus dem ersten Gespräch, aber hier passt es nicht.", "Tu connais cette phrase de la première conversation, mais elle ne va pas ici.")) : L(m("Dat past niet bij wat de ander zegt.", "That doesn't fit what the other person says.", "Das passt nicht zu dem, was die andere Person sagt.", "Cela ne va pas avec ce que dit l'autre."))));
+        f.appendChild(el("div", "nl", "«" + b.p[d] + "» = " + L(b.p))); f.appendChild(el("div", "nl", "«" + b.g[d] + "» = " + L(b.g)));
+        f.appendChild(btn(L(m("Verder", "Go on", "Weiter", "Continuer")) + " →", "primary ex-verder", naar)); w.appendChild(f);
+      }
+      return w;
+    }
+    if (!x.z) x.z = { t: null, tip: 0 };
+    var c = el("div", "card zelf"), y = { doel: b.z[d], kort: "", wie: "Jansen", soort: "" };
+    c.appendChild(el("div", "note", L(m("Zeg of typ dit zelf:", "Say or type this yourself:", "Sag oder tippe das selbst:", "Dis ou écris ceci toi-même :")))); c.appendChild(el("div", "big-nl", L(b.z)));
+    c.appendChild(zelfOefening(x.z, y, function (res, over) { if (res !== "fout") x.goed++; if (!over) zinErbij(b.z[d], y, b.z, b.p[d], ik, res); }));
+    w.appendChild(c);
+    if (x.z.t !== null && !x.z.wacht) w.appendChild(btn(L(m("Verder", "Go on", "Weiter", "Continuer")) + " →", "primary ex-verder", naar));
+    return w;
+  }
   function exKaart(soort, id) {
     if (!EX || !EX[soort][id]) return null;
-    var c = el("div", "card ex-kaart"), af = exKlaar(soort, id), slot = soort === "wending" && !gesprekGehaald(id); c.setAttribute("data-ex", soort);
-    c.appendChild(el("div", "sec-title", (soort === "wending" ? wendNaam() : leesNaam()) + (af ? " ✓" : "")));
-    c.appendChild(el("div", "nl", soort === "wending" ? L(m("Je kent het gesprek, maar nu loopt het anders. Red je je ook dan?", "You know the conversation, but now things go differently. Can you still manage?", "Du kennst das Gespräch, aber jetzt läuft es anders. Kommst du trotzdem zurecht?", "Tu connais la conversation, mais cette fois elle se passe autrement. Tu t'en sors aussi ?")) : L(m("Een bord, kaart of bericht zoals je het onderweg tegenkomt, met twee vragen.", "A sign, menu or message like the ones you come across, with two questions.", "Ein Schild, eine Karte oder eine Nachricht, wie du sie unterwegs siehst, mit zwei Fragen.", "Un panneau, une carte ou un message comme on en voit partout, avec deux questions."))));
+    var c = el("div", "card ex-kaart"), af = exKlaar(soort, id), slot = soort !== "lezen" && !gesprekGehaald(id); c.setAttribute("data-ex", soort);
+    c.appendChild(el("div", "sec-title", exNaam(soort) + (af ? " ✓" : "")));
+    c.appendChild(el("div", "nl", soort === "nieuw" ? L(m("Een ander gesprek met de woorden die je net leerde. Lukt het ook hier?", "A different conversation using the words you just learned. Can you do it here too?", "Ein anderes Gespräch mit den Wörtern, die du gerade gelernt hast. Klappt es auch hier?", "Une autre conversation avec les mots que tu viens d'apprendre. Tu y arrives aussi ici ?")) : soort === "wending" ? L(m("Je kent het gesprek, maar nu loopt het anders. Red je je ook dan?", "You know the conversation, but now things go differently. Can you still manage?", "Du kennst das Gespräch, aber jetzt läuft es anders. Kommst du trotzdem zurecht?", "Tu connais la conversation, mais cette fois elle se passe autrement. Tu t'en sors aussi ?")) : L(m("Een bord, kaart of bericht zoals je het onderweg tegenkomt, met twee vragen.", "A sign, menu or message like the ones you come across, with two questions.", "Ein Schild, eine Karte oder eine Nachricht, wie du sie unterwegs siehst, mit zwei Fragen.", "Un panneau, une carte ou un message comme on en voit partout, avec deux questions."))));
     if (slot) c.appendChild(el("div", "note ex-slot", "🔒 " + L(m("Komt vrij als je het oefengesprek haalt.", "Unlocks when you pass the practice conversation.", "Wird frei, wenn du das Übungsgespräch schaffst.", "Disponible quand tu réussis la conversation d'entraînement."))));
     else c.appendChild(btn(af ? L(m("Nog eens", "Again", "Noch einmal", "Encore")) : L(m("Start", "Start", "Start", "Commencer")) + " →", "small ex-start", function () { exOpen(soort, id); }));
     return c;
@@ -1273,8 +1314,8 @@
   function exView() {
     var x = S.ex, sc = OEFEN.scene(x.id), w = el("div", "leerpad ex");
     w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(sc.naam), "small terug-ex", function () { S.ex = null; S.lpOpen = S.lp = x.id; render(); window.scrollTo(0, 0); }));
-    w.appendChild(el("h2", "", x.soort === "wending" ? wendNaam() : leesNaam()));
-    w.appendChild(x.soort === "wending" ? wendView(sc, x) : leesView(sc, x));
+    w.appendChild(el("h2", "", exNaam(x.soort)));
+    w.appendChild(x.soort === "nieuw" ? nieuwView(sc, x) : x.soort === "wending" ? wendView(sc, x) : leesView(sc, x));
     return w;
   }
   function exEinde(x, goedTekst, foutTekst) {
@@ -1377,6 +1418,7 @@
       });
       var g = gesprekGehaald(sc.id); if (g) { tel.c++; r.push(["r", L(m("Oefengesprek gehaald op niveau", "Passed the practice conversation at level", "Übungsgespräch geschafft auf Niveau", "Conversation d'entraînement réussie au niveau")) + " " + g + " " + T("van") + " " + OEFEN.aantal(sc.id)]); }
       if (exKlaar("lezen", sc.id)) { tel.l++; r.push(["r", L(m("Een echte tekst begrepen", "Understood a real-life text", "Einen echten Text verstanden", "Compris un texte réel"))]); }
+      if (exKlaar("nieuw", sc.id)) r.push(["r", L(m("Dezelfde woorden gebruikt in een nieuwe situatie", "Used the same words in a new situation", "Dieselben Wörter in einer neuen Situation benutzt", "Utilisé les mêmes mots dans une nouvelle situation"))]);
       if (exKlaar("wending", sc.id)) { tel.w++; r.push(["r", L(m("Gereageerd op een onverwachte wending", "Responded to an unexpected twist", "Auf eine unerwartete Wendung reagiert", "Réagi à un imprévu"))]); }
       if (r.length) per.push([["o", L(sc.naam)]].concat(r));
     });
@@ -1611,6 +1653,7 @@
   function altDelen(doel) {
     if (altCache[doel]) return altCache[doel];
     var l = [], uit = [], letter = /[\p{L}\p{N}]/u;
+    if (R4 && !R4.nieuw) { R4.nieuw = true; if (typeof NIEUW !== "undefined") R4.alt = NIEUW.alt[opdDoel()].concat(R4.alt); }
     if (R4) R4.alt.forEach(function (a) {
       [a[0], altKlein(a[0])].some(function (b, klein) {
         if (klein && b === a[0]) return false;
@@ -1923,7 +1966,7 @@
       k.appendChild(btn(klaar || nog ? L(m("Nog eens", "Again", "Noch einmal", "Encore")) : L(m("Start", "Start", "Start", "Commencer")) + " →", (volgende === st ? "primary " : "") + "small lp-start", function () { if (nv === lpNiv(sc.id)) S.lpNivK = null; lpStart(sc.id, st, nv); }));
       w.appendChild(k);
     });
-    ["wending", "lezen"].forEach(function (s) { var x = exKaart(s, sc.id); if (x) w.appendChild(x); });
+    ["nieuw", "wending", "lezen"].forEach(function (s) { var x = exKaart(s, sc.id); if (x) w.appendChild(x); });
     return w;
   }
 
@@ -7140,6 +7183,7 @@
           m("Wat zou jij zeggen?: voordat je aan een onderwerp begint, probeer je één situatie zelf. Goed of fout maakt niet uit. Na de les doe je dezelfde situatie nog eens en zie je beide antwoorden onder elkaar.", "What would you say?: before you start a topic, you try one situation yourself. Right or wrong doesn't matter. After the lesson you do the same situation again and see both answers together.", "Was würdest du sagen?: Bevor du mit einem Thema beginnst, probierst du eine Situation selbst. Richtig oder falsch ist egal. Nach der Lektion machst du die gleiche Situation noch einmal und siehst beide Antworten untereinander.", "Que dirais-tu ? : avant de commencer un thème, tu essaies une situation toi-même. Juste ou faux, peu importe. Après la leçon, tu refais la même situation et tu vois les deux réponses."),
           m("Dit kan ik nu: per onderwerp drie doelen. 🌱 is geoefend, 🌿 is zelf gezegd zonder hulp, 🌳 lukte na een week nog steeds. Lukt het later niet meer, dan staat er: tijd om op te frissen.", "What I can do now: three goals per topic. 🌱 means practised, 🌿 means said without help, 🌳 means it still worked a week later. If it no longer works later, it says: time to refresh.", "Das kann ich jetzt: drei Ziele pro Thema. 🌱 heißt geübt, 🌿 heißt ohne Hilfe selbst gesagt, 🌳 heißt, es klappt auch nach einer Woche. Klappt es später nicht mehr, steht dort: Zeit zum Auffrischen.", "Ce que je sais faire : trois objectifs par thème. 🌱 : travaillé, 🌿 : dit sans aide, 🌳 : toujours réussi une semaine après. Si cela ne marche plus ensuite, il est indiqué : à rafraîchir."),
           m("Dit gaat vaker mis (bij Vandaag): maak je drie keer een fout met dezelfde taalregel, dan stelt de app voor om die regel twee minuten te oefenen. Met Later verdwijnt de kaart tot je de fout weer maakt.", "This keeps going wrong (in Today): if you make three mistakes with the same language rule, the app suggests practising that rule for two minutes. Later hides the card until you make the mistake again.", "Das geht öfter schief (bei Heute): Machst du drei Fehler mit derselben Sprachregel, schlägt die App vor, diese Regel zwei Minuten zu üben. Mit Später verschwindet die Karte, bis du den Fehler wieder machst.", "Cela revient souvent (dans Aujourd'hui) : si tu fais trois erreurs sur la même règle, l'application te propose de la travailler deux minutes. Avec Plus tard, la carte disparaît jusqu'à la prochaine erreur."),
+          m("Nieuwe situatie: na het oefengesprek van Station, Café en Betalen kun je dezelfde woorden gebruiken in een ander gesprek, bijvoorbeeld bij een vriendin thuis. Je kiest twee antwoorden en zegt er twee zelf. Met drie van de vier goed heb je het gehaald.", "New situation: after the practice conversation in Station, Café and Paying, you can use the same words in a different conversation, for example at a friend's home. You choose two answers and say two yourself. Three out of four right is a pass.", "Neue Situation: Nach dem Übungsgespräch bei Bahnhof, Café und Bezahlen kannst du dieselben Wörter in einem anderen Gespräch benutzen, zum Beispiel bei einer Freundin zu Hause. Zwei Antworten wählst du, zwei sagst du selbst. Mit drei von vier richtigen hast du es geschafft.", "Nouvelle situation : après la conversation d'entraînement de Gare, Café et Payer, tu peux utiliser les mêmes mots dans une autre conversation, par exemple chez une amie. Tu choisis deux réponses et tu en dis deux toi-même. Avec trois bonnes réponses sur quatre, c'est réussi."),
           m("Onverwachte wending: heb je het oefengesprek van een onderwerp gehaald, dan kun je het nog eens doen terwijl er iets anders loopt: je kamer is niet klaar of je kaart wordt geweigerd. Je kiest eerst een antwoord en zegt daarna zelf iets.", "Unexpected twist: once you've passed a topic's practice conversation, you can do it again while something goes differently: your room isn't ready or your card is declined. First you choose an answer, then you say something yourself.", "Unerwartete Wendung: Hast du das Übungsgespräch eines Themas geschafft, kannst du es noch einmal machen, während etwas anders läuft: Dein Zimmer ist nicht fertig oder deine Karte wird abgelehnt. Erst wählst du eine Antwort, dann sagst du selbst etwas.", "Imprévu : quand tu as réussi la conversation d'un thème, tu peux la refaire avec un changement : ta chambre n'est pas prête ou ta carte est refusée. Tu choisis d'abord une réponse, puis tu dis quelque chose toi-même."),
           m("Echt lezen: bij elk onderwerp een bord, menukaart, bericht of etiket met twee vragen. Na de vragen zie je de vertaling.", "Real-life reading: each topic has a sign, menu, message or label with two questions. After the questions you see the translation.", "Echte Texte lesen: Bei jedem Thema gibt es ein Schild, eine Karte, eine Nachricht oder ein Etikett mit zwei Fragen. Nach den Fragen siehst du die Übersetzung.", "Lire pour de vrai : chaque thème propose un panneau, une carte, un message ou une étiquette avec deux questions. Après les questions, tu vois la traduction."),
           m("Mijn taaloverzicht (bij Leren): een pagina met wat je zelf zonder hulp zei en wat je haalde, met de datum. Je bewaart of deelt hem als pdf. De app maakt de pdf op je toestel en stuurt niets op.", "My language overview (in Learn): a page with what you said without help and what you passed, with dates. You save or share it as a PDF. The app makes the PDF on your device and sends nothing.", "Meine Sprachübersicht (bei Lernen): eine Seite mit dem, was du ohne Hilfe gesagt und geschafft hast, mit Datum. Du speicherst oder teilst sie als PDF. Die App erstellt die PDF auf deinem Gerät und verschickt nichts.", "Mon bilan de langue (dans Apprendre) : une page avec ce que tu as dit sans aide et ce que tu as réussi, avec les dates. Tu l'enregistres ou la partages en PDF. L'application crée le PDF sur ton appareil et n'envoie rien."),
@@ -7987,6 +8031,7 @@
       fk.appendChild(btn("📘 " + L(m("Oefen deze fouten bij Leren", "Practise these mistakes in Learn", "Übe diese Fehler unter Lernen", "Entraîne-toi sur ces erreurs dans Apprendre")), "small oef-naar-opd", function () { naarOpdrachtFout(sc.id, eerste); }));
       card.appendChild(fk);
     }
+    if (EX && EX.nieuw[sc.id] && st.afgerond && st.res && st.res.behaald && !exKlaar("nieuw", sc.id)) card.appendChild(btn(nieuwNaam() + " →", "small oef-nieuw", function () { exOpen("nieuw", sc.id); }));
     if (EX && st.afgerond && st.res && st.res.behaald && !exKlaar("wending", sc.id)) card.appendChild(btn(wendNaam() + " →", "small oef-wending", function () { exOpen("wending", sc.id); }));
     var row = el("div", "chips");
     row.appendChild(btn(T("Opnieuw"), "small", function () { oefStart(sc.id); }));

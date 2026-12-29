@@ -1,0 +1,75 @@
+# Nieuwe situatie: hetzelfde onderwerp, dezelfde woorden van niveau 1, een andere plek. nl|en|de|fr|es
+# s = situatie; per beurt p = de ander; k = kiezen (g goed, a = kent de gebruiker uit het eerste gesprek maar past niet, b = past niet); z = zelf zeggen
+# o.<taal> = twee andere goede manieren voor de zin erboven; [id] nummers = woorden van niveau 1 (vanaf 0) in volgorde van gebruik
+[cafe] 0 2 3 1
+s|Je bent bij een vriendin thuis.|You're visiting a friend at home.|Du bist bei einer Freundin zu Hause.|Tu es chez une amie.|Estás en casa de una amiga.
+p|Hoi, kom binnen! Wil je koffie?|Hi, come in! Would you like some coffee?|Hallo, komm rein! Möchtest du Kaffee?|Salut, entre ! Tu veux du café ?|¡Hola, pasa! ¿Quieres café?
+g|Ja, graag. Met melk, alsjeblieft.|Yes, please. With milk.|Ja, gern. Mit Milch, bitte.|Oui, avec du lait, s'il te plaît.|Sí, con leche, por favor.
+a|Ik betaal met de kaart.|I'm paying by card.|Ich zahle mit Karte.|Je paie par carte.|Pago con tarjeta.
+b|Het is drie uur.|It's three o'clock.|Es ist drei Uhr.|Il est trois heures.|Son las tres.
+p|Blijf je eten? Ik maak pasta.|Are you staying to eat? I'm making pasta.|Bleibst du zum Essen? Ich mache Nudeln.|Tu restes manger ? Je fais des pâtes.|¿Te quedas a comer? Hago pasta.
+z|Ja, ik blijf graag eten.|Yes, I'd love to stay and eat.|Ja, ich bleibe gern zum Essen.|Oui, je reste manger avec plaisir.|Sí, me quedo a comer.
+o.nl|Ja, ik blijf eten.|Ja, ik wil graag blijven eten.
+o.en|Yes, I'd like to stay and eat.|Yes, I'll stay to eat.
+o.de|Ja, ich bleibe zum Essen.|Ja, ich esse gern mit.
+o.fr|Oui, je reste manger.|Oui, je veux bien rester manger.
+o.es|Sí, me quedo a comer con gusto.|Sí, me gustaría quedarme a comer.
+p|Fijn! Wil je water of wijn?|Great! Would you like water or wine?|Schön! Möchtest du Wasser oder Wein?|Super ! Tu veux de l'eau ou du vin ?|¡Qué bien! ¿Quieres agua o vino?
+g|Water, alsjeblieft.|Water, please.|Wasser, bitte.|De l'eau, s'il te plaît.|Agua, por favor.
+a|Om mee te nemen, alsjeblieft.|To take away, please.|Zum Mitnehmen, bitte.|À emporter, s'il te plaît.|Para llevar, por favor.
+b|Ja, het is mooi weer.|Yes, the weather is nice.|Ja, das Wetter ist schön.|Oui, il fait beau.|Sí, hace buen tiempo.
+p|Er is nog pasta over. Wil je wat meenemen?|There's some pasta left. Would you like to take some home?|Es sind noch Nudeln übrig. Möchtest du etwas mitnehmen?|Il reste des pâtes. Tu veux en emporter ?|Ha sobrado pasta. ¿Quieres llevarte un poco?
+z|Ja, ik neem graag wat mee. Bedankt!|Yes, I'd love to take some. Thanks!|Ja, ich nehme gern etwas mit. Danke!|Oui, j'en emporte un peu. Merci !|Sí, me llevo un poco. ¡Gracias!
+o.nl|Ja, ik wil graag wat meenemen. Bedankt!|Ja, ik neem wat mee. Dank je!
+o.en|Yes, I'll take some home. Thanks!|Yes, I'd like to take some. Thank you!
+o.de|Ja, ich möchte etwas mitnehmen. Danke!|Ja, ich nehme etwas mit. Danke!
+o.fr|Oui, je veux bien en emporter. Merci !|Oui, j'en emporte avec plaisir. Merci !
+o.es|Sí, quiero llevarme un poco. ¡Gracias!|Sí, me gustaría llevarme un poco. ¡Gracias!
+[station] 3 2 4 0 1
+s|Je staat op het perron. Een reiziger vraagt jou iets.|You're on the platform. A traveller asks you something.|Du stehst am Bahnsteig. Ein Reisender fragt dich etwas.|Tu es sur le quai. Un voyageur te demande quelque chose.|Estás en el andén. Un viajero te pregunta algo.
+p|Pardon, vertrekt hier de trein van tien uur?|Excuse me, does the ten o'clock train leave from here?|Entschuldigung, fährt der Zug um zehn Uhr hier ab?|Pardon, le train de dix heures part d'ici ?|Perdone, ¿el tren de las diez sale de aquí?
+g|Nee, die vertrekt van spoor vijf.|No, it leaves from platform five.|Nein, der fährt von Gleis fünf ab.|Non, il part du quai cinq.|No, sale del andén cinco.
+a|Een kaartje, alstublieft.|A ticket, please.|Eine Fahrkarte, bitte.|Un billet, s'il vous plaît.|Un billete, por favor.
+b|Ja, ik heb honger.|Yes, I'm hungry.|Ja, ich habe Hunger.|Oui, j'ai faim.|Sí, tengo hambre.
+p|Dank u! Gaat u ook met de trein?|Thank you! Are you taking the train too?|Danke! Fahren Sie auch mit dem Zug?|Merci ! Vous prenez aussi le train ?|¡Gracias! ¿Usted también va en tren?
+z|Ja, mijn trein vertrekt om elf uur.|Yes, my train leaves at eleven.|Ja, mein Zug fährt um elf Uhr ab.|Oui, mon train part à onze heures.|Sí, mi tren sale a las once.
+o.nl|Ja, mijn trein gaat om elf uur.|Ja, om elf uur vertrekt mijn trein.
+o.en|Yes, my train leaves at eleven o'clock.|Yes, my train goes at eleven.
+o.de|Ja, mein Zug fährt um elf ab.|Ja, um elf Uhr fährt mein Zug ab.
+o.fr|Oui, à onze heures.|Oui, je pars à onze heures.
+o.es|Sí, a las once sale mi tren.|Sí, mi tren es a las once.
+p|Ik heb nog geen kaartje. Waar kan ik dat kopen?|I don't have a ticket yet. Where can I buy one?|Ich habe noch keine Fahrkarte. Wo kann ich eine kaufen?|Je n'ai pas encore de billet. Où est-ce que je peux en acheter un ?|Todavía no tengo billete. ¿Dónde puedo comprarlo?
+g|Daar, bij het loket.|Over there, at the ticket office.|Dort, am Schalter.|Là-bas, au guichet.|Allí, en la taquilla.
+a|Ik kom zondag terug.|I'm coming back on Sunday.|Ich komme am Sonntag zurück.|Je reviens dimanche.|Vuelvo el domingo.
+b|Ja, heel lekker.|Yes, very tasty.|Ja, sehr lecker.|Oui, c'est très bon.|Sí, está muy rico.
+p|Heeft u een enkele reis of een retour?|Do you have a single or a return?|Fahren Sie einfach oder hin und zurück?|Vous avez un aller simple ou un aller-retour ?|¿Tiene un billete de ida o de ida y vuelta?
+z|Een retour. Goede reis!|A return. Have a good trip!|Hin und zurück. Gute Reise!|Un aller-retour. Bon voyage !|De ida y vuelta. ¡Buen viaje!
+o.nl|Ik heb een retour. Goede reis!|Een retourtje. Goede reis!
+o.en|I have a return. Have a good trip!|A return. Have a good journey!
+o.de|Ich fahre hin und zurück. Gute Reise!|Hin und zurück. Schöne Reise!
+o.fr|J'ai un aller-retour. Bon voyage !|Un billet aller-retour. Bon voyage !
+o.es|Tengo un billete de ida y vuelta. ¡Buen viaje!|Ida y vuelta. ¡Buen viaje!
+[betalen] 3 0 1 2 4
+s|Je brengt een trui terug naar de winkel.|You're taking a jumper back to the shop.|Du bringst einen Pullover ins Geschäft zurück.|Tu rapportes un pull au magasin.|Devuelves un jersey en la tienda.
+p|Goedemiddag. Kan ik u helpen?|Good afternoon. Can I help you?|Guten Tag. Kann ich Ihnen helfen?|Bonjour. Je peux vous aider ?|Buenas tardes. ¿Le puedo ayudar?
+g|Ja, deze trui is te klein.|Yes, this jumper is too small.|Ja, dieser Pullover ist zu klein.|Oui, ce pull est trop petit.|Sí, este jersey me queda pequeño.
+a|Ja, met mijn telefoon.|Yes, with my phone.|Ja, mit dem Handy.|Oui, avec mon téléphone.|Sí, con el móvil.
+b|Tot morgen!|See you tomorrow!|Bis morgen!|À demain !|¡Hasta mañana!
+p|Heeft u het bonnetje nog?|Do you still have the receipt?|Haben Sie den Kassenbon noch?|Vous avez encore le reçu ?|¿Todavía tiene el recibo?
+z|Ja, hier is het bonnetje.|Yes, here's the receipt.|Ja, hier ist der Kassenbon.|Oui, voici le reçu.|Sí, aquí tiene el recibo.
+o.nl|Ja, ik heb het bonnetje hier.|Ja, ik heb het bonnetje nog.
+o.en|Yes, I have the receipt here.|Yes, I still have the receipt.
+o.de|Ja, ich habe den Kassenbon hier.|Ja, ich habe den Kassenbon noch.
+o.fr|Oui, voilà le reçu.|Oui, j'ai le reçu ici.
+o.es|Sí, aquí está el recibo.|Sí, tengo el recibo aquí.
+p|Dank u. Hoe heeft u betaald?|Thank you. How did you pay?|Danke. Wie haben Sie bezahlt?|Merci. Vous avez payé comment ?|Gracias. ¿Cómo pagó?
+g|Met de kaart, niet contant.|By card, not in cash.|Mit Karte, nicht bar.|Par carte, pas en espèces.|Con tarjeta, no en efectivo.
+a|Ja, ik heb alles.|Yes, that's everything.|Ja, das ist alles.|Oui, c'est tout.|Sí, ya está todo.
+b|Op maandag.|On Monday.|Am Montag.|Lundi.|El lunes.
+p|U krijgt het geld terug op uw kaart. Wilt u de tas houden?|You'll get the money back on your card. Would you like to keep the bag?|Sie bekommen das Geld auf Ihre Karte zurück. Möchten Sie die Tüte behalten?|L'argent revient sur votre carte. Vous voulez garder le sac ?|Le devolvemos el dinero a la tarjeta. ¿Quiere quedarse con la bolsa?
+z|Nee, ik heb geen tas nodig. Dank u!|No, I don't need a bag. Thank you!|Nein, ich brauche keine Tüte. Danke!|Non, je n'ai pas besoin de sac. Merci !|No, no necesito bolsa. ¡Gracias!
+o.nl|Nee, ik hoef geen tas. Dank u!|Nee, de tas heb ik niet nodig. Dank u!
+o.en|No, I don't need the bag. Thank you!|No, I don't want a bag. Thank you!
+o.de|Nein, ich brauche die Tüte nicht. Danke!|Nein, ich möchte keine Tüte. Danke!
+o.fr|Non, je n'ai pas besoin du sac. Merci !|Non, je ne veux pas de sac. Merci !
+o.es|No, no necesito la bolsa. ¡Gracias!|No, no quiero bolsa. ¡Gracias!

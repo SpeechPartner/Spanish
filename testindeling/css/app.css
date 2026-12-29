@@ -747,3 +747,7 @@ body .vast-keus .btn.vast-tegel.active { background: var(--s, #b22234); color: v
 body button.vast-zin { display: block; min-height: 44px; padding: 4px 0; margin: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .vast-zin span { display: block; }
 .vast-adem { font-weight: 700; }
+
+/* Ronde 20: nieuwe situatie */
+.nw-sit { font-weight: 700; }
+.nw-woorden .line-row { margin-top: 6px; }
