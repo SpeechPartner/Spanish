@@ -681,11 +681,12 @@ function start(owl) {
       var schrikt = a("data-schrik");
       if (schrikt && !st.schrikte) { st.schrikT = st.t; if (owl.getAttribute("data-schrik") === "veer") { vallendeVeer(S, 0xe63946); if (Math.random() < 0.6) setTimeout(function () { vallendeVeer(S, Math.random() < 0.5 ? 0xffb703 : 0x1d6fd1); }, 140); } }
       st.schrikte = schrikt;
-      var sOp = st.schrikT != null && st.t - st.schrikT < 0.7 ? Math.sin(Math.PI * Math.min(1, (st.t - st.schrikT) / 0.7)) : 0;
+      var vangt = a("data-vangt"); st.vk = vangt ? Math.min(1, (st.vk || 0) + dt * 7) : 0;   // vleugels open om een badge te vangen (ronde 22)
+      var sOp = vangt ? st.vk : st.schrikT != null && st.t - st.schrikT < 0.7 ? Math.sin(Math.PI * Math.min(1, (st.t - st.schrikT) / 0.7)) : 0;
       var opDoel = Math.max(slaapt ? 0.55 : 0, sOp, rekt || wappert ? 0.25 : 0, poetst ? 0.35 : 0), wDoel = vliegt ? 1 : 0;
       var g9 = 1 - Math.exp(-dt * 10);
       st.op = (st.op || 0) + (opDoel - (st.op || 0)) * g9; st.wa = (st.wa || 0) + (wDoel - (st.wa || 0)) * g9;
-      st.uit = (st.uit || 0) + ((vliegt ? 1 : rekt ? 0.75 : wappert ? 0.8 : 0) - (st.uit || 0)) * (1 - Math.exp(-dt * 8));
+      st.uit = (st.uit || 0) + ((vliegt ? 1 : rekt ? 0.75 : wappert ? 0.8 : vangt ? 0.5 : 0) - (st.uit || 0)) * (1 - Math.exp(-dt * 8));
       var buig = vliegt ? 0.85 * (0.5 + 0.5 * Math.cos(st.t * 40)) * st.uit : 0;   // opwaartse slag: elleboog en pols buigen
       if (st.vOp === undefined || Math.abs(st.op - st.vOp) > 0.004 || Math.abs(st.wa - st.vWa) > 0.004 || Math.abs(st.uit - st.vUit) > 0.004 || Math.abs(buig - st.vBuig) > 0.004) { zetVeren(v.anim, st.op, st.wa, st.uit, buig); st.vOp = st.op; st.vWa = st.wa; st.vUit = st.uit; st.vBuig = buig; }
       vleugelStand(v, flap, st.uit);

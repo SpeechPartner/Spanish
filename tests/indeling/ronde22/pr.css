@@ -1,0 +1,29 @@
+
+/* Ronde 22: Prestaties */
+.badge-svg { display: block; width: 92px; height: auto; margin: 0 auto; overflow: visible; }
+.badge-svg.dicht { filter: grayscale(1); opacity: .5; }
+.pr-tel { margin: 8px 0 14px; font-size: 1.15em; font-weight: 800; }
+.pr-rooster { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; margin: 8px 0 20px; }
+.pr-kaart { min-width: 0; border: 2px solid var(--ink-k, #161616); border-radius: 16px; background: var(--card, #fff); color: var(--ink-k, #161616); }
+.pr-kaart.open { grid-column: 1 / -1; }
+body button.pr-knop { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; min-height: 150px; margin: 0; padding: 12px 8px 10px; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; cursor: pointer; }
+.pr-naam { font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.pr-onder { display: block; width: 100%; max-width: 160px; font-size: .88em; text-align: center; }
+.pr-onder .oef-balk { margin-top: 4px; }
+.pr-n { display: block; }
+.pr-meer { padding: 4px 14px 14px; border-top: 2px solid var(--ink-k, #161616); }
+.pr-trede { display: flex; align-items: center; gap: 12px; margin-top: 10px; text-align: left; }
+.pr-trede .badge-svg { flex: 0 0 58px; width: 58px; margin: 0; }
+.pr-trede .txt { min-width: 0; }
+.pr-meer .pr-naar { margin-top: 12px; }
+body button.pr-melding { position: fixed; z-index: 70; left: 8px; top: calc(env(safe-area-inset-top, 0px) + 8px); display: flex; align-items: center; gap: 9px; min-height: 60px; max-height: calc(var(--hh, 138px) - 12px); margin: 0; padding: 6px 10px 6px 8px; overflow: hidden; border: 3px solid var(--ink-k, #161616); border-radius: 18px; background: var(--card, #fff); color: var(--ink-k, #161616); box-shadow: 0 6px 18px #0006; font: inherit; font-size: 15px; line-height: 1.25; text-align: left; cursor: pointer; animation: prIn .35s ease-out; }
+.pr-melding .badge-svg { flex: 0 0 42px; width: 42px; margin: 0; }
+.pr-melding > span { min-width: 0; overflow-wrap: anywhere; }
+.pr-melding b, .pr-melding span span { display: block; }
+@keyframes prIn { from { transform: translateX(24px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { body button.pr-melding { animation: none; } }
+.pr-dag { font-size: .88em; opacity: .85; }
+/* de badge in de vleugels van de ara */
+.ara-badge { position: absolute; left: 50%; top: 42%; width: 30px; pointer-events: none; z-index: 5; transform: translate(-50%, 0); filter: drop-shadow(0 2px 2px #0007); }
+.ara-badge .badge-svg { width: 30px; }
+@media (max-width: 350px) { body button.pr-melding { font-size: 13px; } }

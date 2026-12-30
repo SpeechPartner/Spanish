@@ -857,6 +857,7 @@
     return uit.length ? uit : [x];
   }
   function foutAntwoord(r, goed) {
+    if (goed) prTel("fouten");
     store.set("mijnFouten", fouten().filter(function (x) {
       if (x.r !== r) return true;
       x.box = goed ? x.box + 1 : 1; x.k = (x.k || 0) + 1;
@@ -1402,6 +1403,131 @@
     }
     return w;
   }
+  // ======== Ronde 22: Prestaties. Badges in brons, zilver en goud (tekeningen in js/badges.js) ========
+  // Opslag "prestaties": { t: tellers, b: { id: [dag brons, dag zilver, dag goud] } }. Alleen op het toestel; er gaat nooit iets af.
+  var PRESTATIES = [{ id: "reeks", n: m("Dagen op rij", "Days in a row", "Tage in Folge", "Jours d'affilée"), o: m("dagen achter elkaar je dagdoel gehaald", "days in a row reaching your daily goal", "Tage in Folge das Tagesziel erreicht", "jours d'affilée avec l'objectif atteint"), g: [3, 7, 30] },
+    { id: "dagen", n: m("Trouwe oefenaar", "Loyal learner", "Treu dabei", "Toujours là"), o: m("dagen in totaal je dagdoel gehaald, ook met pauzes", "days in total reaching your daily goal, breaks included", "Tage insgesamt das Tagesziel erreicht, auch mit Pausen", "jours au total avec l'objectif atteint, même avec des pauses"), g: [10, 50, 100] },
+    { id: "reis", n: m("Reisklaar", "Ready to travel", "Reisefertig", "Prêt à partir"), o: m("situaties uit je reisplan gedaan voor je vertrek", "situations from your travel plan done before you leave", "Situationen aus deinem Reiseplan vor der Abreise geschafft", "situations de ton plan de voyage faites avant le départ"), g: [6, 12, 18] },
+    { id: "zinnen", n: m("Zinnen­verzamelaar", "Sentence collector", "Satz­sammler", "Collection de phrases"), o: m("zinnen bewaard met ☆", "sentences saved with ☆", "Sätze mit ☆ gespeichert", "phrases gardées avec ☆"), g: [10, 50, 100] },
+    { id: "gesprek", n: m("Gespreks­partner", "Conversation partner", "Gesprächs­partner", "Partenaire de conversation"), o: m("oefengesprekken gehaald, elk over een ander onderwerp", "practice conversations passed, each on a different topic", "Übungsgespräche geschafft, jedes zu einem anderen Thema", "conversations d'entraînement réussies, chacune sur un autre thème"), g: [3, 8, 16] },
+    { id: "nieuw", n: m("Ontdekker", "Explorer", "Entdecker", "Esprit d'aventure"), o: m("nieuwe situaties gehaald", "new situations passed", "neue Situationen geschafft", "nouvelles situations réussies"), g: [3, 8, 16] },
+    { id: "wending", n: m("Vlotte reactie", "Quick response", "Schnelle Reaktion", "Du tac au tac"), o: m("onverwachte wendingen gehaald", "unexpected twists passed", "unerwartete Wendungen geschafft", "imprévus réussis"), g: [3, 8, 16] },
+    { id: "lezen", n: m("Lezer", "Reader", "Leseprofi", "Lecture en vue"), o: m("echte teksten begrepen", "real-life texts understood", "echte Texte verstanden", "textes réels compris"), g: [3, 8, 16] },
+    { id: "zelf", n: m("Eigen stem", "Your own voice", "Eigene Stimme", "Ta propre voix"), o: m("zinnen zelf gezegd zonder hulp", "sentences said yourself without help", "Sätze ohne Hilfe selbst gesagt", "phrases dites sans aide"), g: [10, 50, 100] },
+    { id: "fouten", n: m("Rechtgezet", "Put right", "Ausgebügelt", "Bien corrigé"), o: m("keer een eigen fout alsnog goed gedaan", "times you got one of your own mistakes right", "Mal einen eigenen Fehler doch noch richtig gemacht", "fois où tu as corrigé une de tes erreurs"), g: [5, 25, 100] },
+    { id: "herhalen", n: m("Onthouden", "Remembered", "Gut gemerkt", "Bien retenu"), o: m("keer iets nog geweten bij Herhalen", "times you still knew it in Review", "Mal beim Wiederholen noch gewusst", "fois où tu t'en souvenais dans Révision"), g: [25, 100, 300] },
+    { id: "praten", n: m("Praatmaker", "Good talker", "Redefreudig", "À l'aise à l'oral"), o: m("zinnen gezegd bij Praten > Gesprek", "sentences said in Talk > Conversation", "Sätze bei Sprechen > Gespräch gesagt", "phrases dites dans Parler > Conversation"), g: [10, 50, 200] }];
+  var prRij = [], prBezig = false, prTimer = null;
+  function prNaam() { return "🏅 " + L(m("Prestaties", "Achievements", "Erfolge", "Réussites")); }
+  function prStand() { var s = store.get("prestaties", null); return s && typeof s === "object" && s.t && s.b ? s : null; }
+  function prTel(k, n) { var s = prStand() || prBegin(); s.t[k] = (s.t[k] || 0) + (n || 1); store.set("prestaties", s); }
+  function prBegin() { var d = dagStand(); return { t: { reeks: d.reeks || 0, dagen: d.reeks || 0 }, b: {}, nieuw: true }; }
+  function prDoelen(x) { if (x.id !== "reis") return x.g; var n = reisSituaties().length || x.g[2]; return [Math.ceil(n / 3), Math.ceil(n * 2 / 3), n]; }
+  function prNu(s) {
+    var u = { reeks: Math.max(s.t.reeks || 0, dagStand().reeks || 0), dagen: s.t.dagen || 0, fouten: s.t.fouten || 0, herhalen: s.t.herhalen || 0, praten: s.t.praten || 0 }, k = kanStand();
+    var weg = store.get("reisVertrek", ""), ged = store.get("reisGedaan", {}) || {};
+    u.reis = weg ? Object.keys(ged).filter(function (t) { return typeof ged[t] !== "string" || ged[t] < weg; }).length : 0;
+    u.zinnen = mijnZinnen().length;
+    u.gesprek = OEFEN.SCENES.filter(function (sc) { return gesprekGehaald(sc.id); }).length;
+    ["nieuw", "wending", "lezen"].forEach(function (z) { u[z] = OEFEN.SCENES.filter(function (sc) { return EX && exKlaar(z, sc.id); }).length; });
+    u.zelf = Object.keys(k).filter(function (r) { return k[r] && k[r].d; }).length;
+    // het hoogste dat je ooit had, telt: een zin weghalen of een nieuw reisplan kost geen badge
+    Object.keys(u).forEach(function (z) { u[z] = Math.max(u[z], (s.top || {})[z] || 0); });
+    return u;
+  }
+  function prOnderwerp(id) {
+    var d = doelenVan(id);
+    return [gesprekGehaald(id) > 0, !!EX && exKlaar("nieuw", id), d.length > 0 && d.every(function (x) { return doelStand(id, x).n === 3; })];
+  }
+  function prTrap(s, id) { return (s.b[id] || []).filter(Boolean).length; }
+  // Kijkt na elke verandering of er iets verdiend is
+  function prKijk(stil) {
+    var s = prStand(), eerste = !s, nieuw = [], v = vandaagDag(); if (!s) s = prBegin();
+    if (s.nieuw) { eerste = true; delete s.nieuw; }
+    var oud = JSON.stringify(s);
+    S.convo.forEach(function (x) { if (x && x.me && !x.flow && !x.pr) { x.pr = 1; s.t.praten = (s.t.praten || 0) + 1; } });
+    var u = prNu(s); s.top = u;
+    function geef(id, i, merk, naam) { var b = s.b[id] || (s.b[id] = []); if (b[i]) return; for (var j = 0; j <= i; j++) if (!b[j]) b[j] = v; nieuw = nieuw.filter(function (n) { return n.id !== id; }); nieuw.push({ id: id, trap: i + 1, merk: merk, naam: naam }); }
+    PRESTATIES.forEach(function (x) { prDoelen(x).forEach(function (g, i) { if (u[x.id] >= g) geef(x.id, i, String(g), x.n); }); });
+    OEFEN.SCENES.forEach(function (sc) { var o = prOnderwerp(sc.id); if (o[0]) geef(sc.id, 0, "*", sc.naam); if (o[0] && o[1]) geef(sc.id, 1, "*", sc.naam); if (o[0] && o[1] && o[2]) geef(sc.id, 2, "*", sc.naam); });
+    if (eerste || JSON.stringify(s) !== oud) store.set("prestaties", s);
+    if (!stil && nieuw.length && S.ov === "prest" && S.tab === "leerpad") render();
+    if (!eerste) { prRij = prRij.concat(nieuw); prToon(); }   // wie al bezig was, krijgt zijn badges stil: ze staan klaar op de pagina
+  }
+  function prStraks() { if (!prTimer) prTimer = setTimeout(function () { prTimer = null; try { prKijk(); } catch (e) { if (window.console) console.error("prestaties", e); } }, 350); }
+  function prOpen(id) { S.ex = null; S.oj = null; S.opv = null; S.ov = "prest"; S.prId = id || null; go("leerpad"); window.scrollTo(0, 0); }
+  // Eén melding tegelijk; nooit tijdens een opname, bij Nood of over een andere melding heen
+  function prToon() {
+    if (prBezig || !prRij.length) return;
+    if (S.listening || S.tab === "nood" || document.getElementById("dagMelding") || document.getElementById("spSplash")) { prBezig = true; setTimeout(function () { prBezig = false; prToon(); }, 1500); return; }
+    prBezig = true; var x = prRij.shift(), d = el("button", "pr-melding"); d.type = "button"; d.id = "prMelding";
+    d.innerHTML = BADGE.svg(x.id, x.trap, x.merk, L(prMetaal(x.trap))); var t = el("span", ""); t.setAttribute("role", "status");
+    t.appendChild(el("b", "", L(m("Nieuwe badge", "New badge", "Neues Abzeichen", "Nouveau badge")))); t.appendChild(el("span", "", L(x.naam).replace(/ ?:.*$/, ""))); d.appendChild(t);
+    // de volgende badge pas als de melding weg is en de ara weer thuis is
+    var open = 2; function af() { if (--open === 0) { prBezig = false; setTimeout(prToon, 400); } }
+    function weg() { if (!d.parentNode) return; d.parentNode.removeChild(d); af(); }
+    d.onclick = function () { weg(); prOpen(x.id); };
+    // naast de ara in de bovenbalk: zo blijven NOOD, je oefening en de ara zelf vrij
+    var ow = document.getElementById("owlThuis") || document.getElementById("owl"), or = ow && ow.getBoundingClientRect(); d.style.left = Math.round(or && or.width ? Math.min(window.innerWidth * .45, or.right + 20) : 8) + "px"; d.style.maxWidth = "calc(100vw - 8px - " + d.style.left + ")";
+    document.body.appendChild(d); setTimeout(weg, 4500);
+    var vangt = false; try { vangt = !!window.SP_MASCOTTE && !!window.SP_MASCOTTE.badge && window.SP_MASCOTTE.badge(BADGE.svg(x.id, x.trap, x.merk, ""), af); } catch (e) {}
+    if (!vangt) { mascotte(true); af(); }
+  }
+  function prMetaal(i) { return [null, m("Brons", "Bronze", "Bronze", "Bronze"), m("Zilver", "Silver", "Silber", "Argent"), m("Goud", "Gold", "Gold", "Or")][i]; }
+  function prBalk(n, van) { var b = el("div", "oef-balk"), v = el("div", "oef-balk-vul"); v.style.width = Math.round(Math.min(1, n / van) * 100) + "%"; b.appendChild(v); return b; }
+  // Dichtstbijzijnde badge: minstens halverwege
+  function prBijna(s) {
+    var u = prNu(s), best = null;
+    PRESTATIES.forEach(function (x) { var g = prDoelen(x), t = prTrap(s, x.id); while (t < 3 && u[x.id] >= g[t]) t++; if (t > 2) return; var q = u[x.id] / g[t]; if (q >= .5 && (!best || q > best.q)) best = { q: q, x: x, n: u[x.id], van: g[t] }; });
+    return best;
+  }
+  function prRegel() {
+    var s = prStand() || prBegin(), b = prBijna(s);
+    var k = btn(prNaam() + (b ? " · " + L(m("Bijna", "Almost there", "Fast geschafft", "Presque")) + ": " + L(b.x.n) + " " + b.n + "/" + b.van : ""), "small pr-regel", function () { prOpen(b ? b.x.id : null); });
+    return k;
+  }
+  function prKaart(s, id, naam, trap, merk, onder) {
+    var open = S.prId === id, c = el("div", "pr-kaart" + (open ? " open" : "")); c.setAttribute("data-pr", id);
+    var b = el("button", "pr-knop"); b.type = "button"; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.innerHTML = BADGE.svg(id, trap, merk, trap ? L(prMetaal(trap)) : "");
+    b.appendChild(el("span", "pr-naam", naam)); if (onder) b.appendChild(onder);
+    b.onclick = function () { S.prId = open ? null : id; render(); };
+    c.appendChild(b); return c;
+  }
+  function prTrede(s, id, i, merk, tekst) {
+    var d = (s.b[id] || [])[i], r = el("div", "pr-trede" + (d ? " ja" : "")); r.innerHTML = BADGE.svg(id, d ? i + 1 : 0, merk, "");
+    var t = el("div", "txt"); t.appendChild(el("b", "", L(prMetaal(i + 1)))); t.appendChild(el("div", "", tekst)); if (d) t.appendChild(el("div", "pr-dag", "✓ " + ovDatum(d))); r.appendChild(t); return r;
+  }
+  function prView() {
+    var w = el("div", "leerpad pr"); prKijk(true); var s = prStand(), u = prNu(s), tot = 0;
+    PRESTATIES.forEach(function (x) { tot += prTrap(s, x.id); }); OEFEN.SCENES.forEach(function (sc) { tot += prTrap(s, sc.id); });
+    w.appendChild(el("div", "terug-rij")).appendChild(btn("← " + L(m("Leren", "Learn", "Lernen", "Apprendre")), "small terug-ov", function () { S.ov = null; S.prId = null; render(); window.scrollTo(0, 0); }));
+    w.appendChild(el("h2", "", prNaam())); w.appendChild(el("div", "note", L(m("Badges voor wat je doet en wat je kunt. Wat je verdient, raak je nooit meer kwijt.", "Badges for what you do and what you can do. What you earn, you never lose.", "Abzeichen für das, was du tust und was du kannst. Was du verdienst, verlierst du nie wieder.", "Des badges pour ce que tu fais et ce que tu sais faire. Ce que tu gagnes, tu ne le perds jamais."))));
+    w.appendChild(el("div", "pr-tel", L(m("{n} badges verdiend", "{n} badges earned", "{n} Abzeichen verdient", "{n} badges gagnés")).replace("{n}", tot)));
+    w.appendChild(el("div", "sec-title", L(m("Wat je doet", "What you do", "Was du tust", "Ce que tu fais"))));
+    var g = el("div", "pr-rooster");
+    PRESTATIES.forEach(function (x) {
+      var t = prTrap(s, x.id), d = prDoelen(x), van = d[Math.min(t, 2)], n = u[x.id], o = el("span", "pr-onder");
+      o.appendChild(el("span", "pr-n", t > 2 ? "✓ " + n : n + " / " + van)); if (t < 3) o.appendChild(prBalk(n, van));
+      var k = prKaart(s, x.id, L(x.n), t, String(d[Math.max(0, t - 1)]), o);
+      if (S.prId === x.id) { var m2 = el("div", "pr-meer"); d.forEach(function (q, i) { m2.appendChild(prTrede(s, x.id, i, String(q), q + " " + L(x.o))); }); k.appendChild(m2); }
+      g.appendChild(k);
+    });
+    w.appendChild(g); w.appendChild(el("div", "sec-title", L(m("Wat je kunt", "What you can do", "Was du kannst", "Ce que tu sais faire"))));
+    var h = el("div", "pr-rooster"), los = OEFEN.SCENES.filter(function (sc) { return !prTrap(s, sc.id); }), toon = OEFEN.SCENES.filter(function (sc) { return prTrap(s, sc.id); });
+    var vg = los.filter(function (sc) { return S.prId === sc.id; })[0] || los[0]; if (vg) toon.push(vg);
+    toon.forEach(function (sc) {
+      var t = prTrap(s, sc.id), k = prKaart(s, sc.id, L(sc.naam), t, "*", t ? null : el("span", "pr-onder", L(m("Hierna", "Up next", "Als Nächstes", "Ensuite"))));
+      if (S.prId === sc.id) {
+        var m2 = el("div", "pr-meer"); [m("Oefengesprek gehaald", "Practice conversation passed", "Übungsgespräch geschafft", "Conversation d'entraînement réussie"), m("Ook gelukt in een nieuwe situatie", "Also managed in a new situation", "Auch in einer neuen Situation geschafft", "Réussi aussi dans une nouvelle situation"), m("Alle doelen lukken na een week nog steeds", "All goals still work a week later", "Alle Ziele klappen nach einer Woche immer noch", "Tous les objectifs réussis une semaine après")].forEach(function (q, i) { m2.appendChild(prTrede(s, sc.id, i, "*", L(q))); });
+        m2.appendChild(btn(L(m("Naar dit onderwerp", "Go to this topic", "Zu diesem Thema", "Vers ce thème")) + " →", "small pr-naar", function () { S.ov = null; S.prId = null; S.lpOpen = sc.id; render(); window.scrollTo(0, 0); })); k.appendChild(m2);
+      }
+      h.appendChild(k);
+    });
+    w.appendChild(h); if (los.length > 1) w.appendChild(el("div", "note", L(m("Nog {n} onderwerpen met een eigen badge.", "{n} more topics with their own badge.", "Noch {n} Themen mit eigenem Abzeichen.", "Encore {n} thèmes avec leur propre badge.")).replace("{n}", los.length - 1)));
+    return w;
+  }
+
   // ---- Mijn taaloverzicht: wat aantoonbaar lukte, om zelf te bewaren of te delen (pdf, op je toestel gemaakt) ----
   function ovDatum(d) { try { return new Date(d + "T12:00:00").toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d; } }
   function ovTaal() { try { var t = new Intl.DisplayNames([lang], { type: "language" }).of(opdDoel()); return t.charAt(0).toUpperCase() + t.slice(1); } catch (e) { return opdDoel().toUpperCase(); } }
@@ -1890,6 +2016,7 @@
     if (R4 && S.oj) return ojView();
     if (S.opv) return opnView();
     if (EX && S.ex && OEFEN.scene(S.ex.id)) return exView();
+    if (S.ov === "prest") return prView();
     if (S.ov) return ovView();
     if (SB && S.sb) return sbView();
     if (KP.length && S.kp) return kpView();
@@ -2690,6 +2817,7 @@
      ["🎭", m("Situaties oefenen", "Practise situations", "Situationen üben", "S'entraîner aux situations"), function () { S.onTab = "oefenen"; S.onVan = "vandaag"; go("onderwerpen"); }],
      ["🔊", m("Uitspraak", "Pronunciation", "Aussprache", "Prononciation"), function () { go("uitspraak"); }],
      ["📈", m("Voortgang", "Progress", "Fortschritt", "Progrès"), function () { S.lMode = "voortgang"; go("leren"); }],
+     ["🏅", m("Prestaties", "Achievements", "Erfolge", "Réussites"), function () { prOpen(); }],
      ["📄", m("Mijn taaloverzicht", "My language overview", "Meine Sprachübersicht", "Mon bilan de langue"), function () { S.ex = null; S.oj = null; S.opv = null; S.ov = true; S.ovFout = ""; go("leerpad"); window.scrollTo(0, 0); }],
      ["🙋", m("Over jezelf", "About you", "Über dich", "À propos de toi"), function () { S.ex = null; S.ov = null; S.opv = null; S.oj = { z: {} }; go("leerpad"); window.scrollTo(0, 0); }],
      ["🎧", m("Hoor je vooruitgang", "Hear your progress", "Hör deinen Fortschritt", "Écoute tes progrès"), function () { S.ex = null; S.ov = null; S.oj = null; S.opv = true; S.opl = null; go("leerpad"); window.scrollTo(0, 0); }]
@@ -5183,7 +5311,7 @@
       s.gehaald = true;
       var gisteren = vandaagDag(new Date(Date.now() - 864e5));
       s.reeks = (s.laatst === gisteren ? (s.reeks || 0) : 0) + 1; s.laatst = vandaagDag();
-      store.set("dag", s);
+      store.set("dag", s); prTel("dagen");
       mascotte(true);
       dagMelding(L(m("Dagdoel gehaald! Reeks: {n} dag(en).", "Daily goal reached! Streak: {n} day(s).", "Tagesziel erreicht! Serie: {n} Tag(e).", "Objectif du jour atteint ! Série : {n} jour(s).")).replace("{n}", s.reeks));
       return;
@@ -5209,6 +5337,7 @@
       var tk = document.createElement("summary"); tk.textContent = L(m("Wat telt mee?", "What counts?", "Was zählt?", "Qu'est-ce qui compte ?")); tm.appendChild(tk);
       tm.appendChild(el("div", "", L(m("Telt mee: elke stap in een opdracht, beurt in een oefengesprek, kaart, quizvraag of herhaalde zin. Voorbeeld: Woorden, Begrijpen en Fouten van één onderwerp zijn samen al 12.", "Counts: every step in a task, turn in a practice conversation, card, quiz question or repeated sentence. Example: Words, Understanding and Mistakes of one topic together already make 12.", "Zählt: jeder Schritt in einer Aufgabe, jede Runde im Übungsgespräch, Karte, Quizfrage oder wiederholter Satz. Beispiel: Wörter, Verstehen und Fehler eines Themas ergeben zusammen schon 12.", "Compte : chaque étape d'exercice, tour de conversation d'entraînement, carte, question de quiz ou phrase répétée. Exemple : Mots, Compréhension et Erreurs d'un thème font déjà 12.")) || L(m("Elke herhaalde zin, kaart, quizvraag, opdracht of beurt in een oefengesprek telt mee.", "Every repeated sentence, card, quiz question, task or turn in a practice conversation counts.", "Jeder wiederholte Satz, jede Karte, Quizfrage, Aufgabe oder Runde im Übungsgespräch zählt.", "Chaque phrase répétée, carte, question de quiz, exercice ou tour dans une conversation d'entraînement compte.")))); c.appendChild(tm);
     }
+    c.appendChild(prRegel());
     return c;
   }
 
@@ -5377,6 +5506,7 @@
   }
   // Wist je het: een stap verder. Nog niet: morgen weer.
   function herhaalAntwoord(x, wist) {
+    if (wist) prTel("herhalen");
     var s = hhStand();
     if (x.ster) {
       var l = mijnZinnen();
@@ -5435,7 +5565,7 @@
     if (!(dagen > 0) || !sits.length) return { dagen: dagen, vandaag: [] };
     var start = store.get("reisStart", vandaagDag()), totaal = Math.max(1, Math.round((new Date(vertrek + "T12:00") - new Date(start + "T12:00")) / 864e5));
     var per = Math.max(1, Math.ceil(sits.length / totaal)), dagNr = totaal - dagen;   // 0 = eerste dag
-    return { dagen: dagen, vandaag: sits.slice(dagNr * per, dagNr * per + per), per: per };
+    return { dagen: dagen, vandaag: sits.slice(dagNr * per, dagNr * per + per), eerder: sits.slice(0, dagNr * per), per: per };
   }
   // Bestemming kiezen (landen waar de taal van de app gesproken wordt); de pagina Nood toont dan de nummers van dat land
   function reisBestemming(c) {
@@ -5477,8 +5607,9 @@
     } else {
       var plan = reisPlan(vertrek), gedaan = store.get("reisGedaan", {}) || {};
       c.appendChild(el("div", "nl", L(m("Nog {n} dag(en) tot vertrek. Vandaag oefen je:", "{n} day(s) until departure. Today you practise:", "Noch {n} Tag(e) bis zur Abreise. Heute übst du:", "Encore {n} jour(s) avant le départ. Aujourd'hui, tu pratiques :")).replace("{n}", dagen)));
-      if (!plan.vandaag.length) c.appendChild(el("div", "note", L(m("Alle situaties gehad. Herhaal je zinnen of oefen een gesprek.", "All situations done. Review your sentences or practise a conversation.", "Alle Situationen erledigt. Wiederhole deine Sätze oder übe ein Gespräch.", "Toutes les situations sont faites. Révise tes phrases ou entraîne-toi à une conversation."))));
-      plan.vandaag.forEach(function (i) {
+      var gemist = (plan.eerder || []).filter(function (i) { return !gedaan[SITUATIES[i].t]; });
+      if (!plan.vandaag.length && !gemist.length) c.appendChild(el("div", "note", L(m("Alle situaties gehad. Herhaal je zinnen of oefen een gesprek.", "All situations done. Review your sentences or practise a conversation.", "Alle Situationen erledigt. Wiederhole deine Sätze oder übe ein Gespräch.", "Toutes les situations sont faites. Révise tes phrases ou entraîne-toi à une conversation."))));
+      function reisRij(i) {
         var s = SITUATIES[i], klaar = !!gedaan[s.t];
         var rij = el("div", "row reis-rij");
         rij.appendChild(btn((klaar ? "✓ " : "") + sitTitel(s), klaar ? "small" : "primary small", function () {
@@ -5486,7 +5617,9 @@
           S.onTab = "situaties"; S.sitSel = i; S.wwVerb = null; S.oef = null; go("onderwerpen");
         }));
         c.appendChild(rij);
-      });
+      }
+      plan.vandaag.forEach(reisRij);
+      if (gemist.length) { c.appendChild(el("div", "note reis-gemist", L(m("Nog in te halen:", "Still to catch up on:", "Noch nachzuholen:", "Encore à rattraper :")))); gemist.forEach(reisRij); }
     }
     c.appendChild(btn(L(m("Andere datum", "Change date", "Anderes Datum", "Changer la date")), "small", function () { store.set("reisVertrek", ""); render(); }));
     reisBestemming(c);
@@ -7186,6 +7319,7 @@
           m("Nieuwe situatie: na het oefengesprek van een onderwerp kun je dezelfde woorden gebruiken in een ander gesprek, bijvoorbeeld bij een vriendin thuis. Je kiest twee antwoorden en zegt er twee zelf. Met drie van de vier goed heb je het gehaald.", "New situation: after a topic's practice conversation, you can use the same words in a different conversation, for example at a friend's home. You choose two answers and say two yourself. Three out of four right is a pass.", "Neue Situation: Nach dem Übungsgespräch eines Themas kannst du dieselben Wörter in einem anderen Gespräch benutzen, zum Beispiel bei einer Freundin zu Hause. Zwei Antworten wählst du, zwei sagst du selbst. Mit drei von vier richtigen hast du es geschafft.", "Nouvelle situation : après la conversation d'entraînement d'un thème, tu peux utiliser les mêmes mots dans une autre conversation, par exemple chez une amie. Tu choisis deux réponses et tu en dis deux toi-même. Avec trois bonnes réponses sur quatre, c'est réussi."),
           m("Onverwachte wending: heb je het oefengesprek van een onderwerp gehaald, dan kun je het nog eens doen terwijl er iets anders loopt: je kamer is niet klaar of je kaart wordt geweigerd. Je kiest eerst een antwoord en zegt daarna zelf iets.", "Unexpected twist: once you've passed a topic's practice conversation, you can do it again while something goes differently: your room isn't ready or your card is declined. First you choose an answer, then you say something yourself.", "Unerwartete Wendung: Hast du das Übungsgespräch eines Themas geschafft, kannst du es noch einmal machen, während etwas anders läuft: Dein Zimmer ist nicht fertig oder deine Karte wird abgelehnt. Erst wählst du eine Antwort, dann sagst du selbst etwas.", "Imprévu : quand tu as réussi la conversation d'un thème, tu peux la refaire avec un changement : ta chambre n'est pas prête ou ta carte est refusée. Tu choisis d'abord une réponse, puis tu dis quelque chose toi-même."),
           m("Echt lezen: bij elk onderwerp een bord, menukaart, bericht of etiket met twee vragen. Na de vragen zie je de vertaling.", "Real-life reading: each topic has a sign, menu, message or label with two questions. After the questions you see the translation.", "Echte Texte lesen: Bei jedem Thema gibt es ein Schild, eine Karte, eine Nachricht oder ein Etikett mit zwei Fragen. Nach den Fragen siehst du die Übersetzung.", "Lire pour de vrai : chaque thème propose un panneau, une carte, un message ou une étiquette avec deux questions. Après les questions, tu vois la traduction."),
+          m("Prestaties (bij Leren): badges in brons, zilver en goud voor wat je doet, zoals dagen op rij, bewaarde zinnen of een volledig reisplan, en per onderwerp voor wat je kunt. Tik op een badge om te zien wat ervoor nodig is. Je raakt nooit een badge kwijt.", "Achievements (in Learn): bronze, silver and gold badges for what you do, such as days in a row, saved sentences or a completed travel plan, and for what you can do in each topic. Tap a badge to see what it takes. You never lose a badge.", "Erfolge (unter Lernen): Abzeichen in Bronze, Silber und Gold für das, was du tust, zum Beispiel Tage in Folge, gespeicherte Sätze oder ein vollständiger Reiseplan, und pro Thema für das, was du kannst. Tippe auf ein Abzeichen, um zu sehen, was dafür nötig ist. Du verlierst nie ein Abzeichen.", "Réussites (dans Apprendre) : des badges de bronze, d'argent et d'or pour ce que tu fais, comme les jours d'affilée, les phrases gardées ou un plan de voyage terminé, et pour ce que tu sais faire dans chaque thème. Touche un badge pour voir ce qu'il faut. Tu ne perds jamais un badge."),
           m("Mijn taaloverzicht (bij Leren): een pagina met wat je zelf zonder hulp zei en wat je haalde, met de datum. Je bewaart of deelt hem als pdf. De app maakt de pdf op je toestel en stuurt niets op.", "My language overview (in Learn): a page with what you said without help and what you passed, with dates. You save or share it as a PDF. The app makes the PDF on your device and sends nothing.", "Meine Sprachübersicht (bei Lernen): eine Seite mit dem, was du ohne Hilfe gesagt und geschafft hast, mit Datum. Du speicherst oder teilst sie als PDF. Die App erstellt die PDF auf deinem Gerät und verschickt nichts.", "Mon bilan de langue (dans Apprendre) : une page avec ce que tu as dit sans aide et ce que tu as réussi, avec les dates. Tu l'enregistres ou la partages en PDF. L'application crée le PDF sur ton appareil et n'envoie rien."),
           m("Zo kan het ook: bij Zeg het zelf telt ook een andere goede zin. Onder Zo kan het ook staan voorbeelden. De app kent niet elke goede zin; zei je het goed, dan mag je dat zelf aangeven.", "You can also say: in Say it yourself, a different correct sentence counts too. Under You can also say you see examples. The app doesn't know every correct sentence; if you said it right, you can say so yourself.", "So geht es auch: Bei Sag es selbst zählt auch ein anderer richtiger Satz. Unter So geht es auch stehen Beispiele. Die App kennt nicht jeden richtigen Satz; war deiner richtig, kannst du das selbst angeben.", "On peut aussi dire : dans Dis-le toi-même, une autre phrase correcte compte aussi. Tu trouves des exemples sous On peut aussi dire. L'application ne connaît pas toutes les phrases correctes ; si la tienne était bonne, tu peux l'indiquer."),
           m("Beter luisteren op de iPhone: bij Zeg het zelf vergelijkt de app je opname met de goede zin en met een bekende fout. Bij twijfel vraagt de app je de zin nog eens te zeggen. Dat gebeurt op je toestel, zonder extra download. De app kan zich nog steeds vergissen; zei je het goed, dan mag je dat aangeven.", "Better listening on the iPhone: in Say it yourself, the app compares your recording with the correct sentence and with a common mistake. If in doubt, it asks you to say the sentence again. This happens on your device, with no extra download. The app can still be wrong; if you said it right, you can say so.", "Besseres Zuhören auf dem iPhone: Bei Sag es selbst vergleicht die App deine Aufnahme mit dem richtigen Satz und mit einem bekannten Fehler. Im Zweifel bittet sie dich, den Satz noch einmal zu sagen. Das passiert auf deinem Gerät, ohne zusätzlichen Download. Die App kann sich trotzdem irren; war es richtig, kannst du das angeben.", "Meilleure écoute sur l'iPhone : dans Dis-le toi-même, l'application compare ton enregistrement avec la phrase correcte et avec une erreur fréquente. En cas de doute, elle te demande de redire la phrase. Tout se passe sur ton appareil, sans téléchargement en plus. L'application peut encore se tromper ; si c'était juste, tu peux l'indiquer."),
@@ -7300,6 +7434,7 @@
       w: m("Je dagdoel, je reeks, herhalen en je reisplan.", "Your daily goal, your streak, reviewing and your travel plan.", "Dein Tagesziel, deine Serie, Wiederholen und dein Reiseplan.", "Ton objectif du jour, ta série, les révisions et ton plan de voyage."),
       k: [m("Dagdoel: 10 oefeningen per dag. Haal je het doel, dan groeit je reeks met een dag.", "Daily goal: 10 exercises a day. Reach it and your streak grows by a day.", "Tagesziel: 10 Übungen pro Tag. Erreichst du es, wächst deine Serie um einen Tag.", "Objectif du jour : 10 exercices par jour. Atteins-le et ta série augmente d'un jour."),
           m("Herhalen: woorden en zinnen uit de onderwerpen die je bij Leren gehad hebt, op jouw niveau. Ze komen terug na 1, 2, 4, 8 en 16 dagen. Weet je het niet, dan komt het morgen weer.", "Review: words and sentences from the topics you have done in Learn, at your level. They come back after 1, 2, 4, 8 and 16 days. If you don't know one, it comes back tomorrow.", "Wiederholen: Wörter und Sätze aus den Themen, die du unter Lernen gemacht hast, auf deinem Niveau. Sie kommen nach 1, 2, 4, 8 und 16 Tagen wieder. Weißt du etwas nicht, kommt es morgen wieder.", "Réviser : des mots et des phrases des thèmes que tu as faits dans Apprendre, à ton niveau. Ils reviennent après 1, 2, 4, 8 et 16 jours. Si tu ne sais pas, ils reviennent demain."),
+          m("Situaties die je op een dag mist, blijven bij je reisplan staan. Zo kun je ze voor je vertrek nog inhalen.", "Situations you miss on a day stay in your travel plan, so you can still catch up before you leave.", "Situationen, die du an einem Tag verpasst, bleiben in deinem Reiseplan. So kannst du sie vor der Abreise noch nachholen.", "Les situations manquées un jour restent dans ton plan de voyage. Tu peux ainsi les rattraper avant ton départ."),
           m("Op reis: vul je vertrekdatum in; je krijgt elke dag een paar situaties, de belangrijkste eerst. Kies ook je bestemming: dan toont Nood de noodnummers van dat land.", "Travelling: enter your departure date; you get a few situations each day, the most important first. Also choose your destination: Emergency then shows that country's numbers.", "Auf Reisen: Gib dein Abreisedatum ein; du bekommst jeden Tag ein paar Situationen, die wichtigsten zuerst. Wähle auch dein Reiseziel: Notfall zeigt dann die Nummern dieses Landes.", "En voyage : indique ta date de départ ; tu reçois chaque jour quelques situations, les plus importantes d'abord. Choisis aussi ta destination : Urgence affiche alors les numéros de ce pays.")] },
     { n: m("Info", "Info", "Info", "Info"),
       w: m("Deze pagina: uitleg over de app en de tabbladen.", "This page: an explanation of the app and the tabs.", "Diese Seite: Erklärung der App und der Reiter.", "Cette page : explication de l'application et des onglets."),
@@ -9746,6 +9881,7 @@
     if (dt) view.appendChild(dt);
     onthoudDeel();
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
+    prStraks();
     var mp = meldPagina(); if (mp) view.appendChild(mp);   // 5.5: overal een fout kunnen melden
     if (mp && view.querySelector(".btn.vlag")) { var mk = mp.querySelector(".meld-knop"); if (mk) mk.textContent = "⚑ " + L(m("Iets anders melden", "Report something else", "Etwas anderes melden", "Signaler autre chose")); }
     if (S.vlag) view.appendChild(vlagSheet());   // 5.6: een foute vertaling melden via het vlaggetje
