@@ -1416,7 +1416,7 @@
     { id: "lezen", n: m("Lezer", "Reader", "Leseprofi", "Lecture en vue"), o: m("echte teksten begrepen", "real-life texts understood", "echte Texte verstanden", "textes réels compris"), g: [3, 8, 16] },
     { id: "zelf", n: m("Eigen stem", "Your own voice", "Eigene Stimme", "Ta propre voix"), o: m("zinnen zelf gezegd zonder hulp", "sentences said yourself without help", "Sätze ohne Hilfe selbst gesagt", "phrases dites sans aide"), g: [10, 50, 100] },
     { id: "fouten", n: m("Rechtgezet", "Put right", "Ausgebügelt", "Bien corrigé"), o: m("keer een eigen fout alsnog goed gedaan", "times you got one of your own mistakes right", "Mal einen eigenen Fehler doch noch richtig gemacht", "fois où tu as corrigé une de tes erreurs"), g: [5, 25, 100] },
-    { id: "herhalen", n: m("Onthouden", "Remembered", "Gut gemerkt", "Bien retenu"), o: m("keer iets nog geweten bij Herhalen", "times you still knew it in Review", "Mal beim Wiederholen noch gewusst", "fois où tu t'en souvenais dans Révision"), g: [25, 100, 300] },
+    { id: "herhalen", n: m("Onthouden", "Remembered", "Gut gemerkt", "Bien retenu"), o: m("keer iets onthouden bij Herhalen", "times you still knew it in Review", "Mal beim Wiederholen noch gewusst", "fois où tu t'en souvenais dans Révision"), g: [25, 100, 300] },
     { id: "praten", n: m("Praatmaker", "Good talker", "Redefreudig", "À l'aise à l'oral"), o: m("zinnen gezegd bij Praten > Gesprek", "sentences said in Talk > Conversation", "Sätze bei Sprechen > Gespräch gesagt", "phrases dites dans Parler > Conversation"), g: [10, 50, 200] }];
   var prRij = [], prBezig = false, prTimer = null;
   function prNaam() { return "🏅 " + L(m("Prestaties", "Achievements", "Erfolge", "Réussites")); }
