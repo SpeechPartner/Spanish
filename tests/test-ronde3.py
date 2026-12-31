@@ -35,7 +35,7 @@ with sync_playwright() as p:
         pg.goto(U); pg.evaluate("()=>{localStorage.clear();localStorage.setItem('thuisMeldingGezien','1')}"); zet({"lang":taal,"introKlaar":True,"niveauVraag":1}); her()
         ids=pg.evaluate("()=>OEFEN.SCENES.map(s=>s.id)")
         # leeg overzicht; wending op slot, lezen open
-        leren(); pg.evaluate("()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📄')).click()"); pg.wait_for_timeout(80); let("leeg overzicht"); check(is_(".ov-leeg") and not is_(".ov-pdf"),taal+": leeg overzicht zonder pdf-knop"); k(".terug-ov")
+        leren(); pg.evaluate("()=>(z=>{const f=()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes(z));if(!f())[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📈')).click();f().click()})('📄')"); pg.wait_for_timeout(80); let("leeg overzicht"); check(is_(".ov-leeg") and not is_(".ov-pdf"),taal+": leeg overzicht zonder pdf-knop"); k(".terug-ov")
         naar("cafe"); let("onderwerp"); check(is_("[data-ex=wending] .ex-slot") and not is_("[data-ex=wending] .ex-start") and is_("[data-ex=lezen] .ex-start"),taal+": wending pas na het gesprek, lezen meteen")
         # gesprek echt halen op niveau 1, dan komt de wending vrij
         o=pg.evaluate("()=>{const s={};OEFEN.SCENES.forEach(x=>{s[x.id]={n1:{keer:1,beste:100,gehaald:true}}});return s}")
@@ -78,7 +78,7 @@ with sync_playwright() as p:
         let("lezen fout"); check(not is_(".ex-einde .ok") and st("lezen")["cafe"]["g"]==2,taal+": gehaald blijft gehaald"); k("#nav [data-deel=leren]"); check(not is_(".ex"),taal+": Leren brengt je terug")
         # overzicht met doelen, datums en pdf
         kan={i+"/1/"+str(n):{"r":"goed","d":dag(-9),**({"b":dag(-1)} if n==1 else {})} for i in ids for n in (1,2,3)}; kan["cafe/1/2"]={"r":"hulp"}; kan["hotel/1/2"]["r"]="fout"
-        zet({"kan":kan,"ovNaam":"Zoë Müller-Łódź (test)"}); her(); leren(); pg.evaluate("()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📄')).click()"); pg.wait_for_timeout(80); t=let("overzicht")
+        zet({"kan":kan,"ovNaam":"Zoë Müller-Łódź (test)"}); her(); leren(); pg.evaluate("()=>(z=>{const f=()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes(z));if(!f())[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📈')).click();f().click()})('📄')"); pg.wait_for_timeout(80); t=let("overzicht")
         if taal=="nl" or ALLEEN: pg.screenshot(path="/tmp/r3_ov_%s.png"%DOEL)
         check("47 " in t and ": 16" in t,taal+": telt 47 van 48 doelen, 16 na een week",t[:500])
         with pg.expect_download() as dl: k(".ov-pdf")

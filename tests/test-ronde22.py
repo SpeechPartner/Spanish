@@ -17,7 +17,7 @@ with sync_playwright() as p:
             def pagina():
                 k("#nav [data-deel=vandaag]"); k("#nav [data-deel=leren]")
                 if pg.query_selector(".terug-hub"): k(".terug-hub")
-                pg.evaluate("()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('🏅')).click()"); pg.wait_for_timeout(150)
+                pg.evaluate("()=>(z=>{const f=()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes(z));if(!f())[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📈')).click();f().click()})('🏅')"); pg.wait_for_timeout(150)
             op(); check(st("prestaties")["b"]=={} and not pg.query_selector("#prMelding"),w+": nieuwe gebruiker begint zonder badges",st("prestaties"))
             pagina(); r=pg.evaluate("()=>({n:document.querySelectorAll('.pr-kaart').length,t:document.querySelector('#view').innerText,past:document.documentElement.scrollWidth<=innerWidth,svg:document.querySelectorAll('.pr-kaart svg').length,breed:[...document.querySelectorAll('.pr-kaart')].filter(q=>q.scrollWidth>q.clientWidth+1).length})")
             check(r["n"]==13 and r["svg"]==13 and r["past"] and not r["breed"] and not any(q in r["t"] for q in ("undefined","{n}","NaN","[object")),w+": twaalf prestaties en het eerste onderwerp",r)
@@ -48,7 +48,7 @@ with sync_playwright() as p:
             # tellers bij Gesprek: eigen zin telt één keer
             k("#nav [data-deel=praten]"); k("[data-tab=gesprek]"); a=st("prestaties")["t"].get("praten",0); pg.fill("#gIn",{"es":"Gracias.","de":"Danke.","fr":"Merci.","en":"Thank you.","nl":"Dank je."}[taal]); k(".wie-knop.ik"); wacht(); pg.evaluate("()=>SP_HH.render()"); wacht(); check(st("prestaties")["t"].get("praten",0)==a+1,w+": eigen zin in Gesprek telt één keer",(a,st("prestaties")["t"],pg.evaluate("()=>JSON.stringify(SP_HH.S().convo)+document.querySelector('#view').innerText.slice(0,150)")))
             pagina(); pg.evaluate("()=>{const m=document.getElementById('prMelding');if(m)m.remove()}"); k("[data-pr=reis] .pr-knop"); x=pg.evaluate("()=>[document.querySelectorAll('.pr-trede.ja').length,document.documentElement.scrollWidth<=innerWidth,document.querySelectorAll('.pr-kaart').length]"); check(x==[3,True,14],w+": pagina met verdiende badges",x)
-            k(".terug-ov"); check(pg.evaluate("()=>!!document.querySelector('.lp-onderwerp')"),w+": terug naar Leren"); c.close()
+            k(".terug-ov"); check(pg.evaluate("()=>!!document.querySelector('.vh-kop')"),w+": terug naar Mijn voortgang"); k(".terug-ov"); check(pg.evaluate("()=>!!document.querySelector('.lp-onderwerp')"),w+": terug naar Leren"); c.close()
         # de ara vangt de badge, maakt een sprongetje, brengt hem naar rechts weg en komt zonder badge terug
         for rust in (False,True):
             w=naam+(" minder beweging" if rust else " ara"); c=b.new_context(viewport={"width":390,"height":844},ignore_https_errors=True,reduced_motion="reduce" if rust else "no-preference"); pg=c.new_page(); pg.on("pageerror",lambda e:er.append(str(e)[:200]))

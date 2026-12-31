@@ -35,7 +35,7 @@ with sync_playwright() as p:
         def leren():
             k("#nav [data-deel=vandaag]"); k("#nav [data-deel=leren]")
             if is_(".terug-hub"): k(".terug-hub")
-        def tegel(i): leren(); pg.evaluate("i=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes(i)).click()",i); pg.wait_for_timeout(150)
+        def tegel(i): leren(); pg.evaluate("i=>(z=>{const f=()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes(z));if(!f())[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📈')).click();f().click()})(i)",i); pg.wait_for_timeout(150)
         def naar(s): leren(); k(".lp-onderwerp[data-lp=%s]"%s)
         def zelf(s="cafe"): naar(s); k(".lp-stap[data-stap=zelf] .lp-start")
         def typ(t,v=""): pg.fill(v+" .zelf-vorm input",t); k(v+" .zelf-klaar")

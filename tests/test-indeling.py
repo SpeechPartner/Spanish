@@ -117,7 +117,7 @@ with sync_playwright() as p:
     check(len(tegels) == 0, "Vandaag: geen tegels (sinds v24 bij Leren)", tegels)
     check(pg.evaluate("() => !!document.querySelector('.lp-verder-knop')"), "Vandaag: Verder met leren")
     shot(pg, "6-vandaag.png")
-    for i, verwacht in [(0, "Kaarten"), (1, "Quiz"), (3, None), (4, "Voortgang")]:
+    for i, verwacht in [(0, "Kaarten"), (1, "Quiz"), (3, None)]:
         deel(pg, "leren"); klik(pg, ".tegel", i)
         check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren" and pg.evaluate("() => !!document.querySelector('.terug-hub')"), "Leren-tegel %d: blijft bij Leren met terugknop" % i)
         if verwacht:
@@ -127,7 +127,7 @@ with sync_playwright() as p:
     check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren", "Situaties oefenen hoort bij Leren")
     check(pg.evaluate("() => !document.querySelector('.sub-seg:not(.deel-tabs)')"), "Situaties oefenen: geen Vragen/Situaties-keuze")
     klik(pg, ".terug-hub")
-    check(pg.evaluate("() => document.querySelectorAll('.tegel').length") == 9, "terug naar Leren")
+    check(pg.evaluate("() => document.querySelectorAll('.tegel').length") == 6, "terug naar Leren")
     deel(pg, "vandaag"); klik(pg, ".lp-verder-knop")
     check(pg.evaluate("() => document.querySelector('#nav .active').dataset.deel") == "leren", "Verder met leren: opent Leren")
 

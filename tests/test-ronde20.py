@@ -58,7 +58,7 @@ with sync_playwright() as p:
                 if eerste: speel(i,"ander")
             check(not mis,w+": gesprekken compleet, andere goede zinnen tellen",mis[:3])
             z=st("zelfZinnen") or []; check(len(z)==2*len(lijst),w+": %d eigen zinnen komen terug bij Vandaag"%(2*len(lijst)),len(z))
-            k("#nav [data-deel=leren]"); is_(".terug-hub") and k(".terug-hub"); pg.evaluate("()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📄')).click()"); pg.wait_for_timeout(80)
+            k("#nav [data-deel=leren]"); is_(".terug-hub") and k(".terug-hub"); pg.evaluate("()=>(z=>{const f=()=>[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes(z));if(!f())[...document.querySelectorAll('.tegel')].find(b=>b.textContent.includes('📈')).click();f().click()})('📄')"); pg.wait_for_timeout(80)
             ov={"nl":"in een nieuwe situatie","en":"in a new situation","de":"neuen Situation","fr":"nouvelle situation","es":"situación nueva"}[taal]; check(pg.inner_text("#view").count(ov)==len(lijst),w+": in Mijn taaloverzicht",pg.inner_text("#view")[-300:])
             c.close()
         b.close()
