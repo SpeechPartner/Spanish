@@ -652,6 +652,8 @@
     function na(a, ms, fn) { bijTijd(a, ms, function () { if (nood()) stop(); else fn(); }); }
     (function begin() {
       if (nood()) { einde(); return; }
+      if (owl.hasAttribute("data-dans")) owl.removeAttribute("data-dans");   // de badge gaat voor een dansje met veren
+      (UIL.regen || []).forEach(clearTimeout); UIL.regen = [];
       if (UIL.stand === "elders" && !UIL.bezig) naarHuis();
       if (UIL.bezig || UIL.stand !== "thuis" || UIL.aanvlieg !== "klaar" || ["data-kop", "data-dans", "data-rekt"].some(function (n) { return owl.hasAttribute(n); })) {
         if (Date.now() > tot) { einde(); return; }
@@ -853,7 +855,7 @@
   }
   function verenregen() {
     UIL.regens = (UIL.regens || 0) + 1;
-    for (var i = 0; i < 10; i++) setTimeout(function () { veer(20 + Math.random() * (window.innerWidth - 40), -20); }, i * 130);
+    UIL.regen = []; for (var i = 0; i < 10; i++) UIL.regen[i] = setTimeout(function () { veer(20 + Math.random() * (window.innerWidth - 40), -20); }, i * 130);
   }
 
   // ---------- Meekijken, dag en nacht, tekstwolkjes en rustig op de Nood-pagina ----------

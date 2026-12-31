@@ -907,3 +907,5 @@ body button.pr-melding { position: fixed; z-index: 70; left: 8px; top: calc(env(
 .ara-badge { position: absolute; left: 50%; top: 42%; width: 30px; pointer-events: none; z-index: 5; transform: translate(-50%, 0); filter: drop-shadow(0 2px 2px #0007); }
 .ara-badge .badge-svg { width: 30px; }
 @media (max-width: 350px) { body button.pr-melding { font-size: 13px; } }
+/* dagdoel en badge tegelijk: onder elkaar */
+.dag-melding { top: max(18%, calc(var(--hh, 138px) + 8px)); }

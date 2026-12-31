@@ -66,6 +66,15 @@ with sync_playwright() as p:
             # naar Nood tijdens het brengen: meteen rustig, niets blijft hangen
             pg.evaluate("()=>{window.KL=0;UIL.badgeHalen(BADGE.svg('reis',3,'18',''),()=>KL++)}"); pg.wait_for_function("()=>UIL.badgeStap==='brengt'",timeout=20000); pg.evaluate("()=>{SP_HH.S().tab='nood';SP_HH.render();document.body.classList.add('nood-modus')}"); pg.wait_for_function("()=>KL>0",timeout=15000); pg.wait_for_timeout(400)
             check(pg.evaluate("()=>KL===1&&!document.querySelector('.ara-badge')&&UIL.stand==='thuis'&&!UIL.bezig&&UIL.badgeHalen('x',()=>{})===false"),w+": bij Nood stopt hij meteen"); c.close()
+        # echte tikken op de ster, zonder van pagina te wisselen: bij de tiende meteen de badge, geen verenregen
+        c=b.new_context(viewport={"width":390,"height":844},ignore_https_errors=True); pg=c.new_page(); pg.on("pageerror",lambda e:er.append(str(e)[:200]))
+        pg.add_init_script("localStorage.setItem('thuisMeldingGezien','1');window.SP_TEST_UUR=12;for(const [k,v] of Object.entries({lang:'%s',introKlaar:true,niveauVraag:1,toegevoegd:'7.2'}))if(!localStorage.getItem('%s'+k))localStorage.setItem('%s'+k,JSON.stringify(v))"%("nl" if DOEL!="nl" else "en",P,P))
+        pg.goto(U); pg.wait_for_function("()=>!document.getElementById('spSplash')&&!!window.SP_HH&&UIL.aanvlieg==='klaar'&&!UIL.bezig",timeout=280000); pg.click("#nav [data-deel=praten]"); pg.wait_for_timeout(900)
+        t=pg.evaluate("""async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),wat=()=>[...document.querySelectorAll('#view button')].filter(b=>b.textContent.trim()==='☆'&&b.getAttribute('aria-pressed')==='false');let n=0;while(n<10){let l=wat();if(!l.length){const p=[...document.querySelectorAll('#view button')].find(b=>/^[›→▶]/.test(b.textContent.trim()));if(!p)return {n,fout:'geen ster'};p.click();await w(300);continue}
+          if(n===9){await w(300);if(document.querySelector('#prMelding'))return {n,fout:'te vroeg'}}l[0].click();n++;if(n<10)await w(60)}
+          const t0=performance.now(),u={n,regens:UIL.regens||0};while(performance.now()-t0<9000){const d=performance.now()-t0;if(!u.melding&&document.querySelector('#prMelding'))u.melding=d;if(!u.valt&&document.querySelector('.ara-badge'))u.valt=d;if(u.melding&&u.valt)break;await new Promise(r=>requestAnimationFrame(r))}await w(1500);u.veren=document.querySelectorAll('.pap-veer').length;return u}""")
+        check(t.get("n")==10 and 0<t.get("melding",0)<700 and 0<t.get("valt",0)<900 and t.get("veren",9)<=1,naam+": tiende ster geeft meteen de badge, zonder verenregen",t); print("   ",t)
+        c.close()
         b.close()
     check(not er,"geen fouten in de app",er[:3])
 print("Alles geslaagd." if not fout else "%d fouten"%len(fout)); sys.exit(1 if fout else 0)

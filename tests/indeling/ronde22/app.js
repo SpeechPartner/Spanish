@@ -4,7 +4,7 @@
   var prRij = [], prBezig = false, prTimer = null;
   function prNaam() { return "🏅 " + L(@NAAM@); }
   function prStand() { var s = store.get("prestaties", null); return s && typeof s === "object" && s.t && s.b ? s : null; }
-  function prTel(k, n) { var s = prStand() || prBegin(); s.t[k] = (s.t[k] || 0) + (n || 1); store.set("prestaties", s); }
+  function prTel(k, n) { var s = prStand() || prBegin(); s.t[k] = (s.t[k] || 0) + (n || 1); store.set("prestaties", s); if (prAan) prStraks(); }
   function prBegin() { var d = dagStand(); return { t: { reeks: d.reeks || 0, dagen: d.reeks || 0 }, b: {}, nieuw: true }; }
   function prDoelen(x) { if (x.id !== "reis") return x.g; var n = reisSituaties().length || x.g[2]; return [Math.ceil(n / 3), Math.ceil(n * 2 / 3), n]; }
   function prNu(s) {
@@ -38,12 +38,12 @@
     if (!stil && nieuw.length && S.ov === "prest" && S.tab === "leerpad") render();
     if (!eerste) { prRij = prRij.concat(nieuw); prToon(); }   // wie al bezig was, krijgt zijn badges stil: ze staan klaar op de pagina
   }
-  function prStraks() { if (!prTimer) prTimer = setTimeout(function () { prTimer = null; try { prKijk(); } catch (e) { if (window.console) console.error("prestaties", e); } }, 350); }
+  function prStraks() { if (!prTimer) prTimer = setTimeout(function () { prTimer = null; try { prKijk(); } catch (e) { if (window.console) console.error("prestaties", e); } }, 60); }
   function prOpen(id) { S.ex = null; S.oj = null; S.opv = null; S.ov = "prest"; S.prId = id || null; go("leerpad"); window.scrollTo(0, 0); }
   // Eén melding tegelijk; nooit tijdens een opname, bij Nood of over een andere melding heen
   function prToon() {
     if (prBezig || !prRij.length) return;
-    if (S.listening || S.tab === "nood" || document.getElementById("dagMelding") || document.getElementById("spSplash")) { prBezig = true; setTimeout(function () { prBezig = false; prToon(); }, 1500); return; }
+    if (S.listening || S.tab === "nood" || document.getElementById("spSplash")) { prBezig = true; setTimeout(function () { prBezig = false; prToon(); }, 300); return; }
     prBezig = true; var x = prRij.shift(), d = el("button", "pr-melding"); d.type = "button"; d.id = "prMelding";
     d.innerHTML = BADGE.svg(x.id, x.trap, x.merk, L(prMetaal(x.trap))); var t = el("span", ""); t.setAttribute("role", "status");
     t.appendChild(el("b", "", L(@NIEUW@))); t.appendChild(el("span", "", L(x.naam).replace(/ ?:.*$/, ""))); d.appendChild(t);

@@ -19,7 +19,9 @@ v("A",'     ["📄", m("Mijn taaloverzicht",','     ["🏅", '+mm(t.NAAM)+', fun
 v("A",'s.laatst = vandaagDag();\n      store.set("dag", s);','s.laatst = vandaagDag();\n      store.set("dag", s); prTel("dagen");')
 v("A",'  function foutAntwoord(r, goed) {\n','  function foutAntwoord(r, goed) {\n    if (goed) prTel("fouten");\n')
 v("A",'  function herhaalAntwoord(x, wist) {\n','  function herhaalAntwoord(x, wist) {\n    if (wist) prTel("herhalen");\n')
-v("A",'    var mp = meldPagina(); if (mp) view.appendChild(mp);','    prStraks();\n    var mp = meldPagina(); if (mp) view.appendChild(mp);')
+# meteen na elke wijziging kijken, ook als de pagina niet opnieuw getekend wordt (een tik op de ster, bijvoorbeeld)
+v("A",'JSON.stringify(v)); } catch (e) {} }\n  };','JSON.stringify(v)); } catch (e) {} if (k !== "prestaties" && prAan) prStraks(); }\n  };\n  var prAan = false;   // aan na het eerste beeld')
+v("A",'    var mp = meldPagina(); if (mp) view.appendChild(mp);','    prAan = true; prStraks();\n    var mp = meldPagina(); if (mp) view.appendChild(mp);')
 v("A","    return c;\n  }\n\n  // ---- Mijn zinnen: zinnen bewaren met een ster","    c.appendChild(prRegel());\n    return c;\n  }\n\n  // ---- Mijn zinnen: zinnen bewaren met een ster")
 # reisplan: gemiste situaties inhalen
 v("A","    return { dagen: dagen, vandaag: sits.slice(dagNr * per, dagNr * per + per), per: per };","    return { dagen: dagen, vandaag: sits.slice(dagNr * per, dagNr * per + per), eerder: sits.slice(0, dagNr * per), per: per };")
@@ -32,6 +34,7 @@ for k in "AN":
 q=re.search(r'\n( *)m\("Op reis: vul je vertrekdatum in;',T["A"]); v("A",q[0],"\n"+q[1]+mm(t.HULPREIS)+","+q[0])
 for a,b in json.load(open(H+"/privacy.json",encoding="utf8")): v("P",a,a+b)
 # de ara vangt de badge en brengt hem weg
+v("M","for (var i = 0; i < 10; i++) setTimeout(function () { veer(20","UIL.regen = []; for (var i = 0; i < 10; i++) UIL.regen[i] = setTimeout(function () { veer(20")
 v("M","  window.SP_MASCOTTE = { antwoord: antwoord };\n",open(H+"/ara-badge.js",encoding="utf8").read())
 v("M",'    if (soort === "omhoog") {\n','    if (soort === "badge") {   // met een badge naar rechts, laag genoeg om hem goed te zien; daarna gewoon van links terug\n      var br = vw - r.left + uit, bl = -(r.left + W + uit);\n      return { duur: 3400, p: [[0, 0, 0], [0.12, br * 0.1, 4], [0.32, br * 0.42, 34], [0.56, br, 8, 1], [0.5601, bl, -10], [0.78, bl * 0.42, -14], [0.9, bl * 0.08, -8], [1, 0, 0]] };\n    }\n    if (soort === "omhoog") {\n')
 v("R",'var xt=s.schrikT!=null&&','var vg=p("data-vangt");s.vk=vg?Math.min(1,(s.vk||0)+u*7):0;var xt=vg?s.vk:s.schrikT!=null&&')

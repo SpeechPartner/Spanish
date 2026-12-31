@@ -22,8 +22,9 @@
     get: function (k, d) {
       try { var v = localStorage.getItem("ti_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; }
     },
-    set: function (k, v) { try { localStorage.setItem("ti_" + k, JSON.stringify(v)); } catch (e) {} }
+    set: function (k, v) { try { localStorage.setItem("ti_" + k, JSON.stringify(v)); } catch (e) {} if (k !== "prestaties" && prAan) prStraks(); }
   };
+  var prAan = false;   // aan na het eerste beeld
   // Zinnen over jezelf in de vorm van "Mijn geslacht" (zelf.js)
   if (typeof ZELF !== "undefined") ZELF.zet(store.get("eigenGeslacht", "m") === "f");
 
@@ -1420,7 +1421,7 @@
   var prRij = [], prBezig = false, prTimer = null;
   function prNaam() { return "🏅 " + L(m("Prestaties", "Achievements", "Erfolge", "Réussites")); }
   function prStand() { var s = store.get("prestaties", null); return s && typeof s === "object" && s.t && s.b ? s : null; }
-  function prTel(k, n) { var s = prStand() || prBegin(); s.t[k] = (s.t[k] || 0) + (n || 1); store.set("prestaties", s); }
+  function prTel(k, n) { var s = prStand() || prBegin(); s.t[k] = (s.t[k] || 0) + (n || 1); store.set("prestaties", s); if (prAan) prStraks(); }
   function prBegin() { var d = dagStand(); return { t: { reeks: d.reeks || 0, dagen: d.reeks || 0 }, b: {}, nieuw: true }; }
   function prDoelen(x) { if (x.id !== "reis") return x.g; var n = reisSituaties().length || x.g[2]; return [Math.ceil(n / 3), Math.ceil(n * 2 / 3), n]; }
   function prNu(s) {
@@ -1454,12 +1455,12 @@
     if (!stil && nieuw.length && S.ov === "prest" && S.tab === "leerpad") render();
     if (!eerste) { prRij = prRij.concat(nieuw); prToon(); }   // wie al bezig was, krijgt zijn badges stil: ze staan klaar op de pagina
   }
-  function prStraks() { if (!prTimer) prTimer = setTimeout(function () { prTimer = null; try { prKijk(); } catch (e) { if (window.console) console.error("prestaties", e); } }, 350); }
+  function prStraks() { if (!prTimer) prTimer = setTimeout(function () { prTimer = null; try { prKijk(); } catch (e) { if (window.console) console.error("prestaties", e); } }, 60); }
   function prOpen(id) { S.ex = null; S.oj = null; S.opv = null; S.ov = "prest"; S.prId = id || null; go("leerpad"); window.scrollTo(0, 0); }
   // Eén melding tegelijk; nooit tijdens een opname, bij Nood of over een andere melding heen
   function prToon() {
     if (prBezig || !prRij.length) return;
-    if (S.listening || S.tab === "nood" || document.getElementById("dagMelding") || document.getElementById("spSplash")) { prBezig = true; setTimeout(function () { prBezig = false; prToon(); }, 1500); return; }
+    if (S.listening || S.tab === "nood" || document.getElementById("spSplash")) { prBezig = true; setTimeout(function () { prBezig = false; prToon(); }, 300); return; }
     prBezig = true; var x = prRij.shift(), d = el("button", "pr-melding"); d.type = "button"; d.id = "prMelding";
     d.innerHTML = BADGE.svg(x.id, x.trap, x.merk, L(prMetaal(x.trap))); var t = el("span", ""); t.setAttribute("role", "status");
     t.appendChild(el("b", "", L(m("Nieuwe badge", "New badge", "Neues Abzeichen", "Nouveau badge")))); t.appendChild(el("span", "", L(x.naam).replace(/ ?:.*$/, ""))); d.appendChild(t);
@@ -9881,7 +9882,7 @@
     if (dt) view.appendChild(dt);
     onthoudDeel();
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
-    prStraks();
+    prAan = true; prStraks();
     var mp = meldPagina(); if (mp) view.appendChild(mp);   // 5.5: overal een fout kunnen melden
     if (mp && view.querySelector(".btn.vlag")) { var mk = mp.querySelector(".meld-knop"); if (mk) mk.textContent = "⚑ " + L(m("Iets anders melden", "Report something else", "Etwas anderes melden", "Signaler autre chose")); }
     if (S.vlag) view.appendChild(vlagSheet());   // 5.6: een foute vertaling melden via het vlaggetje
