@@ -1529,6 +1529,12 @@
     return w;
   }
 
+  // Naast of onder een knop van de onderbalk tikken telt ook: de dichtstbijzijnde knop
+  document.addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "nav") return;
+    var best = null, af = 1e9; [].forEach.call(e.target.querySelectorAll(".deel-btn"), function (b) { var r = b.getBoundingClientRect(), d = Math.abs((r.left + r.right) / 2 - e.clientX); if (d < af) { af = d; best = b; } });
+    if (best) best.click();
+  });
   // ---- Ronde 23: Mijn voortgang (één tegel bij Leren voor alles wat je bereikt hebt) ----
   function vhNaam() { return "📈 " + L(m("Mijn voortgang", "My progress", "Mein Fortschritt", "Mes progrès")); }
   function vhOpen() { S.ex = null; S.oj = null; S.opv = null; S.prId = null; S.lpOpen = null; S.ov = "voort"; go("leerpad"); window.scrollTo(0, 0); }

@@ -1,8 +1,4 @@
-/* ===== Ronde 23: effen onderbalk in de kleur van de kop, Mijn voortgang, startknop bij een onderwerp ===== */
-body.speels:not(.cafe)[data-lang] nav.bottomnav#nav { background: var(--head) !important; border-top: 3px solid var(--ink-k) !important; padding-top: 6px; }
-body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn:not(.active) { background: transparent !important; box-shadow: none !important; color: var(--head-ink, #fff) !important; -webkit-text-fill-color: currentColor; text-shadow: none !important; opacity: 1; }
-body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn:not(.active)::before, body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn:not(.active)::after { display: none !important; }
-body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn.active { box-shadow: none !important; outline: none; font-size: 13px !important; }
+/* ===== Ronde 23: Mijn voortgang, startknop bij een onderwerp ===== */
 body .btn.lp-nu { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-height: 60px; margin: 12px 0; font-size: 18px; white-space: normal; line-height: 1.25; }
 .btn.lp-nu small { font-size: 13px; }
 .lp-vouw { margin: 8px 0; }
@@ -32,7 +28,8 @@ body.speels.rustig:not(.cafe) main#view .sub-seg { border: 0 !important; box-sha
 body.speels.rustig:not(.cafe) main#view .sub-seg .btn { box-shadow: none !important; }
 body.speels.rustig:not(.cafe) main#view .lp-vouw > summary { border: 1px solid color-mix(in srgb, var(--ink-k) 18%, transparent); }
 body.speels.rustig:not(.cafe) main#view :is([class*=bal-], .ballon, .chat-msg) { font-weight: 400; }
-/* onderbalk: elke knop zo breed als zijn tekst vraagt, zodat Nachschlagen en Aujourd'hui ook op een smal scherm passen */
-body.speels nav.bottomnav#nav { gap: 2px !important; padding-left: 6px; padding-right: 6px; overflow: hidden; }
-body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn { flex: 1 1 auto; padding-left: 6px !important; padding-right: 6px !important; }
-@media (max-width: 360px) { body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn { font-family: "Helvetica Neue", Helvetica, Arial, Roboto, sans-serif; font-weight: 700; font-size: 11.5px !important; padding-left: 3px !important; padding-right: 3px !important; letter-spacing: -.4px; } }
+/* onderbalk: de losse knoppen van vroeger, maar lager; de strook eronder (iPhone) telt mee als tikvlak (zie app.js) */
+body.speels:not(.cafe)[data-lang] nav.bottomnav#nav { padding-top: 4px; padding-bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px)); }
+body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn { min-height: 0; height: 34px; padding-top: 0 !important; padding-bottom: 0 !important; }
+body.speels:not(.cafe):is([data-lang="de"], [data-lang="fr"], [data-lang="es"]) nav.bottomnav#nav .btn.deel-btn { flex: 1 1 auto; }
+@media (max-width: 360px) { body.speels:not(.cafe)[data-lang] nav.bottomnav#nav { gap: 3px !important; padding-left: 6px; padding-right: 6px; } body.speels:not(.cafe)[data-lang] nav.bottomnav#nav .btn.deel-btn { font-family: "Helvetica Neue", Helvetica, Arial, Roboto, sans-serif; font-weight: 700; font-size: 11.5px !important; padding-left: 2px !important; padding-right: 2px !important; letter-spacing: -.4px; } }

@@ -36,11 +36,10 @@ with sync_playwright() as p:
                 t=".terug-hub" if i=="🎯" else ".terug-oj" if i=="🎧" else ".terug-ov"; k(t); check(is_(".vh-kop") and pg.evaluate("()=>document.querySelector('#nav .active').dataset.deel")=="leren",w+": "+i+" terug naar Mijn voortgang")
             k(".terug-ov"); check(is_(".lp-onderwerp"),w+": terug naar Leren")
             kies("🃏"); check(not is_(".vh-kop") and "📈" not in pg.inner_text("#view"),w+": Kaarten zonder Voortgang"); k(".terug-hub"); check(is_(".lp-onderwerp"),w+": Kaarten terug naar Leren")
-            pg.add_style_tag(content="#nav,#nav *{transition:none!important}")
-            # 3. onderbalk: effen en leesbaar in elk thema
-            for th in ("","ijs","jungle","ruimte","donker"):
-                pg.evaluate("t=>{document.body.classList.remove('th-ijs','th-jungle','th-ruimte','th-donker');if(t)document.body.classList.add('th-'+t)}",th); pg.wait_for_timeout(700); r=pg.evaluate(CON)
-                check(len(r)==4 and all(x["c"]>=4.5 and x["effen"] and x["past"] for x in r),w+": onderbalk "+(th or "land"),r)
+            # 3. onderbalk: losse, lagere knoppen; de tekst past en naast of onder een knop tikken werkt ook
+            r=pg.evaluate("()=>{const n=document.querySelector('#nav'),q=n.getBoundingClientRect();return {h:n.offsetHeight,vrij:getComputedStyle(n).backgroundColor,k:[...n.querySelectorAll('.deel-btn')].map(b=>{const z=document.createRange(),g=b.getBoundingClientRect();z.selectNodeContents(b);return [g.height,z.getBoundingClientRect().width<=g.width-2&&g.right<=innerWidth+1&&g.left>=-1]}),x:[...n.querySelectorAll('.deel-btn')].map(b=>{const g=b.getBoundingClientRect();return [(g.left+g.right)/2,b.dataset.deel]}),y:q.bottom-3}}")
+            check(r["h"]<=48 and r["vrij"]=="rgba(0, 0, 0, 0)" and len(r["k"])==4 and all(a==34 and z for a,z in r["k"]),w+": onderbalk lager en past",r)
+            for x,d in r["x"]: pg.mouse.click(x,r["y"]); pg.wait_for_timeout(150); check(pg.evaluate("()=>document.querySelector('#nav .active').dataset.deel")==d,w+": tik onder de knop "+str(d))
             check(not pg.evaluate("()=>document.body.classList.contains('rustig')"),w+": voorbeeld staat niet vanzelf aan"); c.close()
         b.close()
     check(not er,"geen scriptfouten",er[:3])

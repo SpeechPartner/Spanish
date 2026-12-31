@@ -50,6 +50,13 @@ assert n in (7,8),n   # in de vier andere apps staat Voortgang alleen in content
 for k in "AN":
     q=re.search(r'\n( *)m\("Dit kan ik nu: per onderwerp',T[k]); v(k,q[0],"\n"+q[1]+mm(t.HULP)+","+q[0])
 v("A","    prAan = true; prStraks();\n","    prAan = true; prStraks();\n    if (/[?&]rustig=1/.test(location.search)) document.body.classList.add(\"rustig\");   // voorbeeld van een rustiger ontwerp\n")
+v("A","  // ---- Ronde 23: Mijn voortgang","""  // Naast of onder een knop van de onderbalk tikken telt ook: de dichtstbijzijnde knop
+  document.addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "nav") return;
+    var best = null, af = 1e9; [].forEach.call(e.target.querySelectorAll(".deel-btn"), function (b) { var r = b.getBoundingClientRect(), d = Math.abs((r.left + r.right) / 2 - e.clientX); if (d < af) { af = d; best = b; } });
+    if (best) best.click();
+  });
+  // ---- Ronde 23: Mijn voortgang""")
 T["C"]=T["C"].rstrip("\n")+"\n"+open(H+"/r.css",encoding="utf8").read()
 for k,p in F.items(): open(os.path.join(D,p),"w",encoding="utf8").write(T[k])
 print("patch-ronde23: klaar")
